@@ -63,8 +63,7 @@ The only copy is `research/questions.yaml` (ADR 0005). Open: Q-010 (is a low inc
 - **Q-004:** the tuition fee disregard for 2026 is €2,350 / €1,175 once the Finance Act 2026 is enacted. Check the quote on [Revenue's calculation page](https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/education/tuition-fees-paid-for-third-level-education/how-do-you-calculate-the-relief.aspx). No confirmation of enactment was found on 22 Dec. `SCH-ROI-TFR` can't be verified until it is.
 - **Flagged items** for all 15 schemes: Claude lists them after each second check on 23 Dec. Until then, each PR (17–29) lists its own.
 - **Q-005, Q-009 and Q-010:** agree with the answers, or with following the stricter applicant guidelines for the 1916 Bursary (Q-010).
-- **Two sensitive questions, both skippable:** a yes-or-no question about disability (needed for `SCH-ROI-FSD` and `SCH-NI-DSA`), and whether the student identifies as female (needed only for `SCH-ROI-UCD-THINKAGAIN`).
-- **Fresh page copies** for the second check: UCD Cothrom na Féinne, UCD Think Again, QUB University Bursaries, QUB Student Financial Support.
+- **Fresh page copies** for the second check, saved after 13:15 on 23 Dec (24 hours after the first copies were read): UCD Cothrom na Féinne, UCD Think Again, QUB University Bursaries, QUB Student Financial Support.
 - **Scope:** do `SCH-NI-SUPPORTFUNDS`, `SCH-ROI-SAA`, `SCH-ROI-UVERSITY`, `SCH-ROI-SUSI-PG` and `SCH-ROI-SUSI-PT` join v1.0? They were found on the way and are only `discovered`.
 - **Optional:** the exact gov.ie sentence that gives the Rent Tax Credit increase's start date (Q-008 relies on the owner's summary).
 
@@ -93,6 +92,7 @@ _None right now. R4–R9 and the Day 3 approvals are in ADR 0007._
 ## Session log
 
 ### 2026-12-22 (the 13 remaining schemes)
+- **Owner decided:** GrantEd may ask both skippable yes-or-no questions, about disability (`SCH-ROI-FSD`, `SCH-NI-DSA`) and identifying as female (`SCH-ROI-UCD-THINKAGAIN`)
 - **Built:** ADR 0009 and its validator checks (implemented, tested); 13 scheme records with every quote machine-checked against its page (drafted, not verified); 49 new official sources; new question fields in `docs/fields.md`
 - **Learned:** why income is asked as a band; why "can't hold two awards" is a check for the college and not a rule about eligibility; why a page's own wording ("less than" or "or less") has to be recorded even when it contradicts itself
 - **Found on the way:** the student contribution for 2026/27 is €2,350 (Q-009); HEA's two 1916 Bursary documents disagree on the welfare payment (Q-010); the Fund for Students with Disabilities also covers ROI students in Northern Ireland and Great Britain

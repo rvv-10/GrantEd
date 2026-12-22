@@ -75,10 +75,11 @@ RTC = Rent Tax Credit. SCL = SFNI Student Contribution Loan. SF = SUSI fee grant
 - **`landlord_relationship`** covers the parent's relatives too, because Revenue excludes a parent's claim if the landlord is related to either of them "in any way". If only the parent is related, the answer is `other_relative`.
 - **`money` is a band, not an exact figure** (ADR 0009). The form builds the bands from the limits in the recorded rules, after asking about children and other students, so no band straddles a limit. An exact figure is optional.
 - **`household_income_eur` is only as exact as the question.** SUSI counts *reckonable* income, which leaves out some payments, such as Child Benefit. Results close to a limit must say so.
+- **`has_disability_affecting_study` is sensitive.** It's only a yes or no, never which condition, the student can skip it, and like every answer it's never stored (ADR 0001). Skipping it gives UNKNOWN, so the scheme still shows as one to check. The owner agreed to it on 22 Dec 2026.
+- **`is_woman` is optional too.** Only UCD Think Again needs it, so ask it only when that scheme could still apply. Skipping it gives UNKNOWN. The owner agreed to it on 22 Dec 2026.
 
 ## Adding a field
 
 1. Check that no existing field already covers it.
 2. Add a row here with a question a student can answer without help.
 3. Use it in a rule. CI fails if the name or value doesn't match.
-- **`has_disability_affecting_study` is sensitive.** It's only a yes or no, never which condition, the student can skip it, and like every answer it's never stored (ADR 0001). Skipping it gives UNKNOWN, so the scheme still shows as one to check.
