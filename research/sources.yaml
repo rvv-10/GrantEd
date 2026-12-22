@@ -235,6 +235,58 @@ sources:
         by: claude
         content_hash: sha256:e040d5bcd04bcaff501ff71e092ac4a41145dd17873c3a775f33f27869a23886
 
+  - id: SRC-SUSI-OUTSIDE
+    title: "SUSI: Income thresholds and rates for study outside the State 2026/27"
+    organisation: ORG-SUSI
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.susi.ie/eligibility-criteria/income/outside-the-state-income-thresholds-and-grant-award-rates/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:4c5643f2583a3eacfa3a6c0c98f32dff03127db018e9efc6882f9424ef968466
+
+  - id: SRC-SUSI-NOTES
+    title: "SUSI: Important notes for grant applicants"
+    organisation: ORG-SUSI
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.susi.ie/governance/important-notes-for-grant-applicants/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:48032ff7f98018e93425a9be673f908e5b7f9433874fba6ce889456b6e423e2c
+
+  - id: SRC-SUSI-GLOSSARY
+    title: "SUSI: Glossary"
+    organisation: ORG-SUSI
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.susi.ie/help-and-support/glossary/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:31cba1a89de4311ba1887fca62b64651cbe75cd933e70843094701eb1c6d1872
+
+  - id: SRC-SUSI-SPECIAL
+    title: "SUSI: Special rate of grant"
+    organisation: ORG-SUSI
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.susi.ie/eligibility-criteria/income/special-rate-of-grant/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:d7f073d8a98b528f2cd3d25bd6cfeae174c710931a89e454e835477bd4deda44
+
   - id: SRC-DFHERIS
     title: "Department of Further and Higher Education, Research, Innovation and Science"
     organisation: ORG-DFHERIS

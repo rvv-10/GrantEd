@@ -1,0 +1,32 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-SUSI-MAINT
+name: SUSI maintenance grant (undergraduate)
+organisation: ORG-SUSI
+jurisdiction: ROI
+category: government_grant
+benefit_type: grant
+discretionary: false
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.susi.ie/how-to-apply/what-grants-are-available/
+description: >-
+  A grant towards day-to-day living costs for full-time undergraduates from lower-income households.
+  It's paid to the student in nine instalments.
+description_source:
+  source: SRC-SUSI-THRESH
+  locator: What is a maintenance grant?
+  quote: "The maintenance grant is a contribution towards day-to-day living costs which is paid directly to eligible students through nine monthly installments over the course of the academic year."
+
+# Shown as notes on the card in v1.0, not evaluated by the engine (R7).
+relationships:
+  - type: stacks_with
+    related_scheme: SCH-ROI-SUSI-FEE
+    plain_english: >-
+      The same application also covers the fee grant if you study in the Republic of Ireland. It has
+      higher income limits.
+    basis: official
+    source: SRC-SUSI-THRESH
+    locator: What type of funding is available to Undergraduate Students?
+    quote: "Maintenance grant and fee grant funding is available to Undergraduate students pursuing approved courses within the State."
