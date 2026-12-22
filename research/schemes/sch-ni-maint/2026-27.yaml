@@ -1,0 +1,415 @@
+# SFNI Maintenance Loan, Maintenance Grant and Special Support Grant, academic year 2026/27. Drafted by Claude
+# on 2026-12-22 (ADR 0005). One scheme, because it is one application and the grant changes the loan. The rule says
+# whether any of the three may be open to the student; household income then decides the grant.
+# The 2026/27 Entitlement guide's column heading gives the London maximum as £11,669, but its own table, the other guide
+# and the web page all say £11,699, so £11,699 is used.
+
+scheme: SCH-NI-MAINT
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-08-01
+valid_to: 2027-07-31
+valid_source:
+  source: SRC-SFNI-ACADYEAR
+  locator: "How to work out your academic year, row: 1 August 2026 to 31 July 2027"
+  quote: "The academic year which applies to you depends on your course start date."
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-SFNI-ACADYEAR
+  - SRC-SFNI-HOWWHEN
+  - SRC-SFNI-NEWS-FTUG2627
+  - SRC-SFNI-ML-APPLY
+  - SRC-SFNI-ML-HOWMUCH
+  - SRC-SFNI-ML-WHAT
+  - SRC-SFNI-MG-HOWMUCH
+  - SRC-SFNI-SSG-HOWMUCH
+  - SRC-SFNI-ML-WHO
+  - SRC-SFNI-SSG-WHO
+  - SRC-SFNI-GUIDE-2627
+  - SRC-SFNI-MG-WHO
+  - SRC-SFNI-MG-WHAT
+  - SRC-SFNI-SSG-WHAT
+  - SRC-SFNI-ENTITLE-2627
+
+application:
+  windows:
+    - applies_to: Course starts 1 August to 31 December 2026
+      opens: 2026-03-23
+      closes: 2027-05-31
+      basis: interpretation
+      source: SRC-SFNI-HOWWHEN
+      locator: "Application deadlines table, row Between 1 August and 31 December: 31 May"
+      quote: "The final deadline for applying is 9 months after the first day of the academic year."
+    - applies_to: Course starts 1 January to 31 March 2027
+      opens: 2026-03-23
+      closes: 2027-09-30
+      basis: interpretation
+      source: SRC-SFNI-HOWWHEN
+      locator: "Application deadlines table, row Between 1 January and 31 March: 30 September"
+      quote: "The final deadline for applying is 9 months after the first day of the academic year."
+    - applies_to: Course starts 1 April to 30 June 2027
+      opens: 2026-03-23
+      closes: 2027-12-31
+      basis: interpretation
+      source: SRC-SFNI-HOWWHEN
+      locator: "Application deadlines table, row Between 1 April and 30 June: 31 December"
+      quote: "The final deadline for applying is 9 months after the first day of the academic year."
+    - applies_to: Course starts 1 to 31 July 2027
+      opens: 2026-03-23
+      closes: 2028-03-31
+      basis: interpretation
+      source: SRC-SFNI-HOWWHEN
+      locator: "Application deadlines table, row Between 1 July and 31 July: 31 March"
+      quote: "The final deadline for applying is 9 months after the first day of the academic year."
+  opens_source:
+    source: SRC-SFNI-NEWS-FTUG2627
+    locator: Opening sentence
+    quote: "You can now apply for 2026 to 2027 full-time undergraduate student finance!"
+  apply_early_note: >-
+    To have the money in place when the course starts, new students were asked to apply by 30 April
+    2026 and continuing students by 30 June 2026.
+  apply_early_note_source:
+    source: SRC-SFNI-NEWS-FTUG2627
+    locator: When should I apply?
+    quote: "You need to apply by Thursday 30 April to make sure your money is in place for your course starting."
+  closes_rule: Apply within 9 months of the first day of your academic year.
+  closes_rule_source:
+    source: SRC-SFNI-ML-APPLY
+    locator: Application deadline
+    quote: "The final deadline for applying is 9 months after the first day of your academic year."
+  method: >-
+    Apply online through your Student Finance NI account, on its own or with other student finance.
+  method_source:
+    source: SRC-SFNI-ML-APPLY
+    locator: Applying
+    quote: "The quickest way to apply is to sign into your student finance account."
+  url: https://www.studentfinanceni.co.uk/types-of-finance/undergraduate/full-time/tuition-fee-and-living-cost-students/maintenance-loan/applying/
+  required_documents: >-
+    You'll be asked for personal details, course information, previous study, your National
+    Insurance number and bank details. Student Finance NI may then ask for evidence. GrantEd never
+    asks for these.
+  required_documents_source:
+    source: SRC-SFNI-HOWWHEN
+    locator: Apply online
+    quote: "You may be asked to send us evidence, send this as soon as possible."
+
+amounts:
+  - component: loan, living with parents
+    amount: 6471
+    amount_type: up_to
+    currency: GBP
+    benefit_type: loan
+    paid_to: student
+    frequency: per_academic_year
+    effective_from: 2026-08-01
+    effective_to: 2027-07-31
+    calculation_note: >-
+      The most you can borrow when household income is assessed. Without that, you can normally
+      borrow up to about 75% of it. A Maintenance Grant lowers the loan; a Special Support Grant
+      does not. In your final year the most is £5,850.
+    source: SRC-SFNI-ML-HOWMUCH
+    locator: Maximum available table, 2026 to 2027 column
+    quote: "Living with parentsUp to £6,471"
+    paid_to_source:
+      source: SRC-SFNI-ML-WHAT
+      locator: "1. What is it?"
+      quote: "it's paid directly to you."
+  - component: loan, living away from parents outside London
+    amount: 8352
+    amount_type: up_to
+    currency: GBP
+    benefit_type: loan
+    paid_to: student
+    frequency: per_academic_year
+    effective_from: 2026-08-01
+    effective_to: 2027-07-31
+    calculation_note: >-
+      The most you can borrow when household income is assessed. Without that, you can normally
+      borrow up to about 75% of it. A Maintenance Grant lowers the loan; a Special Support Grant
+      does not. In your final year the most is £7,731.
+    source: SRC-SFNI-ML-HOWMUCH
+    locator: Maximum available table, 2026 to 2027 column
+    quote: "Living away from parents, outside LondonUp to £8,352"
+  - component: loan, living away from parents in London
+    amount: 11699
+    amount_type: up_to
+    currency: GBP
+    benefit_type: loan
+    paid_to: student
+    frequency: per_academic_year
+    effective_from: 2026-08-01
+    effective_to: 2027-07-31
+    calculation_note: >-
+      The most you can borrow when household income is assessed. Without that, you can normally
+      borrow up to about 75% of it. A Maintenance Grant lowers the loan; a Special Support Grant
+      does not. In your final year the most is £10,646.
+    source: SRC-SFNI-ML-HOWMUCH
+    locator: Maximum available table, 2026 to 2027 column
+    quote: "Living away from parents, in LondonUp to £11,699"
+  - component: loan, living abroad for at least one term as part of the course
+    amount: 9956
+    amount_type: up_to
+    currency: GBP
+    benefit_type: loan
+    paid_to: student
+    frequency: per_academic_year
+    effective_from: 2026-08-01
+    effective_to: 2027-07-31
+    calculation_note: >-
+      The most you can borrow when household income is assessed. Without that, you can normally
+      borrow up to about 75% of it. A Maintenance Grant lowers the loan; a Special Support Grant
+      does not.
+    source: SRC-SFNI-ML-HOWMUCH
+    locator: Maximum available table, 2026 to 2027 column
+    quote: "Living abroad for at least one term as part of your courseUp to £9,956"
+  - component: Maintenance Grant
+    amount: 3569
+    amount_type: up_to
+    currency: GBP
+    benefit_type: grant
+    paid_to: student
+    frequency: per_academic_year
+    effective_from: 2026-08-01
+    effective_to: 2027-07-31
+    calculation_note: >-
+      The full amount if household income is £19,203 or less, falling to £52 at £41,065. Nothing
+      above that. Some short teacher training courses get less.
+    source: SRC-SFNI-MG-HOWMUCH
+    locator: Maximum available table
+    quote: "2026 to 2027Up to £3,569"
+  - component: Special Support Grant, instead of the Maintenance Grant
+    amount: 3569
+    amount_type: up_to
+    currency: GBP
+    benefit_type: grant
+    paid_to: student
+    frequency: per_academic_year
+    effective_from: 2026-08-01
+    effective_to: 2027-07-31
+    calculation_note: >-
+      The full amount if household income is £19,203 or less, falling to £52 at £41,065. Nothing
+      above that. Some short teacher training courses get less. Only for certain circumstances, such
+      as lone parents, some disabled students and students aged 60 or over. You can't get both
+      grants.
+    source: SRC-SFNI-SSG-HOWMUCH
+    locator: Maximum available table
+    quote: "2026 to 2027Up to £3,569"
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: full_time
+            plain_english: You study full-time.
+            field: study_mode
+            operator: equals
+            value: full_time
+            basis: official
+            source: SRC-SFNI-ML-WHO
+            locator: Opening paragraph
+            quote: "eligibility for a Maintenance Loan for full-time undergraduate tuition fee and living cost students."
+        - condition:
+            id: course_leads_to_eligible_qualification
+            plain_english: >-
+              Your course leads to a first degree, Foundation Degree, CertHE, DipHE, HNC, HND, PGCE
+              or another initial teacher education qualification.
+            field: course_qualification
+            operator: in
+            value: [first_degree, foundation_degree, cert_he, dip_he, hnc, hnd, pgce_or_ite]
+            basis: official
+            source: SRC-SFNI-ML-WHO
+            locator: Course
+            quote: "your course must result in one of the following qualifications:"
+        - any:
+            - all:
+                - condition:
+                    id: study_in_uk_or_roi
+                    plain_english: You study in the UK or the Republic of Ireland.
+                    field: study_jurisdiction
+                    operator: in
+                    value: [ROI, NI, GB]
+                    basis: official
+                    source: SRC-SFNI-ML-WHO
+                    locator: Place of study
+                    quote: "a publicly funded institution based in the UK or Republic of Ireland"
+                - condition:
+                    id: publicly_funded_college
+                    plain_english: Your university or college is publicly funded.
+                    field: institution_publicly_funded
+                    operator: equals
+                    value: true
+                    basis: official
+                    source: SRC-SFNI-ML-WHO
+                    locator: Place of study
+                    quote: "a publicly funded institution based in the UK or Republic of Ireland"
+            - manual:
+                id: designated_private_course
+                kind: exception
+                plain_english: >-
+                  A private UK college can count, if your course has 'specific designation' from the
+                  Department for the Economy.
+                basis: official
+                source: SRC-SFNI-ML-WHO
+                locator: Place of study
+                quote: "a privately funded institution based in the UK that runs individual courses which attract public (Student Finance NI) funding."
+        - manual:
+            id: course_and_college_eligible
+            kind: check
+            plain_english: >-
+              Student Finance NI must accept your course and college, and at least half the course
+              must be in the UK or the Republic of Ireland. Your university or college can confirm
+              this.
+            basis: official
+            source: SRC-SFNI-ML-WHO
+            locator: Place of study
+            quote: "Both your course and place of study must be eligible for funding from us."
+        - any:
+            - all:
+                - any:
+                    - condition:
+                        id: uk_or_irish_citizen
+                        plain_english: You're a UK or Irish citizen.
+                        field: citizenship
+                        operator: in
+                        value: [uk, irish]
+                        basis: official
+                        source: SRC-SFNI-ML-WHO
+                        locator: Nationality and residency
+                        quote: "A UK or Irish Citizen or someone with settled status in the UK"
+                    - condition:
+                        id: uk_settled_status
+                        plain_english: You have settled status in the UK.
+                        field: uk_immigration_status
+                        operator: equals
+                        value: settled
+                        basis: official
+                        source: SRC-SFNI-ML-WHO
+                        locator: Nationality and residency
+                        quote: "A UK or Irish Citizen or someone with settled status in the UK"
+                    - all:
+                        - condition:
+                            id: eu_national
+                            plain_english: You're an EU, EEA or Swiss citizen.
+                            field: citizenship
+                            operator: equals
+                            value: eu_eea_swiss
+                            basis: interpretation
+                            source: SRC-SFNI-ML-WHO
+                            locator: Nationality and residency
+                            quote: "An EU National"
+                            note: >-
+                              FLAGGED: SFNI says "EU National". The question groups EU, EEA and
+                              Swiss citizens, so an EEA or Swiss citizen with pre-settled status
+                              should check with Student Finance NI.
+                        - condition:
+                            id: eu_pre_settled_status
+                            plain_english: You have pre-settled status in the UK.
+                            field: uk_immigration_status
+                            operator: equals
+                            value: pre_settled
+                            basis: official
+                            source: SRC-SFNI-ML-WHO
+                            locator: Nationality and residency
+                            quote: "have settled or pre-settled status under the EU Settlement scheme"
+                - condition:
+                    id: normally_live_in_ni
+                    plain_english: You normally live in Northern Ireland.
+                    field: ordinary_residence
+                    operator: equals
+                    value: NI
+                    basis: official
+                    source: SRC-SFNI-ML-WHO
+                    locator: Nationality and residency
+                    quote: "normally live in Northern Ireland"
+                    note: >-
+                      Moving to Northern Ireland only to study doesn't count. Students from
+                      elsewhere in the UK apply to their home funding body.
+                - condition:
+                    id: three_years_uk_residence
+                    plain_english: >-
+                      You lived in the UK, the Channel Islands or the Isle of Man for the 3 years
+                      before your course started.
+                    field: lived_in_uk_ci_iom_3_years_before_course
+                    operator: equals
+                    value: true
+                    basis: official
+                    source: SRC-SFNI-ML-WHO
+                    locator: Nationality and residency
+                    quote: "for the three years before the first day of your first academic year"
+            - manual:
+                id: exception_residency_type
+                kind: exception
+                plain_english: >-
+                  You may also qualify under an exception, for example as a refugee, under
+                  humanitarian protection, as their immediate family, or as a UK national who lived
+                  in the EEA or Switzerland by the end of 2020. Student Finance NI decides.
+                basis: official
+                source: SRC-SFNI-ML-WHO
+                locator: An eligible exception residency type
+                quote: "Our eligible exception residency types can include refugees, those under humanitarian protection or their immediate family members."
+        - any:
+            - condition:
+                id: first_higher_education_degree
+                plain_english: You don't already have a degree.
+                field: highest_qualification
+                operator: not_in
+                value: [ordinary_degree, honours_degree, postgraduate]
+                basis: interpretation
+                source: SRC-SFNI-ML-WHO
+                locator: Previous study
+                quote: "You'll usually get student finance for your first higher education degree but exceptions can apply."
+                note: >-
+                  FLAGGED: "usually" plus listed exceptions. This is modelled as "first degree, or
+                  an exception Student Finance NI decides", rather than as a hard exclusion.
+            - manual:
+                id: previous_study_exception
+                kind: exception
+                plain_english: >-
+                  If you've studied before, you may still get limited funding, for example when
+                  changing course or topping up an HNC, HND or Foundation Degree.
+                basis: official
+                source: SRC-SFNI-ML-WHO
+                locator: Previous study
+                quote: "You could get limited funding if, for example:"
+        - any:
+            - condition:
+                id: under_60
+                plain_english: >-
+                  You were under 60 on the first day of your course's first academic year.
+                field: age_at_course_start
+                operator: less_than
+                value: 60
+                basis: official
+                source: SRC-SFNI-ML-WHO
+                locator: Age
+                quote: "Maintenance Loans are only available if you're under 60 on the first day of the first academic year of your course."
+            - all:
+                - condition:
+                    id: aged_60_or_over
+                    plain_english: >-
+                      You were 60 or over, which means only the Special Support Grant is open to
+                      you.
+                    field: age_at_course_start
+                    operator: greater_than_or_equal
+                    value: 60
+                    basis: official
+                    source: SRC-SFNI-SSG-WHO
+                    locator: Student circumstances
+                    quote: "are aged 60 or older"
+                - condition:
+                    id: income_up_to_grant_limit
+                    plain_english: Your household income is £41,065 or less.
+                    field: household_income_gbp
+                    operator: less_than_or_equal
+                    value: 41065
+                    basis: official
+                    source: SRC-SFNI-GUIDE-2627
+                    locator: Maintenance Grant, How much could I get?
+                    quote: "More than £41,065 No grant"
+                    note: >-
+                      SFNI's web page says "below £41,065". Both 2026/27 guides pay the smallest
+                      grant, £52, at exactly £41,065, so the record includes it.

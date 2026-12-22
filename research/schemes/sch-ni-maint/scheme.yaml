@@ -1,0 +1,36 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-NI-MAINT
+name: SFNI Maintenance Loan and Grant
+organisation: ORG-SFNI
+jurisdiction: NI
+category: government_loan
+benefit_type: loan
+discretionary: false
+year_basis: academic_year
+claimants: [student]
+repayable: true
+repayable_source:
+  source: SRC-SFNI-ML-WHAT
+  locator: Does it need to be paid back?
+  quote: "Yes - Maintenance Loans are repaid. Interest is charged on any amount borrowed from the date the first payment is made to you."
+official_url: https://www.studentfinanceni.co.uk/types-of-finance/undergraduate/full-time/tuition-fee-and-living-cost-students/maintenance-loan/what-is-it/
+description: >-
+  Help with day-to-day living costs from Student Finance NI. The Maintenance Loan is repaid.
+  Students from lower-income households can also get a Maintenance Grant or a Special Support Grant,
+  which normally isn't repaid.
+description_source:
+  source: SRC-SFNI-ML-WHAT
+  locator: "1. What is it?"
+  quote: "It's a loan to help with day to day costs while you study."
+
+# Shown as notes on the card in v1.0, not evaluated by the engine (R7).
+relationships:
+  - type: stacks_with
+    related_scheme: SCH-NI-TFL
+    plain_english: You can apply for this with a Tuition Fee Loan, in the same application.
+    basis: official
+    source: SRC-SFNI-ML-WHAT
+    locator: "1. What is it?"
+    quote: "You can apply for a Maintenance Loan on its own or alongside any other available finance, including a Tuition Fee Loan, as part of your student finance application each year."

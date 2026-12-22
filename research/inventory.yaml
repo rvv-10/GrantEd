@@ -132,8 +132,11 @@ schemes:
     discretionary: false
     priority: 9
     primary_source: SRC-SFNI-GUIDE-2627
-    triage_status: researching
-    notes: The SFNI 2026/27 guide describes the Maintenance Grant and Maintenance Loan as separate products (review C3).
+    triage_status: recorded
+    notes: >-
+      Recorded 22 Dec in research/schemes/sch-ni-maint/ (2026-27 drafted): one scheme for the
+      Maintenance Loan, the Maintenance Grant and the Special Support Grant, each with its own
+      amounts.
 
   - id: SCH-NI-SCL
     name: SFNI Student Contribution Loan (study in ROI)
