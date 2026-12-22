@@ -13,6 +13,7 @@ research/
 ├── questions.yaml        # open research questions (Q-… ids): the only copy
 ├── organisations.yaml    # providers: SUSI, Revenue, SFNI, universities… (from Day 3)
 ├── institutions.yaml     # higher-education providers + research checklist (from Day 4)
+├── award_screening.yaml  # which awards NI and ROI students can get, with evidence (triage only)
 ├── schemes/
 │   └── sch-roi-rtc/      # one folder per scheme, named by scheme id (from Day 3)
 │       ├── scheme.yaml   # permanent identity: name, provider, category, benefit type

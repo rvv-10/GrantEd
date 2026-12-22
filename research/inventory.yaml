@@ -172,7 +172,8 @@ schemes:
     triage_status: discovered
     notes: >-
       Discovered 22 Dec (Day 4) while researching QUB: the NI counterpart of the Student Assistance
-      Fund. Usually a grant, sometimes a loan; the institution decides. Not yet in the v1.0 record list.
+      Fund. Usually a grant, sometimes a loan; the institution decides. QUB's page says ROI students can't
+      apply (SRC-QUB-FINSUPPORT). Not yet in the v1.0 record list.
 
   - id: SCH-ROI-SAA
     name: Student Accommodation Assistance
@@ -189,6 +190,22 @@ schemes:
       Discovered 22 Dec (Day 4) on a UCD page. For Traveller, Roma and care-experienced students, up to
       €6,000 for 2026/27 only. The page describes a national scheme with many participating colleges;
       find the government's own page before recording it. Not yet in the v1.0 record list.
+
+  - id: SCH-ROI-UVERSITY
+    name: Uversity Scholarships
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: Charitable
+    provider: Uversity
+    applies_to: prospective
+    discretionary: true
+    priority: 18
+    primary_source: SRC-UVERSITY-SCHOL
+    triage_status: discovered
+    notes: >-
+      Discovered 22 Dec (Day 4). An all-island scholarship for adult learners aged 23 or over, with clear
+      published criteria for both NI and ROI residents. Jurisdiction is the provider's (review C8).
+      Applications open 1 February 2027. Not yet in the v1.0 record list.
 
   # UCD awards, chosen by the owner on 22 Dec. They replace SCH-INST-ROI-1 and SCH-INST-ROI-2.
   - id: SCH-ROI-UCD-CNF

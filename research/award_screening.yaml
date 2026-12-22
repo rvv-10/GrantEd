@@ -1,0 +1,622 @@
+# Award screening: which awards can NI and ROI students get? Started on Day 4, 22 Dec 2026.
+# A triage list, never loaded into the app. An award becomes a scheme only through inventory.yaml.
+# Interim shape until docs/database.md (Day 5); validated by backend/scripts/validate_research.py.
+#
+# Every award has a separate verdict for NI and ROI students:
+#   stated       the source says students from there can apply
+#   open_to_all  the criteria shown apply to all of the university's students and name no residence,
+#                nationality or fee-status rule. This is Claude's reading (an interpretation), not a
+#                statement by the source, so confirm it before the award becomes a scheme
+#   conditional  possible, but only with a condition that not every student from there meets (see why)
+#   unclear      the page read doesn't settle it. Never treated as eligible
+#   excluded     the source rules them out, or limits the award to a group that leaves them out
+# decision: include | exclude | needs_evidence. include means it passed the geography check only;
+# other criteria still apply. Awards only for students from England, Scotland or Wales are excluded
+# (owner's rule, 22 Dec).
+# level: ug, pg or ug_pg. institution: an id in institutions.yaml, or external.
+#
+# Coverage: the QUB pages the owner saved on 22 Dec. NOT covered: QUB's Funding and Scholarships
+# Finder, which lists many more awards. So a missing award hasn't been checked, not excluded.
+
+awards:
+  - id: qub-student-support-fund
+    name: "Student Support Fund (DfE)"
+    institution: INST-NI-QUB
+    level: ug_pg
+    amount: "not_stated"
+    ni: stated
+    roi: excluded
+    decision: include
+    why: "NI students need their full student loan entitlement first. This is QUB's route into SCH-NI-SUPPORTFUNDS."
+    evidence:
+      - source: SRC-QUB-FINSUPPORT
+        locator: "Who is eligible for the Support Fund?"
+        quote: "All full-time and part-time (25% of equivalent full-time course) Northern Ireland and Great Britain undergraduates and postgraduate students can apply."
+      - source: SRC-QUB-FINSUPPORT
+        locator: "Who is not eligible for the Support Fund?"
+        quote: "Students from outside the UK (ROI, EU and International students) but can be considered for the University Financial Assistance Fund"
+
+  - id: qub-financial-assistance-fund
+    name: "University Financial Assistance Fund"
+    institution: INST-NI-QUB
+    level: ug_pg
+    amount: "not_stated"
+    ni: conditional
+    roi: stated
+    decision: include
+    why: "Only for exceptional circumstances that arose after the student started the 2026-27 year. An NI student qualifies only if no UK funding body has assessed them."
+    evidence:
+      - source: SRC-QUB-FINSUPPORT
+        locator: "Who is eligible for the University Financial Assistance Fund?"
+        quote: "ROI, EU and International students, and UK students who have not been assessed by a UK Funding Body."
+
+  - id: qub-baird-entrance
+    name: "Dr George Alexander Baird Entrance Scholarships"
+    institution: INST-NI-QUB
+    level: ug
+    amount: "£600 (4 awards)"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For entrants without two or more A-Levels. The Irish Leaving Certificate is named as a qualifying route. Awarded automatically on Level 1 results; no application."
+    evidence:
+      - source: SRC-QUB-SCHOL-OPPS
+        locator: "Dr George Alexander Baird Entrance Scholarships"
+        quote: "All full-time or part-time students entering the University at Level 0 or Level 1 for the first time, and on the basis of entrance qualifications other than two or more A-Levels as entrance qualifications, will be eligible for consideration"
+      - source: SRC-QUB-SCHOL-OPPS
+        locator: "Dr George Alexander Baird Entrance Scholarships"
+        quote: "will be made to students with entrance qualifications deemed equivalent to A-Levels (e.g. Scottish Highers or the Irish Leaving Certificate)."
+
+  - id: qub-megaw
+    name: "Megaw Scholarship"
+    institution: INST-NI-QUB
+    level: ug
+    amount: "£1,500 for one year (1 award)"
+    ni: conditional
+    roi: conditional
+    decision: include
+    why: "For the child of \"an Ulster farmer\". Ulster includes three ROI counties, but QUB doesn't say whether it means those. Needs A-Levels, so a Leaving Certificate student can't enter. Closed for 2026-27; opens August 2027 for 2027-28 entrants."
+    evidence:
+      - source: SRC-QUB-SCHOL-OPPS
+        locator: "A-Level Entrance Competition"
+        quote: "All students entering the University in the academic year 2026-27 for the first time to undertake a primary degree, and who have achieved at least three ‘A’ grades at A-Level (including AVCEs), are eligible"
+      - source: SRC-QUB-SCHOL-OPPS
+        locator: "Megaw Scholarship"
+        quote: "Awarded to the son/daughter of an Ulster farmer who has achieved Entrance Scholarship standard and who is under 20 years of age when sitting A-Levels."
+
+  - id: qub-sullivan-rbai
+    name: "Sullivan (RBAI) Scholarship"
+    institution: INST-NI-QUB
+    level: ug
+    amount: "£200 a year for three years (1 award)"
+    ni: conditional
+    roi: conditional
+    decision: include
+    why: "Tied to one Belfast school, not to where the student lives. Needs A-Levels, so a Leaving Certificate student can't enter. Closed for 2026-27; opens August 2027 for 2027-28 entrants."
+    evidence:
+      - source: SRC-QUB-SCHOL-OPPS
+        locator: "Sullivan (RBAI) Scholarship"
+        quote: "Awarded to pupils of at least three years' standing at the Royal Belfast Academical Institution"
+
+  - id: qub-reid-harwood
+    name: "Reid-Harwood Scholarship"
+    institution: INST-NI-QUB
+    level: ug
+    amount: "£800 a year for three years (1 award)"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "Modern languages. Needs A-Levels, so a Leaving Certificate student can't enter. Closed for 2026-27; opens August 2027 for 2027-28 entrants."
+    evidence:
+      - source: SRC-QUB-SCHOL-OPPS
+        locator: "A-Level Entrance Competition"
+        quote: "All students entering the University in the academic year 2026-27 for the first time to undertake a primary degree, and who have achieved at least three ‘A’ grades at A-Level (including AVCEs), are eligible"
+      - source: SRC-QUB-SCHOL-OPPS
+        locator: "Reid-Harwood Scholarship"
+        quote: "No candidate is eligible who does not show proficiency in spoken French and German or any two of the modern foreign languages taught in the University."
+
+  - id: qub-dunwoody
+    name: "Dunwoody Scholarships"
+    institution: INST-NI-QUB
+    level: ug
+    amount: "£500 a year for three years (2 awards)"
+    ni: conditional
+    roi: conditional
+    decision: include
+    why: "Tied to three named NI schools and to Engineering and Physical Sciences, not to where the student lives. Needs A-Levels, so a Leaving Certificate student can't enter. Closed for 2026-27; opens August 2027 for 2027-28 entrants."
+    evidence:
+      - source: SRC-QUB-SCHOL-OPPS
+        locator: "Dunwoody Scholarships"
+        quote: "Awarded to a former pupil of the three Christian Brothers Grammar Schools (CBS) in Northern Ireland"
+
+  - id: qub-lappin
+    name: "David Russell Lappin Scholarship"
+    institution: INST-NI-QUB
+    level: ug
+    amount: "£600 a year for three years (1 award)"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "Needs A-Levels, so a Leaving Certificate student can't enter. Closed for 2026-27; opens August 2027 for 2027-28 entrants."
+    evidence:
+      - source: SRC-QUB-SCHOL-OPPS
+        locator: "A-Level Entrance Competition"
+        quote: "All students entering the University in the academic year 2026-27 for the first time to undertake primary degree, who have achieved at least three 'A*' grades at A-level, are eligible"
+      - source: SRC-QUB-SCHOL-OPPS
+        locator: "David Russell Lappin Scholarship"
+        quote: "Awarded to the second highest scoring entrant overall in any faculty."
+
+  - id: qub-porter
+    name: "John Sinclair Porter Scholarship"
+    institution: INST-NI-QUB
+    level: ug
+    amount: "£600 a year for three years (2 awards)"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "Needs A-Levels, so a Leaving Certificate student can't enter. Closed for 2026-27; opens August 2027 for 2027-28 entrants."
+    evidence:
+      - source: SRC-QUB-SCHOL-OPPS
+        locator: "A-Level Entrance Competition"
+        quote: "All students entering the University in the academic year 2026-27 for the first time to undertake primary degree, who have achieved at least three 'A*' grades at A-level, are eligible"
+      - source: SRC-QUB-SCHOL-OPPS
+        locator: "John Sinclair Porter Scholarship"
+        quote: "Awarded to the two candidates placed third and fourth in the competition, regardless of faculty."
+
+  - id: qub-sullivan
+    name: "Sullivan Scholarship"
+    institution: INST-NI-QUB
+    level: ug
+    amount: "£1,000 a year for three years (1 award)"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "Needs A-Levels, so a Leaving Certificate student can't enter. Closed for 2026-27; opens August 2027 for 2027-28 entrants."
+    evidence:
+      - source: SRC-QUB-SCHOL-OPPS
+        locator: "A-Level Entrance Competition"
+        quote: "All students entering the University in the academic year 2026-27 for the first time to undertake primary degree, who have achieved at least three 'A*' grades at A-level, are eligible"
+      - source: SRC-QUB-SCHOL-OPPS
+        locator: "Sullivan Scholarship"
+        quote: "Awarded together to the top scoring entrant overall in any faculty."
+
+  - id: qub-martin-memorial
+    name: "Martin Memorial Scholarship"
+    institution: INST-NI-QUB
+    level: ug
+    amount: "up to £400"
+    ni: conditional
+    roi: conditional
+    decision: include
+    why: "Teacher training at Stranmillis or St Mary's University College only, intending to teach in NI. No residence rule is given. Open; closes 5 February 2027."
+    evidence:
+      - source: SRC-QUB-SCHOL-OPPS
+        locator: "Martin Memorial Scholarship"
+        quote: "It is intended to assist students pursuing a course of teacher training who intend to teach in grant-aided school in Northern Ireland"
+      - source: SRC-QUB-SCHOL-OPPS
+        locator: "Martin Memorial Scholarship"
+        quote: "Closing date is Friday 5 February 2027. **Students must be from Stranmillis University College or St Mary’s University College**"
+
+  - id: qub-ulster-gift-fund
+    name: "Ulster Gift Fund"
+    institution: INST-NI-QUB
+    level: ug_pg
+    amount: "normally £400"
+    ni: conditional
+    roi: conditional
+    decision: include
+    why: "Only for people who served in HM Forces, or their children. No residence rule is given. Closed for 2026-27."
+    evidence:
+      - source: SRC-QUB-SCHOL-OPPS
+        locator: "Ulster Gift Fund"
+        quote: "Candidates must be persons who are serving, or have served in HM Forces, or the children of such persons."
+
+  - id: qub-women-graduates
+    name: "Queen's Women Graduates' Scholarship"
+    institution: INST-NI-QUB
+    level: ug_pg
+    amount: "up to £1,000 for one year"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "Women on a low income or state benefits, normally after a gap of five years or more since school. Not for degree holders. Closed; opens August 2027."
+    evidence:
+      - source: SRC-QUB-SCHOL-OPPS
+        locator: "The Queen's Women Graduates' Scholarship"
+        quote: "The scholarship should enhance the educational opportunities of women students, normally those who have had a gap of at least five years since attending school, who are enrolled on and are attending a degree, diploma or certificate award-bearing course at the University."
+      - source: SRC-QUB-SCHOL-OPPS
+        locator: "The Queen's Women Graduates' Scholarship"
+        quote: "Applicants should have a low income or be dependent on state benefits."
+
+  - id: qub-graduates-association
+    name: "Queen's Graduates' Association Scholarship"
+    institution: INST-NI-QUB
+    level: pg
+    amount: "£2,500 (2 awards)"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "Schools nominate returning QUB graduates; students can't apply. The rules shown are for 2025-26."
+    evidence:
+      - source: SRC-QUB-SCHOL-OPPS
+        locator: "The Queen's Graduates' Association Scholarship"
+        quote: "Each School within the relevant Faculty will be asked to nominate one student, who has demonstrated academic excellence and has returned to Queen’s for postgraduate study (PGT and PGR) in 2025-26."
+
+  - id: qub-alan-graham
+    name: "Alan Graham Fund (travel)"
+    institution: INST-NI-QUB
+    level: ug_pg
+    amount: "about £650"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "Study or research in North America. Open; closes 5 February 2027."
+    evidence:
+      - source: SRC-QUB-SCHOL-OPPS
+        locator: "Alan Graham Fund"
+        quote: "shall be awarded annually to an undergraduate or postgraduate student of the University to pursue a period of study or research in North America."
+
+  - id: qub-ramsey-turtle
+    name: "Helen Ramsey Turtle Travel Scholarship"
+    institution: INST-NI-QUB
+    level: pg
+    amount: "about £2,000"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "Postgraduates with a QUB first degree travelling to the USA or Canada. Opens early February 2027."
+    evidence:
+      - source: SRC-QUB-SCHOL-OPPS
+        locator: "Helen Ramsey Turtle Travel Scholarship"
+        quote: "The scholarship is open to postgraduate students, enrolled at Queen’s University Belfast both at the time of application and of travel, who have undertaken their primary (undergraduate) degree at Queen’s"
+
+  - id: qub-montgomery
+    name: "Emily Sarah Montgomery Travel Scholarship"
+    institution: INST-NI-QUB
+    level: pg
+    amount: "up to £500"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "Travel outside Ireland for research or further study. Next round opens early January 2027."
+    evidence:
+      - source: SRC-QUB-SCHOL-OPPS
+        locator: "Emily Sarah Montgomery Travel Scholarship"
+        quote: "These travel scholarships are awarded annually to students registered on a postgraduate programme at Queen’s University Belfast for the purpose of travel outside Ireland"
+
+  - id: qub-dixon
+    name: "Sir Thomas Dixon Travel Scholarship"
+    institution: INST-NI-QUB
+    level: ug_pg
+    amount: "up to £600"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "Cultural activities outside Britain and Ireland. Next round opens early January 2027."
+    evidence:
+      - source: SRC-QUB-SCHOL-OPPS
+        locator: "Sir Thomas Dixon Travel Scholarship"
+        quote: "These travel scholarships may be awarded each year to undergraduate and postgraduate students of Queen’s University Belfast intending to pursue cultural activities abroad."
+
+  - id: qub-aib-travel
+    name: "AIB (NI) Travel Scholarship"
+    institution: INST-NI-QUB
+    level: ug_pg
+    amount: "up to £650 (1 award)"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "Activities outside Britain and Ireland. Opens early January 2027."
+    evidence:
+      - source: SRC-QUB-SCHOL-OPPS
+        locator: "AIB (NI) Travel Scholarship"
+        quote: "This award will be made to an exceptional undergraduate or postgraduate student of Queen’s University Belfast"
+
+  - id: qub-macquitty
+    name: "William and Betty MacQuitty Travel Scholarships"
+    institution: INST-NI-QUB
+    level: pg
+    amount: "up to £1,000 (10 awards)"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "Overseas travel to further education. Open; closes 5 February 2027."
+    evidence:
+      - source: SRC-QUB-SCHOL-OPPS
+        locator: "William and Betty MacQuitty Travel Scholarships"
+        quote: "The MacQuitty Scholarships were established in 1999 to provide travel funds for Queen's postgraduate students."
+
+  - id: qub-elite-athlete
+    name: "Elite Athlete Programme"
+    institution: INST-NI-QUB
+    level: ug_pg
+    amount: "up to £5,000 (Tier 1) or £3,000 (Tier 2) a year"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "International, national or professional level athletes, chosen by interview."
+    evidence:
+      - source: SRC-QUB-SPORT
+        locator: "Am I eligible for a sport scholarship at Queen’s University?"
+        quote: "Elite Athlete Programme (EAP) membership is available to Queen’s University Belfast full-time or part-time students."
+      - source: SRC-QUB-SPORT
+        locator: "Elite Athlete Programme"
+        quote: "receiving up to £5,000 per year (Tier 1) or £3,000 per year (Tier 2) in support."
+
+  - id: qub-sports-academies
+    name: "Sports Academies"
+    institution: INST-NI-QUB
+    level: ug_pg
+    amount: "up to £1,500 a year"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "Rugby, GAA, soccer, rowing and hockey. Performance criteria are on each academy's page, not read."
+    evidence:
+      - source: SRC-QUB-SPORT
+        locator: "Sports Academies"
+        quote: "Eligible students may also receive financial support of up to £1,500 per year"
+
+  - id: qub-sports-bursary
+    name: "Sports Bursary Programme"
+    institution: INST-NI-QUB
+    level: ug_pg
+    amount: "up to £1,500 a year"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "Sports outside the five academies. Detailed criteria not stated."
+    evidence:
+      - source: SRC-QUB-SPORT
+        locator: "Bursary Programme"
+        quote: "The Sports Bursary Programme at Queen’s supports high-performance student-athletes competing in sports outside of our priority academies."
+
+  - id: north-south-postgraduate
+    name: "North-South (Ireland) Postgraduate Scholarships"
+    institution: external
+    level: pg
+    amount: "not_stated"
+    ni: stated
+    roi: stated
+    decision: include
+    why: "Run by Universities Ireland. The student must move to the other jurisdiction for a recognised Master's or the first year of a PhD."
+    evidence:
+      - source: SRC-QUB-PG-FUNDING
+        locator: "North-South (Ireland) Postgraduate Scholarships"
+        quote: "A limited number of scholarships may be available for outstanding students from the Republic of Ireland and Northern Ireland to undertake postgraduate study and experience life in the other Irish jurisdiction."
+
+  - id: daera-studentships
+    name: "DAERA Postgraduate Research Studentships"
+    institution: external
+    level: pg
+    amount: "not_stated"
+    ni: stated
+    roi: conditional
+    decision: include
+    why: "Needs three years' residence in NI, not mainly for full-time education. ROI nationals qualify only if they meet that. Agri-food research."
+    evidence:
+      - source: SRC-QUB-PG-FUNDING
+        locator: "DAERA Postgraduate Research Studentships"
+        quote: "you must have been resident in Northern Ireland for the full three-year period before the first day of the first academic year of the course."
+      - source: SRC-QUB-PG-FUNDING
+        locator: "DAERA Postgraduate Research Studentships"
+        quote: "Republic of Ireland (RoI) nationals meeting the three year NI residency are eligible for a full award under the Common Travel Area arrangement."
+
+  - id: uk-research-studentships
+    name: "DfE, DfE CAST, EPSRC, AHRC, ESRC and NERC research studentships"
+    institution: external
+    level: pg
+    amount: "fees plus maintenance"
+    ni: stated
+    roi: conditional
+    decision: include
+    why: "NI students count as UK residents if they meet the residency and nationality rules. ROI students can apply only where the advert says the award is open to non-UK residents."
+    evidence:
+      - source: SRC-QUB-PG-FUNDING
+        locator: "Department for the Economy Postgraduate Research Studentships"
+        quote: "UK Residents: fees plus maintenance."
+      - source: SRC-QUB-PG-FUNDING
+        locator: "Department for the Economy Postgraduate Research Studentships"
+        quote: "A number of awards are also available for non-UK residents covering fees plus maintenance, these will be identified at point of advertisement"
+
+  - id: uversity
+    name: "Uversity Scholarships"
+    institution: external
+    level: ug
+    amount: "€5,000 a year, or €7,000 with dependent children, for up to 4 years"
+    ni: stated
+    roi: stated
+    decision: include
+    why: "For adult learners aged 23 or over taking a first bachelor's degree, with financial need. Whether QUB is a participating institution isn't confirmed. Applications 1 February to 31 March 2027."
+    evidence:
+      - source: SRC-UVERSITY-SCHOL
+        locator: "Are you eligible?"
+        quote: "Be resident on the island of Ireland for 3 out of the last 5 years"
+      - source: SRC-UVERSITY-SCHOL
+        locator: "Are you eligible?"
+        quote: "Be a citizen of an EU/EEA member state, Switzerland or the UK* or have permanent leave to remain in the Irish State."
+      - source: SRC-UVERSITY-SCHOL
+        locator: "About the Scholarships"
+        quote: "Successful candidates in Northern Ireland can also receive a maximum scholarship of €7,000"
+
+  - id: qub-queens-bursary
+    name: "Queen's Bursary"
+    institution: INST-NI-QUB
+    level: not_researched
+    amount: "not_researched"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Named here, but the criteria are on the University Bursaries page, which hasn't been read."
+    evidence:
+      - source: SRC-QUB-FINSUPPORT
+        locator: "Queen's Bursary"
+        quote: "Find out about the Queen's Bursary, which can help you fund your study at Queen's."
+
+  - id: qub-care-leavers
+    name: "Queen's Care Leavers Bursary"
+    institution: INST-NI-QUB
+    level: not_researched
+    amount: "£1,000 (two instalments of £500)"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "The amount is given, but who qualifies is on the Care Experienced Bursary page, which hasn't been read. Care experience is sensitive information (ADR 0001)."
+    evidence:
+      - source: SRC-QUB-FINSUPPORT
+        locator: "Queen’s Care Leavers Bursary"
+        quote: "is paid in two instalments of £500, at the start of each semester."
+
+  - id: qub-business-school
+    name: "Queen's Business School Scholarship"
+    institution: INST-NI-QUB
+    level: pg
+    amount: "£10,000 (2027/28); £6,000 (January 2027)"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "On the international pages, but its wording says \"Applicants\", not \"international students\". The terms and conditions decide it, and they haven't been read."
+    evidence:
+      - source: SRC-QUB-INTL-PG
+        locator: "Queen's Business School Scholarship"
+        quote: "Applicants studying specified postgraduate taught programmes at Queen's Business School in 2027/28."
+
+  - id: qub-global-undergraduate
+    name: "Global Undergraduate Scholarship"
+    institution: INST-NI-QUB
+    level: ug
+    amount: "£4,500 to £5,000 a year"
+    ni: excluded
+    roi: excluded
+    decision: exclude
+    why: "QUB lists ROI separately from \"International\" (see the University Financial Assistance Fund), so \"international\" isn't taken to include ROI, and it never includes NI. Terms and conditions not read."
+    evidence:
+      - source: SRC-QUB-INTL-UG
+        locator: "Global Undergraduate Scholarship"
+        quote: "Awards made automatically to eligible new international students on enrolment."
+
+  - id: qub-early-confirmation
+    name: "Early Confirmation Award"
+    institution: INST-NI-QUB
+    level: ug_pg
+    amount: "£1,500"
+    ni: excluded
+    roi: excluded
+    decision: exclude
+    why: "QUB lists ROI separately from \"International\" (see the University Financial Assistance Fund), so \"international\" isn't taken to include ROI, and it never includes NI. Terms and conditions not read."
+    evidence:
+      - source: SRC-QUB-INTL-UG
+        locator: "Early Confirmation Award"
+        quote: "New international students with unconditional offers for the academic year 2027/28 may receive a discount of £1500"
+
+  - id: qub-study-centre
+    name: "International Study Centre Scholarship"
+    institution: INST-NI-QUB
+    level: ug
+    amount: "£1,500"
+    ni: excluded
+    roi: excluded
+    decision: exclude
+    why: "QUB lists ROI separately from \"International\" (see the University Financial Assistance Fund), so \"international\" isn't taken to include ROI, and it never includes NI. Terms and conditions not read."
+    evidence:
+      - source: SRC-QUB-INTL-UG
+        locator: "International Study Centre Scholarship"
+        quote: "This award is exclusively for new international students progressing from the International Study Centre"
+
+  - id: qub-vc-attainment
+    name: "Vice Chancellor's International Attainment Scholarship"
+    institution: INST-NI-QUB
+    level: ug_pg
+    amount: "50% of tuition fees"
+    ni: excluded
+    roi: excluded
+    decision: exclude
+    why: "QUB lists ROI separately from \"International\" (see the University Financial Assistance Fund), so \"international\" isn't taken to include ROI, and it never includes NI. Terms and conditions not read."
+    evidence:
+      - source: SRC-QUB-INTL-UG
+        locator: "Vice Chancellor's International Attainment Scholarship"
+        quote: "Four exceptional new undergraduate international students"
+
+  - id: qub-llb-senior
+    name: "LLB Law Senior Status Scholarship"
+    institution: INST-NI-QUB
+    level: ug
+    amount: "£7,000"
+    ni: excluded
+    roi: excluded
+    decision: exclude
+    why: "QUB lists ROI separately from \"International\" (see the University Financial Assistance Fund), so \"international\" isn't taken to include ROI, and it never includes NI. Terms and conditions not read."
+    evidence:
+      - source: SRC-QUB-INTL-UG
+        locator: "LLB Law Senior Status Scholarship"
+        quote: "This award is exclusively for new international students beginning their first year of full-time study"
+
+  - id: qub-family
+    name: "Queen's Family Scholarship"
+    institution: INST-NI-QUB
+    level: ug_pg
+    amount: "20% fee reduction"
+    ni: excluded
+    roi: excluded
+    decision: exclude
+    why: "QUB lists ROI separately from \"International\" (see the University Financial Assistance Fund), so \"international\" isn't taken to include ROI, and it never includes NI. Terms and conditions not read."
+    evidence:
+      - source: SRC-QUB-INTL-UG
+        locator: "Queen's Family Scholarship"
+        quote: "Available to eligible international students enrolling on undergraduate or postgraduate taught."
+
+  - id: qub-loyalty
+    name: "Queen's Loyalty Scholarship"
+    institution: INST-NI-QUB
+    level: ug_pg
+    amount: "20% fee reduction in Year 1"
+    ni: excluded
+    roi: excluded
+    decision: exclude
+    why: "QUB lists ROI separately from \"International\" (see the University Financial Assistance Fund), so \"international\" isn't taken to include ROI, and it never includes NI. Terms and conditions not read."
+    evidence:
+      - source: SRC-QUB-INTL-UG
+        locator: "Queen's Loyalty Scholarship"
+        quote: "Available to eligible international students returning to study"
+
+  - id: qub-international-pg
+    name: "International Postgraduate Scholarship"
+    institution: INST-NI-QUB
+    level: pg
+    amount: "£4,000 to £6,000 (January 2027: £3,000 to £6,000)"
+    ni: excluded
+    roi: excluded
+    decision: exclude
+    why: "QUB lists ROI separately from \"International\" (see the University Financial Assistance Fund), so \"international\" isn't taken to include ROI, and it never includes NI. Terms and conditions not read."
+    evidence:
+      - source: SRC-QUB-INTL-PG
+        locator: "International Postgraduate Scholarship"
+        quote: "Awards made automatically to eligible new international students on enrolment."
+
+  - id: qub-international-pgr
+    name: "University International Postgraduate Research Studentships"
+    institution: INST-NI-QUB
+    level: pg
+    amount: "not_stated"
+    ni: excluded
+    roi: excluded
+    decision: exclude
+    why: "For non-EU students only."
+    evidence:
+      - source: SRC-QUB-PG-FUNDING
+        locator: "Scholarships and awards for students outside of the EU"
+        quote: "University-funded studentships for international (non-EU) students may be available"
+
+  - id: qub-higginson
+    name: "Higginson Leadership Award"
+    institution: INST-NI-QUB
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: exclude
+    why: "Under review, and no way to apply is shown."
+    evidence:
+      - source: SRC-QUB-SCHOL-OPPS
+        locator: "The Higginson Leadership Award"
+        quote: "The Higginson Leadership Award is currently under review."

@@ -575,6 +575,141 @@ sources:
         content_hash: sha256:2bc959dfbcc3dd7ca6314ed993e8db72b9ea3dc74019919fd7a912446211570e
     notes: "Added 22 Dec (Day 4). Same overview for mature students, plus the Uversity scholarship (not run by UCD)."
 
+  - id: SRC-QUB-FINSUPPORT
+    title: "QUB: Student Financial Support"
+    organisation: "Queen's University Belfast"
+    tier: 1
+    jurisdiction: NI
+    url: https://www.qub.ac.uk/Study/Feesandfinance/student-financial-support/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        via: owner_copy
+        content_hash: sha256:ebadcdbb872ba07e5101a15c4b83147bd68a7bf0fddd6bd592324c2192f7c44b
+    notes: "Added 22 Dec (Day 4). Student Support Fund (NI and GB students) and University Financial Assistance Fund (ROI, EU and international students). Names the Queen's Bursary and Care Leavers Bursary. The page contradicts itself on second Support Fund applications (\"welcome\" in one place, not considered in another)."
+
+  - id: SRC-QUB-SCHOL-OPPS
+    title: "QUB: Scholarship Opportunities (Student Scholarships and Awards Group)"
+    organisation: "Queen's University Belfast"
+    tier: 1
+    jurisdiction: NI
+    url: https://www.qub.ac.uk/directorates/academic-services/AcademicAffairs/ScholarshipsandAwards/ScholarshipOpportunities/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        via: owner_copy
+        content_hash: sha256:26631ec3d2b4d901678f68c669c389d399f0d783f823e47b31a569f3580acace
+    notes: "Added 22 Dec (Day 4). Entrance, travel and financial-assistance awards open to QUB students. Other awards are in the Funding and Scholarships Finder, which has not been read."
+
+  - id: SRC-QUB-PG-FUNDING
+    title: "QUB: Postgraduate funding and scholarships"
+    organisation: "Queen's University Belfast"
+    tier: 1
+    jurisdiction: NI
+    url: https://www.qub.ac.uk/Study/postgraduate/funding-scholarships/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        via: owner_copy
+        content_hash: sha256:0f1657a1d0e6de471b95bee5136fd4c7f80b0e3eb53707e03f39ed973f138704
+    notes: "Added 22 Dec (Day 4). Postgraduate loans, studentships and external awards. The page says it is not a comprehensive list."
+
+  - id: SRC-QUB-INTL-UG
+    title: "QUB: International undergraduate scholarships"
+    organisation: "Queen's University Belfast"
+    tier: 1
+    jurisdiction: NI
+    url: https://www.qub.ac.uk/Study/international-students/international-scholarships/ug/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        via: owner_copy
+        content_hash: sha256:f9813bc347a833b05552bd74a47ece5243b43b7ba5bc5b4fb3d87634db3711d2
+    notes: "Added 22 Dec (Day 4). Awards for new international students. Terms and conditions pages not read."
+
+  - id: SRC-QUB-INTL-PG
+    title: "QUB: International postgraduate scholarships"
+    organisation: "Queen's University Belfast"
+    tier: 1
+    jurisdiction: NI
+    url: https://www.qub.ac.uk/Study/international-students/international-scholarships/pg/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        via: owner_copy
+        content_hash: sha256:bd39b5aeb3d10f83aa8aabcadfeccdd9af4fe97f9c5e57d018cc77583f2bb303
+    notes: "Added 22 Dec (Day 4). Awards for new international students. Terms and conditions pages not read."
+
+  - id: SRC-QUB-INTL-JAN27
+    title: "QUB: International scholarships, January 2027 starts"
+    organisation: "Queen's University Belfast"
+    tier: 1
+    jurisdiction: NI
+    url: https://www.qub.ac.uk/Study/international-students/international-scholarships/jan-2027-starts/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        via: owner_copy
+        content_hash: sha256:aa177b0dc041612099e69cfa2befbe347b0f32edaf478e0fc762943927d01a4f
+    notes: "Added 22 Dec (Day 4). January 2027 versions of the international postgraduate awards."
+
+  - id: SRC-QUB-SPORT
+    title: "Queen's Performance Sport: Scholarship Programmes"
+    organisation: "Queen's University Belfast"
+    tier: 1
+    jurisdiction: NI
+    url: https://www.queensperformancesport.net/scholarships-1
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        via: owner_copy
+        content_hash: sha256:3214f734c67c19d95bf1cfe4d9e51f19d39ccac9d857ed663d4749c6799fe556
+    notes: "Added 22 Dec (Day 4). QUB's sport scholarship site, linked from queenssport.com. Current amounts for the Elite Athlete Programme, Sports Academies and Bursary Programme."
+
+  - id: SRC-QUB-EAP-NEWS
+    title: "Queen's Sport: Elite Athlete Programme 2025/6 (news item)"
+    organisation: "Queen's University Belfast"
+    tier: 1
+    jurisdiction: NI
+    url: https://www.queenssport.com/news/EliteAthleteProgrammeEAP.html
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        via: owner_copy
+        content_hash: sha256:7e2f7f47b333c23e1f8d99af0ab89f15a2a3d9bfb49963e9fef1484e28b69adc
+    notes: "Added 22 Dec (Day 4). OUT OF DATE: announces 2025/26 entry. Use SRC-QUB-SPORT for current facts."
+
+  - id: SRC-UVERSITY-SCHOL
+    title: "Uversity: The Scholarships"
+    organisation: "Uversity"
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.uversity.org/the-scholarships/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        via: owner_copy
+        content_hash: sha256:5b218cafbbb719a5b1101fd811c3e1a659f6d1a2c3b95b75f71ba95b00164651
+    notes: "Added 22 Dec (Day 4). The scheme's own site (a charity registered in Ireland). Not a QUB award: an all-island scholarship for adult learners. The list of 36 participating institutions is on another page, not read."
+
   - id: SRC-QQI
     title: "Quality and Qualifications Ireland"
     organisation: "QQI"

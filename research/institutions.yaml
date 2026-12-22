@@ -150,25 +150,46 @@ institutions:
         quote: "More information on Queen's and the courses it offers is available on its website"
       student_finance_page:
         url: https://www.qub.ac.uk/Study/Feesandfinance/student-financial-support/
-        source: SRC-NID-SUPPORTFUNDS
-        locator: How to apply, Queen's University Belfast entry
-        quote: "For the support funds application process including guidance notes, information on evidence requirements and the application visit QUB Student Financial Support"
-        note: URL taken from the link on "QUB Student Financial Support". Claude can't fetch www.qub.ac.uk (CloudFront 403).
+        source: SRC-QUB-FINSUPPORT
+        locator: Student Financial Support, opening paragraph
+        quote: "Financial support is available to students experiencing financial difficulties whilst studying and comprises two funds, the Department for the Economy (DfE) Student Support Fund and the University Financial Assistance Fund."
       access_office: not_researched
-      scholarships_and_bursaries: not_researched
-      hardship_support:
-        source: SRC-NID-SUPPORTFUNDS
-        locator: How to apply, Queen's University Belfast entry
-        quote: "For the support funds application process including guidance notes, information on evidence requirements and the application visit QUB Student Financial Support"
+      scholarships_and_bursaries:
+        url: https://www.qub.ac.uk/directorates/academic-services/AcademicAffairs/ScholarshipsandAwards/ScholarshipOpportunities/
+        source: SRC-QUB-SCHOL-OPPS
+        locator: Entrance Scholarships, opening paragraph
+        quote: "These scholarships are awarded by the University's Student Scholarships and Awards Group."
         note: >-
-          The DfE Support Funds, applied for through QUB (nidirect also gives a Support Fund email
-          address and the Student Finance Office phone line). DfE funds them through NI institutions
-          (SRC-DFE-HE-SUPPORT).
+          Each award is screened for NI and ROI students in award_screening.yaml. The Queen's Bursary and
+          Care Leavers Bursary pages haven't been read.
+      hardship_support:
+        url: https://www.qub.ac.uk/Study/Feesandfinance/student-financial-support/
+        source: SRC-QUB-FINSUPPORT
+        locator: Who is not eligible for the Support Fund?
+        quote: "Students from outside the UK (ROI, EU and International students) but can be considered for the University Financial Assistance Fund"
+        note: >-
+          Two funds split by where the student is from: NI (and GB) students use the DfE Student Support
+          Fund; ROI, EU and international students use the University Financial Assistance Fund.
       disability_support: not_researched
       accommodation_support: not_researched
-      international_funding: not_researched
-      department_scholarships: not_researched
-      deadlines_and_application_links: not_researched
+      international_funding:
+        url: https://www.qub.ac.uk/Study/international-students/international-scholarships/
+        source: SRC-QUB-INTL-UG
+        locator: Global Undergraduate Scholarship; address from the International Scholarships menu link
+        quote: "Awards made automatically to eligible new international students on enrolment."
+        note: Recorded for completeness. These awards are excluded for NI and ROI students (award_screening.yaml).
+      department_scholarships:
+        source: SRC-QUB-SCHOL-OPPS
+        locator: Entrance Scholarships, opening paragraph
+        quote: "Other opportunities may be available from your School or Faculty and may be included in the University's Funding and Scholarships Finder."
+        note: The Finder hasn't been read, so no school or faculty award is recorded.
+      deadlines_and_application_links:
+        source: SRC-QUB-SCHOL-OPPS
+        locator: Alan Graham Fund heading
+        quote: "Alan Graham Fund - Open now for applications in 2026-27. Closing date is Friday 5 February 2027."
+        note: >-
+          The Martin Memorial and MacQuitty awards also close on 5 February 2027. Both hardship funds are
+          applied for online through the student's QSIS account; no closing date is given.
     participation:
       - scheme: SCH-NI-SUPPORTFUNDS
         participates: true
@@ -176,6 +197,7 @@ institutions:
         locator: How to apply, Queen's University Belfast entry
         quote: "For the support funds application process including guidance notes, information on evidence requirements and the application visit QUB Student Financial Support"
     notes: >-
-      Chosen for Day 4 by the owner (22 Dec). www.qub.ac.uk refuses automated requests (CloudFront
-      403, even for robots.txt). Filled from official sources instead (nidirect, Department for the
-      Economy). Items still not_researched exist only on www.qub.ac.uk: flagged for the owner (ADR 0005).
+      Chosen for Day 4 by the owner (22 Dec). www.qub.ac.uk refuses automated requests (CloudFront 403),
+      so the owner saved 8 QUB pages in a browser on 22 Dec and Claude read those copies
+      (via: owner_copy in sources.yaml). Still missing: access office, disability support and
+      accommodation support.

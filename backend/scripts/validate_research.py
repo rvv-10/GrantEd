@@ -27,6 +27,8 @@ VERIFICATION = {"researching", "awaiting_verification", "verified"}
 PUBLICATION = {"unpublished", "published", "archived"}
 QUESTION_STATUS = {"open", "answered", "resolved"}
 BASIS = {"official", "interpretation"}
+GEO_VERDICTS = {"stated", "open_to_all", "conditional", "unclear", "excluded"}
+GEO_ELIGIBLE = {"stated", "open_to_all", "conditional"}
 OPERATORS = {
     "equals", "not_equals", "less_than", "less_than_or_equal", "greater_than",
     "greater_than_or_equal", "in", "not_in", "exists", "missing",
@@ -219,6 +221,43 @@ def check_institutions(source_ids: set[str], question_ids: set[str],
             err(w, "participation must be a list or a missing-value marker")
 
 
+def check_award_screening(source_ids: set[str]) -> None:
+    """Awards screened by geography. An unclear verdict must never count as eligible."""
+    path = RESEARCH / "award_screening.yaml"
+    if not path.exists():
+        return
+    data = load(path) or {}
+    check_no_blanks("award_screening.yaml", data)
+    awards = data.get("awards", [])
+    unique("award_screening.yaml", awards)
+    institutions = (load(RESEARCH / "institutions.yaml") or {}).get("institutions", [])
+    known = {i.get("id") for i in institutions} | {"external"}
+    for award in awards:
+        w = f"award_screening.yaml {award.get('id')}"
+        for key in ("id", "name", "level", "amount", "why"):
+            if key not in award:
+                err(w, f"missing {key}")
+        if award.get("institution") not in known:
+            err(w, "institution must be in institutions.yaml, or external")
+        if award.get("level") not in {"ug", "pg", "ug_pg"} | MARKERS:
+            err(w, "level must be ug, pg, ug_pg or a missing-value marker")
+        verdicts = {award.get("ni"), award.get("roi")}
+        if not verdicts <= GEO_VERDICTS:
+            err(w, f"ni and roi must each be one of {sorted(GEO_VERDICTS)}")
+        decision = award.get("decision")
+        if decision not in {"include", "exclude", "needs_evidence"}:
+            err(w, "decision must be include, exclude or needs_evidence")
+        if decision == "include" and not verdicts & GEO_ELIGIBLE:
+            err(w, "include needs NI or ROI students to be eligible (unclear doesn't count)")
+        if decision == "exclude" and verdicts & GEO_ELIGIBLE:
+            err(w, "exclude contradicts an eligible NI or ROI verdict")
+        evidence = award.get("evidence") or []
+        if not evidence:
+            err(w, "needs at least one piece of evidence")
+        for fact in evidence:
+            check_fact(f"{w} evidence", fact, source_ids)
+
+
 # ------------------------------------------------------------------ scheme records
 def check_rule_node(where: str, node: Any, source_ids: set[str], ids: list[str]) -> None:
     if not isinstance(node, dict) or len(node) != 1:
@@ -363,6 +402,7 @@ def main() -> int:
     questions = check_questions(set(sources))
     inventory = check_inventory(set(sources))
     check_institutions(set(sources), set(questions), set(inventory))
+    check_award_screening(set(sources))
     check_schemes(sources, questions, inventory)
     if errors:
         print(f"{len(errors)} problem(s) found:")
