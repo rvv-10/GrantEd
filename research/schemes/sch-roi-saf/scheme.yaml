@@ -1,0 +1,32 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-SAF
+name: Student Assistance Fund
+organisation: ORG-HEA
+jurisdiction: ROI
+category: hardship
+benefit_type: grant
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://hea.ie/funding-governance-performance/funding/student-finance/student-assistance-fund/
+description: >-
+  Money for students in financial difficulty at college in the Republic of Ireland, for costs such
+  as books, rent, food, travel and childcare. Each college runs its own fund and decides who gets
+  help.
+description_source:
+  source: SRC-HEA-SAF
+  locator: Opening paragraph
+  quote: "The Student Assistance Fund provides financial support to full or part-time students who are experiencing financial difficulties while attending college."
+
+# Shown as notes on the card in v1.0, not evaluated by the engine (R7).
+relationships:
+  - type: stacks_with
+    related_scheme: SCH-ROI-SUSI-MAINT
+    plain_english: >-
+      You can get this as well as a SUSI grant, and you don't need a SUSI grant to apply.
+    basis: official
+    source: SRC-HEA-SAF
+    locator: Opening paragraphs
+    quote: "The Student Assistance Fund is designed to provide a source of financial support in addition to a SUSI grant."

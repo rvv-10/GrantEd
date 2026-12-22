@@ -78,8 +78,10 @@ schemes:
     discretionary: true
     priority: 5
     primary_source: SRC-HEA-SAF
-    triage_status: researching
-    notes: Institution decides; check participation per institution.
+    triage_status: recorded
+    notes: >-
+      Recorded 22 Dec in research/schemes/sch-roi-saf/ (2026-27 drafted). Each college decides, sets
+      its own dates and publishes its own amounts, if any; participation is checked per institution.
 
   - id: SCH-ROI-1916
     name: 1916 Bursary
