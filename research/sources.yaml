@@ -186,7 +186,21 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:19dd13d0f73716f9e56ffb38e19135e58e3bf9a9465fd6bd120f465957b021df
-    notes: "Page shows 'Published: 19 November 2026'. Its Budget 2027 note reduces the tax year 2026 disregard to €2,350 FT / €1,175 PT, but the body still says €3,000 / €1,500: conflict flagged (Q-004)."
+    notes: "Page shows 'Published: 19 November 2026'. Its Budget 2027 note reduces the tax year 2026 disregard to €2,350 FT / €1,175 PT, but the body still gives the earlier €3,000 / €1,500 (explained in Q-004)."
+
+  - id: SRC-REV-TFR-CALC
+    title: "Revenue: Tuition fees, how do you calculate the relief?"
+    organisation: ORG-REVENUE
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/education/tuition-fees-paid-for-third-level-education/how-do-you-calculate-the-relief.aspx
+    source_type: webpage
+    publication_date: 2026-11-19
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:7a9adbcda313e0d7509232ac09a7c51612e341525249e97ad07901a9e0b2850f
+    notes: "Added on Day 7 (Q-004). States the lower 2026 disregard and that it depends on the Finance Act 2026."
 
   - id: SRC-REV-RTC
     title: "Revenue: Rent Tax Credit"
