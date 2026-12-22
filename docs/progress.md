@@ -36,7 +36,7 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
   - [x] Repository review, Q-004, README, Week 2 issues and handover (22 Dec)
   - [ ] Claude's second check, at least 24 hours after the first: Rent Tax Credit on 23 Dec at 01:20 UTC, SFNI loan on 23 Dec at 13:25 UTC. A trial run on 22 Dec found 39 of 40 pages unchanged, no fact changed, and every quote it could check still there. It also found three gaps in the Rent Tax Credit record, to be fixed with the check
   - [ ] Owner reviews the flagged items and decides `verified` (ADR 0006)
-- [ ] The other 13 v1.0 schemes (issue 14), brought forward on 22 Dec at the owner's request, one PR each. Income limits were designed first (ADR 0009). Drafted so far, 1 of 13: `SCH-ROI-SUSI-FEE`. All are `researching`: each still needs a second check at least 24 hours later, then the owner's review
+- [ ] The other 13 v1.0 schemes (issue 14), brought forward on 22 Dec at the owner's request, one PR each. Income limits were designed first (ADR 0009). Drafted so far, 2 of 13: `SCH-ROI-SUSI-FEE`, `SCH-ROI-SUSI-MAINT`. All are `researching`: each still needs a second check at least 24 hours later, then the owner's review
 
 **Week 1 is done when:** ADRs are committed, both records are verified or have logged blockers, `database.md` and `eligibility-engine.md` exist, and `pytest` passes.
 
@@ -44,7 +44,7 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 
 | Component | Status |
 | --- | --- |
-| Research database | Implemented as Git registers and validated in CI: 80 sources, 4 version files (3 schemes), 20 schemes in the inventory. Nothing verified yet; second check on 23 Dec |
+| Research database | Implemented as Git registers and validated in CI: 84 sources, 5 version files (4 schemes), 20 schemes in the inventory. Nothing verified yet; second check on 23 Dec |
 | Data model | Designed (`docs/database.md`, ADR 0007); constraints tried in a throwaway PostgreSQL. No models or migrations yet (Week 2) |
 | Eligibility engine | Designed (`docs/eligibility-engine.md`, ADR 0008); the three logic functions are implemented and tested. No rule models, operators or `evaluate` yet (Week 2) |
 | API | Designed |
@@ -64,12 +64,11 @@ The only copy is `research/questions.yaml` (ADR 0005). Open: Q-009 (is the 2026/
 
 ## Review findings still open (22 Dec cross-review)
 
-Each is raised again on the day it's needed. A1 was settled on Day 7: no fuller README was ever committed, so one was written. A2 (code uses `granted`), C5 and C6 were settled on Day 6 (ADR 0008). A6, B4, B5, C1, C2, C3, C8 and C10–C13 were settled on Day 5 (`docs/database.md`, ADR 0007). C4 was half settled: the `discretionary` column stays, because it means something different from a `Manual` node. A4, A7, B1, B2, B3, B6 and D3 were settled on 22 Dec (ADRs 0004/0005, new schedule). D4 was settled on Day 2: the "what is it" page was added, and DPC and ICO stay tier 1 as regulators for privacy facts. On Day 3 the owner approved: C7 (rule trees exist only in YAML), C9 (natural keys: scheme id; scheme + year; per-version condition ids; amount component + start date) and C14 (one rule tree per claimant per version). D2 was settled too: standing rates pages over announcements.
+Each is raised again on the day it's needed. A1 was settled on Day 7: no fuller README was ever committed, so one was written. A2 (code uses `granted`), C5 and C6 were settled on Day 6 (ADR 0008). A6, B4, B5, C1, C2, C3, C8 and C10–C13 were settled on Day 5 (`docs/database.md`, ADR 0007). C4 was half settled: the `discretionary` column stays, because it means something different from a `Manual` node. A4, A7, B1, B2, B3, B6 and D3 were settled on 22 Dec (ADRs 0004/0005, new schedule). D4 was settled on Day 2: the "what is it" page was added, and DPC and ICO stay tier 1 as regulators for privacy facts. On Day 3 the owner approved: C7 (rule trees exist only in YAML), C9 (natural keys: scheme id; scheme + year; per-version condition ids; amount component + start date) and C14 (one rule tree per claimant per version). D2 was settled too: standing rates pages over announcements. D1 was settled with the SUSI maintenance record: SUSI publishes one total per rate for the year, so there's no mid-year row.
 
 | Id | When | Question |
 | --- | --- | --- |
 | A5 | Any time | Should the blueprint be marked where ADRs override it? |
-| D1 | SUSI record | AMT-0001's start date was a guess; re-derive it from the rates page (D2 rule) |
 
 ## Known bugs
 

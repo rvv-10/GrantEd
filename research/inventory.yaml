@@ -21,7 +21,7 @@ schemes:
     notes: Vertical slice. Recorded 22 Dec in research/schemes/sch-roi-rtc/ (2026 and 2027 drafted; 2027 amounts come from the Budget 2027 announcement).
 
   - id: SCH-ROI-SUSI-MAINT
-    name: "SUSI Student Grant: maintenance"
+    name: "SUSI maintenance grant (undergraduate)"
     jurisdiction: ROI
     benefit_type: grant
     category: government_grant
@@ -30,10 +30,11 @@ schemes:
     discretionary: false
     priority: 2
     primary_source: SRC-SUSI-THRESH
-    triage_status: researching
+    triage_status: recorded
     notes: >-
-      snapshot: rates changed mid-year in Jan 2026; Budget 2027 +4.5% from Jan 2027 (Q-002).
-      The snapshot has a draft version and one amount row (AMT-0001, unchecked; review D1).
+      Recorded 22 Dec in research/schemes/sch-roi-susi-maint/ (2026-27 drafted): full-time
+      undergraduates, in ROI or at approved colleges abroad. Ten rates, each one total for the year
+      including the January 2027 increase (Q-002). Replaces AMT-0001 (review D1).
 
   - id: SCH-ROI-SUSI-FEE
     name: "SUSI fee grant (undergraduate)"
