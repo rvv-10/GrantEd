@@ -604,6 +604,34 @@ sources:
         content_hash: sha256:a03ab60c1cb988f86a36eda707d893594b66e7de73434faf4cc96254cefd2f45
     notes: "Written for colleges, not students. The same file is also under /2017/08/ on the HEA site."
 
+  - id: SRC-HEA-FSD-GUIDE-2627
+    title: "HEA: Fund for Students with Disabilities, guidelines for colleges in ROI 2026/27"
+    organisation: ORG-HEA
+    tier: 1
+    jurisdiction: ROI
+    url: https://hea.ie/assets/uploads/2018/06/FSD-Guidelines-2026-27.pdf
+    source_type: pdf
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:b5799f6860a6340e592838f46b2a46008986bb10f262c4e3b7877d01a683c0aa
+    notes: "Written for colleges, not students."
+
+  - id: SRC-HEA-FSD-UK-2627
+    title: "HEA: Fund for Students with Disabilities, guidelines for colleges in the EEA, UK and Switzerland 2026/27"
+    organisation: ORG-HEA
+    tier: 1
+    jurisdiction: ROI
+    url: https://hea.ie/assets/uploads/2018/06/UK-EEA-FSD-Guidelines-2026_2027.pdf
+    source_type: pdf
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:a372b58a888505dd4b461da6a94085559a3cdcad2952f2dfea37612a995b2e01
+    notes: "Written for colleges. Covers ROI students who study in Northern Ireland or Great Britain."
+
   - id: SRC-1916-COLLEGES
     title: "1916 Bursary: participating colleges"
     organisation: ORG-1916

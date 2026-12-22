@@ -1,0 +1,307 @@
+# Fund for Students with Disabilities, academic year 2026/27. Drafted by Claude on 2026-12-22 (ADR 0005).
+# Two routes: colleges in ROI, and publicly funded colleges in the UK (including NI). The dates follow the 1 October to
+# 30 September year HEA gives for 2025/26, moved on by one year. That is an interpretation.
+
+scheme: SCH-ROI-FSD
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-10-01
+valid_to: 2027-09-30
+valid_source:
+  source: SRC-HEA-FSD-GUIDE-2627
+  locator: B1
+  quote: "the 2025/26 academic year (i.e., from 1/10/2025 to 30/09/2026)"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-HEA-FSD-GUIDE-2627
+  - SRC-HEA-FSD-UK-2627
+  - SRC-HEA-FSD
+
+application:
+  windows:
+    - applies_to: "Colleges in the Republic of Ireland: register with your college at any time"
+      opens: not_stated
+      closes: not_applicable
+    - applies_to: "Colleges in the UK, EEA and Switzerland: the college applies for you by this date"
+      opens: not_stated
+      closes: 2026-11-27
+      basis: official
+      source: SRC-HEA-FSD-UK-2627
+      locator: Closing dates
+      quote: "The final closing date for receipt of late applications is 27 November 2026."
+  closes_rule: >-
+    Register as soon as possible. If you study in the UK or elsewhere in Europe, your college sends
+    the application, first by 23 October 2026 and at the latest by 27 November 2026.
+  closes_rule_source:
+    source: SRC-HEA-FSD-UK-2627
+    locator: Closing dates
+    quote: "The first round of applications should be submitted on or before 23 October 2026."
+  method: >-
+    Register with the disability or access office in your college. You don't apply to HEA yourself.
+  method_source:
+    source: SRC-HEA-FSD
+    locator: What do I need to do access support?
+    quote: "Students are advised to register with the disability or access office in their college as soon as possible so that supports available through the FSD can be accessed."
+  url: https://hea.ie/funding-governance-performance/funding/student-finance/fund-for-students-with-disabilities/
+  required_documents: >-
+    Your college will ask for evidence of the disability. For a college outside the Republic of
+    Ireland, a GP's letter isn't accepted. GrantEd never asks for it.
+  required_documents_source:
+    source: SRC-HEA-FSD-UK-2627
+    locator: A3 - FSD vs. UK's Disabled Students' Allowances
+    quote: "A letter from a GP is not accepted as a medical diagnosis evidence of disability."
+
+amounts: not_applicable
+amounts_note: >-
+  This pays for support, not cash. The money goes to the college, which decides how to use it after
+  assessing what the student needs.
+amounts_source:
+  source: SRC-HEA-FSD
+  locator: What do I need to do access support?
+  quote: "Funding is allocated to the college, not the student."
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: disability_affects_study
+            plain_english: >-
+              You have a disability, long-term health condition, mental-health condition or learning
+              difficulty that affects your studies.
+            field: has_disability_affecting_study
+            operator: equals
+            value: true
+            basis: official
+            source: SRC-HEA-FSD-GUIDE-2627
+            locator: B5
+            quote: "have a verifiable disability as outlined in PART D of these guidelines"
+            note: >-
+              GrantEd only asks yes or no, never which condition. Your college asks for evidence.
+        - condition:
+            id: lived_in_ireland
+            plain_english: You lived in the Republic of Ireland for 3 of the last 5 years.
+            field: residence_last_5_years
+            operator: equals
+            value: roi
+            basis: official
+            source: SRC-HEA-FSD-GUIDE-2627
+            locator: Appendix 2, Residency
+            quote: "a student must be legally resident in Ireland for at least three of the five years up to the day before their approved course commences in an approved HEI."
+            note: >-
+              If you don't meet this at the start of the course, you can meet it later. Living in
+              Northern Ireland doesn't count; students from there use Disabled Students' Allowance
+              (SCH-NI-DSA).
+        - any:
+            - condition:
+                id: irish_eu_uk_or_swiss_national
+                plain_english: You're an Irish, EU, EEA, UK or Swiss national.
+                field: citizenship
+                operator: in
+                value: [irish, uk, eu_eea_swiss]
+                basis: official
+                source: SRC-HEA-FSD-GUIDE-2627
+                locator: Appendix 2, Nationality
+                quote: "a national of another EU member state, the European Economic Area (EEA), UK or Switzerland"
+            - manual:
+                id: free_fees_exception
+                kind: exception
+                plain_english: >-
+                  Students from elsewhere who qualify for free or reduced fees may be considered.
+                basis: official
+                source: SRC-HEA-FSD-GUIDE-2627
+                locator: Appendix 2, Nationality
+                quote: "Students who are non-EU nationals, but who are eligible for free or reduced fees in line with the criteria for the Free Fees Initiative, may be considered eligible for funding under the FSD"
+        - any:
+            - all:
+                - condition:
+                    id: roi_college_takes_part
+                    plain_english: Your college in the Republic of Ireland takes part in the fund.
+                    field: college_in_fsd
+                    operator: equals
+                    value: true
+                    basis: official
+                    source: SRC-HEA-FSD
+                    locator: Which colleges participate in the FSD?
+                    quote: "Which colleges participate in the FSD?"
+                - condition:
+                    id: roi_nfq_level_6_or_higher
+                    plain_english: Your course is at NFQ level 6 to 10.
+                    field: course_nfq_level
+                    operator: greater_than_or_equal
+                    value: 6
+                    basis: official
+                    source: SRC-HEA-FSD-GUIDE-2627
+                    locator: Appendix 3, Approved Courses and HEIs
+                    quote: "The above covers courses on Levels 6-10 on the National Framework of Qualifications."
+                - any:
+                    - all:
+                        - condition:
+                            id: roi_full_time
+                            plain_english: You're a full-time student.
+                            field: study_mode
+                            operator: equals
+                            value: full_time
+                            basis: official
+                            source: SRC-HEA-FSD-GUIDE-2627
+                            locator: Appendix 3, Approved Courses and HEIs
+                            quote: "Full-time undergraduate courses of not less than two years in duration or Part-time undergraduate courses of not less than one year in duration or Postgraduate courses (full- or part-time) of not less than one year in duration."
+                        - condition:
+                            id: roi_full_time_course_2_years
+                            plain_english: Your course lasts at least 2 years.
+                            field: course_length_years
+                            operator: greater_than_or_equal
+                            value: 2
+                            basis: official
+                            source: SRC-HEA-FSD-GUIDE-2627
+                            locator: Appendix 3, Approved Courses and HEIs
+                            quote: "Full-time undergraduate courses of not less than two years in duration or Part-time undergraduate courses of not less than one year in duration or Postgraduate courses (full- or part-time) of not less than one year in duration."
+                    - all:
+                        - condition:
+                            id: roi_part_time
+                            plain_english: You're a part-time student.
+                            field: study_mode
+                            operator: equals
+                            value: part_time
+                            basis: official
+                            source: SRC-HEA-FSD-GUIDE-2627
+                            locator: Appendix 3, Approved Courses and HEIs
+                            quote: "Full-time undergraduate courses of not less than two years in duration or Part-time undergraduate courses of not less than one year in duration or Postgraduate courses (full- or part-time) of not less than one year in duration."
+                        - condition:
+                            id: roi_part_time_course_1_year
+                            plain_english: Your course lasts at least 1 year.
+                            field: course_length_years
+                            operator: greater_than_or_equal
+                            value: 1
+                            basis: official
+                            source: SRC-HEA-FSD-GUIDE-2627
+                            locator: Appendix 3, Approved Courses and HEIs
+                            quote: "Full-time undergraduate courses of not less than two years in duration or Part-time undergraduate courses of not less than one year in duration or Postgraduate courses (full- or part-time) of not less than one year in duration."
+                    - all:
+                        - condition:
+                            id: roi_postgraduate
+                            plain_english: You're a postgraduate.
+                            field: study_level
+                            operator: equals
+                            value: postgraduate
+                            basis: official
+                            source: SRC-HEA-FSD-GUIDE-2627
+                            locator: Appendix 3, Approved Courses and HEIs
+                            quote: "Full-time undergraduate courses of not less than two years in duration or Part-time undergraduate courses of not less than one year in duration or Postgraduate courses (full- or part-time) of not less than one year in duration."
+                        - condition:
+                            id: roi_postgraduate_course_1_year
+                            plain_english: Your course lasts at least 1 year.
+                            field: course_length_years
+                            operator: greater_than_or_equal
+                            value: 1
+                            basis: official
+                            source: SRC-HEA-FSD-GUIDE-2627
+                            locator: Appendix 3, Approved Courses and HEIs
+                            quote: "Full-time undergraduate courses of not less than two years in duration or Part-time undergraduate courses of not less than one year in duration or Postgraduate courses (full- or part-time) of not less than one year in duration."
+            - all:
+                - condition:
+                    id: uk_college
+                    plain_english: You study in Northern Ireland or Great Britain.
+                    field: study_jurisdiction
+                    operator: in
+                    value: [NI, GB]
+                    basis: official
+                    source: SRC-HEA-FSD-UK-2627
+                    locator: A1 - Introduction
+                    quote: "This includes eligible students (see Appendix 1) studying on full-time undergraduate courses in publicly funded institutions in the EEA member states, United Kingdom and Switzerland"
+                - condition:
+                    id: uk_publicly_funded
+                    plain_english: Your university or college is publicly funded.
+                    field: institution_publicly_funded
+                    operator: equals
+                    value: true
+                    basis: official
+                    source: SRC-HEA-FSD-UK-2627
+                    locator: Appendix 2, Approved courses
+                    quote: "which is maintained or assisted by recurrent grants from public funds"
+                - condition:
+                    id: uk_full_time
+                    plain_english: You study full-time.
+                    field: study_mode
+                    operator: equals
+                    value: full_time
+                    basis: official
+                    source: SRC-HEA-FSD-UK-2627
+                    locator: A3 - FSD vs. UK's Disabled Students' Allowances
+                    quote: "Students on part-time courses are not eligible."
+                - any:
+                    - all:
+                        - condition:
+                            id: uk_undergraduate
+                            plain_english: You're an undergraduate.
+                            field: study_level
+                            operator: equals
+                            value: undergraduate
+                            basis: official
+                            source: SRC-HEA-FSD-UK-2627
+                            locator: B1 - Eligible courses
+                            quote: "An eligible student should be enrolled on a full-time undergraduate course of not less than two years in duration"
+                        - condition:
+                            id: uk_undergraduate_course_2_years
+                            plain_english: Your course lasts at least 2 years.
+                            field: course_length_years
+                            operator: greater_than_or_equal
+                            value: 2
+                            basis: official
+                            source: SRC-HEA-FSD-UK-2627
+                            locator: B1 - Eligible courses
+                            quote: "An eligible student should be enrolled on a full-time undergraduate course of not less than two years in duration"
+                    - all:
+                        - condition:
+                            id: ni_postgraduate
+                            plain_english: You're a postgraduate.
+                            field: study_level
+                            operator: equals
+                            value: postgraduate
+                            basis: official
+                            source: SRC-HEA-FSD-UK-2627
+                            locator: B1 - Eligible courses
+                            quote: "Eligible students undertaking study in a publicly funded higher education institution in Northern Ireland can be enrolled on a full-time undergraduate course of not less than two years in duration, or a full-time postgraduate course of not less than one year in duration"
+                        - condition:
+                            id: ni_postgraduate_in_ni
+                            plain_english: You study in Northern Ireland.
+                            field: study_jurisdiction
+                            operator: equals
+                            value: NI
+                            basis: official
+                            source: SRC-HEA-FSD-UK-2627
+                            locator: B1 - Eligible courses
+                            quote: "Eligible students undertaking study in a publicly funded higher education institution in Northern Ireland can be enrolled on a full-time undergraduate course of not less than two years in duration, or a full-time postgraduate course of not less than one year in duration"
+                        - condition:
+                            id: ni_postgraduate_course_1_year
+                            plain_english: Your course lasts at least 1 year.
+                            field: course_length_years
+                            operator: greater_than_or_equal
+                            value: 1
+                            basis: official
+                            source: SRC-HEA-FSD-UK-2627
+                            locator: B1 - Eligible courses
+                            quote: "Eligible students undertaking study in a publicly funded higher education institution in Northern Ireland can be enrolled on a full-time undergraduate course of not less than two years in duration, or a full-time postgraduate course of not less than one year in duration"
+            - manual:
+                id: eu_college
+                kind: exception
+                plain_english: >-
+                  Full-time undergraduate courses at publicly funded colleges elsewhere in the EEA
+                  or Switzerland can count too.
+                basis: official
+                source: SRC-HEA-FSD-UK-2627
+                locator: A1 - Introduction
+                quote: "studying on full-time undergraduate courses in publicly funded institutions in the EEA member states, United Kingdom and Switzerland"
+        - manual:
+            id: needs_assessment
+            kind: check
+            plain_english: >-
+              Your college assesses what support you need, and decides how to spend its share of the
+              fund.
+            basis: official
+            source: SRC-HEA-FSD-GUIDE-2627
+            locator: B5
+            quote: "have a verified need for specific supports to enable participation on their chosen course"

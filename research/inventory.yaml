@@ -109,8 +109,11 @@ schemes:
     discretionary: true
     priority: 7
     primary_source: SRC-HEA-FSD
-    triage_status: researching
-    notes: Opt-in question; never collect a diagnosis. Also supports Irish students studying in NI and the UK. The PLC part is run by SOLAS.
+    triage_status: recorded
+    notes: >-
+      Recorded 22 Dec in research/schemes/sch-roi-fsd/ (2026-27 drafted): colleges in ROI, and
+      publicly funded colleges in the UK for ROI students. Opt-in yes or no question; never a
+      diagnosis. The PLC part is run by SOLAS.
 
   - id: SCH-NI-TFL
     name: SFNI Tuition Fee Loan
