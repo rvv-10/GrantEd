@@ -142,14 +142,27 @@ questions:
     why_it_matters: Two tier-1 SFNI sources disagree on an eligibility condition for the cross-border record.
     blocking: true
     raised: 2026-12-22
-    status: open
+    status: resolved
     findings:
       - source: SRC-SFNI-SCL-WHO
         locator: Course
         quote: "Your place of study can be private or public, however it must be in the Republic of Ireland and be eligible for funding from us."
       - source: SRC-SFNI-ENTITLE-2627
-        locator: "2. Your Course, PDF page 8"
+        locator: "3. Your University or College, PDF page 8"
         quote: "publicly funded (paid for by Government) and in the UK or Republic of Ireland"
+    answer: >-
+      Owner decision (22 Dec): until SFNI resolves the conflict, follow the stricter source, the
+      2026/27 Entitlement guide. Only publicly funded ROI colleges count as eligible. A student at a
+      private ROI college gets UNKNOWN for this condition (shown as "check with Student Finance NI"),
+      never "eligible". This is a cautious reading of conflicting official sources, not a confirmed
+      fact: reopen it if SFNI clarifies, or when the 2027/28 guide is published.
+    answer_source: SRC-SFNI-ENTITLE-2627
+    locator: "3. Your University or College, PDF page 8"
+    quote: "publicly funded (paid for by Government) and in the UK or Republic of Ireland"
+    answered: 2026-12-22
+    answered_by: owner
+    resolved: 2026-12-22
+    reviewed_by: owner
 
   - id: Q-008
     relates_to: SCH-ROI-RTC

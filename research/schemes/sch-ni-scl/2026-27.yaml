@@ -9,7 +9,7 @@ valid_from: not_stated       # SFNI says "academic year 2026 to 2027" without da
 valid_to: not_stated
 verification_status: researching
 publication_status: unpublished
-questions: [Q-007]           # private ROI colleges: two SFNI sources disagree (blocking)
+questions: [Q-007]           # resolved by owner decision: public ROI colleges only (cautious reading)
 
 sources:
   - SRC-SFNI-SCL-WHAT
@@ -90,11 +90,27 @@ rules:
             source: SRC-SFNI-SCL-WHO
             locator: Course
             quote: "Your eligible course must result in one of the following qualifications:"
+        - condition:
+            id: roi_college_publicly_funded
+            plain_english: Your college in the Republic of Ireland is publicly funded.
+            field: institution_publicly_funded
+            operator: equals
+            value: true
+            basis: interpretation
+            source: SRC-SFNI-ENTITLE-2627
+            locator: "3. Your University or College, PDF page 8"
+            quote: "publicly funded (paid for by Government) and in the UK or Republic of Ireland"
+            note: >-
+              FLAGGED: SFNI's loan page says the ROI place of study "can be private or public"; the
+              2026/27 Entitlement guide says publicly funded. Owner decision 22 Dec (Q-007): use the
+              stricter guide. A private-college student must not be told they're eligible; the
+              results page should say "check with Student Finance NI". How the engine shows this
+              (FALSE vs UNKNOWN) is part of review C5, Day 6.
         - manual:
             id: course_and_college_eligible
             plain_english: >-
               Student Finance NI must accept your course and college as eligible. Your university or
-              college can confirm this. (Private colleges in ROI: two SFNI sources disagree, Q-007.)
+              college can confirm this.
             basis: official
             source: SRC-SFNI-SCL-WHO
             locator: Place of study
