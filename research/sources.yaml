@@ -196,6 +196,90 @@ sources:
         content_hash: sha256:43f45c27652ea14c940186a8b5ec28418bd9f11c1fa6752e219b7e1be8f7632b
     notes: "Page shows 'Published: 01 January 2026'. Credit available for tax years 2022 to 2028; covers rent for a property used by your child to attend an approved course (lead for Q-001, Day 3)."
 
+  - id: SRC-REV-RTC-ALL
+    title: "Revenue: Rent Tax Credit, qualifying conditions for all claimants"
+    organisation: "Revenue Commissioners"
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/land-and-property/rent-credit/qualifying-conditions.aspx
+    source_type: webpage
+    publication_date: 2026-01-01
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:f4803f5bd3203453c3894f60a56b12a8137389a6f2b68e8c0efca66d02e3e47f
+    notes: "Added 22 Dec (Day 3). Page shows Published: 01 January 2026. Tenancy (RTB registration where required, incl. student-specific accommodation), property in the State, no State housing support (HAP, Rent Supplement, RAS), landlord not a Housing Association or Approved Housing Body."
+
+  - id: SRC-REV-RTC-PPR
+    title: "Revenue: Rent Tax Credit, property used as principal private residence"
+    organisation: "Revenue Commissioners"
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/land-and-property/rent-credit/principal-residence.aspx
+    source_type: webpage
+    publication_date: 2026-01-01
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:74c277e354a8d6535756cc9b28c1a2810bbc0c00a9ebea8537d990a574e65b2c
+    notes: "Added 22 Dec (Day 3). Page shows Published: 01 January 2026. Not available where claimant and landlord are parent and child; other relatives only where the tenancy is RTB-registered."
+
+  - id: SRC-REV-RTC-SECOND
+    title: "Revenue: Rent Tax Credit, property used as second home"
+    organisation: "Revenue Commissioners"
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/land-and-property/rent-credit/second-home.aspx
+    source_type: webpage
+    publication_date: 2026-01-01
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:c471e6b8822dd5d6ce95c23013abf7e1ad017a03bc8f7051ad27d5f7bf5c2640
+    notes: "Added 22 Dec (Day 3). Page shows Published: 01 January 2026. Second home must facilitate employment, office, trade, profession or an approved course."
+
+  - id: SRC-REV-RTC-CHILD
+    title: "Revenue: Rent Tax Credit, property used by your child"
+    organisation: "Revenue Commissioners"
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/land-and-property/rent-credit/used-by-child.aspx
+    source_type: webpage
+    publication_date: 2026-01-01
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:919344c5d31f1cbb53e7dbcf49480945095e03162055467de82010345d3f8ae4
+    notes: "Added 22 Dec (Day 3). Page shows Published: 01 January 2026. The parent-claim path (Q-001): approved course (same meaning as tuition fee relief), child's term-time principal residence, no family relationship with the landlord, child under 23 at the start of the tax year they first started an approved course."
+
+  - id: SRC-REV-RTC-AMOUNT
+    title: "Revenue: Rent Tax Credit, how much can you claim"
+    organisation: "Revenue Commissioners"
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/land-and-property/rent-credit/how-much-claim.aspx
+    source_type: webpage
+    publication_date: 2026-01-01
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:edef66ff7885b88dc4bd450b6dbf29b5f2e0e3159b47d0aece313a96753e682d
+    notes: "Added 22 Dec (Day 3). Page shows Published: 01 January 2026. Relief at 20%; maximum €1,000 (€2,000 jointly assessed couple) for 2024 to 2028; limited to the claimant's Income Tax liability; no relief against USC or PRSI."
+
+  - id: SRC-REV-RTC-CLAIM
+    title: "Revenue: Rent Tax Credit, how to claim"
+    organisation: "Revenue Commissioners"
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/land-and-property/rent-credit/how-to-claim.aspx
+    source_type: webpage
+    publication_date: 2026-01-01
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:c4192d4713ae124eff5e07242bab323f95fc9a7a8b7b51181c88ec0368e8e3de
+    notes: "Added 22 Dec (Day 3). Page shows Published: 01 January 2026. 2026: PAYE claims in-year through myAccount, or on the 2026 Income Tax Return in 2027. Earlier years via the Income Tax Return."
+
   - id: SRC-QQI
     title: "Quality and Qualifications Ireland"
     organisation: "QQI"

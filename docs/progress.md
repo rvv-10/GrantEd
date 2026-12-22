@@ -49,13 +49,17 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 
 ## Open research questions
 
-The only copy is `research/questions.yaml` (ADR 0005). Open and blocking: Q-001 (Rent Tax Credit parent claim), Q-005 (income bands), Q-007 (private ROI colleges for the Student Contribution Loan). Open: Q-004 (conflicting disregard figures). Resolved (owner-reviewed 22 Dec): Q-002, Q-003, Q-006.
+The only copy is `research/questions.yaml` (ADR 0005). Open and blocking: Q-005 (income bands), Q-007 (private ROI colleges for the Student Contribution Loan), Q-008 (Budget 2027 and the Rent Tax Credit). Answered by Claude, waiting for owner review: Q-001. Open: Q-004 (conflicting disregard figures). Resolved (owner-reviewed 22 Dec): Q-002, Q-003, Q-006.
 
 ## Owner review queue (ADR 0005: quick checks only Claude can't do)
 
 Cleared on 22 Dec: the gov.ie and ico.org.uk pages were checked in a browser; the SUSI fee primary-source change was agreed; the quotes for Q-002, Q-003 and Q-006 were found, so those questions are resolved.
 
-Nothing is waiting on the owner. Coming up:
+Waiting on the owner (Day 3, about 3 minutes):
+1. **Q-001 quote check:** open https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/land-and-property/rent-credit/used-by-child.aspx and search for "Parents who pay rent for their children may be entitled to claim the Rent Tax Credit."
+2. **Q-008 (gov.ie blocks Claude):** open gov.ie's "Your guide to Budget 2027" (linked from https://www.revenue.ie/en/corporate/press-office/budget-information/current-year/index.aspx), search for "Rent Tax Credit", and report what it says.
+
+Coming up:
 - **Q-004** (conflicting Revenue figures) and **Q-007** (conflicting SFNI pages): Claude researches these in Week 1; each may come back as a short decision for the owner.
 - **PR #2 sign-off:** after Claude's second check (23 Dec).
 

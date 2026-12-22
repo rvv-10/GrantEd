@@ -17,14 +17,21 @@ questions:
     why_it_matters: Decides whether results show a separate fee-payer action.
     blocking: true
     raised: 2026-11-14
-    status: open
-    findings:
-      - source: SRC-REV-RTC
-        locator: Overview
-        quote: "a property used by your child to facilitate their attendance on an approved course"
-        note: >-
-          So a parent claim path exists. The conditions are on the "Further conditions where a
-          property is used by your child" page, to read on Day 3.
+    status: answered
+    answer: >-
+      Yes. A parent who pays the rent may claim, if all the general conditions are met and:
+      the property is used by the child to attend an approved course (the same approved-course
+      list as tuition fee relief); it is a residential property in the State; it is the child's
+      principal residence during term time (going home at weekends is fine); neither the parent nor
+      the child is related to the landlord in any way; and the child was under 23 at the start of
+      the tax year in which they first started an approved course. Since Budget 2024/2025, "digs"
+      arrangements qualify on this path for 2022 to 2028. The credit reduces the parent's Income
+      Tax, so results should show it as a parent action, not money paid to the student.
+    answer_source: SRC-REV-RTC-CHILD
+    locator: "Further conditions where a property is used by your child, opening paragraph"
+    quote: "Parents who pay rent for their children may be entitled to claim the Rent Tax Credit."
+    answered: 2026-12-22
+    answered_by: claude
 
   - id: Q-002
     relates_to: SCH-ROI-SUSI-MAINT
@@ -141,3 +148,22 @@ questions:
       - source: SRC-SFNI-ENTITLE-2627
         locator: "2. Your Course, PDF page 8"
         quote: "publicly funded (paid for by Government) and in the UK or Republic of Ireland"
+
+  - id: Q-008
+    relates_to: SCH-ROI-RTC
+    question: >-
+      Did Budget 2027 change the Rent Tax Credit for tax year 2027 or later (amount, end year or
+      conditions)? Revenue's Rent Tax Credit pages are dated 1 January 2026, before Budget 2027,
+      and Revenue's Budget 2027 page only links to gov.ie, which blocks automated requests.
+    why_it_matters: Decides whether the 2027 version can use the current Revenue figures (2024 to 2028, max €1,000 / €2,000).
+    blocking: true
+    raised: 2026-12-22
+    status: open
+    findings:
+      - source: SRC-REV-RTC-AMOUNT
+        locator: "How much can you claim?"
+        quote: "For 2024 to 2028, the maximum amount you can claim is:"
+        note: >-
+          OWNER CHECK NEEDED: open gov.ie's "Your guide to Budget 2027" (linked from Revenue's
+          Budget 2027 page), search for "Rent Tax Credit", and report what it says. Blocks only the
+          2027 version; 2026 can go ahead.
