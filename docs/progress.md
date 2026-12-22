@@ -20,10 +20,10 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 
 - [x] Decide R1–R3 (17 Nov): guest-only v1.0, YAML research by PR, defer Redis/RQ and Terraform
 - [x] Create GitHub repo (17 Nov)
-- [x] Commit scaffold: ADRs 0001–0003, PR template, folder structure (PR #1). README is still two lines (review A1)
+- [x] Commit scaffold: ADRs 0001–0003, PR template, folder structure (PR #1). README written on Day 7
 - [x] Commit Claude Code setup: CLAUDE.md, .claude/settings.json, skills, this file (PR #1)
 - [x] Protect `main` (confirmed via GitHub API, 21 Dec)
-- [ ] Create a GitHub Project board with Week 1 issues
+- [x] GitHub task tracking: milestones and issues instead of a Project board (22 Dec). Week 2 is issues 6–13; the remaining research is issue 14
 - [x] Daily Git workflow (22 Dec): owner set `main` to 0 approvals + auto-merge + delete merged branches; CI `validate-research` added; workflow written into CLAUDE.md; ADR 0006 (Claude records the owner's verification on explicit chat confirmation). The owner made `validate-research` a required check on `main` (22 Dec)
 - [x] Foundation cross-review: spreadsheet + foundation PDF + repo (22 Dec). Owner answered Q1–Q4 → ADR 0004 (status model, missing-value markers), ADR 0005 (Claude checks, owner signs off, tracking moves into Git)
 - [x] Migrate the frozen spreadsheet into `research/inventory.yaml`, `sources.yaml` and `questions.yaml`, all unchecked (22 Dec)
@@ -32,7 +32,10 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 - [x] Day 4 (22 Dec): one ROI and one NI university checklist: owner chose UCD and QUB; `research/institutions.yaml` holds the 10-item checklist (blueprint §6.3) and per-scheme participation, validated in CI. www.ucd.ie and www.qub.ac.uk refuse automated requests (CloudFront 403), so items were filled from official national sources instead: HEA, SUSI, the 1916 Bursary site, nidirect and DfE NI (7 new sources, 13 quotes machine-checked). The owner then saved 12 UCD pages in a browser, and Claude read those copies (`via: owner_copy`). **UCD: all 10 items filled.** The owner saved 11 QUB pages plus Uversity's: **QUB: all 10 items filled** (disability support flagged as an interpretation). `research/award_screening.yaml` screens 40 awards for NI and ROI eligibility (29 include, 10 exclude, 1 needs evidence; all quotes machine-checked). Found `SCH-NI-SUPPORTFUNDS`, `SCH-ROI-SAA` and `SCH-ROI-UVERSITY` (all `discovered`). UCD awards chosen by the owner (22 Dec): `SCH-ROI-UCD-CNF` and `SCH-ROI-UCD-THINKAGAIN` (both `researching`; no version files yet). QUB awards chosen by the owner (22 Dec): `SCH-NI-QUB-BURSARY` and `SCH-NI-QUB-UFAF` (both `researching`; no version files yet). **Done 22 Dec:** SFNI Student Contribution Loan record drafted in `research/schemes/sch-ni-scl/` (`scheme.yaml` + `2026-27.yaml`, status `researching`, 17 quotes machine-checked, 10 rule nodes, SUSI exclusion kept as a card note per C6); Q-003 resolved. Q-007 resolved by owner decision (public ROI colleges only; flagged as interpretation)
 - [x] Day 5 (22 Dec): ER diagram tested against all three version files in a throwaway PostgreSQL 16 (11 constraint breaks, all blocked); `docs/database.md` (12 tables), `docs/fields.md` (20 fields), ADR 0007 and `research/organisations.yaml` written; records updated; validator now enforces the design (13 broken copies, all caught). SFNI loan dates filled in from pages the owner found
 - [x] Day 6 (22 Dec): `docs/eligibility-engine.md` and ADR 0008 written; `backend/pyproject.toml`, pytest and ruff set up, with a `backend` CI workflow; `and3`/`or3`/`not3` implemented and tested; Rent Tax Credit rule saved as a JSON fixture; the validator now has pytest tests
-- [ ] Day 7: Claude's second check (≥ 24 h) of both records; owner's quick review of flagged items; handover; Week 2 issues
+- [ ] Day 7, in three parts:
+  - [x] Repository review, Q-004, README, Week 2 issues and handover (22 Dec)
+  - [ ] Claude's second check, at least 24 hours after the first: Rent Tax Credit on 23 Dec at 01:20 UTC, SFNI loan on 23 Dec at 13:25 UTC. A trial run on 22 Dec found 39 of 40 pages unchanged, no fact changed, and every quote it could check still there. It also found three gaps in the Rent Tax Credit record, to be fixed with the check
+  - [ ] Owner reviews the flagged items and decides `verified` (ADR 0006)
 
 **Week 1 is done when:** ADRs are committed, both records are verified or have logged blockers, `database.md` and `eligibility-engine.md` exist, and `pytest` passes.
 
@@ -40,7 +43,7 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 
 | Component | Status |
 | --- | --- |
-| Research database | Implemented as Git registers and validated in CI: 68 sources, 3 version files, 18 schemes in the inventory. Nothing verified yet; second check due 23 Dec |
+| Research database | Implemented as Git registers and validated in CI: 69 sources, 3 version files (2 schemes), 18 schemes in the inventory. Nothing verified yet; second check on 23 Dec |
 | Data model | Designed (`docs/database.md`, ADR 0007); constraints tried in a throwaway PostgreSQL. No models or migrations yet (Week 2) |
 | Eligibility engine | Designed (`docs/eligibility-engine.md`, ADR 0008); the three logic functions are implemented and tested. No rule models, operators or `evaluate` yet (Week 2) |
 | API | Designed |
@@ -50,25 +53,21 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 
 ## Open research questions
 
-The only copy is `research/questions.yaml` (ADR 0005). Open and blocking: Q-005 (income bands). Resolved: Q-001, Q-007 (owner decision: public ROI colleges only), Q-008. Open: Q-004 (conflicting disregard figures). Resolved (owner-reviewed 22 Dec): Q-001, Q-002, Q-003, Q-006, Q-007, Q-008.
+The only copy is `research/questions.yaml` (ADR 0005). Open: Q-005 (income bands), which blocks the SUSI records. Answered, not yet reviewed by the owner: Q-004. Resolved: Q-001, Q-002, Q-003, Q-006, Q-007, Q-008.
 
 ## Owner review queue (ADR 0005: quick checks only Claude can't do)
 
-Cleared on 22 Dec: the gov.ie and ico.org.uk pages were checked in a browser; the SUSI fee primary-source change was agreed; the quotes for Q-002, Q-003 and Q-006 were found, so those questions are resolved.
-
-Waiting on the owner: mark the `backend` check as required on `main` (Settings → Branches). Optional: the exact gov.ie sentence that gives the Rent Tax Credit start date (Q-008 currently relies on the owner's summary).
-
-Coming up:
-- **Q-004** (conflicting Revenue figures): Claude researches it in Week 1; it may come back as a short decision for the owner.
-- **PR #2 sign-off:** after Claude's second check (23 Dec).
+- **Q-004:** the tuition fee disregard for 2026 is €2,350 / €1,175 once the Finance Act 2026 is enacted. Check the quote on [Revenue's calculation page](https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/education/tuition-fees-paid-for-third-level-education/how-do-you-calculate-the-relief.aspx). Not urgent: it's needed for the tuition fee relief record.
+- **Flagged items** for Rent Tax Credit 2026 and the SFNI loan: Claude lists them after each second check on 23 Dec.
+- **Optional:** the exact gov.ie sentence that gives the Rent Tax Credit increase's start date (Q-008 relies on the owner's summary).
+- **When the other 13 v1.0 schemes get researched:** the schedule has no slot for them (issue 14).
 
 ## Review findings still open (22 Dec cross-review)
 
-Each is raised again on the day it's needed. A2 (code uses `granted`), C5 and C6 were settled on Day 6 (ADR 0008). A6, B4, B5, C1, C2, C3, C8 and C10–C13 were settled on Day 5 (`docs/database.md`, ADR 0007). C4 was half settled: the `discretionary` column stays, because it means something different from a `Manual` node. A4, A7, B1, B2, B3, B6 and D3 were settled on 22 Dec (ADRs 0004/0005, new schedule). D4 was settled on Day 2: the "what is it" page was added, and DPC and ICO stay tier 1 as regulators for privacy facts. On Day 3 the owner approved: C7 (rule trees exist only in YAML), C9 (natural keys: scheme id; scheme + year; per-version condition ids; amount component + start date) and C14 (one rule tree per claimant per version). D2 was settled too: standing rates pages over announcements.
+Each is raised again on the day it's needed. A1 was settled on Day 7: no fuller README was ever committed, so one was written. A2 (code uses `granted`), C5 and C6 were settled on Day 6 (ADR 0008). A6, B4, B5, C1, C2, C3, C8 and C10–C13 were settled on Day 5 (`docs/database.md`, ADR 0007). C4 was half settled: the `discretionary` column stays, because it means something different from a `Manual` node. A4, A7, B1, B2, B3, B6 and D3 were settled on 22 Dec (ADRs 0004/0005, new schedule). D4 was settled on Day 2: the "what is it" page was added, and DPC and ICO stay tier 1 as regulators for privacy facts. On Day 3 the owner approved: C7 (rule trees exist only in YAML), C9 (natural keys: scheme id; scheme + year; per-version condition ids; amount component + start date) and C14 (one rule tree per claimant per version). D2 was settled too: standing rates pages over announcements.
 
 | Id | When | Question |
 | --- | --- | --- |
-| A1 | Any time | README is two lines: was a fuller one written but never committed? |
 | A5 | Any time | Should the blueprint be marked where ADRs override it? |
 | D1 | SUSI record | AMT-0001's start date was a guess; re-derive it from the rates page (D2 rule) |
 
@@ -79,6 +78,8 @@ _None yet._
 ## Technical debt
 
 - `backend/scripts/validate_research.py` is hand-written, now with pytest tests. In Week 2, replace its checks with the Pydantic models, and `docs/fields.md` parsing with the `app/profile/` module.
+- CI doesn't yet reject edits to a published version file, though ADR 0002 says it should. Needed before the first record is published (issue 13).
+- Rent Tax Credit 2027 can't be verified yet: Revenue's amount page still gives €1,000 / €2,000 "For 2024 to 2028", and the 2027 application method is `not_researched`.
 - The SFNI loan can't be published until `SCH-ROI-SUSI-FEE` is recorded (its relationship needs both, ADR 0007).
 
 ## Decisions needing an ADR
@@ -86,6 +87,13 @@ _None yet._
 _None right now. R4–R9 and the Day 3 approvals are in ADR 0007._
 
 ## Session log
+
+### 2026-12-22 (Day 7, first part)
+- **Built:** README; Week 2 issues and milestones; Q-004 answered; a trial run of the second source check. Claude now maintains this file without asking (CLAUDE.md, `/handover`)
+- **Owner did:** made `backend` a required check on `main`, next to `validate-research` (confirmed through the GitHub API)
+- **Found in the review:** CI doesn't protect published files yet; 13 of the planned 15 schemes have no slot in the schedule; `/research-record` pointed open questions at the wrong file (fixed)
+- **Learned:** why unchanged hashes and matching quotes don't prove a rule is complete; why "directly" still means a PR when `main` is protected
+- **Next task:** the two second checks on 23 Dec, then the owner's review. After that, Day 8 (issue 6)
 
 ### 2026-12-22 (Day 6)
 - **Built:** three-valued logic (implemented, tested); engine spec and ADR 0008 (designed); test and lint setup with CI; tests for the research validator and for the engine's purity
