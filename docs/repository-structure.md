@@ -8,14 +8,14 @@ This file explains every folder in the repo, when it gets content, and the reaso
 GrantEd/
 ├── .github/
 │   ├── pull_request_template.md   # Definition of Done + research re-check (now)
-│   └── workflows/                 # validate-research.yml (22 Dec); ci.yml, source-check.yml (Week 5)
+│   └── workflows/                 # validate-research.yml, backend.yml (now); source-check.yml (Week 5)
 ├── docs/
 │   ├── architecture.md            # system overview (now)
 │   ├── repository-structure.md    # this file (now)
 │   ├── decisions/                 # ADRs (now)
 │   ├── database.md                # tables, keys, constraints (Day 5)
 │   ├── fields.md                  # profile field registry, human-readable (Day 5)
-│   ├── eligibility-engine.md      # (Day 6)
+│   ├── eligibility-engine.md      # logic, rule format, results (Day 6)
 │   ├── privacy.md                 # (before deployment)
 │   └── deployment.md              # runbook (Week 4)
 ├── research/

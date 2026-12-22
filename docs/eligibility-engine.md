@@ -1,0 +1,144 @@
+# Eligibility engine
+
+**Status: designed (Day 6, 22 Dec 2026).** Only the three logic functions in `backend/app/eligibility/truth.py` are implemented and tested. The rule models, operators and `evaluate` come in Week 2. The behaviour below was tried on the real Rent Tax Credit and SFNI loan rules with made-up students.
+
+## What it is
+
+```python
+evaluate(profile, rule, as_of) -> Evaluation
+```
+
+A **pure function**: the same inputs always give the same result. It has no database, HTTP, clock, randomness or logging, and it imports nothing else from `app/`. A test enforces that. An LLM never takes part (CLAUDE.md).
+
+| Input | What it is |
+| --- | --- |
+| `profile` | The student's answers, already checked against `docs/fields.md`. A skipped or "Not sure" question is simply absent |
+| `rule` | One claimant's rule tree from a scheme version |
+| `as_of` | The date to judge by. Passed in, because an engine that reads the clock can't be tested for a fixed day. No operator uses it yet |
+
+## Three values, not two
+
+A student can skip any question, so "false" and "we don't know" must stay different. This is Kleene's three-valued logic.
+
+| `and3` | TRUE | FALSE | UNKNOWN |
+| --- | --- | --- | --- |
+| **TRUE** | TRUE | FALSE | UNKNOWN |
+| **FALSE** | FALSE | FALSE | FALSE |
+| **UNKNOWN** | UNKNOWN | FALSE | UNKNOWN |
+
+| `or3` | TRUE | FALSE | UNKNOWN |
+| --- | --- | --- | --- |
+| **TRUE** | TRUE | TRUE | TRUE |
+| **FALSE** | TRUE | FALSE | UNKNOWN |
+| **UNKNOWN** | TRUE | UNKNOWN | UNKNOWN |
+
+`not3` swaps TRUE and FALSE, and leaves UNKNOWN alone.
+
+So `and3(TRUE, UNKNOWN, FALSE)` is FALSE: one failed condition settles it, whatever the missing answer turns out to be.
+
+**Guards in the code.** Python treats an ordinary enum member as true, so `if result:` would let UNKNOWN through. `Truth` raises an error there instead. The functions also reject plain `True`, `False` and `None`.
+
+## Rule format
+
+A rule is a tree. Each node is an object with **exactly one key**, the same in YAML, JSONB and Python:
+
+| Node | Contents | Result |
+| --- | --- | --- |
+| `all` | two or more nodes | `and3` of its children |
+| `any` | two or more nodes | `or3` of its children |
+| `not` | one node | `not3` of its child |
+| `condition` | `id`, `plain_english`, `field`, `operator`, `value`, plus evidence | the operator's answer, or UNKNOWN if the field is absent |
+| `manual` | `id`, `plain_english`, `kind`, plus evidence | always UNKNOWN |
+
+Evidence is `basis`, `source`, `locator` and `quote`. Ids are unique within a version. `rule_schema_version` is 1.
+
+Rules are data. In Week 2, Pydantic models validate them before loading. Nothing is ever run with `eval` or `exec`.
+
+A full example is `backend/tests/fixtures/rent_tax_credit_2026.json`.
+
+## Operators
+
+A fixed dictionary maps each name to a function. A name that isn't in it is rejected when the rule loads.
+
+| Operator | Works on | True when the answer… |
+| --- | --- | --- |
+| `equals`, `not_equals` | any type | is, or isn't, the value |
+| `in`, `not_in` | any type; the value is a list | is, or isn't, in the list |
+| `less_than`, `less_than_or_equal`, `greater_than`, `greater_than_or_equal` | integers | compares that way |
+
+**The missing-value rule:** if the field isn't in the profile, the condition is UNKNOWN, for every operator. That includes `not_equals` and `not_in`: "not answered" isn't the same as "different".
+
+The plan also listed `exists` and `missing`. They're left out: no rule uses them, and `missing` would turn an unanswered question into TRUE. Income bands (R6) arrive with the SUSI record.
+
+## Manual checks: unknown, and why
+
+Some requirements can't be checked by asking the student. The engine never guesses them: a `manual` node is UNKNOWN. On its own that isn't enough, because a student who fits every rule would be told "more information needed" with nothing left to answer. So the engine also reports **why** a result is unknown.
+
+- `unanswered`: fields whose answer could still matter
+- `manual_checks`: manual nodes that could still matter
+
+"Could still matter" means the node is UNKNOWN and so is every node above it. In a branch already settled as TRUE or FALSE, nothing is reported, so the student is never asked a pointless question.
+
+Each manual node has a `kind`:
+
+- **`check`**: an ordinary requirement someone else confirms, e.g. "your tenancy is registered"
+- **`exception`**: another way in for people who don't meet the usual rule, e.g. refugee status
+
+## What the student sees
+
+| Engine result | Shown as |
+| --- | --- |
+| TRUE | **Likely eligible** |
+| TRUE, but the scheme is `discretionary` | **Potentially eligible**: places or funds are limited, so the provider decides |
+| UNKNOWN with something `unanswered` | **More information needed**, naming the questions |
+| UNKNOWN with only `manual_checks` | **Potentially eligible**: the provider decides. If one is an `exception`, "only if an exception applies" |
+| FALSE | Not listed. The scheme's page offers "Why didn't this match?" |
+
+The engine returns the values. Choosing the group is the `assessment` module's job, because `discretionary` belongs to the scheme, not the rule. Every result says it isn't an official decision.
+
+### Tried on the real rules
+
+| Made-up student | Result |
+| --- | --- |
+| Rent Tax Credit: every answer fits | Potentially eligible |
+| Rent Tax Credit: skipped the Income Tax question | More information: Income Tax |
+| Rent Tax Credit: gets HAP | Not matched |
+| Rent Tax Credit: the landlord is their aunt | Potentially eligible |
+| Rent Tax Credit: nothing answered | More information: all 8 questions |
+| SFNI loan: NI student, every answer fits | Potentially eligible |
+| SFNI loan: never lived in NI or the UK | Potentially eligible, only if an exception applies |
+| SFNI loan: skipped where they normally live | More information: where they live |
+| SFNI loan: studies in NI, nothing else answered | Not matched |
+
+These become automated tests in Week 2.
+
+## Explanations
+
+The engine evaluates **every** node, even once the result is settled, so a student sees every reason and not just the first. Each condition and manual check gives:
+
+```json
+{
+  "id": "no_state_housing_support",
+  "result": "FALSE",
+  "plain_english": "You don't get HAP, Rent Supplement or the Rental Accommodation Scheme.",
+  "basis": "official",
+  "source": "SRC-REV-RTC-ALL",
+  "locator": "Supported tenant",
+  "quote": "You cannot claim the Rent Tax Credit if you are a ‘supported tenant’."
+}
+```
+
+The plan had separate "pass" and "fail" wording. One `plain_english` line plus the result says the same thing with less text to research and keep correct. An explanation never includes the student's answer, so it can't leak into a log.
+
+## Errors
+
+| Problem | What happens |
+| --- | --- |
+| Answer missing | UNKNOWN |
+| Answer of the wrong type, or not an allowed value | Rejected before the engine runs, with a clear message. Never turned into UNKNOWN, which would hide a bug |
+| Broken rule | Rejected in CI, and again on load. It never reaches a student |
+
+## Known limits
+
+- **It can ask one question too many.** For the Rent Tax Credit, "it's your only home" or "it's a second home for an approved course" covers every student on an approved course. The logic treats the two parts separately, so it still asks about the first. That's safe, only slightly longer.
+- **One scheme can't look at another's result.** "Not if SUSI covers the same cost" is a note on the card in v1.0 (R7). The SFNI loan has a manual check that always applies, so it can never show as "Likely eligible" to a SUSI student. It also can't be published until the SUSI fee grant is recorded (ADR 0007).

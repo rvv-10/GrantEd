@@ -1,5 +1,5 @@
 # Runs on every pull request and on main. Required to pass before a merge (daily workflow, CLAUDE.md).
-# Day 6 adds pytest and ruff for backend/ as further jobs.
+# Tests and linting for backend/ are in backend.yml.
 name: validate-research
 
 on:

@@ -168,6 +168,7 @@ rules:
               (FALSE vs UNKNOWN) is part of review C5, Day 6.
         - manual:
             id: course_and_college_eligible
+            kind: check
             plain_english: >-
               Student Finance NI must accept your course and college as eligible. Your university or
               college can confirm this.
@@ -211,6 +212,7 @@ rules:
                     quote: "have been living in the UK, the Channel Islands or the Isle of Man for the three years before the first day of your first academic year"
             - manual:
                 id: exception_residency_type
+                kind: exception
                 plain_english: >-
                   You may also qualify under an exception, for example as a refugee, under humanitarian
                   protection, or as their immediate family. Student Finance NI decides.
@@ -234,6 +236,7 @@ rules:
                   exception Student Finance NI decides", rather than as a hard exclusion.
             - manual:
                 id: previous_study_exception
+                kind: exception
                 plain_english: >-
                   If you've studied before, you may still get limited funding, for example when changing
                   course, topping up an HNC or HND, or studying medicine, dentistry, teaching or social work.

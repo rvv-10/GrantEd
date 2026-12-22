@@ -73,8 +73,9 @@ See `docs/repository-structure.md`. Each backend module (`schemes/`, `sources/`,
 
 - Validate research (from the repo root): `python backend/scripts/validate_research.py`. CI runs it on every PR.
 
-The rest of the tooling arrives on Week 1, Day 6. Once it exists, run from `backend/`:
+Run these from `backend/`, in a virtual environment. CI (`backend`) runs them on every PR.
 
+- Install: `pip install -e ".[dev]"`
 - Tests: `pytest`
 - Lint and format: `ruff check .` and `ruff format .`
 
@@ -83,6 +84,7 @@ Update this section whenever a command is added.
 ## Conventions
 
 - Python: type hints everywhere, 4-space indent, 100-character lines, `snake_case`. Tests are named `test_<behaviour>`.
+- Names: the repo is `GrantEd`; code identifiers (package, database) use `granted`.
 - Ids: scheme `SCH-<JUR>-<SHORT>`, folder name in lowercase (`research/schemes/sch-roi-rtc/`). Sources `SRC-<ORG>-<SHORT>`, questions `Q-001`.
 - Git: one feature per branch (`feat/…`, `fix/…`, `research/…`, `docs/…`), small commits in imperative mood, a PR into `main` using the template. Never push to `main` directly and never force-push.
 - When an architectural decision changes, write a new ADR in `docs/decisions/`. Don't edit an accepted one.
@@ -93,9 +95,9 @@ One roadmap day = one branch = one PR = one squash merge into `main`. Claude run
 
 1. Start each day from the latest `main` on a branch named `<type>/day-NN-<topic>` (types as above), e.g. `research/day-04-university-checklists`.
 2. Do the day's checklist from `docs/progress.md`. Commit small steps and push the branch.
-3. Before opening the PR: run the validator (and `pytest` / `ruff` from Day 6), review the diff against this file's rules, and update `docs/progress.md` (`/handover`).
+3. Before opening the PR: run the validator, `pytest` and `ruff`, review the diff against this file's rules, and update `docs/progress.md` (`/handover`).
 4. Open the PR with the template. Tick only what is true; name what isn't done.
-5. Merge (squash) only when **all** of these hold: the `validate-research` check passed; the day's deliverables are done, or the PR says plainly what moved to another day; and nothing in the PR waits on an owner decision. Then delete the branch (GitHub does it automatically).
+5. Merge (squash) only when **all** of these hold: the `validate-research` and `backend` checks passed; the day's deliverables are done, or the PR says plainly what moved to another day; and nothing in the PR waits on an owner decision. Then delete the branch (GitHub does it automatically).
 6. If a check fails, fix it on the branch. Never merge red, never skip or weaken a check to get green, never push to `main`, never force-push, never change branch protection.
 7. Merging is not verification (ADR 0004). Research merges as `researching` or `awaiting_verification` and becomes `verified` only under ADR 0006.
 8. A day that needs owner input waits as an open PR, and Claude says what it needs. Merge when it's answered.

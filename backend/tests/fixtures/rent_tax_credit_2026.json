@@ -1,0 +1,320 @@
+{
+  "scheme": "SCH-ROI-RTC",
+  "year": "2026",
+  "rule_schema_version": 1,
+  "rules": [
+    {
+      "claimant": "student",
+      "rule": {
+        "all": [
+          {
+            "condition": {
+              "id": "student_pays_rent",
+              "plain_english": "You pay the rent yourself.",
+              "field": "rent_payer",
+              "operator": "equals",
+              "value": "student",
+              "basis": "official",
+              "source": "SRC-REV-RTC",
+              "locator": "Overview",
+              "quote": "your principal private residence",
+              "note": "The overview lists rent \"you pay\" for your principal private residence or a property used to attend an approved course."
+            }
+          },
+          {
+            "condition": {
+              "id": "property_in_state",
+              "plain_english": "The rented home is a residential property in the Republic of Ireland.",
+              "field": "rental_property_in_state",
+              "operator": "equals",
+              "value": true,
+              "basis": "official",
+              "source": "SRC-REV-RTC-ALL",
+              "locator": "Property",
+              "quote": "The property concerned must be a residential property located in the State."
+            }
+          },
+          {
+            "condition": {
+              "id": "no_state_housing_support",
+              "plain_english": "You don't get HAP, Rent Supplement or the Rental Accommodation Scheme.",
+              "field": "receives_state_housing_support",
+              "operator": "equals",
+              "value": false,
+              "basis": "official",
+              "source": "SRC-REV-RTC-ALL",
+              "locator": "Supported tenant",
+              "quote": "You cannot claim the Rent Tax Credit if you are a ‘supported tenant’."
+            }
+          },
+          {
+            "condition": {
+              "id": "landlord_not_ahb",
+              "plain_english": "Your landlord isn't a Housing Association or Approved Housing Body.",
+              "field": "landlord_is_housing_body",
+              "operator": "equals",
+              "value": false,
+              "basis": "official",
+              "source": "SRC-REV-RTC-ALL",
+              "locator": "Landlord",
+              "quote": "You cannot claim the Rent Tax Credit if your landlord is a Housing Association or Approved Housing Body."
+            }
+          },
+          {
+            "manual": {
+              "id": "tenancy_registered",
+              "kind": "check",
+              "plain_english": "If your tenancy type must be registered with the Residential Tenancies Board (this includes student accommodation), it is registered. Check with your landlord or the RTB.",
+              "basis": "official",
+              "source": "SRC-REV-RTC-ALL",
+              "locator": "Tenancy",
+              "quote": "If this registration is not complete, the claimant will not be eligible for the Rent Tax Credit."
+            }
+          },
+          {
+            "any": [
+              {
+                "condition": {
+                  "id": "rental_is_sole_residence",
+                  "plain_english": "The rented home is the only home available to you.",
+                  "field": "rental_is_sole_residence",
+                  "operator": "equals",
+                  "value": true,
+                  "basis": "official",
+                  "source": "SRC-REV-RTC-PPR",
+                  "locator": "Opening paragraph",
+                  "quote": "A property is your principal private residence if it is the sole place of residence available to you."
+                }
+              },
+              {
+                "all": [
+                  {
+                    "condition": {
+                      "id": "second_home_for_course",
+                      "plain_english": "You have another home (for example your family home) and rent this one to attend an approved course.",
+                      "field": "rental_is_sole_residence",
+                      "operator": "equals",
+                      "value": false,
+                      "basis": "interpretation",
+                      "source": "SRC-REV-RTC-SECOND",
+                      "locator": "Opening paragraph; Use of property",
+                      "quote": "A property is considered to be your second home if you have another place of residence available to you.",
+                      "note": "Revenue also allows a second home for work, office, trade or profession. GrantEd models only the approved-course reason, because it's a student tool."
+                    }
+                  },
+                  {
+                    "condition": {
+                      "id": "student_course_approved",
+                      "plain_english": "Your course is on Revenue's approved list for tuition fee relief.",
+                      "field": "course_on_revenue_approved_list",
+                      "operator": "equals",
+                      "value": true,
+                      "basis": "official",
+                      "source": "SRC-REV-RTC-SECOND",
+                      "locator": "Use of property",
+                      "quote": "The use of your second home must be to facilitate your participation in:"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "condition": {
+                  "id": "landlord_unrelated",
+                  "plain_english": "You and your landlord aren't related.",
+                  "field": "landlord_relationship",
+                  "operator": "equals",
+                  "value": "none",
+                  "basis": "official",
+                  "source": "SRC-REV-RTC-PPR",
+                  "locator": "Relationship with the landlord",
+                  "quote": "The Rent Tax Credit is not available if you and the landlord are parent and child, or vice versa."
+                }
+              },
+              {
+                "all": [
+                  {
+                    "condition": {
+                      "id": "landlord_other_relative",
+                      "plain_english": "Your landlord is a relative, but not your parent.",
+                      "field": "landlord_relationship",
+                      "operator": "equals",
+                      "value": "other_relative",
+                      "basis": "official",
+                      "source": "SRC-REV-RTC-PPR",
+                      "locator": "Relationship with the landlord",
+                      "quote": "the tenancy is of a type which is required to be registered with the Residential Tenancies Board (RTB)"
+                    }
+                  },
+                  {
+                    "manual": {
+                      "id": "related_landlord_tenancy_registered",
+                      "kind": "check",
+                      "plain_english": "Because your landlord is a relative, the tenancy must be a type that has to be registered with the RTB, and it must be registered. \"Digs\" with a relative don't qualify.",
+                      "basis": "official",
+                      "source": "SRC-REV-RTC-PPR",
+                      "locator": "Relationship with the landlord",
+                      "quote": "the tenancy is of a type which is required to be registered with the Residential Tenancies Board (RTB)"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "condition": {
+              "id": "student_pays_income_tax",
+              "plain_english": "You pay Income Tax. The credit can only reduce tax you owe.",
+              "field": "student_has_income_tax_liability",
+              "operator": "equals",
+              "value": true,
+              "basis": "official",
+              "source": "SRC-REV-RTC-AMOUNT",
+              "locator": "How much can you claim?",
+              "quote": "To benefit you must have an Income Tax liability to offset against your Rent Tax Credit."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "claimant": "parent",
+      "rule": {
+        "all": [
+          {
+            "condition": {
+              "id": "parent_pays_rent",
+              "plain_english": "Your parent pays your rent.",
+              "field": "rent_payer",
+              "operator": "equals",
+              "value": "parent",
+              "basis": "official",
+              "source": "SRC-REV-RTC-CHILD",
+              "locator": "Opening paragraph",
+              "quote": "Parents who pay rent for their children may be entitled to claim the Rent Tax Credit."
+            }
+          },
+          {
+            "condition": {
+              "id": "child_course_approved",
+              "plain_english": "Your course is on Revenue's approved list for tuition fee relief.",
+              "field": "course_on_revenue_approved_list",
+              "operator": "equals",
+              "value": true,
+              "basis": "official",
+              "source": "SRC-REV-RTC-CHILD",
+              "locator": "Use of property",
+              "quote": "An approved course for this credit has the same meaning as for tax relief for third level tuition fees."
+            }
+          },
+          {
+            "condition": {
+              "id": "property_in_state_child",
+              "plain_english": "The rented home is a residential property in the Republic of Ireland.",
+              "field": "rental_property_in_state",
+              "operator": "equals",
+              "value": true,
+              "basis": "official",
+              "source": "SRC-REV-RTC-CHILD",
+              "locator": "Use of property",
+              "quote": "The property concerned must also be a residential property located in the State."
+            }
+          },
+          {
+            "condition": {
+              "id": "term_time_residence",
+              "plain_english": "The rented home is where you live during term (going home at weekends is fine).",
+              "field": "rental_is_term_time_residence",
+              "operator": "equals",
+              "value": true,
+              "basis": "official",
+              "source": "SRC-REV-RTC-CHILD",
+              "locator": "Use of property",
+              "quote": "The property must be the child’s principal private residence during term time."
+            }
+          },
+          {
+            "condition": {
+              "id": "landlord_unrelated_to_family",
+              "plain_english": "Neither you nor your parent is related to the landlord in any way.",
+              "field": "landlord_relationship",
+              "operator": "equals",
+              "value": "none",
+              "basis": "official",
+              "source": "SRC-REV-RTC-CHILD",
+              "locator": "Relationship with the landlord",
+              "quote": "The Rent Tax Credit is not available if you, or your child, and the landlord are related in any way."
+            }
+          },
+          {
+            "condition": {
+              "id": "child_under_23_at_course_start",
+              "plain_english": "You were under 23 on 1 January of the year you first started an approved course.",
+              "field": "age_at_start_of_first_course_tax_year",
+              "operator": "less_than",
+              "value": 23,
+              "basis": "official",
+              "source": "SRC-REV-RTC-CHILD",
+              "locator": "Age of child",
+              "quote": "The child must have been under 23 at the start of the tax year in which he or she first commenced an approved course for the Rent Tax Credit to apply."
+            }
+          },
+          {
+            "condition": {
+              "id": "no_state_housing_support_child",
+              "plain_english": "Your rent isn't supported by HAP, Rent Supplement or the Rental Accommodation Scheme.",
+              "field": "receives_state_housing_support",
+              "operator": "equals",
+              "value": false,
+              "basis": "interpretation",
+              "source": "SRC-REV-RTC-ALL",
+              "locator": "Supported tenant",
+              "quote": "You cannot claim the Rent Tax Credit if you are a ‘supported tenant’.",
+              "note": "FLAGGED: Revenue says \"you\" (the claimant), but in the parent path the tenant is the child. Applying it to the child's tenancy is Claude's reading."
+            }
+          },
+          {
+            "condition": {
+              "id": "landlord_not_ahb_child",
+              "plain_english": "The landlord isn't a Housing Association or Approved Housing Body.",
+              "field": "landlord_is_housing_body",
+              "operator": "equals",
+              "value": false,
+              "basis": "official",
+              "source": "SRC-REV-RTC-ALL",
+              "locator": "Landlord",
+              "quote": "You cannot claim the Rent Tax Credit if your landlord is a Housing Association or Approved Housing Body."
+            }
+          },
+          {
+            "manual": {
+              "id": "tenancy_registered_child",
+              "kind": "check",
+              "plain_english": "If the tenancy type must be registered with the RTB (this includes student accommodation), it is registered.",
+              "basis": "official",
+              "source": "SRC-REV-RTC-ALL",
+              "locator": "Tenancy",
+              "quote": "If this registration is not complete, the claimant will not be eligible for the Rent Tax Credit."
+            }
+          },
+          {
+            "condition": {
+              "id": "parent_pays_income_tax",
+              "plain_english": "Your parent pays Income Tax. The credit can only reduce tax they owe.",
+              "field": "parent_has_income_tax_liability",
+              "operator": "equals",
+              "value": true,
+              "basis": "official",
+              "source": "SRC-REV-RTC-AMOUNT",
+              "locator": "How much can you claim?",
+              "quote": "To benefit you must have an Income Tax liability to offset against your Rent Tax Credit."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
