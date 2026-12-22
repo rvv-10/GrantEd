@@ -131,7 +131,7 @@ Creating empty folders for features you aren't building makes the project look b
 ## `research/`: why one folder per scheme, one file per year
 
 - **A folder per scheme** keeps a scheme's identity (`scheme.yaml`) and all of its years together, so a PR that adds 2027 sits next to 2026.
-- **A file per year** follows the blueprint rule never to overwrite old rules (Section 6.6). Adding a year is a new file, and an old year's file never changes once published. CI enforces that by rejecting edits to published version files.
+- **A file per year** follows the blueprint rule never to overwrite old rules (Section 6.6). Adding a year is a new file, and an old year's file never changes once published. CI will enforce that by rejecting edits to published version files (planned for Week 2, before anything is published).
 - **The shared registers** (`sources.yaml`, `organisations.yaml`, `institutions.yaml`) sit at the top level because many schemes refer to them. Duplicating a SUSI source inside every scheme folder would let copies drift apart.
 - **Naming:** folder names are the scheme id in lowercase (`SCH-ROI-RTC` → `sch-roi-rtc`). File names use the year (`2026.yaml` for a tax year, `2026-27.yaml` for an academic year). Ids never change once used.
 - **`notes/`** is for working notes and questions. The loader never reads it, so nothing there can reach a student by accident.
