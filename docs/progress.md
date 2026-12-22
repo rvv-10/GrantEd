@@ -26,7 +26,7 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 - [ ] Create a GitHub Project board with Week 1 issues
 - [x] Foundation cross-review: spreadsheet + foundation PDF + repo (22 Dec). Owner answered Q1–Q4 → ADR 0004 (status model, missing-value markers), ADR 0005 (Claude checks, owner signs off, tracking moves into Git)
 - [x] Migrate the frozen spreadsheet into `research/inventory.yaml`, `sources.yaml` and `questions.yaml`, all unchecked (22 Dec)
-- [x] Day 2 (Claude, 22 Dec): 22 of 25 sources checked (date, check entry, hash), and 6 new official sources added. The 11 named schemes were confirmed and moved to `researching`. Q-006 answered; Q-002 and Q-003 answered early. **Waiting on the owner:** gov.ie and ico.org.uk block automated checks (see the owner review queue)
+- [x] Day 2 (Claude, 22 Dec): 22 of 25 sources checked (date, check entry, hash), and 6 new official sources added. The 11 named schemes were confirmed and moved to `researching`. Q-006 answered; Q-002 and Q-003 answered early. gov.ie and ico.org.uk block automated checks, so the owner checked them in a browser (22 Dec)
 - [ ] Day 3: Rent Tax Credit record (tax year 2026, plus 2027 if published); answer Q-001
 - [ ] Day 4: one ROI and one NI university checklist; SFNI Student Contribution Loan record; answer Q-003
 - [ ] Day 5: check the ER diagram against both records; write `docs/database.md` and `docs/fields.md`; settle the Day 5 review findings below
@@ -39,7 +39,7 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 
 | Component | Status |
 | --- | --- |
-| Research database | Implemented as Git registers (22 Dec): 22/25 sources checked by Claude, 0 by the owner; no scheme record yet; spreadsheet frozen |
+| Research database | Implemented as Git registers (22 Dec): 22/25 sources checked by Claude, 2 more by the owner (the Irish Times is never checked: tier 3); no scheme record yet; spreadsheet frozen |
 | Data model | Designed (ER diagram v0, in the foundation PDF only) |
 | Eligibility engine | Designed |
 | API | Designed |
@@ -49,16 +49,15 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 
 ## Open research questions
 
-The only copy is `research/questions.yaml` (ADR 0005). Open and blocking: Q-001 (Rent Tax Credit parent claim), Q-005 (income bands), Q-007 (private ROI colleges for the Student Contribution Loan). Open: Q-004 (conflicting disregard figures). Answered by Claude, waiting for owner review: Q-002, Q-003, Q-006.
+The only copy is `research/questions.yaml` (ADR 0005). Open and blocking: Q-001 (Rent Tax Credit parent claim), Q-005 (income bands), Q-007 (private ROI colleges for the Student Contribution Loan). Open: Q-004 (conflicting disregard figures). Resolved (owner-reviewed 22 Dec): Q-002, Q-003, Q-006.
 
 ## Owner review queue (ADR 0005: quick checks only Claude can't do)
 
-1. **Two sources Claude couldn't open:** `SRC-DFHERIS` (gov.ie) and `SRC-ICO` (ico.org.uk) block automated requests. Open each link and confirm it loads the right site. Both are homepages, so no date is needed.
-2. **Q-004:** Revenue's tuition-fee page gives the 2026 disregard as €2,350 / €1,175 in its Budget 2027 note, but €3,000 / €1,500 in the body. Nothing is needed yet; it's resolved on Day 3+ from the calculation subpage.
-3. **Q-007:** two SFNI pages disagree on private ROI colleges. Nothing is needed yet; it may need an email to SFNI (Day 4).
-4. **Primary-source change:** `SCH-ROI-SUSI-FEE` now cites SUSI's standing 2026/27 rates page instead of the Budget 2026 announcement (review D2). Agree?
-5. **Answers to spot-check:** Q-002, Q-003 and Q-006. Search each linked page for the quoted sentence in `research/questions.yaml`.
-6. **Interpretation:** `SRC-GOVUK-SF`'s date (2025-01-02) comes from page metadata, not visible text.
+Cleared on 22 Dec: the gov.ie and ico.org.uk pages were checked in a browser; the SUSI fee primary-source change was agreed; the quotes for Q-002, Q-003 and Q-006 were found, so those questions are resolved.
+
+Nothing is waiting on the owner. Coming up:
+- **Q-004** (conflicting Revenue figures) and **Q-007** (conflicting SFNI pages): Claude researches these in Week 1; each may come back as a short decision for the owner.
+- **PR #2 sign-off:** after Claude's second check (23 Dec).
 
 ## Review findings still open (22 Dec cross-review)
 

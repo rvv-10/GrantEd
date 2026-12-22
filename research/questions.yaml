@@ -2,7 +2,8 @@
 # A record field set to `unknown` must list the question that tracks it (ADR 0004).
 #
 # status: open → answered (Claude found an answer with a quote; owner has not reviewed it)
-#              → resolved (owner accepted the answer)
+#              → resolved (owner found the quote on the page and accepted the answer;
+#                          records `resolved` date and `reviewed_by: owner`)
 # `answer`, `answer_source`, `locator`, `quote`, `answered` and `answered_by` are required once
 # status is `answered` or `resolved`. `findings` holds leads for questions that are still open.
 # blocking: true stops the linked version from reaching `verified`.
@@ -33,12 +34,13 @@ questions:
     why_it_matters: Sets the effective_from / effective_to rows in the amount schedule.
     blocking: false
     raised: 2026-11-14
-    status: answered
+    status: resolved
     answer: >-
       As a pro-rata increase for payments from January to May 2027, with a revised total value
       for AY 2026/27 and a monthly amount for each rate. That is the same pattern as January 2026.
       Unlike January 2026, it covers all maintenance grant holders, adjacent and non-adjacent.
       Example: Special Rate non-adjacent, +€199, total €8,134.32 for AY 2026/27, monthly €921.44.
+      (The rate table sits in a collapsed section on the page.)
       The page gives amounts, not a percentage. The "4.5%" figure came only from the Irish Times.
       SUSI says all measures are subject to legislation.
     answer_source: SRC-SUSI-BUDGET27
@@ -46,6 +48,8 @@ questions:
     quote: "This pro rata increase will begin from January 2027 in respect of payments for January to May 2027."
     answered: 2026-12-22
     answered_by: claude
+    resolved: 2026-12-22
+    reviewed_by: owner
 
   - id: Q-003
     relates_to: SCH-NI-SCL
@@ -53,7 +57,7 @@ questions:
     why_it_matters: Amount and currency on the card.
     blocking: false
     raised: 2026-11-14
-    status: answered
+    status: resolved
     answer: >-
       Up to €2,500 for 2026/27, paid in euro. At the agreed 2026/27 exchange rate of 0.8535, the
       sterling maximum is £2,133.75. The 2026/27 guide states the same €2,500 student contribution
@@ -63,6 +67,8 @@ questions:
     quote: "you could get up to €2,500 for the academic year 2026 to 2027. The loan is paid in Euros."
     answered: 2026-12-22
     answered_by: claude
+    resolved: 2026-12-22
+    reviewed_by: owner
 
   - id: Q-004
     relates_to: SCH-ROI-TFR
@@ -96,7 +102,7 @@ questions:
     why_it_matters: Sets the scope of the provider inventory.
     blocking: false
     raised: 2026-11-14
-    status: answered
+    status: resolved
     answer: >-
       SUSI publishes its own approved lists for each level and year. For full-time undergraduates,
       that's "Approved Undergraduate Institutions and Courses 2026/27", grouped into Universities,
@@ -114,6 +120,8 @@ questions:
     quote: "If the course you intend to pursue is in an approved public institution but is not listed below, you may still submit an application and the eligibility of your course will be determined."
     answered: 2026-12-22
     answered_by: claude
+    resolved: 2026-12-22
+    reviewed_by: owner
 
   - id: Q-007
     relates_to: SCH-NI-SCL

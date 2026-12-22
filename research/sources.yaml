@@ -10,6 +10,9 @@
 # content_hash: sha256 of the page's visible text with scripts/styles removed and whitespace collapsed
 # (PDFs: pdftotext -layout). Interim method until the source checker (Week 5) defines it.
 # Notes summarise what the page says; the facts themselves go into scheme records with quotes.
+# Owner checks are made in a browser, so they record content_hash: not_applicable.
+# publication_date counts a date the publisher shows on the page or in its own publishing metadata
+# (e.g. GOV.UK's public-updated-at); server Last-Modified headers and PDF file metadata don't count.
 
 
 sources:
@@ -103,9 +106,12 @@ sources:
     jurisdiction: ROI
     url: https://www.gov.ie/en/department-of-further-and-higher-education-research-innovation-and-science/
     source_type: website
-    publication_date: not_researched
-    checks: []
-    notes: "NOT CHECKED: www.gov.ie refuses automated requests (HTTP 403 from its CDN, 22 Dec). Owner review needed."
+    publication_date: not_applicable
+    checks:
+      - date: 2026-12-22
+        by: owner
+        content_hash: not_applicable
+    notes: "www.gov.ie refuses automated requests (HTTP 403 from its CDN), so the owner checked it in a browser on 22 Dec: the right page, and the URL is unchanged. Department landing page: no single publication date applies."
 
   - id: SRC-HEA-SF
     title: "HEA: Student finance"
@@ -314,7 +320,7 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:6a1a1544d8819566a801fd4d903e6d0721c1ac2361738f9b68c0a40f2b7503d6
-    notes: "Date from GOV.UK's public-updated-at page metadata, not visible text (flagged as an interpretation). Mostly England; use only where it states NI rules."
+    notes: "Date from GOV.UK's public-updated-at publishing metadata (no date is shown in the page text). Mostly England; use only where it states NI rules."
 
   - id: SRC-DPC
     title: "Data Protection Commission"
@@ -337,9 +343,12 @@ sources:
     jurisdiction: NI
     url: https://ico.org.uk/
     source_type: guidance
-    publication_date: not_researched
-    checks: []
-    notes: "NOT CHECKED: ico.org.uk serves a bot challenge (HTTP 403, 22 Dec). Owner review needed. Regulator, so tier 1 for privacy facts; not a scheme source (review D4)."
+    publication_date: not_applicable
+    checks:
+      - date: 2026-12-22
+        by: owner
+        content_hash: not_applicable
+    notes: "ico.org.uk serves a bot challenge (HTTP 403), so the owner checked it in a browser on 22 Dec: the right site, and the URL is unchanged. Homepage: no single publication date applies. Regulator, so tier 1 for privacy facts; not a scheme source (review D4)."
 
   - id: SRC-IT-BUDGET27
     title: "Irish Times: Budget 2027 student measures"
