@@ -13,7 +13,7 @@ GrantEd/
 │   ├── architecture.md            # system overview (now)
 │   ├── repository-structure.md    # this file (now)
 │   ├── decisions/                 # ADRs (now)
-│   ├── database.md                # (Day 5)
+│   ├── database.md                # tables, keys, constraints (Day 5)
 │   ├── fields.md                  # profile field registry, human-readable (Day 5)
 │   ├── eligibility-engine.md      # (Day 6)
 │   ├── privacy.md                 # (before deployment)
@@ -21,7 +21,7 @@ GrantEd/
 ├── research/
 │   ├── README.md                  # rules for research data (now)
 │   ├── inventory.yaml, sources.yaml, questions.yaml           # (22 Dec, ADR 0005)
-│   ├── organisations.yaml, institutions.yaml                 # (Day 3+)
+│   ├── organisations.yaml, institutions.yaml, award_screening.yaml  # (Days 4-5)
 │   ├── schemes/<scheme-id>/       # scheme.yaml + one file per year (Day 3+)
 │   └── notes/                     # working notes, never loaded
 ├── backend/
@@ -97,10 +97,10 @@ With layer folders, one feature is spread across four directories. Then nothing 
 | `eligibility/` | Rule models (the `Group`/`Condition`/`Manual` tree), operators, three-valued logic, explanation building | **The most important boundary in the codebase.** It imports nothing from the rest of `app/`: no database, no HTTP, no clock. That makes it deterministic, fast to test exhaustively, and easy to explain. It's at the same level as the other modules, but it is a pure library, not a feature module. |
 | `profile/` | Field registry (every answer the questionnaire can produce: name, type, allowed values) and the profile schema | Both the questionnaire and the rules depend on the same field definitions. If the registry lived inside `eligibility/`, the questionnaire would depend on the engine. If it lived in the frontend, CI couldn't check rules against it. One shared definition prevents a typo in a rule silently becoming UNKNOWN for everyone (R5). |
 | `schemes/` | Schemes, versions, amount schedule, scheme relationships | The core catalogue. Versions and amounts live here, not in their own modules, because they never exist without a scheme. |
-| `sources/` | Source register, change events | Sources are shared across schemes (one SUSI page can support many), and the change checker works on sources, not schemes. |
+| `sources/` | Source register, check history and evidence | Sources are shared across schemes (one SUSI page can support many), and the change checker works on sources, not schemes. |
 | `institutions/` | Providers and which schemes they participate in | Institutions have their own lifecycle and research checklist. Participation is checked per institution, never assumed. |
 | `assessment/` | Takes a profile, loads published versions, runs the engine, groups and explains results | The use case that ties the others together. It is the only module that calls `eligibility/` with real data. It is stateless in v1.0 (ADR 0001). |
-| `review/` | Read-only admin views: review tasks, change history, audit log | Kept apart from `schemes/` because admin concerns (who changed what, what needs re-checking) differ from the public catalogue. Keeping them apart also makes it obvious that no public route exposes unpublished data. |
+| `review/` | Read-only admin views: verification queue, changed sources, version history. All worked out from existing tables (ADR 0007) | Kept apart from `schemes/` because admin concerns (who changed what, what needs re-checking) differ from the public catalogue. Keeping them apart also makes it obvious that no public route exposes unpublished data. |
 
 ### Deliberately absent from `app/`
 

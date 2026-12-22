@@ -1,11 +1,11 @@
 # Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
-# Interim shape until docs/database.md (Day 5).
+# Shape: docs/database.md.
 
 id: SCH-NI-SCL
 name: SFNI Student Contribution Loan (study in ROI)
-provider: Student Finance NI           # organisations.yaml not created yet
-jurisdiction: NI                       # provider's jurisdiction; study happens in ROI (review C8)
-category: Government loan
+organisation: ORG-SFNI
+jurisdiction: NI                       # of the organisation that runs it; who can use it is in the rules
+category: government_loan
 benefit_type: loan
 discretionary: false
 year_basis: academic_year

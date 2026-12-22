@@ -1,5 +1,5 @@
 # Higher-education providers and their research checklist (blueprint §6.3). Started on Day 4, 22 Dec 2026.
-# Interim shape until docs/database.md (Day 5); validated by backend/scripts/validate_research.py.
+# Shape: docs/database.md. The checklist is for research only and isn't loaded.
 #
 # Each checklist item is either a missing-value marker (ADR 0004) or a mapping with `source`
 # (an id in sources.yaml) and an optional `note`. The page's URL lives in its source entry.
@@ -7,7 +7,7 @@
 # It is never assumed from the provider being a college (blueprint §6.3): every `participates` value
 # needs a source, or is `unknown` with a question.
 #
-# Ids: INST-<JUR>-<SHORT> (proposed 22 Dec, to confirm in docs/database.md).
+# Ids: INST-<JUR>-<SHORT>. The name lives in organisations.yaml.
 
 checklist_items:
   - official_website
@@ -23,7 +23,7 @@ checklist_items:
 
 institutions:
   - id: INST-ROI-UCD
-    name: University College Dublin
+    organisation: ORG-UCD
     jurisdiction: ROI
     provider_type: university
     publicly_funded:
@@ -138,7 +138,7 @@ institutions:
       (via: owner_copy in sources.yaml). All 10 items are filled; nothing is verified yet.
 
   - id: INST-NI-QUB
-    name: Queen's University Belfast
+    organisation: ORG-QUB
     jurisdiction: NI
     provider_type: university
     publicly_funded: not_researched

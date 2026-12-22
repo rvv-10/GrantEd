@@ -1,12 +1,16 @@
 # SFNI Student Contribution Loan, academic year 2026/27. Drafted by Claude on 2026-12-22 (ADR 0005).
 # Replaces the unchecked 14 Nov spreadsheet draft (VER-NI-SCL-2627, COND-0001 to COND-0004).
-# Interim shape until docs/database.md (Day 5); same node format as the Rent Tax Credit record.
+# Shape: docs/database.md. Field names and values are defined in docs/fields.md.
 
 scheme: SCH-NI-SCL
 academic_year: 2026-27
 tax_year: not_applicable
-valid_from: not_stated       # SFNI says "academic year 2026 to 2027" without dates
-valid_to: not_stated
+valid_from: 2026-08-01       # courses that start in this period belong to 2026-27
+valid_to: 2027-07-31
+valid_source:
+  source: SRC-SFNI-ACADYEAR
+  locator: "How to work out your academic year, row: 1 August 2026 to 31 July 2027"
+  quote: "The academic year which applies to you depends on your course start date."
 verification_status: researching
 publication_status: unpublished
 questions: [Q-007]           # resolved by owner decision: public ROI colleges only (cautious reading)
@@ -17,10 +21,49 @@ sources:
   - SRC-SFNI-SCL-HOWMUCH
   - SRC-SFNI-ENTITLE-2627
   - SRC-SFNI-GUIDE-2627
+  - SRC-SFNI-ACADYEAR
+  - SRC-SFNI-HOWWHEN
+  - SRC-SFNI-NEWS-FTUG2627
 
 application:
-  opens: not_stated
-  closes: not_applicable     # a rolling deadline relative to each student's start date; see closes_rule
+  windows:                   # basis interpretation: SFNI gives day and month; the year is worked out from the 9-month rule
+    - applies_to: Course starts 1 August to 31 December 2026
+      opens: 2026-03-23
+      closes: 2027-05-31
+      basis: interpretation
+      source: SRC-SFNI-HOWWHEN
+      locator: "Application deadlines table, row Between 1 August and 31 December: 31 May"
+      quote: "The final deadline for applying is 9 months after the first day of the academic year."
+    - applies_to: Course starts 1 January to 31 March 2027
+      opens: 2026-03-23
+      closes: 2027-09-30
+      basis: interpretation
+      source: SRC-SFNI-HOWWHEN
+      locator: "Application deadlines table, row Between 1 January and 31 March: 30 September"
+      quote: "The final deadline for applying is 9 months after the first day of the academic year."
+    - applies_to: Course starts 1 April to 30 June 2027
+      opens: 2026-03-23
+      closes: 2027-12-31
+      basis: interpretation
+      source: SRC-SFNI-HOWWHEN
+      locator: "Application deadlines table, row Between 1 April and 30 June: 31 December"
+      quote: "The final deadline for applying is 9 months after the first day of the academic year."
+    - applies_to: Course starts 1 to 31 July 2027
+      opens: 2026-03-23
+      closes: 2028-03-31
+      basis: interpretation
+      source: SRC-SFNI-HOWWHEN
+      locator: "Application deadlines table, row Between 1 July and 31 July: 31 March"
+      quote: "The final deadline for applying is 9 months after the first day of the academic year."
+  opens_source:              # dated 23 March 2026; the date the opening was announced
+    source: SRC-SFNI-NEWS-FTUG2627
+    locator: Opening sentence
+    quote: "You can now apply for 2026 to 2027 full-time undergraduate student finance!"
+  apply_early_note: To have the money in place when the course starts, new students were asked to apply by 30 April 2026 and continuing students by 30 June 2026.
+  apply_early_note_source:
+    source: SRC-SFNI-NEWS-FTUG2627
+    locator: When should I apply?
+    quote: "You need to apply by Thursday 30 April to make sure your money is in place for your course starting."
   closes_rule: Apply within 9 months of the first day of your academic year.
   closes_rule_source:
     source: SRC-SFNI-SCL-WHAT
@@ -32,17 +75,24 @@ application:
     locator: "1. What is it?"
     quote: "You can apply for a Student Contribution Loan on its own or alongside any other available finance as part of your student finance application each year."
   url: https://www.studentfinanceni.co.uk/types-of-finance/undergraduate/full-time/tuition-fee-and-living-cost-students/student-contribution-loan/applying/
-  required_documents: not_researched   # the "Applying" page hasn't been read yet
+  required_documents: >-
+    You'll be asked for personal details, course information, previous study, your National Insurance
+    number and bank details. Student Finance NI may then ask for evidence. GrantEd never asks for these.
+  required_documents_source:
+    source: SRC-SFNI-HOWWHEN
+    locator: Apply online
+    quote: "You may be asked to send us evidence, send this as soon as possible."
 
 amounts:
   - component: maximum loan towards the student contribution
     amount: 2500
+    amount_type: up_to
     currency: EUR
     benefit_type: loan
     paid_to: institution
     frequency: per_academic_year
-    effective_from: not_stated
-    effective_to: not_stated
+    effective_from: 2026-08-01   # the academic year (valid_source)
+    effective_to: 2027-07-31
     calculation_note: >-
       Up to the contribution your college charges, at most €2,500. Paid in euro; the 2026/27
       sterling equivalent is £2,133.75 at the agreed rate of 0.8535. Repayable with interest.
@@ -63,17 +113,27 @@ rules:
             plain_english: You study at a university or college in the Republic of Ireland.
             field: study_jurisdiction
             operator: equals
-            value: roi
+            value: ROI
             basis: official
             source: SRC-SFNI-SCL-WHO
             locator: Place of study
             quote: "A Student Contribution Loan is only available to eligible students from Northern Ireland who choose to study a course at a university or college in the Republic of Ireland."
         - condition:
-            id: full_time_undergraduate
-            plain_english: You're a full-time undergraduate.
-            field: study_level_and_mode
+            id: undergraduate
+            plain_english: You're an undergraduate.
+            field: study_level
             operator: equals
-            value: full_time_undergraduate
+            value: undergraduate
+            basis: official
+            source: SRC-SFNI-SCL-WHO
+            locator: Opening paragraph
+            quote: "The following can contribute to your eligibility for a Student Contribution Loan as a full-time undergraduate tuition fee and living cost student."
+        - condition:
+            id: full_time
+            plain_english: You study full-time.
+            field: study_mode
+            operator: equals
+            value: full_time
             basis: official
             source: SRC-SFNI-SCL-WHO
             locator: Opening paragraph
@@ -132,7 +192,7 @@ rules:
                     plain_english: You normally live in Northern Ireland.
                     field: ordinary_residence
                     operator: equals
-                    value: ni
+                    value: NI
                     basis: official
                     source: SRC-SFNI-SCL-WHO
                     locator: Nationality and residency

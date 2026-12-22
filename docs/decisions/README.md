@@ -10,8 +10,9 @@ An ADR records one significant decision: the context, what was decided, the alte
 | [0004](0004-record-status-and-missing-values.md) | Record status model and explicit missing-value markers | Accepted | 2026-12-22 |
 | [0005](0005-research-checked-by-claude-signed-off-by-owner.md) | Claude researches and checks sources; owner signs off; tracking moves into Git | Accepted | 2026-12-22 |
 | [0006](0006-claude-records-owner-verification.md) | Claude records the owner's verification, on the owner's explicit confirmation | Accepted | 2026-12-22 |
+| [0007](0007-database-design.md) | Database design: history from source checks, one evidence row per fact, and the plan's R4–R9 | Accepted | 2026-12-22 |
 
-ADR 0002 is partly superseded: by 0004 (merging is not verification) and by 0005 (spreadsheet frozen; who does the re-check). ADRs 0004 and 0005 are partly superseded by 0006: the owner still decides `verified` and `published`, but Claude may record that decision.
+ADR 0002 is partly superseded: by 0004 (merging is not verification), by 0005 (spreadsheet frozen; who does the re-check) and by 0007 (no stored change events or review tasks). ADRs 0004 and 0005 are partly superseded by 0006: the owner still decides `verified` and `published`, but Claude may record that decision.
 
 ## Template
 

@@ -1,7 +1,7 @@
 # Rent Tax Credit, tax year 2026. Drafted by Claude on 2026-12-22 (ADR 0005).
-# Interim shape until docs/database.md (Day 5). Rule nodes follow the planned engine format: each node
+# Shape: docs/database.md. Rule nodes follow the planned engine format: each node
 # is exactly one of `all`, `any`, `not`, `condition` or `manual`.
-# Field names are proposals for the field registry (docs/fields.md, Day 5).
+# Field names and values are defined in docs/fields.md.
 # basis: official = the source states the rule; interpretation = Claude's reading, flagged for the owner.
 
 scheme: SCH-ROI-RTC
@@ -23,8 +23,10 @@ sources:
   - SRC-REV-RTC-CLAIM
 
 application:
-  opens: not_stated
-  closes: not_stated
+  windows:
+    - applies_to: Everyone
+      opens: not_stated
+      closes: not_stated
   method: >-
     PAYE taxpayers can claim during 2026 through myAccount, or later on their 2026 Income Tax
     Return in 2027. Self-assessed people with PAYE income can use "Manage Your Tax 2026" in ROS.
@@ -44,9 +46,10 @@ application:
 amounts:
   - component: maximum credit, single claimant
     amount: 1000
+    amount_type: up_to
     currency: EUR
     benefit_type: tax_credit
-    paid_to: claimant          # reduces the claimant's Income Tax; not a payment (proposed new paid_to value)
+    paid_to: claimant          # reduces the claimant's Income Tax; not a payment
     frequency: per_tax_year
     effective_from: 2026-01-01
     effective_to: 2026-12-31
@@ -58,6 +61,7 @@ amounts:
     quote: "€1,000 for all other cases."
   - component: maximum credit, jointly assessed couple
     amount: 2000
+    amount_type: up_to
     currency: EUR
     benefit_type: tax_credit
     paid_to: claimant

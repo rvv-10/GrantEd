@@ -1,9 +1,9 @@
 # Rent Tax Credit, tax year 2027. Drafted by Claude on 2026-12-22 (ADR 0005).
 # Rules copied from 2026: Revenue's condition pages cover tax years 2022 to 2028.
 # Amounts come from the Budget 2027 announcement (Q-008): re-check against Revenue once it updates.
-# Interim shape until docs/database.md (Day 5). Rule nodes follow the planned engine format: each node
+# Shape: docs/database.md. Rule nodes follow the planned engine format: each node
 # is exactly one of `all`, `any`, `not`, `condition` or `manual`.
-# Field names are proposals for the field registry (docs/fields.md, Day 5).
+# Field names and values are defined in docs/fields.md.
 # basis: official = the source states the rule; interpretation = Claude's reading, flagged for the owner.
 
 scheme: SCH-ROI-RTC
@@ -26,8 +26,10 @@ sources:
   - SRC-GOV-BUDGET27-GUIDE
 
 application:
-  opens: not_stated
-  closes: not_stated
+  windows:
+    - applies_to: Everyone
+      opens: not_stated
+      closes: not_stated
   method: not_researched     # Revenue's claim page describes 2026 only; re-check in January 2027
   url: https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/land-and-property/rent-credit/how-to-claim.aspx
   required_documents: >-
@@ -41,6 +43,7 @@ application:
 amounts:
   - component: maximum credit, single claimant
     amount: 1150
+    amount_type: up_to
     currency: EUR
     benefit_type: tax_credit
     paid_to: claimant
@@ -55,6 +58,7 @@ amounts:
     quote: "Rent Tax credit is being increased by €150 to €1,150 for single claimant and by €300 to €2,300 for a couple"
   - component: maximum credit, jointly assessed couple
     amount: 2300
+    amount_type: up_to
     currency: EUR
     benefit_type: tax_credit
     paid_to: claimant
