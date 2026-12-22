@@ -1,0 +1,35 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-NI-TFL
+name: SFNI Tuition Fee Loan
+organisation: ORG-SFNI
+jurisdiction: NI
+category: government_loan
+benefit_type: loan
+discretionary: false
+year_basis: academic_year
+claimants: [student]
+repayable: true
+repayable_source:
+  source: SRC-SFNI-TFL-WHAT
+  locator: Does it need to be paid back?
+  quote: "Yes - Tuition Fee Loans are repaid. Interest is charged on any amount borrowed from the date the first payment is made to your university or college."
+official_url: https://www.studentfinanceni.co.uk/types-of-finance/undergraduate/full-time/tuition-fee-and-living-cost-students/tuition-fee-loan/what-is-it/
+description: >-
+  A repayable loan that pays the tuition fees charged by a university or college in the UK. Student
+  Finance NI pays it straight to the university or college.
+description_source:
+  source: SRC-SFNI-TFL-WHAT
+  locator: "1. What is it?"
+  quote: "It's a loan to help with the costs of your tuition fees"
+
+# Shown as notes on the card in v1.0, not evaluated by the engine (R7).
+relationships:
+  - type: stacks_with
+    related_scheme: SCH-NI-MAINT
+    plain_english: You can apply for this with a Maintenance Loan, in the same application.
+    basis: official
+    source: SRC-SFNI-TFL-WHAT
+    locator: "1. What is it?"
+    quote: "You can apply for a Tuition Fee Loan on its own or alongside any other available finance, including a Maintenance Loan, as part of your student finance application each year."

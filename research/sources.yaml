@@ -1188,6 +1188,58 @@ sources:
         content_hash: sha256:759e75964225a1330d0783f23795998a5558633332da0575aa14b6a6310dff33
     notes: "Added 22 Dec (Day 5), from a link the owner supplied. How to apply, and the 9-month deadline."
 
+  - id: SRC-SFNI-TFL-WHAT
+    title: "Student Finance NI: Tuition Fee Loan, what is it?"
+    organisation: ORG-SFNI
+    tier: 1
+    jurisdiction: NI
+    url: https://www.studentfinanceni.co.uk/types-of-finance/undergraduate/full-time/tuition-fee-and-living-cost-students/tuition-fee-loan/what-is-it/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:568d6a4c3a6d3c91e4b1ecad934aece1ec6f82b996df23da79c64ec21e5ab5be
+
+  - id: SRC-SFNI-TFL-WHO
+    title: "Student Finance NI: Tuition Fee Loan, who can get it?"
+    organisation: ORG-SFNI
+    tier: 1
+    jurisdiction: NI
+    url: https://www.studentfinanceni.co.uk/types-of-finance/undergraduate/full-time/tuition-fee-and-living-cost-students/tuition-fee-loan/who-can-get-this-loan/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:685596cdbca8c27ca54e1a6eaa5dc75870eec99fe21b0c9b14531d89755381bb
+
+  - id: SRC-SFNI-TFL-HOWMUCH
+    title: "Student Finance NI: Tuition Fee Loan, how much can I get?"
+    organisation: ORG-SFNI
+    tier: 1
+    jurisdiction: NI
+    url: https://www.studentfinanceni.co.uk/types-of-finance/undergraduate/full-time/tuition-fee-and-living-cost-students/tuition-fee-loan/how-much-can-i-get/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:b4bf952eb289adbb9072200ca159660af86e9a5156380407c1e94be2ada86a4e
+
+  - id: SRC-SFNI-TFL-APPLY
+    title: "Student Finance NI: Tuition Fee Loan, applying"
+    organisation: ORG-SFNI
+    tier: 1
+    jurisdiction: NI
+    url: https://www.studentfinanceni.co.uk/types-of-finance/undergraduate/full-time/tuition-fee-and-living-cost-students/tuition-fee-loan/applying/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:89b57791727264d242a35797df69f444f0bb9f2f9c67a43be38d89bae4b4803c
+
   - id: SRC-DFE-NI
     title: "Department for the Economy (NI)"
     organisation: ORG-DFE-NI

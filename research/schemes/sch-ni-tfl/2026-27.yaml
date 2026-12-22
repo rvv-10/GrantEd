@@ -1,0 +1,312 @@
+# SFNI Tuition Fee Loan, academic year 2026/27. Drafted by Claude on 2026-12-22 (ADR 0005).
+# Full-time students. There is no age limit. The study-level question is not used, because PGCE and graduate entry
+# medicine students count here even though they already have a degree.
+
+scheme: SCH-NI-TFL
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-08-01
+valid_to: 2027-07-31
+valid_source:
+  source: SRC-SFNI-ACADYEAR
+  locator: "How to work out your academic year, row: 1 August 2026 to 31 July 2027"
+  quote: "The academic year which applies to you depends on your course start date."
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-SFNI-ACADYEAR
+  - SRC-SFNI-HOWWHEN
+  - SRC-SFNI-NEWS-FTUG2627
+  - SRC-SFNI-TFL-APPLY
+  - SRC-SFNI-TFL-HOWMUCH
+  - SRC-SFNI-TFL-WHAT
+  - SRC-SFNI-TFL-WHO
+
+application:
+  windows:
+    - applies_to: Course starts 1 August to 31 December 2026
+      opens: 2026-03-23
+      closes: 2027-05-31
+      basis: interpretation
+      source: SRC-SFNI-HOWWHEN
+      locator: "Application deadlines table, row Between 1 August and 31 December: 31 May"
+      quote: "The final deadline for applying is 9 months after the first day of the academic year."
+    - applies_to: Course starts 1 January to 31 March 2027
+      opens: 2026-03-23
+      closes: 2027-09-30
+      basis: interpretation
+      source: SRC-SFNI-HOWWHEN
+      locator: "Application deadlines table, row Between 1 January and 31 March: 30 September"
+      quote: "The final deadline for applying is 9 months after the first day of the academic year."
+    - applies_to: Course starts 1 April to 30 June 2027
+      opens: 2026-03-23
+      closes: 2027-12-31
+      basis: interpretation
+      source: SRC-SFNI-HOWWHEN
+      locator: "Application deadlines table, row Between 1 April and 30 June: 31 December"
+      quote: "The final deadline for applying is 9 months after the first day of the academic year."
+    - applies_to: Course starts 1 to 31 July 2027
+      opens: 2026-03-23
+      closes: 2028-03-31
+      basis: interpretation
+      source: SRC-SFNI-HOWWHEN
+      locator: "Application deadlines table, row Between 1 July and 31 July: 31 March"
+      quote: "The final deadline for applying is 9 months after the first day of the academic year."
+  opens_source:
+    source: SRC-SFNI-NEWS-FTUG2627
+    locator: Opening sentence
+    quote: "You can now apply for 2026 to 2027 full-time undergraduate student finance!"
+  apply_early_note: >-
+    To have the money in place when the course starts, new students were asked to apply by 30 April
+    2026 and continuing students by 30 June 2026.
+  apply_early_note_source:
+    source: SRC-SFNI-NEWS-FTUG2627
+    locator: When should I apply?
+    quote: "You need to apply by Thursday 30 April to make sure your money is in place for your course starting."
+  closes_rule: Apply within 9 months of the first day of your academic year.
+  closes_rule_source:
+    source: SRC-SFNI-TFL-APPLY
+    locator: Application deadline
+    quote: "The final deadline for applying is 9 months after the first day of your academic year."
+  method: >-
+    Apply online through your Student Finance NI account, on its own or with other student finance.
+  method_source:
+    source: SRC-SFNI-TFL-APPLY
+    locator: Apply online, it's faster
+    quote: "The quickest way to apply is to sign into your student finance account."
+  url: https://www.studentfinanceni.co.uk/types-of-finance/undergraduate/full-time/tuition-fee-and-living-cost-students/tuition-fee-loan/applying/
+  required_documents: >-
+    You'll be asked for personal details, course information, previous study, your National
+    Insurance number and bank details. Student Finance NI may then ask for evidence. GrantEd never
+    asks for these.
+  required_documents_source:
+    source: SRC-SFNI-HOWWHEN
+    locator: Apply online
+    quote: "You may be asked to send us evidence, send this as soon as possible."
+
+amounts:
+  - component: study in Northern Ireland
+    amount: 4985
+    amount_type: up_to
+    currency: GBP
+    benefit_type: loan
+    paid_to: institution
+    frequency: per_academic_year
+    effective_from: 2026-08-01
+    effective_to: 2027-07-31
+    calculation_note: >-
+      You can borrow up to what your university or college charges, if that's less. Repayable with
+      interest.
+    source: SRC-SFNI-TFL-HOWMUCH
+    locator: "3. How much can I get?"
+    quote: "you could get up to £4,985 if you're studying in Northern Ireland."
+    paid_to_source:
+      source: SRC-SFNI-TFL-WHAT
+      locator: "1. What is it?"
+      quote: "It's paid directly to your university or college on your behalf."
+  - component: public university in England, Scotland or Wales
+    amount: 9790
+    amount_type: up_to
+    currency: GBP
+    benefit_type: loan
+    paid_to: institution
+    frequency: per_academic_year
+    effective_from: 2026-08-01
+    effective_to: 2027-07-31
+    calculation_note: >-
+      You can borrow up to what your university or college charges, if that's less. Repayable with
+      interest.
+    source: SRC-SFNI-TFL-HOWMUCH
+    locator: Maximum available table, row 2026 to 2027
+    quote: "2026 to 2027Up to £4,985Up to £9,790Up to £4,985Up to £4,985"
+  - component: private university or college in England, Scotland or Wales
+    amount: 4985
+    amount_type: up_to
+    currency: GBP
+    benefit_type: loan
+    paid_to: institution
+    frequency: per_academic_year
+    effective_from: 2026-08-01
+    effective_to: 2027-07-31
+    calculation_note: >-
+      You can borrow up to what your university or college charges, if that's less. Repayable with
+      interest.
+    source: SRC-SFNI-TFL-HOWMUCH
+    locator: Maximum available table, row 2026 to 2027
+    quote: "2026 to 2027Up to £4,985Up to £9,790Up to £4,985Up to £4,985"
+  - component: accelerated degree in England
+    amount: 11750
+    amount_type: up_to
+    currency: GBP
+    benefit_type: loan
+    paid_to: institution
+    frequency: per_academic_year
+    effective_from: 2026-08-01
+    effective_to: 2027-07-31
+    calculation_note: >-
+      You can borrow up to what your university or college charges, if that's less. Repayable with
+      interest.
+    source: SRC-SFNI-TFL-HOWMUCH
+    locator: Accelerated degree courses in England
+    quote: "can apply for a Tuition fee Loan of up to £11,750."
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: study_in_the_uk
+            plain_english: >-
+              You study at a university or college in Northern Ireland, England, Scotland or Wales.
+            field: study_jurisdiction
+            operator: in
+            value: [NI, GB]
+            basis: official
+            source: SRC-SFNI-TFL-WHO
+            locator: Place of study
+            quote: "it must be a UK based university or college and you need to study at least 50% of your course in the UK"
+            note: >-
+              If you study in the Republic of Ireland, see the Student Contribution Loan
+              (SCH-NI-SCL) instead.
+        - condition:
+            id: full_time
+            plain_english: You study full-time.
+            field: study_mode
+            operator: equals
+            value: full_time
+            basis: official
+            source: SRC-SFNI-TFL-WHO
+            locator: Opening paragraph
+            quote: "eligibility for a Tuition Fee Loan as a full-time undergraduate tuition fee and living cost students."
+        - condition:
+            id: course_leads_to_eligible_qualification
+            plain_english: >-
+              Your course leads to a first degree, Foundation Degree, CertHE, DipHE, HNC, HND, PGCE
+              or another initial teacher education qualification, or is graduate entry medicine.
+            field: course_qualification
+            operator: in
+            value: [first_degree, foundation_degree, cert_he, dip_he, hnc, hnd, pgce_or_ite, graduate_entry_medicine]
+            basis: official
+            source: SRC-SFNI-TFL-WHO
+            locator: Course
+            quote: "your course must result in one of the following qualifications:"
+        - manual:
+            id: course_and_college_eligible
+            kind: check
+            plain_english: >-
+              Student Finance NI must accept your course and college, and at least half the course
+              must be in the UK. Your university or college can confirm this.
+            basis: official
+            source: SRC-SFNI-TFL-WHO
+            locator: Place of study
+            quote: "Both your course and place of study must be eligible for funding from us."
+        - any:
+            - all:
+                - any:
+                    - condition:
+                        id: uk_or_irish_citizen
+                        plain_english: You're a UK or Irish citizen.
+                        field: citizenship
+                        operator: in
+                        value: [uk, irish]
+                        basis: official
+                        source: SRC-SFNI-TFL-WHO
+                        locator: Nationality and residency
+                        quote: "A UK or Irish Citizen or someone with settled status in the UK"
+                    - condition:
+                        id: uk_settled_status
+                        plain_english: You have settled status in the UK.
+                        field: uk_immigration_status
+                        operator: equals
+                        value: settled
+                        basis: official
+                        source: SRC-SFNI-TFL-WHO
+                        locator: Nationality and residency
+                        quote: "A UK or Irish Citizen or someone with settled status in the UK"
+                    - all:
+                        - condition:
+                            id: eu_national
+                            plain_english: You're an EU, EEA or Swiss citizen.
+                            field: citizenship
+                            operator: equals
+                            value: eu_eea_swiss
+                            basis: interpretation
+                            source: SRC-SFNI-TFL-WHO
+                            locator: Nationality and residency
+                            quote: "An EU National"
+                            note: >-
+                              FLAGGED: SFNI says "EU National". The question groups EU, EEA and
+                              Swiss citizens, so an EEA or Swiss citizen with pre-settled status
+                              should check with Student Finance NI.
+                        - condition:
+                            id: eu_pre_settled_status
+                            plain_english: You have pre-settled status in the UK.
+                            field: uk_immigration_status
+                            operator: equals
+                            value: pre_settled
+                            basis: official
+                            source: SRC-SFNI-TFL-WHO
+                            locator: Nationality and residency
+                            quote: "have settled or pre-settled status under the EU Settlement scheme"
+                - condition:
+                    id: normally_live_in_ni
+                    plain_english: You normally live in Northern Ireland.
+                    field: ordinary_residence
+                    operator: equals
+                    value: NI
+                    basis: official
+                    source: SRC-SFNI-TFL-WHO
+                    locator: Nationality and residency
+                    quote: "normally live in Northern Ireland"
+                    note: >-
+                      Moving to Northern Ireland only to study doesn't count. Students from
+                      elsewhere in the UK apply to their home funding body.
+                - condition:
+                    id: three_years_uk_residence
+                    plain_english: >-
+                      You lived in the UK, the Channel Islands or the Isle of Man for the 3 years
+                      before your course started.
+                    field: lived_in_uk_ci_iom_3_years_before_course
+                    operator: equals
+                    value: true
+                    basis: official
+                    source: SRC-SFNI-TFL-WHO
+                    locator: Nationality and residency
+                    quote: "for the three years before the first day of your first academic year"
+            - manual:
+                id: exception_residency_type
+                kind: exception
+                plain_english: >-
+                  You may also qualify under an exception, for example as a refugee, under
+                  humanitarian protection, as their immediate family, or as a UK national who lived
+                  in the EEA or Switzerland by the end of 2020. Student Finance NI decides.
+                basis: official
+                source: SRC-SFNI-TFL-WHO
+                locator: An eligible exception residency type
+                quote: "Our eligible exception residency types can include refugees, those under humanitarian protection or their immediate family members."
+        - any:
+            - condition:
+                id: first_higher_education_degree
+                plain_english: You don't already have a degree.
+                field: highest_qualification
+                operator: not_in
+                value: [ordinary_degree, honours_degree, postgraduate]
+                basis: interpretation
+                source: SRC-SFNI-TFL-WHO
+                locator: Previous study
+                quote: "You'll usually get this funding for your first higher education degree but exceptions can apply."
+                note: >-
+                  FLAGGED: "usually" plus listed exceptions. This is modelled as "first degree, or
+                  an exception Student Finance NI decides", rather than as a hard exclusion.
+            - manual:
+                id: previous_study_exception
+                kind: exception
+                plain_english: >-
+                  If you've studied before, you may still get limited funding, for example when
+                  changing course or topping up an HNC, HND or Foundation Degree.
+                basis: official
+                source: SRC-SFNI-TFL-WHO
+                locator: Previous study
+                quote: "You could get limited funding if, for example:"
