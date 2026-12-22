@@ -36,7 +36,7 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
   - [x] Repository review, Q-004, README, Week 2 issues and handover (22 Dec)
   - [ ] Claude's second check, at least 24 hours after the first: Rent Tax Credit on 23 Dec at 01:20 UTC, SFNI loan on 23 Dec at 13:25 UTC. A trial run on 22 Dec found 39 of 40 pages unchanged, no fact changed, and every quote it could check still there. It also found three gaps in the Rent Tax Credit record, to be fixed with the check
   - [ ] Owner reviews the flagged items and decides `verified` (ADR 0006)
-- [ ] The other 13 v1.0 schemes (issue 14), brought forward on 22 Dec at the owner's request, one PR each. Income limits were designed first (ADR 0009). Drafted so far, 2 of 13: `SCH-ROI-SUSI-FEE`, `SCH-ROI-SUSI-MAINT`. All are `researching`: each still needs a second check at least 24 hours later, then the owner's review
+- [ ] The other 13 v1.0 schemes (issue 14), brought forward on 22 Dec at the owner's request, one PR each. Income limits were designed first (ADR 0009). Drafted so far, 3 of 13: `SCH-ROI-SUSI-FEE`, `SCH-ROI-SUSI-MAINT`, `SCH-ROI-TFR`. All are `researching`: each still needs a second check at least 24 hours later, then the owner's review
 
 **Week 1 is done when:** ADRs are committed, both records are verified or have logged blockers, `database.md` and `eligibility-engine.md` exist, and `pytest` passes.
 
@@ -44,7 +44,7 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 
 | Component | Status |
 | --- | --- |
-| Research database | Implemented as Git registers and validated in CI: 84 sources, 5 version files (4 schemes), 20 schemes in the inventory. Nothing verified yet; second check on 23 Dec |
+| Research database | Implemented as Git registers and validated in CI: 88 sources, 6 version files (5 schemes), 20 schemes in the inventory. Nothing verified yet; second check on 23 Dec |
 | Data model | Designed (`docs/database.md`, ADR 0007); constraints tried in a throwaway PostgreSQL. No models or migrations yet (Week 2) |
 | Eligibility engine | Designed (`docs/eligibility-engine.md`, ADR 0008); the three logic functions are implemented and tested. No rule models, operators or `evaluate` yet (Week 2) |
 | API | Designed |
@@ -54,7 +54,7 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 
 ## Open research questions
 
-The only copy is `research/questions.yaml` (ADR 0005). Open: Q-009 (is the 2026/27 student contribution €2,350 or €2,500?). Answered, not yet reviewed by the owner: Q-004, Q-005. Resolved: Q-001, Q-002, Q-003, Q-006, Q-007, Q-008.
+The only copy is `research/questions.yaml` (ADR 0005). Open: none. Answered, not yet reviewed by the owner: Q-004, Q-005, Q-009. Resolved: Q-001, Q-002, Q-003, Q-006, Q-007, Q-008.
 
 ## Owner review queue (ADR 0005: quick checks only Claude can't do)
 

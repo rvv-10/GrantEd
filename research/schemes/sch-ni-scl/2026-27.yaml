@@ -13,7 +13,7 @@ valid_source:
   quote: "The academic year which applies to you depends on your course start date."
 verification_status: researching
 publication_status: unpublished
-questions: [Q-007, Q-009]    # Q-007 resolved by the owner: public ROI colleges only. Q-009: is the contribution now €2,350?
+questions: [Q-007, Q-009]    # Q-007 resolved by the owner: public ROI colleges only. Q-009: the contribution was cut to €2,350.
 
 sources:
   - SRC-SFNI-SCL-WHAT
@@ -95,7 +95,7 @@ amounts:
     effective_to: 2027-07-31
     calculation_note: >-
       Up to the contribution your college charges, at most €2,500. HEA gives the 2026/27
-      contribution as €2,350, so the loan may be lower (Q-009). Paid in euro; the 2026/27
+      contribution as €2,350, so expect the loan to be lower (Q-009). Paid in euro; the 2026/27
       sterling equivalent is £2,133.75 at the agreed rate of 0.8535. Repayable with interest.
     source: SRC-SFNI-SCL-HOWMUCH
     locator: "3. How much can I get?"

@@ -1,0 +1,33 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TFR
+name: Tuition fee tax relief
+organisation: ORG-REVENUE
+jurisdiction: ROI
+category: tax_relief
+benefit_type: tax_relief
+discretionary: false
+year_basis: tax_year
+claimants: [student, parent]
+official_url: https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/education/tuition-fees-paid-for-third-level-education/index.aspx
+description: >-
+  Income Tax relief at 20% on part of the college fees you pay, including the student contribution.
+  Whoever paid the fees claims it: the student, or someone paying for them. It lowers tax and isn't
+  a payment to the student.
+description_source:
+  source: SRC-REV-TFR
+  locator: Overview
+  quote: "You can claim tax relief on qualifying fees (including the student contribution) that you have paid for third level education courses."
+
+# Shown as notes on the card in v1.0, not evaluated by the engine (R7).
+relationships:
+  - type: stacks_with
+    related_scheme: SCH-ROI-SUSI-FEE
+    plain_english: >-
+      You can only claim on the part of the fees a grant didn't pay. Tell Revenue about any part it
+      did pay.
+    basis: official
+    source: SRC-REV-TFR-RESTRICTIONS
+    locator: Fees paid by scholarships, grants or employers
+    quote: "You cannot claim relief for fees that are funded by: grants scholarships and your employer."
