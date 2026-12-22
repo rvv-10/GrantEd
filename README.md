@@ -10,7 +10,7 @@ In development. Planned end of v1.0: 14 February 2027.
 
 | Part | Status |
 | --- | --- |
-| Research records | 12 schemes drafted (13 yearly versions), checked by CI. None verified yet |
+| Research records | 13 schemes drafted (14 yearly versions), checked by CI. None verified yet |
 | Database | Designed |
 | Eligibility engine | Designed. The three-valued logic is implemented and tested |
 | API | Designed |

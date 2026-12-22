@@ -283,11 +283,11 @@ schemes:
     discretionary: true
     priority: 13
     primary_source: SRC-UCD-THINKAGAIN
-    triage_status: researching
+    triage_status: recorded
     notes: >-
-      For mature women students from low-income households, up to €7,000 a year full-time. UCD lists
-      it among the Cothrom na Féinne scholarships, but it has its own application, deadline and income
-      limit, so it's a separate scheme. This slot was planned as a bursary; the owner agreed to a scholarship.
+      Recorded 22 Dec in research/schemes/sch-roi-ucd-thinkagain/ (2026-27 drafted, from the owner's
+      saved copy). Its own application, deadlines and income limit, so it's separate from Cothrom na
+      Féinne. Closed for 2026-27.
 
   # QUB awards, chosen by the owner on 22 Dec. They replace SCH-INST-NI-1 and SCH-INST-NI-2.
   - id: SCH-NI-QUB-BURSARY

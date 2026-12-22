@@ -1,0 +1,31 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-UCD-THINKAGAIN
+name: UCD Think Again Scholarship
+organisation: ORG-UCD
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.ucd.ie/all/supportswhilestudying/financialsupports/undergraduatestudents/thinkagain/
+description: >-
+  A scholarship for mature women from low-income households who are studying any undergraduate
+  course at UCD, full-time or part-time.
+description_source:
+  source: SRC-UCD-THINKAGAIN
+  locator: What is the Think Again Scholarship?
+  quote: "Think Again is a scholarship for women over the age of 23 from households on a low income."
+
+# Shown as notes on the card in v1.0, not evaluated by the engine (R7).
+relationships:
+  - type: stacks_with
+    related_scheme: SCH-ROI-SUSI-MAINT
+    plain_english: You can get this as well as a SUSI grant. SUSI doesn't count it as income.
+    basis: official
+    source: SRC-UCD-THINKAGAIN
+    locator: >-
+      I get social welfare payments and/ or the SUSI grant, will the scholarship affect these?
+    quote: "This means it will not have any effect on your SUSI payment or payments from the Department of Social Protection."
