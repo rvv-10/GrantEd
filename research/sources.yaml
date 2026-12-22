@@ -11,6 +11,9 @@
 # (PDFs: pdftotext -layout). Interim method until the source checker (Week 5) defines it.
 # Notes summarise what the page says; the facts themselves go into scheme records with quotes.
 # Owner checks are made in a browser, so they record content_hash: not_applicable.
+# via: owner_copy means Claude read a copy the owner saved in a browser (.mhtml), because the site refuses
+# automated requests. It is still Claude's check, not an owner check: the owner saved the page but
+# didn't check the facts. The hash is of the text in that copy; a second check needs a fresh copy.
 # publication_date counts a date the publisher shows on the page or in its own publishing metadata
 # (e.g. GOV.UK's public-updated-at); server Last-Modified headers and PDF file metadata don't count.
 
@@ -293,6 +296,478 @@ sources:
         by: owner
         content_hash: not_applicable
     notes: "Added 22 Dec (Q-008), reached from Revenue's Budget 2027 page. gov.ie blocks automated requests, so the owner read it. A Budget announcement, subject to the Finance Act."
+
+  - id: SRC-HEA-HEIS
+    title: "HEA: Higher Education Institutions"
+    organisation: "Higher Education Authority"
+    tier: 1
+    jurisdiction: ROI
+    url: https://hea.ie/higher-education-institutions/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:ba6381f98d1e84526ae986b00676372a0678820e8129dc17834f97486daaec67
+    notes: "Added 22 Dec (Day 4). Lists the HEIs the HEA works with under statute or that receive core public funding; UCD is listed."
+
+  - id: SRC-HEA-PATH2-2627
+    title: "HEA: PATH 2 (1916 Bursary) Guidelines 2026/27"
+    organisation: "Higher Education Authority"
+    tier: 1
+    jurisdiction: ROI
+    url: https://hea.ie/assets/uploads/2024/12/PATH-2-Guidelines-2026_27.pdf
+    source_type: pdf
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:0e970bd980e18166e3b71494e0090c5682d42b1c80bf843c2199765805f19f0b
+    notes: "Added 22 Dec (Day 4). Table 1 allocates 2026/27 bursaries by cluster; UCD is in Leinster Pillar I. No publication date on the document itself (file metadata doesn't count)."
+
+  - id: SRC-1916-COLLEGES
+    title: "1916 Bursary: participating colleges"
+    organisation: "1916 Bursary (HEA and participating colleges)"
+    tier: 1
+    jurisdiction: ROI
+    url: https://1916bursary.ie/participating-colleges/
+    source_type: webpage
+    publication_date: 2026-07-27
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:00fd28ddb03bd0a74492f3ac5bd5d6238e68cb0c9b59c4451559b288478ba5aa
+    notes: "Added 22 Dec (Day 4). The scheme's official site, linked from HEA's 1916 Bursary page. Lists UCD and links to UCD's own 1916 Bursary page (www.ucd.ie, which Claude can't fetch). Date from the publisher's own page metadata (article:modified_time), not visible text."
+
+  - id: SRC-NID-UNIS
+    title: "nidirect: Universities and colleges in Northern Ireland"
+    organisation: "nidirect (NI Executive)"
+    tier: 1
+    jurisdiction: NI
+    url: https://www.nidirect.gov.uk/articles/universities-and-colleges-northern-ireland
+    source_type: webpage
+    publication_date: 2026-10-09
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:95892e26d6b2225f5b145bc8e4be58a99fffc0921434349d0c97fc144c47bb4c
+    notes: "Added 22 Dec (Day 4). Official NI government site; describes QUB and links to www.qub.ac.uk. robots.txt asks for a 10-second crawl delay, which was respected. Date from the publisher's own page metadata (article:modified_time), not visible text."
+
+  - id: SRC-NID-SUPPORTFUNDS
+    title: "nidirect: Support Funds"
+    organisation: "nidirect (NI Executive)"
+    tier: 1
+    jurisdiction: NI
+    url: https://www.nidirect.gov.uk/articles/support-funds
+    source_type: webpage
+    publication_date: 2026-07-15
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:aea4dbb56244b0bb607c56e90e8e7a62d656bc515dc91c3fa95ff6feb2a1ef7f
+    notes: "Added 22 Dec (Day 4). NI hardship Support Funds; per-university application routes, including QUB's Student Financial Support page and Student Finance Office. Date from the publisher's own page metadata (article:modified_time), not visible text."
+
+  - id: SRC-DFE-HE-SUPPORT
+    title: "Department for the Economy: Higher education student support"
+    organisation: "Department for the Economy (NI)"
+    tier: 1
+    jurisdiction: NI
+    url: https://www.economy-ni.gov.uk/articles/higher-education-student-support
+    source_type: webpage
+    publication_date: 2026-11-18
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:7b3617eda7cc8ed7207113abc477b33eefdb9425ab982a5585c9158d97412811
+    notes: "Added 22 Dec (Day 4). DfE provides Support Funds through the NI higher education institutions. Date from the publisher's own page metadata (article:modified_time), not visible text."
+
+  - id: SRC-DFE-SUPPORTFUNDS-2627
+    title: "Department for the Economy: Support Funds 2026-2027, conditions of funding for HEIs"
+    organisation: "Department for the Economy (NI)"
+    tier: 1
+    jurisdiction: NI
+    url: https://www.economy-ni.gov.uk/sites/default/files/2026-06/DfE%20Support%20Funds%202026-2027.pdf
+    source_type: pdf
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:aa3dcb461bd7a480e20c4c63d14d5b03d818abd6bd7924a0579d6ff4040f809f
+    notes: "Added 22 Dec (Day 4). Conditions for the NI Support Funds (purpose, eligible students, payment). Doesn't name individual institutions."
+
+  - id: SRC-UCD-CNF
+    title: "UCD: Cothrom na Féinne Scholarship"
+    organisation: "University College Dublin"
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.ucd.ie/all/supportswhilestudying/financialsupports/undergraduatestudents/cothromnafeinne/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        via: owner_copy
+        content_hash: sha256:1943fe2181faeee14680c57c650fa3abdc46950d94207e83ca26e0c56de90259
+    notes: "Added 22 Dec (Day 4). UCD access scholarships for first-year undergraduates, with a list of subject-specific and donor awards."
+
+  - id: SRC-UCD-1916
+    title: "UCD: 1916 Bursary"
+    organisation: "University College Dublin"
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.ucd.ie/all/supportswhilestudying/financialsupports/undergraduatestudents/1916bursary/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        via: owner_copy
+        content_hash: sha256:e024b7b748b719f296ac1f92b147ca6e704ef7f5c467d93fb1727400d641735f
+    notes: "Added 22 Dec (Day 4). Applications for 2026/27 are closed. Application queries go to SUSI."
+
+  - id: SRC-UCD-SAF
+    title: "UCD: Student Assistance Fund"
+    organisation: "University College Dublin"
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.ucd.ie/all/supportswhilestudying/financialsupports/financialsupports/studentassistancefund/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        via: owner_copy
+        content_hash: sha256:2f95725d4d5b773549bc50b42b533b435fc321cbaef609e15289f7f704498a10
+    notes: "Added 22 Dec (Day 4). UCD amounts and routes for 2026-27; open on the save date."
+
+  - id: SRC-UCD-SAA
+    title: "UCD: Student Accommodation Support Fund (Student Accommodation Assistance)"
+    organisation: "University College Dublin"
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.ucd.ie/all/supportswhilestudying/financialsupports/financialsupports/studentaccommodationsupportfund/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        via: owner_copy
+        content_hash: sha256:c7deb6dd8c7bb488cd8e891d21ac38f41455c5b977a0ea0184101786747e0314
+    notes: "Added 22 Dec (Day 4). For Traveller, Roma and care-experienced students. The page describes a national scheme and lists the participating institutions, and uses two names for it. Closed on 16 October 2026."
+
+  - id: SRC-UCD-THINKAGAIN
+    title: "UCD: Think Again Scholarship"
+    organisation: "University College Dublin"
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.ucd.ie/all/supportswhilestudying/financialsupports/undergraduatestudents/thinkagain/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        via: owner_copy
+        content_hash: sha256:80076a5382a0dd12a1b2f55c2a74ff565d11c7daaeaa35372b6cf6b1853388e2
+    notes: "Added 22 Dec (Day 4). For mature women students from low-income households. Closed for 2026-27."
+
+  - id: SRC-UCD-SANCTUARY
+    title: "UCD: Sanctuary Scholarship"
+    organisation: "University College Dublin"
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.ucd.ie/all/supportswhilestudying/financialsupports/undergraduatestudents/sanctuaryscholarship/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        via: owner_copy
+        content_hash: sha256:320e8fb3ddb783e36202da11a482bf7468536ba423d96d2478c8d14acafeb624
+    notes: "Added 22 Dec (Day 4). For protection applicants, refugees and similar statuses not eligible for state fee support. Closed for 2026-27."
+
+  - id: SRC-UCD-SANCTUARY-PAL
+    title: "UCD: Sanctuary Scholarship, displaced Palestinians"
+    organisation: "University College Dublin"
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.ucd.ie/all/supportswhilestudying/financialsupports/undergraduatestudents/sanctuaryscholarship-displacedpalestinians/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        via: owner_copy
+        content_hash: sha256:ffaa71a37229668f0571f6e5fa8b268aa1fc62bf56c9b697cda4dab15222b6af
+    notes: "Added 22 Dec (Day 4). FLAGGED: the page contradicts itself on household income: \"less than €58,470\" under eligibility, \"€50,840 or less\" under supporting documents. Closed for 2026-27."
+
+  - id: SRC-UCD-NUI-DIS
+    title: "UCD: NUI scholarship for students with a disability"
+    organisation: "University College Dublin"
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.ucd.ie/all/supportswhilestudying/financialsupports/undergraduatestudents/nuistudentswithadisability/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        via: owner_copy
+        content_hash: sha256:41a055e499c74e782bddb5f1e4d26810239a678900624ff9f7c923bb2611199b
+    notes: "Added 22 Dec (Day 4). Points to an NUI award (not run by UCD) and gives the UCD disability contact. Quotes 2011 NUI wording, so use the NUI site for facts."
+
+  - id: SRC-UCD-SCHOL-UG
+    title: "UCD: Scholarships for prospective undergraduate students"
+    organisation: "University College Dublin"
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.ucd.ie/students/scholarships/prospectiveundergraduatestudents/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        via: owner_copy
+        content_hash: sha256:1dbb56891583a5a614fe3cff75745e5090a31b9edd9f73374724920b914a0fa4
+    notes: "Added 22 Dec (Day 4). Merit, performing arts, sports and international scholarships. FLAGGED: some text looks old (it describes Ad Astra rules \"from September 2015 onwards\"), so confirm any amount or date on the award's own page."
+
+  - id: SRC-UCD-FUND-NONEU
+    title: "UCD: Funding for students paying non-EU fees"
+    organisation: "University College Dublin"
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.ucd.ie/studentadvisers/studentguides/financefees/fundingforstudentspayingnon-eufees/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        via: owner_copy
+        content_hash: sha256:604f022a94009489ad52d1e9aea78ded7179c25ef89975f499653cc4f59c4c6a
+    notes: "Added 22 Dec (Day 4). UCD Global scholarships, US Federal Aid and the Student Emergency Fund."
+
+  - id: SRC-UCD-FUND-EU
+    title: "UCD: Funding for students paying EU fees"
+    organisation: "University College Dublin"
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.ucd.ie/studentadvisers/studentguides/financefees/fundingforstudentspayingeufees/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        via: owner_copy
+        content_hash: sha256:5ea5bf7d100423e80df3c9b55b410322e8017687fd59b20977d6f8a8a6dbc3dd
+    notes: "Added 22 Dec (Day 4). Overview of SUSI, Back to Education Allowance, UCD scholarships, Student Support Fund and Student Emergency Fund."
+
+  - id: SRC-UCD-FUND-MATURE
+    title: "UCD: Funding for mature students"
+    organisation: "University College Dublin"
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.ucd.ie/studentadvisers/studentguides/financefees/fundingformaturestudents/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        via: owner_copy
+        content_hash: sha256:2bc959dfbcc3dd7ca6314ed993e8db72b9ea3dc74019919fd7a912446211570e
+    notes: "Added 22 Dec (Day 4). Same overview for mature students, plus the Uversity scholarship (not run by UCD)."
+
+  - id: SRC-QUB-FINSUPPORT
+    title: "QUB: Student Financial Support"
+    organisation: "Queen's University Belfast"
+    tier: 1
+    jurisdiction: NI
+    url: https://www.qub.ac.uk/Study/Feesandfinance/student-financial-support/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        via: owner_copy
+        content_hash: sha256:ebadcdbb872ba07e5101a15c4b83147bd68a7bf0fddd6bd592324c2192f7c44b
+    notes: "Added 22 Dec (Day 4). Student Support Fund (NI and GB students) and University Financial Assistance Fund (ROI, EU and international students). Names the Queen's Bursary and Care Leavers Bursary. The page contradicts itself on second Support Fund applications (\"welcome\" in one place, not considered in another)."
+
+  - id: SRC-QUB-SCHOL-OPPS
+    title: "QUB: Scholarship Opportunities (Student Scholarships and Awards Group)"
+    organisation: "Queen's University Belfast"
+    tier: 1
+    jurisdiction: NI
+    url: https://www.qub.ac.uk/directorates/academic-services/AcademicAffairs/ScholarshipsandAwards/ScholarshipOpportunities/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        via: owner_copy
+        content_hash: sha256:26631ec3d2b4d901678f68c669c389d399f0d783f823e47b31a569f3580acace
+    notes: "Added 22 Dec (Day 4). Entrance, travel and financial-assistance awards open to QUB students. Other awards are in the Funding and Scholarships Finder, which has not been read."
+
+  - id: SRC-QUB-PG-FUNDING
+    title: "QUB: Postgraduate funding and scholarships"
+    organisation: "Queen's University Belfast"
+    tier: 1
+    jurisdiction: NI
+    url: https://www.qub.ac.uk/Study/postgraduate/funding-scholarships/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        via: owner_copy
+        content_hash: sha256:0f1657a1d0e6de471b95bee5136fd4c7f80b0e3eb53707e03f39ed973f138704
+    notes: "Added 22 Dec (Day 4). Postgraduate loans, studentships and external awards. The page says it is not a comprehensive list."
+
+  - id: SRC-QUB-INTL-UG
+    title: "QUB: International undergraduate scholarships"
+    organisation: "Queen's University Belfast"
+    tier: 1
+    jurisdiction: NI
+    url: https://www.qub.ac.uk/Study/international-students/international-scholarships/ug/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        via: owner_copy
+        content_hash: sha256:f9813bc347a833b05552bd74a47ece5243b43b7ba5bc5b4fb3d87634db3711d2
+    notes: "Added 22 Dec (Day 4). Awards for new international students. Terms and conditions pages not read."
+
+  - id: SRC-QUB-INTL-PG
+    title: "QUB: International postgraduate scholarships"
+    organisation: "Queen's University Belfast"
+    tier: 1
+    jurisdiction: NI
+    url: https://www.qub.ac.uk/Study/international-students/international-scholarships/pg/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        via: owner_copy
+        content_hash: sha256:bd39b5aeb3d10f83aa8aabcadfeccdd9af4fe97f9c5e57d018cc77583f2bb303
+    notes: "Added 22 Dec (Day 4). Awards for new international students. Terms and conditions pages not read."
+
+  - id: SRC-QUB-INTL-JAN27
+    title: "QUB: International scholarships, January 2027 starts"
+    organisation: "Queen's University Belfast"
+    tier: 1
+    jurisdiction: NI
+    url: https://www.qub.ac.uk/Study/international-students/international-scholarships/jan-2027-starts/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        via: owner_copy
+        content_hash: sha256:aa177b0dc041612099e69cfa2befbe347b0f32edaf478e0fc762943927d01a4f
+    notes: "Added 22 Dec (Day 4). January 2027 versions of the international postgraduate awards."
+
+  - id: SRC-QUB-SPORT
+    title: "Queen's Performance Sport: Scholarship Programmes"
+    organisation: "Queen's University Belfast"
+    tier: 1
+    jurisdiction: NI
+    url: https://www.queensperformancesport.net/scholarships-1
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        via: owner_copy
+        content_hash: sha256:3214f734c67c19d95bf1cfe4d9e51f19d39ccac9d857ed663d4749c6799fe556
+    notes: "Added 22 Dec (Day 4). QUB's sport scholarship site, linked from queenssport.com. Current amounts for the Elite Athlete Programme, Sports Academies and Bursary Programme."
+
+  - id: SRC-QUB-EAP-NEWS
+    title: "Queen's Sport: Elite Athlete Programme 2025/6 (news item)"
+    organisation: "Queen's University Belfast"
+    tier: 1
+    jurisdiction: NI
+    url: https://www.queenssport.com/news/EliteAthleteProgrammeEAP.html
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        via: owner_copy
+        content_hash: sha256:7e2f7f47b333c23e1f8d99af0ab89f15a2a3d9bfb49963e9fef1484e28b69adc
+    notes: "Added 22 Dec (Day 4). OUT OF DATE: announces 2025/26 entry. Use SRC-QUB-SPORT for current facts."
+
+  - id: SRC-UVERSITY-SCHOL
+    title: "Uversity: The Scholarships"
+    organisation: "Uversity"
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.uversity.org/the-scholarships/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        via: owner_copy
+        content_hash: sha256:5b218cafbbb719a5b1101fd811c3e1a659f6d1a2c3b95b75f71ba95b00164651
+    notes: "Added 22 Dec (Day 4). The scheme's own site (a charity registered in Ireland). Not a QUB award: an all-island scholarship for adult learners. The list of 36 participating institutions is on another page, not read."
+
+  - id: SRC-QUB-BURSARIES
+    title: "QUB: University Bursaries (Queen's Bursary)"
+    organisation: "Queen's University Belfast"
+    tier: 1
+    jurisdiction: NI
+    url: https://www.qub.ac.uk/Study/Feesandfinance/student-financial-support/UniversityBursaries/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        via: owner_copy
+        content_hash: sha256:e36560c9c4b0ea3462449485f1fa23f7cffd40e73e9f71053d258722c62e13df
+    notes: "Added 22 Dec (Day 4). Queen's Bursary amount and household income limit for 2026-27."
+
+  - id: SRC-QUB-CAREEXP
+    title: "QUB: Care Experienced Bursary"
+    organisation: "Queen's University Belfast"
+    tier: 1
+    jurisdiction: NI
+    url: https://www.qub.ac.uk/directorates/sgc/wpu/CareExperiencedStudents/CareExperiencedBursary/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        via: owner_copy
+        content_hash: sha256:ee2a253c9aceeab1cf2d3e92f8f249ddca851d72e18016c1f4b0ce454b2e95da
+    notes: "Added 22 Dec (Day 4). Full criteria, naming ROI students. Run by the Widening Participation Unit. QUB's Student Financial Support page calls the same award the Care Leavers Bursary."
+
+  - id: SRC-QUB-ACCOM
+    title: "QUB: Accommodation at Queen's"
+    organisation: "Queen's University Belfast"
+    tier: 1
+    jurisdiction: NI
+    url: https://www.qub.ac.uk/accommodation/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        via: owner_copy
+        content_hash: sha256:c7fd56975fc4d9f3f7e1f3b672b3026268803221266cc513219fd29beeec18eb
+    notes: "Added 22 Dec (Day 4). General accommodation page. Mentions no financial help with housing."
+
+  - id: SRC-NID-DISAB-HE
+    title: "nidirect: Disability support in higher education"
+    organisation: "nidirect (NI Executive)"
+    tier: 1
+    jurisdiction: NI
+    url: https://www.nidirect.gov.uk/articles/disability-support-higher-education
+    source_type: webpage
+    publication_date: 2026-02-24
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:984c5aaff2fc2d4a67e91589c5688e31d4a49044ea0f4f619f5e37c57ca4c4d6
+    notes: "Added 22 Dec (Day 4). What every NI university must provide, and the Disabled Students' Allowance. Any date is from the publisher's own page metadata, not visible text."
 
   - id: SRC-QQI
     title: "Quality and Qualifications Ireland"

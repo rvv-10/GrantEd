@@ -27,6 +27,8 @@ VERIFICATION = {"researching", "awaiting_verification", "verified"}
 PUBLICATION = {"unpublished", "published", "archived"}
 QUESTION_STATUS = {"open", "answered", "resolved"}
 BASIS = {"official", "interpretation"}
+GEO_VERDICTS = {"stated", "open_to_all", "conditional", "unclear", "excluded"}
+GEO_ELIGIBLE = {"stated", "open_to_all", "conditional"}
 OPERATORS = {
     "equals", "not_equals", "less_than", "less_than_or_equal", "greater_than",
     "greater_than_or_equal", "in", "not_in", "exists", "missing",
@@ -158,6 +160,102 @@ def check_inventory(source_ids: set[str]) -> dict[str, dict]:
         if s.get("triage_status") == "recorded" and not (folder / "scheme.yaml").exists():
             err(w, f"recorded, but {folder.relative_to(ROOT)}/scheme.yaml doesn't exist")
     return {s.get("id"): s for s in items}
+
+
+def check_item_value(where: str, value: Any, source_ids: set[str],
+                     question_ids: set[str]) -> None:
+    """A checklist value is a marker, or a mapping that cites a source."""
+    if isinstance(value, str):
+        if value not in MARKERS:
+            err(where, "must be a missing-value marker or a mapping with a source")
+        elif value == "unknown":
+            err(where, "'unknown' must be a mapping with a question (ADR 0004)")
+    elif isinstance(value, dict):
+        if value.get("status") == "unknown":
+            if value.get("question") not in question_ids:
+                err(where, "'unknown' must link an existing question")
+        else:
+            check_fact(where, value, source_ids)
+    else:
+        err(where, "must be a missing-value marker or a mapping with a source")
+
+
+def check_institutions(source_ids: set[str], question_ids: set[str],
+                       scheme_ids: set[str]) -> None:
+    path = RESEARCH / "institutions.yaml"
+    if not path.exists():
+        return
+    data = load(path) or {}
+    check_no_blanks("institutions.yaml", data)
+    items = data.get("checklist_items", [])
+    institutions = data.get("institutions", [])
+    unique("institutions.yaml", institutions)
+    for inst in institutions:
+        w = f"institutions.yaml {inst.get('id')}"
+        if not re.fullmatch(r"INST-(ROI|NI)-[A-Z0-9]+", str(inst.get("id"))):
+            err(w, "id must look like INST-<ROI|NI>-<SHORT>")
+        for key in ("name", "jurisdiction", "provider_type", "publicly_funded"):
+            if key not in inst:
+                err(w, f"missing {key}")
+        check_item_value(f"{w} publicly_funded", inst.get("publicly_funded"), source_ids,
+                         question_ids)
+        checklist = inst.get("checklist") or {}
+        if sorted(checklist) != sorted(items):
+            err(w, "checklist must have exactly the items in checklist_items")
+        for key, value in checklist.items():
+            check_item_value(f"{w} checklist.{key}", value, source_ids, question_ids)
+        participation = inst.get("participation")
+        if isinstance(participation, list):
+            for entry in participation:
+                pw = f"{w} participation {entry.get('scheme')}"
+                if entry.get("scheme") not in scheme_ids:
+                    err(pw, "scheme isn't in inventory.yaml")
+                if entry.get("participates") not in (True, False, "unknown"):
+                    err(pw, "participates must be true, false or unknown")
+                if entry.get("participates") == "unknown":
+                    if entry.get("question") not in question_ids:
+                        err(pw, "'unknown' must link an existing question")
+                else:
+                    check_fact(pw, entry, source_ids)
+        elif participation not in MARKERS:
+            err(w, "participation must be a list or a missing-value marker")
+
+
+def check_award_screening(source_ids: set[str]) -> None:
+    """Awards screened by geography. An unclear verdict must never count as eligible."""
+    path = RESEARCH / "award_screening.yaml"
+    if not path.exists():
+        return
+    data = load(path) or {}
+    check_no_blanks("award_screening.yaml", data)
+    awards = data.get("awards", [])
+    unique("award_screening.yaml", awards)
+    institutions = (load(RESEARCH / "institutions.yaml") or {}).get("institutions", [])
+    known = {i.get("id") for i in institutions} | {"external"}
+    for award in awards:
+        w = f"award_screening.yaml {award.get('id')}"
+        for key in ("id", "name", "level", "amount", "why"):
+            if key not in award:
+                err(w, f"missing {key}")
+        if award.get("institution") not in known:
+            err(w, "institution must be in institutions.yaml, or external")
+        if award.get("level") not in {"ug", "pg", "ug_pg"} | MARKERS:
+            err(w, "level must be ug, pg, ug_pg or a missing-value marker")
+        verdicts = {award.get("ni"), award.get("roi")}
+        if not verdicts <= GEO_VERDICTS:
+            err(w, f"ni and roi must each be one of {sorted(GEO_VERDICTS)}")
+        decision = award.get("decision")
+        if decision not in {"include", "exclude", "needs_evidence"}:
+            err(w, "decision must be include, exclude or needs_evidence")
+        if decision == "include" and not verdicts & GEO_ELIGIBLE:
+            err(w, "include needs NI or ROI students to be eligible (unclear doesn't count)")
+        if decision == "exclude" and verdicts & GEO_ELIGIBLE:
+            err(w, "exclude contradicts an eligible NI or ROI verdict")
+        evidence = award.get("evidence") or []
+        if not evidence:
+            err(w, "needs at least one piece of evidence")
+        for fact in evidence:
+            check_fact(f"{w} evidence", fact, source_ids)
 
 
 # ------------------------------------------------------------------ scheme records
@@ -303,6 +401,8 @@ def main() -> int:
     sources = check_sources()
     questions = check_questions(set(sources))
     inventory = check_inventory(set(sources))
+    check_institutions(set(sources), set(questions), set(inventory))
+    check_award_screening(set(sources))
     check_schemes(sources, questions, inventory)
     if errors:
         print(f"{len(errors)} problem(s) found:")
@@ -310,8 +410,11 @@ def main() -> int:
             print(f"  - {line}")
         return 1
     versions = len([p for p in (RESEARCH / "schemes").glob("*/*.yaml") if p.name != "scheme.yaml"])
+    institutions = (load(RESEARCH / "institutions.yaml") or {}).get("institutions", []) \
+        if (RESEARCH / "institutions.yaml").exists() else []
     print(f"research/ is valid: {len(sources)} sources, {len(questions)} questions, "
-          f"{len(inventory)} schemes in the inventory, {versions} version files")
+          f"{len(inventory)} schemes in the inventory, {len(institutions)} institutions, "
+          f"{versions} version files")
     return 0
 
 

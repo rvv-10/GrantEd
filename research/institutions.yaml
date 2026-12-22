@@ -1,0 +1,220 @@
+# Higher-education providers and their research checklist (blueprint §6.3). Started on Day 4, 22 Dec 2026.
+# Interim shape until docs/database.md (Day 5); validated by backend/scripts/validate_research.py.
+#
+# Each checklist item is either a missing-value marker (ADR 0004) or a mapping with `source`
+# (an id in sources.yaml) and an optional `note`. The page's URL lives in its source entry.
+# `participation` records, scheme by scheme, whether the provider takes part in a national scheme.
+# It is never assumed from the provider being a college (blueprint §6.3): every `participates` value
+# needs a source, or is `unknown` with a question.
+#
+# Ids: INST-<JUR>-<SHORT> (proposed 22 Dec, to confirm in docs/database.md).
+
+checklist_items:
+  - official_website
+  - student_finance_page
+  - access_office
+  - scholarships_and_bursaries
+  - hardship_support
+  - disability_support
+  - accommodation_support
+  - international_funding
+  - department_scholarships
+  - deadlines_and_application_links
+
+institutions:
+  - id: INST-ROI-UCD
+    name: University College Dublin
+    jurisdiction: ROI
+    provider_type: university
+    publicly_funded:
+      value: true
+      basis: interpretation
+      source: SRC-HEA-HEIS
+      locator: Higher Education Institutions, opening sentence and list
+      quote: "The higher education institutions (HEIs) with whom the HEA works under statute or who are in receipt of core public funding are listed below"
+      note: >-
+        FLAGGED: UCD is on this list, but the sentence says "under statute OR ... core public
+        funding", so being listed doesn't strictly prove core public funding.
+    checklist:
+      official_website:
+        url: https://www.ucd.ie/
+        source: SRC-1916-COLLEGES
+        locator: Participating colleges list, the University College Dublin link
+        quote: "University College Cork University College Dublin University of Galway"
+        note: The link points to a page on www.ucd.ie.
+      student_finance_page:
+        url: https://www.ucd.ie/all/supportswhilestudying/financialsupports/
+        source: SRC-UCD-CNF
+        locator: Breadcrumb, the Financial Supports link
+        quote: "Supports while Studying Financial Supports Undergraduate Students Cothrom Na Féinne"
+        note: Address taken from the link. The section page itself hasn't been read.
+      access_office:
+        url: https://www.ucd.ie/all/aboutus/contactus/
+        source: SRC-UCD-CNF
+        locator: Page footer; address from the Contact Us link
+        quote: "UCD Access and Lifelong Learning University College Dublin, Belfield, Dublin 4, Ireland. T: +353 1 716 7123"
+      scholarships_and_bursaries:
+        url: https://www.ucd.ie/all/supportswhilestudying/financialsupports/undergraduatestudents/
+        source: SRC-UCD-CNF
+        locator: What is the Cothrom na Féinne Scholarship?
+        quote: "UCD Cothrom na Féinne Scholarships range from €2,500 - €7,000 per year for the normal duration of your programme of study."
+        note: >-
+          The same section also has Think Again (SRC-UCD-THINKAGAIN), Sanctuary (SRC-UCD-SANCTUARY and
+          SRC-UCD-SANCTUARY-PAL), the 1916 Bursary (SRC-UCD-1916) and an NUI disability award
+          (SRC-UCD-NUI-DIS). Those are access supports. Merit awards (Ad Astra Academy, Entrance
+          Scholars, performing arts and sports) are on SRC-UCD-SCHOL-UG.
+      hardship_support:
+        url: https://www.ucd.ie/all/supportswhilestudying/financialsupports/financialsupports/studentassistancefund/
+        source: SRC-UCD-SAF
+        locator: Opening section
+        quote: "For the 2026-27 academic year, eligible students registered to the full academic year will receive a once-off payment of €700. Eligible part-time students will receive a once-off payment of €350."
+        note: >-
+          For students with EU fee status. UCD also runs a discretionary Student Emergency Fund for acute,
+          unexpected difficulties; UCD lists it for both EU and non-EU fee payers (SRC-UCD-FUND-EU,
+          SRC-UCD-FUND-NONEU).
+      disability_support:
+        url: https://www.ucd.ie/all/supportswhilestudying/disabilitysupport/
+        source: SRC-UCD-NUI-DIS
+        locator: NUI Scholarship for Students with a Disability; address from the Disability Support menu link
+        quote: "If you are unsure if you are eligible or would like assistance with your application, please contact us for help at"
+        note: >-
+          Contact is disability@ucd.ie. UCD also takes part in the Fund for Students with Disabilities
+          (see participation). The Disability Support page itself hasn't been read.
+      accommodation_support:
+        url: https://www.ucd.ie/all/supportswhilestudying/financialsupports/financialsupports/studentaccommodationsupportfund/
+        source: SRC-UCD-SAA
+        locator: Opening section
+        quote: "The student accommodation assistance is open for Traveller, Roma, and Care-experienced students who are living independently while attending third-level education."
+        note: Up to €6,000 for 2026/27. Only for these groups; no general UCD housing support has been found.
+      international_funding:
+        url: https://www.ucd.ie/global/study-at-ucd/scholarshipsfinances/scholarships/
+        source: SRC-UCD-SCHOL-UG
+        locator: Undergraduate Scholarships for Non-EU Fee-paying Students; address from the link
+        quote: "UCD Global administers a range of scholarships opportunities available prospective students on non-EU fee rates. This includes the prestigious Global Excellence Scholarship and partial Global Scholarships."
+        note: >-
+          Amounts and criteria are on the UCD Global page, which hasn't been read. UCD's page for
+          non-EU fee payers (SRC-UCD-FUND-NONEU) also lists US Federal Aid loans and the Student Emergency Fund.
+      department_scholarships:
+        source: SRC-UCD-CNF
+        locator: What is the Cothrom na Féinne Scholarship?
+        quote: "UCD Cothrom na Féinne J. Higgins Scholarship in Engineering - The J. Higgins scholarship will support a student in Engineering. The value of this scholarship is €4,000 per year of study."
+        note: >-
+          One example. The page also names awards for Law, Medicine, Computer Science, Veterinary
+          Medicine, Agricultural Science, Arts and others. Awards run by the schools themselves aren't researched.
+      deadlines_and_application_links:
+        url: https://hub.ucd.ie/usis/W_HU_MENU.P_PUBLISH?p_tag=BNAG
+        source: SRC-UCD-CNF
+        locator: Deadlines; address from the UCD Scholarship Application System link
+        quote: "Closing date for applications is Friday 9th October 2026."
+        note: >-
+          Cothrom na Féinne opened on 27 August 2026. Other 2026-27 closing dates: Think Again 19 August
+          (full-time) and 21 September (part-time); Sanctuary 17 July; accommodation 16 October. The
+          Student Assistance Fund was open when the page was saved (22 Dec) and is assessed on a rolling basis.
+    participation:
+      - scheme: SCH-ROI-SAF
+        participates: true
+        source: SRC-HEA-SAF
+        locator: "Which colleges participate in the Student Assistance Fund?"
+        quote: "University College Cork University College Dublin University of Galway"
+      - scheme: SCH-ROI-FSD
+        participates: true
+        source: SRC-HEA-FSD
+        locator: "Which colleges participate in the FSD?"
+        quote: "University College Cork University College Dublin University of Galway"
+      - scheme: SCH-ROI-1916
+        participates: true
+        source: SRC-HEA-PATH2-2627
+        locator: "Table 1: Bursary Allocation by Cluster (2026/27)"
+        quote: "(UCD, TCD, NCAD, IADT, MIE, RCSI University of Medicine and Health Sciences)"
+        note: UCD is in the Leinster Pillar I cluster. The 1916 Bursary site (SRC-1916-COLLEGES) lists UCD too.
+      - scheme: SCH-ROI-SAA
+        participates: true
+        source: SRC-UCD-SAA
+        locator: Is the Student Accommodation Assistance available in my college?
+        quote: "Trinity College Dublin University College Cork University College Dublin University of Galway"
+    notes: >-
+      Chosen for Day 4 by the owner (22 Dec). www.ucd.ie refuses automated requests (CloudFront 403),
+      so the owner saved 12 UCD pages in a browser on 22 Dec and Claude read those copies
+      (via: owner_copy in sources.yaml). All 10 items are filled; nothing is verified yet.
+
+  - id: INST-NI-QUB
+    name: Queen's University Belfast
+    jurisdiction: NI
+    provider_type: university
+    publicly_funded: not_researched
+    checklist:
+      official_website:
+        url: https://www.qub.ac.uk/
+        source: SRC-NID-UNIS
+        locator: Queen's University Belfast section
+        quote: "More information on Queen's and the courses it offers is available on its website"
+      student_finance_page:
+        url: https://www.qub.ac.uk/Study/Feesandfinance/student-financial-support/
+        source: SRC-QUB-FINSUPPORT
+        locator: Student Financial Support, opening paragraph
+        quote: "Financial support is available to students experiencing financial difficulties whilst studying and comprises two funds, the Department for the Economy (DfE) Student Support Fund and the University Financial Assistance Fund."
+      access_office:
+        url: https://www.qub.ac.uk/directorates/sgc/wpu/
+        source: SRC-QUB-CAREEXP
+        locator: Care Experienced Bursary criteria; address from the Widening Participation breadcrumb link
+        quote: "Staff in Widening Participation Unit will consult with Student Finance and look at each application on a case by case basis."
+        note: QUB's access office is its Widening Participation Unit. The Unit's own page hasn't been read.
+      scholarships_and_bursaries:
+        url: https://www.qub.ac.uk/directorates/academic-services/AcademicAffairs/ScholarshipsandAwards/ScholarshipOpportunities/
+        source: SRC-QUB-SCHOL-OPPS
+        locator: Entrance Scholarships, opening paragraph
+        quote: "These scholarships are awarded by the University's Student Scholarships and Awards Group."
+        note: >-
+          Each award is screened for NI and ROI students in award_screening.yaml. The Queen's Bursary
+          (SRC-QUB-BURSARIES) and Care Experienced Bursary (SRC-QUB-CAREEXP) have their own pages.
+      hardship_support:
+        url: https://www.qub.ac.uk/Study/Feesandfinance/student-financial-support/
+        source: SRC-QUB-FINSUPPORT
+        locator: Who is not eligible for the Support Fund?
+        quote: "Students from outside the UK (ROI, EU and International students) but can be considered for the University Financial Assistance Fund"
+        note: >-
+          Two funds split by where the student is from: NI (and GB) students use the DfE Student Support
+          Fund; ROI, EU and international students use the University Financial Assistance Fund.
+      disability_support:
+        basis: interpretation
+        source: SRC-QUB-FINSUPPORT
+        locator: Useful Contacts
+        quote: "Accessible Learning Support accessiblelearning@qub.ac.uk"
+        note: >-
+          FLAGGED: QUB's page gives this contact but doesn't say it's the disability service. nidirect says
+          every university has a disability advisor or learning support coordinator (SRC-NID-DISAB-HE). The
+          money itself is the Disabled Students' Allowance (SCH-NI-DSA), not a QUB award.
+      accommodation_support:
+        url: https://www.qub.ac.uk/accommodation/
+        source: SRC-QUB-ACCOM
+        locator: Accommodation at Queen's, opening section
+        quote: "We have options for you to live in a village type setting close to campus or in the city centre and affordable rooms to suit your budget and lifestyle."
+        note: This is the accommodation service. No QUB financial help with housing costs was found on the page.
+      international_funding:
+        url: https://www.qub.ac.uk/Study/international-students/international-scholarships/
+        source: SRC-QUB-INTL-UG
+        locator: Global Undergraduate Scholarship; address from the International Scholarships menu link
+        quote: "Awards made automatically to eligible new international students on enrolment."
+        note: Recorded for completeness. These awards are excluded for NI and ROI students (award_screening.yaml).
+      department_scholarships:
+        source: SRC-QUB-SCHOL-OPPS
+        locator: Entrance Scholarships, opening paragraph
+        quote: "Other opportunities may be available from your School or Faculty and may be included in the University's Funding and Scholarships Finder."
+        note: The Finder hasn't been read, so no school or faculty award is recorded.
+      deadlines_and_application_links:
+        source: SRC-QUB-SCHOL-OPPS
+        locator: Alan Graham Fund heading
+        quote: "Alan Graham Fund - Open now for applications in 2026-27. Closing date is Friday 5 February 2027."
+        note: >-
+          The Martin Memorial and MacQuitty awards also close on 5 February 2027. Both hardship funds are
+          applied for online through the student's QSIS account; no closing date is given.
+    participation:
+      - scheme: SCH-NI-SUPPORTFUNDS
+        participates: true
+        source: SRC-NID-SUPPORTFUNDS
+        locator: How to apply, Queen's University Belfast entry
+        quote: "For the support funds application process including guidance notes, information on evidence requirements and the application visit QUB Student Financial Support"
+    notes: >-
+      Chosen for Day 4 by the owner (22 Dec). www.qub.ac.uk refuses automated requests (CloudFront 403),
+      so the owner saved 11 QUB pages in a browser on 22 Dec and Claude read those copies
+      (via: owner_copy in sources.yaml). All 10 items are filled; nothing is verified yet.

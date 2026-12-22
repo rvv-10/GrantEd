@@ -1,7 +1,8 @@
 # Scheme triage list (ADR 0004 triage status, ADR 0005). Never loaded into the app.
 # triage_status: discovered | researching | recorded (a research/schemes/<id>/ folder exists) | dropped
 # Day 2 (22 Dec, Claude): name, provider and primary source confirmed against the primary source for
-# the 11 named schemes, which moved to `researching`. The four institution placeholders wait for Day 4.
+# the 11 named schemes, which moved to `researching`. The four institution
+# placeholders were replaced on Day 4 with awards the owner chose.
 # primary_source: a source id from sources.yaml, or not_researched.
 
 schemes:
@@ -158,56 +159,114 @@ schemes:
     triage_status: researching
     notes: NI counterpart to SCH-ROI-FSD. The SFNI guide refers to a separate DSA guide, which may be a better primary source (Day 4).
 
-  # Placeholders until Day 4 picks the universities. These ids will be replaced, so they are
-  # not yet covered by "ids never change" (review C9).
-  - id: SCH-INST-ROI-1
-    name: not_researched
+  - id: SCH-NI-SUPPORTFUNDS
+    name: Higher Education Support Funds (NI)
+    jurisdiction: NI
+    benefit_type: grant
+    category: Hardship
+    provider: Department for the Economy via institutions
+    applies_to: current
+    discretionary: true
+    priority: 16
+    primary_source: SRC-DFE-HE-SUPPORT
+    triage_status: discovered
+    notes: >-
+      Discovered 22 Dec (Day 4) while researching QUB: the NI counterpart of the Student Assistance
+      Fund. Usually a grant, sometimes a loan; the institution decides. QUB's page says ROI students can't
+      apply (SRC-QUB-FINSUPPORT). Not yet in the v1.0 record list.
+
+  - id: SCH-ROI-SAA
+    name: Student Accommodation Assistance
+    jurisdiction: ROI
+    benefit_type: grant
+    category: Accommodation
+    provider: Government of Ireland via institutions
+    applies_to: both
+    discretionary: true
+    priority: 17
+    primary_source: SRC-UCD-SAA
+    triage_status: discovered
+    notes: >-
+      Discovered 22 Dec (Day 4) on a UCD page. For Traveller, Roma and care-experienced students, up to
+      €6,000 for 2026/27 only. The page describes a national scheme with many participating colleges;
+      find the government's own page before recording it. Not yet in the v1.0 record list.
+
+  - id: SCH-ROI-UVERSITY
+    name: Uversity Scholarships
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: Charitable
+    provider: Uversity
+    applies_to: prospective
+    discretionary: true
+    priority: 18
+    primary_source: SRC-UVERSITY-SCHOL
+    triage_status: discovered
+    notes: >-
+      Discovered 22 Dec (Day 4). An all-island scholarship for adult learners aged 23 or over, with clear
+      published criteria for both NI and ROI residents. Jurisdiction is the provider's (review C8).
+      Applications open 1 February 2027. Not yet in the v1.0 record list.
+
+  # UCD awards, chosen by the owner on 22 Dec. They replace SCH-INST-ROI-1 and SCH-INST-ROI-2.
+  - id: SCH-ROI-UCD-CNF
+    name: UCD Cothrom na Féinne Scholarship (undergraduate)
     jurisdiction: ROI
     benefit_type: scholarship
     category: Scholarship
-    provider: not_researched
+    provider: UCD Access and Lifelong Learning
     applies_to: both
     discretionary: true
     priority: 12
-    primary_source: not_researched
-    triage_status: discovered
-    notes: Pick one ROI university (Day 4).
+    primary_source: SRC-UCD-CNF
+    triage_status: researching
+    notes: >-
+      For new full-time undergraduates, €2,500 to €7,000 a year. Limited places, so meeting the
+      criteria doesn't guarantee an award. Can't be held with another significant scholarship or bursary.
 
-  - id: SCH-INST-ROI-2
-    name: not_researched
+  - id: SCH-ROI-UCD-THINKAGAIN
+    name: UCD Think Again Scholarship
     jurisdiction: ROI
     benefit_type: scholarship
-    category: Bursary
-    provider: not_researched
+    category: Scholarship
+    provider: UCD Access and Lifelong Learning
     applies_to: both
     discretionary: true
     priority: 13
-    primary_source: not_researched
-    triage_status: discovered
-    notes: Same university as SCH-INST-ROI-1.
+    primary_source: SRC-UCD-THINKAGAIN
+    triage_status: researching
+    notes: >-
+      For mature women students from low-income households, up to €7,000 a year full-time. UCD lists
+      it among the Cothrom na Féinne scholarships, but it has its own application, deadline and income
+      limit, so it's a separate scheme. This slot was planned as a bursary; the owner agreed to a scholarship.
 
-  - id: SCH-INST-NI-1
-    name: not_researched
+  # QUB awards, chosen by the owner on 22 Dec. They replace SCH-INST-NI-1 and SCH-INST-NI-2.
+  - id: SCH-NI-QUB-BURSARY
+    name: Queen's Bursary (QUB)
     jurisdiction: NI
-    benefit_type: scholarship
-    category: Scholarship
-    provider: not_researched
-    applies_to: both
-    discretionary: true
-    priority: 14
-    primary_source: not_researched
-    triage_status: discovered
-    notes: Pick one NI university (Day 4).
-
-  - id: SCH-INST-NI-2
-    name: not_researched
-    jurisdiction: NI
-    benefit_type: scholarship
+    benefit_type: grant
     category: Bursary
-    provider: not_researched
+    provider: Queen's University Belfast
     applies_to: both
+    discretionary: false
+    priority: 14
+    primary_source: SRC-QUB-BURSARIES
+    triage_status: researching
+    notes: >-
+      £490 for 2026-27 for full-time undergraduates and PGCE students with household income up to
+      £19,203. The page names only NI and GB students, so ROI students are excluded.
+
+  - id: SCH-NI-QUB-UFAF
+    name: University Financial Assistance Fund (QUB)
+    jurisdiction: NI
+    benefit_type: grant
+    category: Hardship
+    provider: Queen's University Belfast
+    applies_to: current
     discretionary: true
     priority: 15
-    primary_source: not_researched
-    triage_status: discovered
-    notes: Same university as SCH-INST-NI-1.
+    primary_source: SRC-QUB-FINSUPPORT
+    triage_status: researching
+    notes: >-
+      For ROI, EU and international students, and UK students no UK funding body has assessed. Only for
+      exceptional circumstances since the 2026-27 year began. This slot was planned as a scholarship;
+      the owner agreed to hardship support, because ROI students can't use SCH-NI-SUPPORTFUNDS.
