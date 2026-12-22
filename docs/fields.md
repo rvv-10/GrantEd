@@ -15,8 +15,8 @@
 | Field | Type | Allowed values | Question | Used by |
 | --- | --- | --- | --- | --- |
 | `study_jurisdiction` | enum | `ROI`, `NI`, `GB`, `other` | Where is your college or university? | SCL, SF, SM, TFR student, TFR parent, TFL, NM, DSA, FSD |
-| `study_level` | enum | `undergraduate`, `postgraduate` | What level is your course? | SCL, SF, SM, TFR student, TFR parent, DSA, 1916, FSD |
-| `study_mode` | enum | `full_time`, `part_time` | Do you study full-time or part-time? | SCL, SF, SM, TFR student, TFR parent, TFL, NM, DSA, FSD |
+| `study_level` | enum | `undergraduate`, `postgraduate` | What level is your course? | SCL, SF, SM, TFR student, TFR parent, DSA, 1916, FSD, CNF |
+| `study_mode` | enum | `full_time`, `part_time` | Do you study full-time or part-time? | SCL, SF, SM, TFR student, TFR parent, TFL, NM, DSA, FSD, CNF |
 | `course_qualification` | enum | `first_degree`, `foundation_degree`, `cert_he`, `dip_he`, `hnc`, `hnd`, `pgce_or_ite`, `graduate_entry_medicine`, `other` | What will your course lead to? | SCL, TFL, NM, DSA |
 | `institution_publicly_funded` | boolean | `true`, `false` | Not asked. Filled in from `institutions` when the student picks their college | SCL, SM, TFR student, TFR parent, NM, DSA, FSD |
 | `ordinary_residence` | enum | `ROI`, `NI`, `GB`, `other` | Where do you normally live, when you're not away studying? | SCL, TFL, NM, DSA |
@@ -34,9 +34,9 @@
 | `parent_has_income_tax_liability` | boolean | `true`, `false` | Does the parent who pays your rent or fees pay Income Tax in Ireland? | RTC parent, TFR parent |
 | `dependent_children` | integer | 0 to 20 | How many dependent children are in your household? | SF, SM, 1916 |
 | `other_household_students` | integer | 0 to 20 | How many other people in your household are in full-time college or further education (or an approved part-time course) this year? | SF, SM, 1916 |
-| `household_income_eur` | money | `EUR` | What was your household's total income before tax in the year the scheme looks at (2025, for 2026/27)? | SF, SM, 1916 |
+| `household_income_eur` | money | `EUR` | What was your household's total income before tax in the year the scheme looks at (2025, for 2026/27)? | SF, SM, 1916, CNF |
 | `citizenship` | enum | `irish`, `uk`, `eu_eea_swiss`, `other` | What's your citizenship? If you have more than one, pick the first that applies | SF, SCL, SM, TFL, NM, DSA, FSD |
-| `residence_last_5_years` | enum | `roi`, `uk_eu_eea_swiss`, `other` | In the 5 years before your course, where did you live for at least 3 of them? `roi` means 3 years in the Republic of Ireland; `uk_eu_eea_swiss` means 3 years in total across those places, but not 3 in the Republic | SF, SM, 1916, FSD |
+| `residence_last_5_years` | enum | `roi`, `uk_eu_eea_swiss`, `other` | In the 5 years before your course, where did you live for at least 3 of them? `roi` means 3 years in the Republic of Ireland; `uk_eu_eea_swiss` means 3 years in total across those places, but not 3 in the Republic | SF, SM, 1916, FSD, CNF |
 | `course_on_susi_approved_list` | boolean | `true`, `false` | Are your course and college on SUSI's approved list? | SF, SM |
 | `course_above_highest_award` | boolean | `true`, `false` | Will your course give you a higher qualification than any you already have? | SF, SM, SAF |
 | `is_repeating` | boolean | `true`, `false` | Are you repeating any part of your course this year? | SF, SM |
@@ -51,13 +51,15 @@
 | `has_disability_affecting_study` | boolean | `true`, `false` | Do you have a disability, long-term health condition, mental-health condition or learning difficulty that affects your studies? You can skip this | DSA, FSD |
 | `college_in_saf` | boolean | `true`, `false` | Not asked. Filled in from `institutions` when the student picks their college | SAF |
 | `course_nfq_level` | integer | 1 to 10 | What level is your course on the National Framework of Qualifications (NFQ)? An honours degree is 8 | SAF, 1916, FSD |
-| `fee_status` | enum | `free_fees`, `eu`, `international` | What kind of tuition fees are you charged? `free_fees` means the State pays them | SAF |
+| `fee_status` | enum | `free_fees`, `eu`, `international` | What kind of tuition fees are you charged? `free_fees` means the State pays them | SAF, CNF |
 | `college_in_1916` | boolean | `true`, `false` | Not asked. Filled in from `institutions` when the student picks their college | 1916 |
 | `first_time_in_higher_education` | boolean | `true`, `false` | Is this your first time in higher education? | 1916 |
 | `household_long_term_welfare_payment` | boolean | `true`, `false` | Did you or anyone in your household get a long-term social welfare payment in the year the scheme looks at (2025, for 2026/27)? | 1916 |
 | `college_in_fsd` | boolean | `true`, `false` | Not asked. Filled in from `institutions` when the student picks their college | FSD |
+| `college` | enum | `ucd`, `qub`, `other` | Which college or university are you at, or starting at? | CNF |
+| `is_first_year` | boolean | `true`, `false` | Are you starting, or in, the first year of your course? | CNF |
 
-RTC = Rent Tax Credit. SCL = SFNI Student Contribution Loan. SF = SUSI fee grant. SM = SUSI maintenance grant. TFR = tuition fee tax relief. TFL = SFNI Tuition Fee Loan. NM = SFNI Maintenance Loan and Grant. DSA = Disabled Students' Allowance (NI). SAF = Student Assistance Fund. 1916 = 1916 Bursary. FSD = Fund for Students with Disabilities.
+RTC = Rent Tax Credit. SCL = SFNI Student Contribution Loan. SF = SUSI fee grant. SM = SUSI maintenance grant. TFR = tuition fee tax relief. TFL = SFNI Tuition Fee Loan. NM = SFNI Maintenance Loan and Grant. DSA = Disabled Students' Allowance (NI). SAF = Student Assistance Fund. 1916 = 1916 Bursary. FSD = Fund for Students with Disabilities. CNF = UCD Cothrom na Féinne.
 
 ## Design notes
 

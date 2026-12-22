@@ -1,0 +1,168 @@
+# UCD Cothrom na Féinne Scholarship, academic year 2026/27. Drafted by Claude on 2026-12-22 (ADR 0005)
+# from a copy of the UCD page saved by the owner, because UCD blocks automated requests.
+# UCD's page doesn't give the year's first and last day, so the dates are SUSI's. That is an interpretation.
+
+scheme: SCH-ROI-UCD-CNF
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: [Q-005]
+
+sources:
+  - SRC-SUSI-LATE
+  - SRC-UCD-CNF
+
+application:
+  windows:
+    - applies_to: New first-year students, 2026/27
+      opens: 2026-08-27
+      closes: 2026-10-09
+      basis: official
+      source: SRC-UCD-CNF
+      locator: Deadlines
+      quote: "Closing date for applications is Friday 9th October 2026."
+  opens_source:
+    source: SRC-UCD-CNF
+    locator: Deadlines
+    quote: "for applications for 2026/27 academic year is Thursday 27th August 2026."
+  method: Apply online through your UCD Connect account, under Scholarship Applications in SISWeb.
+  method_source:
+    source: SRC-UCD-CNF
+    locator: How do I apply?
+    quote: "You must make an online application through your UCD Connect Account."
+  url: https://www.ucd.ie/all/supportswhilestudying/financialsupports/undergraduatestudents/cothromnafeinne/
+  required_documents: >-
+    Your SUSI letter, or tax and social welfare statements for 2025 if you have no SUSI letter.
+    GrantEd never asks for these.
+  required_documents_source:
+    source: SRC-UCD-CNF
+    locator: Supporting Documents to meet indicator of financial need
+    quote: "If you do not have a letter from SUSI confirming your household income you must submit financial documentation for 2025 (full year)."
+
+amounts:
+  - component: scholarship
+    amount: 7000
+    amount_type: up_to
+    currency: EUR
+    benefit_type: scholarship
+    paid_to: student
+    frequency: per_academic_year
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    calculation_note: >-
+      From €2,500 to €7,000 a year, depending on which scholarship you get. Paid in two parts each
+      year, for the normal length of your course.
+    source: SRC-UCD-CNF
+    locator: What is the Cothrom na Féinne Scholarship?
+    quote: "Scholarships range from €2,500 - €7,000 per year for the normal duration of your programme of study."
+    paid_to_source:
+      source: SRC-UCD-CNF
+      locator: What is the Cothrom na Féinne Scholarship?
+      quote: "Scholarships will be paid in two instalments each year, the first in the Autumn Trimester and the second in the Spring Trimester."
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_ucd
+            plain_english: You study at University College Dublin (UCD).
+            field: college
+            operator: equals
+            value: ucd
+            basis: official
+            source: SRC-UCD-CNF
+            locator: Who is the Cothrom na Féinne Scholarship for?
+            quote: "Undergraduate Scholarships are open to new entrants to UCD (First Years) who have accepted an offer to study in UCD."
+        - condition:
+            id: first_year
+            plain_english: You're in the first year of your course.
+            field: is_first_year
+            operator: equals
+            value: true
+            basis: official
+            source: SRC-UCD-CNF
+            locator: Who is the Cothrom na Féinne Scholarship for?
+            quote: "Undergraduate Scholarships are open to new entrants to UCD (First Years) who have accepted an offer to study in UCD."
+        - condition:
+            id: undergraduate
+            plain_english: You're an undergraduate.
+            field: study_level
+            operator: equals
+            value: undergraduate
+            basis: official
+            source: SRC-UCD-CNF
+            locator: Who is the Cothrom na Féinne Scholarship for?
+            quote: "Applicants must be entering a full-time undergraduate programme of study."
+        - condition:
+            id: full_time
+            plain_english: You study full-time.
+            field: study_mode
+            operator: equals
+            value: full_time
+            basis: official
+            source: SRC-UCD-CNF
+            locator: Who is the Cothrom na Féinne Scholarship for?
+            quote: "Applicants must be entering a full-time undergraduate programme of study."
+        - condition:
+            id: income_under_limit
+            plain_english: Your household income is under €58,470 a year.
+            field: household_income_eur
+            operator: less_than
+            value: 58470
+            basis: official
+            source: SRC-UCD-CNF
+            locator: Who is the Cothrom na Féinne Scholarship for?
+            quote: "Financial Need - Low household income (less than €58,470 a year)."
+            note: >-
+              UCD lists this under how it assesses applications. It gives one figure and doesn't
+              mention a higher limit for bigger households.
+        - condition:
+            id: lived_in_eligible_area
+            plain_english: >-
+              You lived in Ireland, the UK, the EU, the EEA or Switzerland for 3 of the last 5
+              years.
+            field: residence_last_5_years
+            operator: in
+            value: [roi, uk_eu_eea_swiss]
+            basis: official
+            source: SRC-UCD-CNF
+            locator: Who is the Cothrom na Féinne Scholarship for?
+            quote: "you must have lived in Ireland/UK/EU/EEA or Switzerland for 3 of the last 5 years and have an EU Fee Status at UCD."
+        - condition:
+            id: eu_fee_status
+            plain_english: UCD charges you EU fees, or the State pays your tuition fees.
+            field: fee_status
+            operator: in
+            value: [free_fees, eu]
+            basis: official
+            source: SRC-UCD-CNF
+            locator: Who is the Cothrom na Féinne Scholarship for?
+            quote: "you must have lived in Ireland/UK/EU/EEA or Switzerland for 3 of the last 5 years and have an EU Fee Status at UCD."
+        - manual:
+            id: no_other_scholarship
+            kind: check
+            plain_english: >-
+              You can't hold another significant scholarship or bursary. UCD advises accepting the
+              one of greatest value to you.
+            basis: official
+            source: SRC-UCD-CNF
+            locator: Who is the Cothrom na Féinne Scholarship for?
+            quote: "The Cothrom na Féinne Scholarship cannot be awarded to students who receive any other significant Scholarship or Bursary"
+        - manual:
+            id: ucd_selects
+            kind: check
+            plain_english: >-
+              UCD chooses who gets one. It looks at financial need, whether you came in through an
+              access route, whether you're in a priority group, and your motivation.
+            basis: official
+            source: SRC-UCD-CNF
+            locator: Who is the Cothrom na Féinne Scholarship for?
+            quote: "Applicants will be assessed based on the following eligibility criteria:"
