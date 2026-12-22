@@ -40,4 +40,4 @@ api/v1  →  module services  →  eligibility (pure)
 
 A rule is a validated tree of `Group` (all / any / not), `Condition` (field, operator, value, source) and `Manual` (a provider decision) nodes. Evaluation uses Kleene three-valued logic: a missing answer gives UNKNOWN, and UNKNOWN never becomes TRUE. `evaluate(profile, rule, as_of)` is a pure function. The same inputs always give the same result, with an explanation for every condition.
 
-_Full details: `docs/eligibility-engine.md` (Day 6) and `docs/database.md` (Day 5)._
+_Full details: `docs/database.md` (tables and constraints), `docs/fields.md` (every field a rule may use) and `docs/eligibility-engine.md` (Day 6)._

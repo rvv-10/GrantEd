@@ -1,0 +1,90 @@
+# Organisations: who runs a scheme, publishes a source or is a college. Started on Day 5, 22 Dec 2026.
+# One id per organisation, so a name is written once (ADR 0007). Loaded into the `organisations` table.
+# org_type: government_department | government_body | regulator | university | charity | media
+# jurisdiction: ROI | NI | UK (UK only for UK-wide bodies)
+
+organisations:
+  - id: ORG-SUSI
+    name: "Student Universal Support Ireland (SUSI)"
+    org_type: government_body
+    jurisdiction: ROI
+
+  - id: ORG-HEA
+    name: "Higher Education Authority"
+    org_type: government_body
+    jurisdiction: ROI
+
+  - id: ORG-DFHERIS
+    name: "Department of Further and Higher Education, Research, Innovation and Science"
+    org_type: government_department
+    jurisdiction: ROI
+
+  - id: ORG-DPER
+    name: "Department of Public Expenditure, Infrastructure, Public Service Reform and Digitalisation"
+    org_type: government_department
+    jurisdiction: ROI
+
+  - id: ORG-REVENUE
+    name: "Revenue Commissioners"
+    org_type: government_body
+    jurisdiction: ROI
+
+  - id: ORG-1916
+    name: "1916 Bursary (HEA and participating colleges)"
+    org_type: government_body
+    jurisdiction: ROI
+
+  - id: ORG-QQI
+    name: "QQI"
+    org_type: government_body
+    jurisdiction: ROI
+
+  - id: ORG-DPC
+    name: "DPC"
+    org_type: regulator
+    jurisdiction: ROI
+
+  - id: ORG-SFNI
+    name: "Student Finance NI"
+    org_type: government_body
+    jurisdiction: NI
+
+  - id: ORG-DFE-NI
+    name: "Department for the Economy (NI)"
+    org_type: government_department
+    jurisdiction: NI
+
+  - id: ORG-NIDIRECT
+    name: "nidirect (NI Executive)"
+    org_type: government_body
+    jurisdiction: NI
+
+  - id: ORG-UKGOV
+    name: "UK Government"
+    org_type: government_department
+    jurisdiction: UK
+
+  - id: ORG-ICO
+    name: "ICO"
+    org_type: regulator
+    jurisdiction: UK
+
+  - id: ORG-UCD
+    name: "University College Dublin"
+    org_type: university
+    jurisdiction: ROI
+
+  - id: ORG-QUB
+    name: "Queen's University Belfast"
+    org_type: university
+    jurisdiction: NI
+
+  - id: ORG-UVERSITY
+    name: "Uversity"
+    org_type: charity
+    jurisdiction: ROI
+
+  - id: ORG-IRISHTIMES
+    name: "The Irish Times"
+    org_type: media
+    jurisdiction: ROI

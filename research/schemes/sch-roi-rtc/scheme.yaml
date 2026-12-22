@@ -1,11 +1,11 @@
 # Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
-# Interim shape until docs/database.md (Day 5).
+# Shape: docs/database.md.
 
 id: SCH-ROI-RTC
 name: Rent Tax Credit
-provider: Revenue Commissioners        # organisations.yaml not created yet
+organisation: ORG-REVENUE
 jurisdiction: ROI
-category: Tax relief
+category: tax_relief
 benefit_type: tax_credit
 discretionary: false
 year_basis: tax_year

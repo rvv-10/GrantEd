@@ -1,10 +1,13 @@
 # Source register (ADR 0002, ADR 0005). This is the only copy; the research spreadsheet is a frozen 14 Nov 2026 snapshot.
 #
-# Interim shape until docs/database.md (Day 5):
+# Shape (docs/database.md):
 #   checks: history of who read the page and when. [] means no one has checked it yet.
 #     Each entry: {date: YYYY-MM-DD, by: claude | owner, content_hash: sha256 of normalised text}
 #   publication_date: a date, or a marker from ADR 0004 (not_researched / not_stated / unknown).
 #   tier: 1 verifies, 2 explains, 3 only discovers.
+#   organisation: an id in organisations.yaml.
+#   One check per person per day. If a claude check's content_hash differs from the previous one, the
+#   entry needs `change`: none_to_facts | facts_changed | under_review, so no change goes unnoticed (ADR 0007).
 #
 # Migrated from the spreadsheet on 2026-12-22, then checked by Claude the same day (Day 2).
 # content_hash: sha256 of the page's visible text with scripts/styles removed and whitespace collapsed
@@ -21,7 +24,7 @@
 sources:
   - id: SRC-SUSI-HOME
     title: "SUSI home"
-    organisation: "SUSI"
+    organisation: ORG-SUSI
     tier: 1
     jurisdiction: ROI
     url: https://www.susi.ie/
@@ -35,7 +38,7 @@ sources:
 
   - id: SRC-SUSI-INCOME
     title: "SUSI: Income (reckonable income, applicant classes)"
-    organisation: "SUSI"
+    organisation: ORG-SUSI
     tier: 1
     jurisdiction: ROI
     url: https://www.susi.ie/eligibility-criteria/income/
@@ -48,7 +51,7 @@ sources:
 
   - id: SRC-SUSI-THRESH
     title: "SUSI: Full-time undergraduate income thresholds and grant award rates 2026/27"
-    organisation: "SUSI"
+    organisation: ORG-SUSI
     tier: 1
     jurisdiction: ROI
     url: https://www.susi.ie/eligibility-criteria/income/full-time-undergraduate-income-thresholds-and-grant-award-rates/
@@ -62,7 +65,7 @@ sources:
 
   - id: SRC-SUSI-BUDGET26
     title: "SUSI: Budget 2026"
-    organisation: "SUSI"
+    organisation: ORG-SUSI
     tier: 1
     jurisdiction: ROI
     url: https://www.susi.ie/news/budget-2026/
@@ -76,7 +79,7 @@ sources:
 
   - id: SRC-SUSI-BUDGET27
     title: "SUSI: Budget 2027"
-    organisation: "SUSI"
+    organisation: ORG-SUSI
     tier: 1
     jurisdiction: ROI
     url: https://www.susi.ie/news/budget-2027-/
@@ -90,7 +93,7 @@ sources:
 
   - id: SRC-SUSI-APPROVED-UG-FT
     title: "SUSI: Approved undergraduate institutions and courses 2026/27, full-time"
-    organisation: "SUSI"
+    organisation: ORG-SUSI
     tier: 1
     jurisdiction: ROI
     url: https://www.susi.ie/eligibility-criteria/approved-courses/undergraduate-students-approved-institutions-and-courses---full-time-courses/
@@ -104,7 +107,7 @@ sources:
 
   - id: SRC-DFHERIS
     title: "Department of Further and Higher Education, Research, Innovation and Science"
-    organisation: "DFHERIS"
+    organisation: ORG-DFHERIS
     tier: 1
     jurisdiction: ROI
     url: https://www.gov.ie/en/department-of-further-and-higher-education-research-innovation-and-science/
@@ -118,7 +121,7 @@ sources:
 
   - id: SRC-HEA-SF
     title: "HEA: Student finance"
-    organisation: "Higher Education Authority"
+    organisation: ORG-HEA
     tier: 1
     jurisdiction: ROI
     url: https://hea.ie/funding-governance-performance/funding/student-finance/
@@ -131,7 +134,7 @@ sources:
 
   - id: SRC-HEA-1916
     title: "HEA: 1916 Bursary"
-    organisation: "Higher Education Authority"
+    organisation: ORG-HEA
     tier: 1
     jurisdiction: ROI
     url: https://hea.ie/funding-governance-performance/funding/student-finance/1916-bursary/
@@ -145,7 +148,7 @@ sources:
 
   - id: SRC-HEA-SAF
     title: "HEA: Student Assistance Fund"
-    organisation: "Higher Education Authority"
+    organisation: ORG-HEA
     tier: 1
     jurisdiction: ROI
     url: https://hea.ie/funding-governance-performance/funding/student-finance/student-assistance-fund/
@@ -159,7 +162,7 @@ sources:
 
   - id: SRC-HEA-FSD
     title: "HEA: Fund for Students with Disabilities"
-    organisation: "Higher Education Authority"
+    organisation: ORG-HEA
     tier: 1
     jurisdiction: ROI
     url: https://hea.ie/funding-governance-performance/funding/student-finance/fund-for-students-with-disabilities/
@@ -173,7 +176,7 @@ sources:
 
   - id: SRC-REV-TFR
     title: "Revenue: Tuition fees paid for third-level education"
-    organisation: "Revenue Commissioners"
+    organisation: ORG-REVENUE
     tier: 1
     jurisdiction: ROI
     url: https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/education/tuition-fees-paid-for-third-level-education/index.aspx
@@ -187,7 +190,7 @@ sources:
 
   - id: SRC-REV-RTC
     title: "Revenue: Rent Tax Credit"
-    organisation: "Revenue Commissioners"
+    organisation: ORG-REVENUE
     tier: 1
     jurisdiction: ROI
     url: https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/land-and-property/rent-credit/index.aspx
@@ -201,7 +204,7 @@ sources:
 
   - id: SRC-REV-RTC-ALL
     title: "Revenue: Rent Tax Credit, qualifying conditions for all claimants"
-    organisation: "Revenue Commissioners"
+    organisation: ORG-REVENUE
     tier: 1
     jurisdiction: ROI
     url: https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/land-and-property/rent-credit/qualifying-conditions.aspx
@@ -215,7 +218,7 @@ sources:
 
   - id: SRC-REV-RTC-PPR
     title: "Revenue: Rent Tax Credit, property used as principal private residence"
-    organisation: "Revenue Commissioners"
+    organisation: ORG-REVENUE
     tier: 1
     jurisdiction: ROI
     url: https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/land-and-property/rent-credit/principal-residence.aspx
@@ -229,7 +232,7 @@ sources:
 
   - id: SRC-REV-RTC-SECOND
     title: "Revenue: Rent Tax Credit, property used as second home"
-    organisation: "Revenue Commissioners"
+    organisation: ORG-REVENUE
     tier: 1
     jurisdiction: ROI
     url: https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/land-and-property/rent-credit/second-home.aspx
@@ -243,7 +246,7 @@ sources:
 
   - id: SRC-REV-RTC-CHILD
     title: "Revenue: Rent Tax Credit, property used by your child"
-    organisation: "Revenue Commissioners"
+    organisation: ORG-REVENUE
     tier: 1
     jurisdiction: ROI
     url: https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/land-and-property/rent-credit/used-by-child.aspx
@@ -257,7 +260,7 @@ sources:
 
   - id: SRC-REV-RTC-AMOUNT
     title: "Revenue: Rent Tax Credit, how much can you claim"
-    organisation: "Revenue Commissioners"
+    organisation: ORG-REVENUE
     tier: 1
     jurisdiction: ROI
     url: https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/land-and-property/rent-credit/how-much-claim.aspx
@@ -271,7 +274,7 @@ sources:
 
   - id: SRC-REV-RTC-CLAIM
     title: "Revenue: Rent Tax Credit, how to claim"
-    organisation: "Revenue Commissioners"
+    organisation: ORG-REVENUE
     tier: 1
     jurisdiction: ROI
     url: https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/land-and-property/rent-credit/how-to-claim.aspx
@@ -285,7 +288,7 @@ sources:
 
   - id: SRC-GOV-BUDGET27-GUIDE
     title: "gov.ie: Your guide to Budget 2027"
-    organisation: "Department of Public Expenditure, Infrastructure, Public Service Reform and Digitalisation"
+    organisation: ORG-DPER
     tier: 1
     jurisdiction: ROI
     url: https://www.gov.ie/en/department-of-public-expenditure-infrastructure-public-service-reform-and-digitalisation/publications/your-guide-to-budget-2027/
@@ -299,7 +302,7 @@ sources:
 
   - id: SRC-HEA-HEIS
     title: "HEA: Higher Education Institutions"
-    organisation: "Higher Education Authority"
+    organisation: ORG-HEA
     tier: 1
     jurisdiction: ROI
     url: https://hea.ie/higher-education-institutions/
@@ -313,7 +316,7 @@ sources:
 
   - id: SRC-HEA-PATH2-2627
     title: "HEA: PATH 2 (1916 Bursary) Guidelines 2026/27"
-    organisation: "Higher Education Authority"
+    organisation: ORG-HEA
     tier: 1
     jurisdiction: ROI
     url: https://hea.ie/assets/uploads/2024/12/PATH-2-Guidelines-2026_27.pdf
@@ -327,7 +330,7 @@ sources:
 
   - id: SRC-1916-COLLEGES
     title: "1916 Bursary: participating colleges"
-    organisation: "1916 Bursary (HEA and participating colleges)"
+    organisation: ORG-1916
     tier: 1
     jurisdiction: ROI
     url: https://1916bursary.ie/participating-colleges/
@@ -341,7 +344,7 @@ sources:
 
   - id: SRC-NID-UNIS
     title: "nidirect: Universities and colleges in Northern Ireland"
-    organisation: "nidirect (NI Executive)"
+    organisation: ORG-NIDIRECT
     tier: 1
     jurisdiction: NI
     url: https://www.nidirect.gov.uk/articles/universities-and-colleges-northern-ireland
@@ -355,7 +358,7 @@ sources:
 
   - id: SRC-NID-SUPPORTFUNDS
     title: "nidirect: Support Funds"
-    organisation: "nidirect (NI Executive)"
+    organisation: ORG-NIDIRECT
     tier: 1
     jurisdiction: NI
     url: https://www.nidirect.gov.uk/articles/support-funds
@@ -369,7 +372,7 @@ sources:
 
   - id: SRC-DFE-HE-SUPPORT
     title: "Department for the Economy: Higher education student support"
-    organisation: "Department for the Economy (NI)"
+    organisation: ORG-DFE-NI
     tier: 1
     jurisdiction: NI
     url: https://www.economy-ni.gov.uk/articles/higher-education-student-support
@@ -383,7 +386,7 @@ sources:
 
   - id: SRC-DFE-SUPPORTFUNDS-2627
     title: "Department for the Economy: Support Funds 2026-2027, conditions of funding for HEIs"
-    organisation: "Department for the Economy (NI)"
+    organisation: ORG-DFE-NI
     tier: 1
     jurisdiction: NI
     url: https://www.economy-ni.gov.uk/sites/default/files/2026-06/DfE%20Support%20Funds%202026-2027.pdf
@@ -397,7 +400,7 @@ sources:
 
   - id: SRC-UCD-CNF
     title: "UCD: Cothrom na Féinne Scholarship"
-    organisation: "University College Dublin"
+    organisation: ORG-UCD
     tier: 1
     jurisdiction: ROI
     url: https://www.ucd.ie/all/supportswhilestudying/financialsupports/undergraduatestudents/cothromnafeinne/
@@ -412,7 +415,7 @@ sources:
 
   - id: SRC-UCD-1916
     title: "UCD: 1916 Bursary"
-    organisation: "University College Dublin"
+    organisation: ORG-UCD
     tier: 1
     jurisdiction: ROI
     url: https://www.ucd.ie/all/supportswhilestudying/financialsupports/undergraduatestudents/1916bursary/
@@ -427,7 +430,7 @@ sources:
 
   - id: SRC-UCD-SAF
     title: "UCD: Student Assistance Fund"
-    organisation: "University College Dublin"
+    organisation: ORG-UCD
     tier: 1
     jurisdiction: ROI
     url: https://www.ucd.ie/all/supportswhilestudying/financialsupports/financialsupports/studentassistancefund/
@@ -442,7 +445,7 @@ sources:
 
   - id: SRC-UCD-SAA
     title: "UCD: Student Accommodation Support Fund (Student Accommodation Assistance)"
-    organisation: "University College Dublin"
+    organisation: ORG-UCD
     tier: 1
     jurisdiction: ROI
     url: https://www.ucd.ie/all/supportswhilestudying/financialsupports/financialsupports/studentaccommodationsupportfund/
@@ -457,7 +460,7 @@ sources:
 
   - id: SRC-UCD-THINKAGAIN
     title: "UCD: Think Again Scholarship"
-    organisation: "University College Dublin"
+    organisation: ORG-UCD
     tier: 1
     jurisdiction: ROI
     url: https://www.ucd.ie/all/supportswhilestudying/financialsupports/undergraduatestudents/thinkagain/
@@ -472,7 +475,7 @@ sources:
 
   - id: SRC-UCD-SANCTUARY
     title: "UCD: Sanctuary Scholarship"
-    organisation: "University College Dublin"
+    organisation: ORG-UCD
     tier: 1
     jurisdiction: ROI
     url: https://www.ucd.ie/all/supportswhilestudying/financialsupports/undergraduatestudents/sanctuaryscholarship/
@@ -487,7 +490,7 @@ sources:
 
   - id: SRC-UCD-SANCTUARY-PAL
     title: "UCD: Sanctuary Scholarship, displaced Palestinians"
-    organisation: "University College Dublin"
+    organisation: ORG-UCD
     tier: 1
     jurisdiction: ROI
     url: https://www.ucd.ie/all/supportswhilestudying/financialsupports/undergraduatestudents/sanctuaryscholarship-displacedpalestinians/
@@ -502,7 +505,7 @@ sources:
 
   - id: SRC-UCD-NUI-DIS
     title: "UCD: NUI scholarship for students with a disability"
-    organisation: "University College Dublin"
+    organisation: ORG-UCD
     tier: 1
     jurisdiction: ROI
     url: https://www.ucd.ie/all/supportswhilestudying/financialsupports/undergraduatestudents/nuistudentswithadisability/
@@ -517,7 +520,7 @@ sources:
 
   - id: SRC-UCD-SCHOL-UG
     title: "UCD: Scholarships for prospective undergraduate students"
-    organisation: "University College Dublin"
+    organisation: ORG-UCD
     tier: 1
     jurisdiction: ROI
     url: https://www.ucd.ie/students/scholarships/prospectiveundergraduatestudents/
@@ -532,7 +535,7 @@ sources:
 
   - id: SRC-UCD-FUND-NONEU
     title: "UCD: Funding for students paying non-EU fees"
-    organisation: "University College Dublin"
+    organisation: ORG-UCD
     tier: 1
     jurisdiction: ROI
     url: https://www.ucd.ie/studentadvisers/studentguides/financefees/fundingforstudentspayingnon-eufees/
@@ -547,7 +550,7 @@ sources:
 
   - id: SRC-UCD-FUND-EU
     title: "UCD: Funding for students paying EU fees"
-    organisation: "University College Dublin"
+    organisation: ORG-UCD
     tier: 1
     jurisdiction: ROI
     url: https://www.ucd.ie/studentadvisers/studentguides/financefees/fundingforstudentspayingeufees/
@@ -562,7 +565,7 @@ sources:
 
   - id: SRC-UCD-FUND-MATURE
     title: "UCD: Funding for mature students"
-    organisation: "University College Dublin"
+    organisation: ORG-UCD
     tier: 1
     jurisdiction: ROI
     url: https://www.ucd.ie/studentadvisers/studentguides/financefees/fundingformaturestudents/
@@ -577,7 +580,7 @@ sources:
 
   - id: SRC-QUB-FINSUPPORT
     title: "QUB: Student Financial Support"
-    organisation: "Queen's University Belfast"
+    organisation: ORG-QUB
     tier: 1
     jurisdiction: NI
     url: https://www.qub.ac.uk/Study/Feesandfinance/student-financial-support/
@@ -592,7 +595,7 @@ sources:
 
   - id: SRC-QUB-SCHOL-OPPS
     title: "QUB: Scholarship Opportunities (Student Scholarships and Awards Group)"
-    organisation: "Queen's University Belfast"
+    organisation: ORG-QUB
     tier: 1
     jurisdiction: NI
     url: https://www.qub.ac.uk/directorates/academic-services/AcademicAffairs/ScholarshipsandAwards/ScholarshipOpportunities/
@@ -607,7 +610,7 @@ sources:
 
   - id: SRC-QUB-PG-FUNDING
     title: "QUB: Postgraduate funding and scholarships"
-    organisation: "Queen's University Belfast"
+    organisation: ORG-QUB
     tier: 1
     jurisdiction: NI
     url: https://www.qub.ac.uk/Study/postgraduate/funding-scholarships/
@@ -622,7 +625,7 @@ sources:
 
   - id: SRC-QUB-INTL-UG
     title: "QUB: International undergraduate scholarships"
-    organisation: "Queen's University Belfast"
+    organisation: ORG-QUB
     tier: 1
     jurisdiction: NI
     url: https://www.qub.ac.uk/Study/international-students/international-scholarships/ug/
@@ -637,7 +640,7 @@ sources:
 
   - id: SRC-QUB-INTL-PG
     title: "QUB: International postgraduate scholarships"
-    organisation: "Queen's University Belfast"
+    organisation: ORG-QUB
     tier: 1
     jurisdiction: NI
     url: https://www.qub.ac.uk/Study/international-students/international-scholarships/pg/
@@ -652,7 +655,7 @@ sources:
 
   - id: SRC-QUB-INTL-JAN27
     title: "QUB: International scholarships, January 2027 starts"
-    organisation: "Queen's University Belfast"
+    organisation: ORG-QUB
     tier: 1
     jurisdiction: NI
     url: https://www.qub.ac.uk/Study/international-students/international-scholarships/jan-2027-starts/
@@ -667,7 +670,7 @@ sources:
 
   - id: SRC-QUB-SPORT
     title: "Queen's Performance Sport: Scholarship Programmes"
-    organisation: "Queen's University Belfast"
+    organisation: ORG-QUB
     tier: 1
     jurisdiction: NI
     url: https://www.queensperformancesport.net/scholarships-1
@@ -682,7 +685,7 @@ sources:
 
   - id: SRC-QUB-EAP-NEWS
     title: "Queen's Sport: Elite Athlete Programme 2025/6 (news item)"
-    organisation: "Queen's University Belfast"
+    organisation: ORG-QUB
     tier: 1
     jurisdiction: NI
     url: https://www.queenssport.com/news/EliteAthleteProgrammeEAP.html
@@ -697,7 +700,7 @@ sources:
 
   - id: SRC-UVERSITY-SCHOL
     title: "Uversity: The Scholarships"
-    organisation: "Uversity"
+    organisation: ORG-UVERSITY
     tier: 1
     jurisdiction: ROI
     url: https://www.uversity.org/the-scholarships/
@@ -712,7 +715,7 @@ sources:
 
   - id: SRC-QUB-BURSARIES
     title: "QUB: University Bursaries (Queen's Bursary)"
-    organisation: "Queen's University Belfast"
+    organisation: ORG-QUB
     tier: 1
     jurisdiction: NI
     url: https://www.qub.ac.uk/Study/Feesandfinance/student-financial-support/UniversityBursaries/
@@ -727,7 +730,7 @@ sources:
 
   - id: SRC-QUB-CAREEXP
     title: "QUB: Care Experienced Bursary"
-    organisation: "Queen's University Belfast"
+    organisation: ORG-QUB
     tier: 1
     jurisdiction: NI
     url: https://www.qub.ac.uk/directorates/sgc/wpu/CareExperiencedStudents/CareExperiencedBursary/
@@ -742,7 +745,7 @@ sources:
 
   - id: SRC-QUB-ACCOM
     title: "QUB: Accommodation at Queen's"
-    organisation: "Queen's University Belfast"
+    organisation: ORG-QUB
     tier: 1
     jurisdiction: NI
     url: https://www.qub.ac.uk/accommodation/
@@ -757,7 +760,7 @@ sources:
 
   - id: SRC-NID-DISAB-HE
     title: "nidirect: Disability support in higher education"
-    organisation: "nidirect (NI Executive)"
+    organisation: ORG-NIDIRECT
     tier: 1
     jurisdiction: NI
     url: https://www.nidirect.gov.uk/articles/disability-support-higher-education
@@ -771,7 +774,7 @@ sources:
 
   - id: SRC-QQI
     title: "Quality and Qualifications Ireland"
-    organisation: "QQI"
+    organisation: ORG-QQI
     tier: 1
     jurisdiction: ROI
     url: https://www.qqi.ie/
@@ -785,7 +788,7 @@ sources:
 
   - id: SRC-SFNI-HOME
     title: "Student Finance NI"
-    organisation: "Student Finance NI"
+    organisation: ORG-SFNI
     tier: 1
     jurisdiction: NI
     url: https://www.studentfinanceni.co.uk/
@@ -799,7 +802,7 @@ sources:
 
   - id: SRC-SFNI-GUIDE-2627
     title: "SFNI full-time undergraduate guide 2026/27"
-    organisation: "Student Finance NI"
+    organisation: ORG-SFNI
     tier: 1
     jurisdiction: NI
     url: https://www.studentfinanceni.co.uk/media/2bhpn4lq/sfni_ft_main_guide_2627_o.pdf
@@ -813,7 +816,7 @@ sources:
 
   - id: SRC-SFNI-ENTITLE-2627
     title: "SFNI: Entitlement to support and payment guide 2026/27"
-    organisation: "Student Finance NI"
+    organisation: ORG-SFNI
     tier: 1
     jurisdiction: NI
     url: https://www.studentfinanceni.co.uk/media/3zxllcgi/sfni_hyap_guide_2627_o.pdf
@@ -827,7 +830,7 @@ sources:
 
   - id: SRC-SFNI-SCL-WHAT
     title: "SFNI: Student Contribution Loan, what is it"
-    organisation: "Student Finance NI"
+    organisation: ORG-SFNI
     tier: 1
     jurisdiction: NI
     url: https://www.studentfinanceni.co.uk/types-of-finance/undergraduate/full-time/tuition-fee-and-living-cost-students/student-contribution-loan/what-is-it/
@@ -841,7 +844,7 @@ sources:
 
   - id: SRC-SFNI-SCL-WHO
     title: "SFNI: Student Contribution Loan, who can get this loan"
-    organisation: "Student Finance NI"
+    organisation: ORG-SFNI
     tier: 1
     jurisdiction: NI
     url: https://www.studentfinanceni.co.uk/types-of-finance/undergraduate/full-time/tuition-fee-and-living-cost-students/student-contribution-loan/who-can-get-this-loan/
@@ -855,7 +858,7 @@ sources:
 
   - id: SRC-SFNI-SCL-HOWMUCH
     title: "SFNI: Student Contribution Loan, how much can I get"
-    organisation: "Student Finance NI"
+    organisation: ORG-SFNI
     tier: 1
     jurisdiction: NI
     url: https://www.studentfinanceni.co.uk/types-of-finance/undergraduate/full-time/tuition-fee-and-living-cost-students/student-contribution-loan/how-much-can-i-get/
@@ -867,9 +870,65 @@ sources:
         content_hash: sha256:503b81560f1471639301374361f78d9ccf886df943b8163411c5252bd3c5f72b
     notes: "Added 22 Dec (Q-003). Up to €2,500 for 2026 to 2027, paid in euro."
 
+  - id: SRC-SFNI-ACADYEAR
+    title: "Student Finance NI: Understanding academic years"
+    organisation: ORG-SFNI
+    tier: 1
+    jurisdiction: NI
+    url: https://www.studentfinanceni.co.uk/student-finance-explained/before-you-apply/before-you-apply-what-can-you-get/understanding-academic-years/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:cd02fdadaead1ca1650be285bd51fbe9e4f9361f0b760d8c45885e924e969c02
+    notes: "Added 22 Dec (Day 5), from a link the owner supplied. Which academic year applies, from the course start date, and the 4 official start dates."
+
+  - id: SRC-SFNI-HOWWHEN
+    title: "Student Finance NI: How and when to apply"
+    organisation: ORG-SFNI
+    tier: 1
+    jurisdiction: NI
+    url: https://www.studentfinanceni.co.uk/student-finance-explained/applying-for-student-finance/how-and-when-to-apply/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:0a38dec84b9addf12de1e965144cf2f24561ad9b01bb73f9f5e53fd4c487d578
+    notes: "Added 22 Dec (Day 5), from a link the owner supplied. Final deadlines by course start date, and what information applicants give."
+
+  - id: SRC-SFNI-NEWS-FTUG2627
+    title: "Student Finance NI: Apply now for 2026 to 2027 full-time undergraduate student finance"
+    organisation: ORG-SFNI
+    tier: 1
+    jurisdiction: NI
+    url: https://www.studentfinanceni.co.uk/news/apply-now-for-2026-to-2027-full-time-undergraduate-student-finance/
+    source_type: webpage
+    publication_date: 2026-03-23
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:6179a65d15e08b48ee14c62c7e3ff6d8e722ff65ad7fd410fe31a4406fe96d36
+    notes: "Added 22 Dec (Day 5), from a link the owner supplied. Announces that 2026 to 2027 applications are open, with the dates to apply by for payment at the start of the course. Last modified 10 September 2026."
+
+  - id: SRC-SFNI-SCL-APPLY
+    title: "Student Finance NI: Student Contribution Loan, 4. Applying"
+    organisation: ORG-SFNI
+    tier: 1
+    jurisdiction: NI
+    url: https://www.studentfinanceni.co.uk/types-of-finance/undergraduate/full-time/tuition-fee-and-living-cost-students/student-contribution-loan/applying/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:759e75964225a1330d0783f23795998a5558633332da0575aa14b6a6310dff33
+    notes: "Added 22 Dec (Day 5), from a link the owner supplied. How to apply, and the 9-month deadline."
+
   - id: SRC-DFE-NI
     title: "Department for the Economy (NI)"
-    organisation: "Department for the Economy"
+    organisation: ORG-DFE-NI
     tier: 1
     jurisdiction: NI
     url: https://www.economy-ni.gov.uk/
@@ -883,7 +942,7 @@ sources:
 
   - id: SRC-GOVUK-SF
     title: "GOV.UK: Student finance"
-    organisation: "UK Government"
+    organisation: ORG-UKGOV
     tier: 1
     jurisdiction: NI
     url: https://www.gov.uk/student-finance
@@ -897,7 +956,7 @@ sources:
 
   - id: SRC-DPC
     title: "Data Protection Commission"
-    organisation: "DPC"
+    organisation: ORG-DPC
     tier: 1
     jurisdiction: ROI
     url: https://www.dataprotection.ie/
@@ -911,7 +970,7 @@ sources:
 
   - id: SRC-ICO
     title: "Information Commissioner's Office"
-    organisation: "ICO"
+    organisation: ORG-ICO
     tier: 1
     jurisdiction: NI
     url: https://ico.org.uk/
@@ -925,7 +984,7 @@ sources:
 
   - id: SRC-IT-BUDGET27
     title: "Irish Times: Budget 2027 student measures"
-    organisation: "The Irish Times"
+    organisation: ORG-IRISHTIMES
     tier: 3
     jurisdiction: ROI
     url: https://www.irishtimes.com/your-money/2026/10/06/students-set-for-lower-fees-as-budget-brings-increase-in-education-spending/

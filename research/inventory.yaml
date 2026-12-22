@@ -4,13 +4,14 @@
 # the 11 named schemes, which moved to `researching`. The four institution
 # placeholders were replaced on Day 4 with awards the owner chose.
 # primary_source: a source id from sources.yaml, or not_researched.
+# category: one closed list, defined in docs/database.md. provider is free text here (triage only).
 
 schemes:
   - id: SCH-ROI-RTC
     name: Rent Tax Credit
     jurisdiction: ROI
     benefit_type: tax_credit
-    category: Tax relief
+    category: tax_relief
     provider: Revenue Commissioners
     applies_to: both
     discretionary: false
@@ -23,7 +24,7 @@ schemes:
     name: "SUSI Student Grant: maintenance"
     jurisdiction: ROI
     benefit_type: grant
-    category: Government grant
+    category: government_grant
     provider: SUSI
     applies_to: both
     discretionary: false
@@ -38,7 +39,7 @@ schemes:
     name: "SUSI Student Grant: student contribution / fee"
     jurisdiction: ROI
     benefit_type: fee_payment
-    category: Government grant
+    category: government_grant
     provider: SUSI
     applies_to: both
     discretionary: false
@@ -53,7 +54,7 @@ schemes:
     name: Tuition fee tax relief
     jurisdiction: ROI
     benefit_type: tax_relief
-    category: Tax relief
+    category: tax_relief
     provider: Revenue Commissioners
     applies_to: both
     discretionary: false
@@ -68,7 +69,7 @@ schemes:
     name: Student Assistance Fund
     jurisdiction: ROI
     benefit_type: grant
-    category: Hardship
+    category: hardship
     provider: HEA via institutions
     applies_to: current
     discretionary: true
@@ -81,7 +82,7 @@ schemes:
     name: 1916 Bursary
     jurisdiction: ROI
     benefit_type: grant
-    category: Bursary
+    category: bursary
     provider: HEA via institutions
     applies_to: both
     discretionary: true
@@ -94,7 +95,7 @@ schemes:
     name: Fund for Students with Disabilities
     jurisdiction: ROI
     benefit_type: service
-    category: Disability
+    category: disability
     provider: HEA via institutions
     applies_to: both
     discretionary: true
@@ -107,7 +108,7 @@ schemes:
     name: SFNI Tuition Fee Loan
     jurisdiction: NI
     benefit_type: loan
-    category: Government loan
+    category: government_loan
     provider: Student Finance NI
     applies_to: both
     discretionary: false
@@ -120,7 +121,7 @@ schemes:
     name: SFNI Maintenance Loan and Grant
     jurisdiction: NI
     benefit_type: loan
-    category: Government loan
+    category: government_loan
     provider: Student Finance NI
     applies_to: both
     discretionary: false
@@ -133,7 +134,7 @@ schemes:
     name: SFNI Student Contribution Loan (study in ROI)
     jurisdiction: NI
     benefit_type: loan
-    category: Government loan
+    category: government_loan
     provider: Student Finance NI
     applies_to: both
     discretionary: false
@@ -150,7 +151,7 @@ schemes:
     name: Disabled Students' Allowance (NI)
     jurisdiction: NI
     benefit_type: grant
-    category: Disability
+    category: disability
     provider: Student Finance NI
     applies_to: both
     discretionary: false
@@ -163,7 +164,7 @@ schemes:
     name: Higher Education Support Funds (NI)
     jurisdiction: NI
     benefit_type: grant
-    category: Hardship
+    category: hardship
     provider: Department for the Economy via institutions
     applies_to: current
     discretionary: true
@@ -179,7 +180,7 @@ schemes:
     name: Student Accommodation Assistance
     jurisdiction: ROI
     benefit_type: grant
-    category: Accommodation
+    category: accommodation
     provider: Government of Ireland via institutions
     applies_to: both
     discretionary: true
@@ -195,7 +196,7 @@ schemes:
     name: Uversity Scholarships
     jurisdiction: ROI
     benefit_type: scholarship
-    category: Charitable
+    category: charitable
     provider: Uversity
     applies_to: prospective
     discretionary: true
@@ -212,7 +213,7 @@ schemes:
     name: UCD Cothrom na Féinne Scholarship (undergraduate)
     jurisdiction: ROI
     benefit_type: scholarship
-    category: Scholarship
+    category: scholarship
     provider: UCD Access and Lifelong Learning
     applies_to: both
     discretionary: true
@@ -227,7 +228,7 @@ schemes:
     name: UCD Think Again Scholarship
     jurisdiction: ROI
     benefit_type: scholarship
-    category: Scholarship
+    category: scholarship
     provider: UCD Access and Lifelong Learning
     applies_to: both
     discretionary: true
@@ -244,7 +245,7 @@ schemes:
     name: Queen's Bursary (QUB)
     jurisdiction: NI
     benefit_type: grant
-    category: Bursary
+    category: bursary
     provider: Queen's University Belfast
     applies_to: both
     discretionary: false
@@ -259,7 +260,7 @@ schemes:
     name: University Financial Assistance Fund (QUB)
     jurisdiction: NI
     benefit_type: grant
-    category: Hardship
+    category: hardship
     provider: Queen's University Belfast
     applies_to: current
     discretionary: true
