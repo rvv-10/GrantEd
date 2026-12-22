@@ -62,10 +62,11 @@ schemes:
     discretionary: false
     priority: 4
     primary_source: SRC-REV-TFR
-    triage_status: researching
+    triage_status: recorded
     notes: >-
-      Revenue's page title is "Tuition fees paid for third level education". Claimed by whoever
-      paid the fees. Budget 2027 changed the 2026 disregard; see Q-004.
+      Recorded 22 Dec in research/schemes/sch-roi-tfr/ (tax year 2026 drafted), with one rule tree
+      for the student and one for a parent. The lower 2026 disregard depends on the Finance Act 2026
+      (Q-004). A 2027 record needs its own source.
 
   - id: SCH-ROI-SAF
     name: Student Assistance Fund

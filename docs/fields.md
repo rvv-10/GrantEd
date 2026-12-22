@@ -14,11 +14,11 @@
 
 | Field | Type | Allowed values | Question | Used by |
 | --- | --- | --- | --- | --- |
-| `study_jurisdiction` | enum | `ROI`, `NI`, `GB`, `other` | Where is your college or university? | SCL, SF, SM |
-| `study_level` | enum | `undergraduate`, `postgraduate` | What level is your course? | SCL, SF, SM |
-| `study_mode` | enum | `full_time`, `part_time` | Do you study full-time or part-time? | SCL, SF, SM |
+| `study_jurisdiction` | enum | `ROI`, `NI`, `GB`, `other` | Where is your college or university? | SCL, SF, SM, TFR student, TFR parent |
+| `study_level` | enum | `undergraduate`, `postgraduate` | What level is your course? | SCL, SF, SM, TFR student, TFR parent |
+| `study_mode` | enum | `full_time`, `part_time` | Do you study full-time or part-time? | SCL, SF, SM, TFR student, TFR parent |
 | `course_qualification` | enum | `first_degree`, `foundation_degree`, `cert_he`, `dip_he`, `hnc`, `hnd`, `other` | What will your course lead to? | SCL |
-| `institution_publicly_funded` | boolean | `true`, `false` | Not asked. Filled in from `institutions` when the student picks their college | SCL, SM |
+| `institution_publicly_funded` | boolean | `true`, `false` | Not asked. Filled in from `institutions` when the student picks their college | SCL, SM, TFR student, TFR parent |
 | `ordinary_residence` | enum | `ROI`, `NI`, `GB`, `other` | Where do you normally live, when you're not away studying? | SCL |
 | `lived_in_uk_ci_iom_3_years_before_course` | boolean | `true`, `false` | Did you live in the UK, the Channel Islands or the Isle of Man for the 3 years before your course started? | SCL |
 | `rent_payer` | enum | `student`, `parent`, `other`, `nobody` | Who pays your rent? | RTC student, RTC parent |
@@ -28,10 +28,10 @@
 | `landlord_relationship` | enum | `none`, `parent`, `other_relative` | Is your landlord related to you or your family? | RTC student, RTC parent |
 | `landlord_is_housing_body` | boolean | `true`, `false` | Is your landlord a Housing Association or Approved Housing Body? | RTC student, RTC parent |
 | `receives_state_housing_support` | boolean | `true`, `false` | Is your rent supported by HAP, Rent Supplement or the Rental Accommodation Scheme? | RTC student, RTC parent |
-| `course_on_revenue_approved_list` | boolean | `true`, `false` | Is your course on Revenue's approved list for tuition fee relief? | RTC student, RTC parent |
+| `course_on_revenue_approved_list` | boolean | `true`, `false` | Is your course on Revenue's approved list for tuition fee relief? | RTC student, RTC parent, TFR student, TFR parent |
 | `age_at_start_of_first_course_tax_year` | integer | 0 to 120 | How old were you on 1 January of the year you first started an approved course? | RTC parent |
-| `student_has_income_tax_liability` | boolean | `true`, `false` | Will you pay any Income Tax in Ireland for this tax year? | RTC student |
-| `parent_has_income_tax_liability` | boolean | `true`, `false` | Does the parent who pays your rent pay Income Tax in Ireland? | RTC parent |
+| `student_has_income_tax_liability` | boolean | `true`, `false` | Will you pay any Income Tax in Ireland for this tax year? | RTC student, TFR student |
+| `parent_has_income_tax_liability` | boolean | `true`, `false` | Does the parent who pays your rent or fees pay Income Tax in Ireland? | RTC parent, TFR parent |
 | `dependent_children` | integer | 0 to 20 | How many dependent children are in your household? | SF, SM |
 | `other_household_students` | integer | 0 to 20 | How many other people in your household are in full-time college or further education (or an approved part-time course) this year? | SF, SM |
 | `household_income_eur` | money | `EUR` | What was your household's total income before tax in the year the scheme looks at (2025, for 2026/27)? | SF, SM |
@@ -41,11 +41,13 @@
 | `course_above_highest_award` | boolean | `true`, `false` | Will your course give you a higher qualification than any you already have? | SF, SM |
 | `is_repeating` | boolean | `true`, `false` | Are you repeating any part of your course this year? | SF, SM |
 | `uk_immigration_status` | enum | `settled`, `pre_settled`, `other`, `none` | Do you have settled or pre-settled status in the UK? | SCL |
-| `highest_qualification` | enum | `none_from_college`, `below_degree`, `ordinary_degree`, `honours_degree`, `postgraduate` | What's the highest college or university qualification you already have? | SCL |
-| `course_length_years` | integer | 0 to 10 | How many years does your course last? Round down, so 18 months is 1 | SM |
+| `highest_qualification` | enum | `none_from_college`, `below_degree`, `ordinary_degree`, `honours_degree`, `postgraduate` | What's the highest college or university qualification you already have? | SCL, TFR student, TFR parent |
+| `course_length_years` | integer | 0 to 10 | How many years does your course last? Round down, so 18 months is 1 | SM, TFR student, TFR parent |
 | `receives_btea_or_vtos` | boolean | `true`, `false` | Do you get the Back to Education Allowance (BTEA) or a VTOS payment? | SM |
+| `student_tuition_fees_eur` | money | `EUR` | How much do you pay yourself in tuition fees and student contribution this tax year? Leave out levies and anything a grant, scholarship or employer paid, and count at most €7,000 a course | TFR student |
+| `parent_tuition_fees_eur` | money | `EUR` | How much does your parent pay in tuition fees and student contributions this tax year, for you and any other students? Leave out levies and anything a grant, scholarship or employer paid, and count at most €7,000 a course | TFR parent |
 
-RTC = Rent Tax Credit. SCL = SFNI Student Contribution Loan. SF = SUSI fee grant. SM = SUSI maintenance grant.
+RTC = Rent Tax Credit. SCL = SFNI Student Contribution Loan. SF = SUSI fee grant. SM = SUSI maintenance grant. TFR = tuition fee tax relief.
 
 ## Design notes
 

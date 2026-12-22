@@ -482,6 +482,58 @@ sources:
         content_hash: sha256:c4192d4713ae124eff5e07242bab323f95fc9a7a8b7b51181c88ec0368e8e3de
     notes: "Added 22 Dec (Day 3). Page shows Published: 01 January 2026. 2026: PAYE claims in-year through myAccount, or on the 2026 Income Tax Return in 2027. Earlier years via the Income Tax Return."
 
+  - id: SRC-REV-TFR-RESTRICTIONS
+    title: "Revenue: Tuition fees, restrictions"
+    organisation: ORG-REVENUE
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/education/tuition-fees-paid-for-third-level-education/restrictions.aspx
+    source_type: webpage
+    publication_date: 2026-08-06
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:943ab7db2eb5ff92c6aabdbbd2ec2d865fd86b9ece62da359d91a70024ecd6d2
+
+  - id: SRC-REV-TFR-COURSES
+    title: "Revenue: Tuition fees, approved colleges and courses"
+    organisation: ORG-REVENUE
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/education/tuition-fees-paid-for-third-level-education/approved-colleges-and-courses.aspx
+    source_type: webpage
+    publication_date: 2026-08-06
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:1862f49dcf18948ecb1829a386a55a54b43de4d2d63af30d5033fad1584b13ae
+
+  - id: SRC-REV-TFR-INSTALMENTS
+    title: "Revenue: Tuition fees, paying in instalments"
+    organisation: ORG-REVENUE
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/education/tuition-fees-paid-for-third-level-education/paying-tuition-fees-in-instalments.aspx
+    source_type: webpage
+    publication_date: 2026-08-06
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:b62749db4f387ffb2106e2f65887cf3aaaafbc51e665b395c8189a096d2cc266
+
+  - id: SRC-REV-TFR-CLAIM
+    title: "Revenue: Tuition fees, how to claim"
+    organisation: ORG-REVENUE
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/education/tuition-fees-paid-for-third-level-education/how-to-claim-relief-on-tuition-fees.aspx
+    source_type: webpage
+    publication_date: 2026-11-19
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:48f6f0f6003654993285651d7d612dd9309eb219e6f560a069d2e75487ee0ab1
+
   - id: SRC-GOV-BUDGET27-GUIDE
     title: "gov.ie: Your guide to Budget 2027"
     organisation: ORG-DPER
@@ -536,7 +588,7 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:c2c2a6a975213dd472d7086d0619d40125c3f60be4afc4e560545091eef5e3d5
-    notes: "Gives the 2026/27 student contribution as €2,350, which conflicts with SFNI (Q-009)."
+    notes: "Gives the 2026/27 student contribution as €2,350, the figure after the Budget 2027 cut (Q-009)."
 
   - id: SRC-1916-COLLEGES
     title: "1916 Bursary: participating colleges"
