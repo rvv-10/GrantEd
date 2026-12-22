@@ -160,6 +160,63 @@ def check_inventory(source_ids: set[str]) -> dict[str, dict]:
     return {s.get("id"): s for s in items}
 
 
+def check_item_value(where: str, value: Any, source_ids: set[str],
+                     question_ids: set[str]) -> None:
+    """A checklist value is a marker, or a mapping that cites a source."""
+    if isinstance(value, str):
+        if value not in MARKERS:
+            err(where, "must be a missing-value marker or a mapping with a source")
+        elif value == "unknown":
+            err(where, "'unknown' must be a mapping with a question (ADR 0004)")
+    elif isinstance(value, dict):
+        if value.get("status") == "unknown":
+            if value.get("question") not in question_ids:
+                err(where, "'unknown' must link an existing question")
+        elif value.get("source") not in source_ids:
+            err(where, f"unknown source {value.get('source')}")
+    else:
+        err(where, "must be a missing-value marker or a mapping with a source")
+
+
+def check_institutions(source_ids: set[str], question_ids: set[str],
+                       scheme_ids: set[str]) -> None:
+    path = RESEARCH / "institutions.yaml"
+    if not path.exists():
+        return
+    data = load(path) or {}
+    check_no_blanks("institutions.yaml", data)
+    items = data.get("checklist_items", [])
+    institutions = data.get("institutions", [])
+    unique("institutions.yaml", institutions)
+    for inst in institutions:
+        w = f"institutions.yaml {inst.get('id')}"
+        if not re.fullmatch(r"INST-(ROI|NI)-[A-Z0-9]+", str(inst.get("id"))):
+            err(w, "id must look like INST-<ROI|NI>-<SHORT>")
+        for key in ("name", "jurisdiction", "provider_type", "publicly_funded"):
+            if key not in inst:
+                err(w, f"missing {key}")
+        checklist = inst.get("checklist") or {}
+        if sorted(checklist) != sorted(items):
+            err(w, "checklist must have exactly the items in checklist_items")
+        for key, value in checklist.items():
+            check_item_value(f"{w} checklist.{key}", value, source_ids, question_ids)
+        participation = inst.get("participation")
+        if isinstance(participation, list):
+            for entry in participation:
+                pw = f"{w} participation {entry.get('scheme')}"
+                if entry.get("scheme") not in scheme_ids:
+                    err(pw, "scheme isn't in inventory.yaml")
+                if entry.get("participates") not in (True, False, "unknown"):
+                    err(pw, "participates must be true, false or unknown")
+                if entry.get("participates") == "unknown":
+                    if entry.get("question") not in question_ids:
+                        err(pw, "'unknown' must link an existing question")
+                else:
+                    check_fact(pw, entry, source_ids)
+        elif participation not in MARKERS:
+            err(w, "participation must be a list or a missing-value marker")
+
+
 # ------------------------------------------------------------------ scheme records
 def check_rule_node(where: str, node: Any, source_ids: set[str], ids: list[str]) -> None:
     if not isinstance(node, dict) or len(node) != 1:
@@ -303,6 +360,7 @@ def main() -> int:
     sources = check_sources()
     questions = check_questions(set(sources))
     inventory = check_inventory(set(sources))
+    check_institutions(set(sources), set(questions), set(inventory))
     check_schemes(sources, questions, inventory)
     if errors:
         print(f"{len(errors)} problem(s) found:")
@@ -310,8 +368,11 @@ def main() -> int:
             print(f"  - {line}")
         return 1
     versions = len([p for p in (RESEARCH / "schemes").glob("*/*.yaml") if p.name != "scheme.yaml"])
+    institutions = (load(RESEARCH / "institutions.yaml") or {}).get("institutions", []) \
+        if (RESEARCH / "institutions.yaml").exists() else []
     print(f"research/ is valid: {len(sources)} sources, {len(questions)} questions, "
-          f"{len(inventory)} schemes in the inventory, {versions} version files")
+          f"{len(inventory)} schemes in the inventory, {len(institutions)} institutions, "
+          f"{versions} version files")
     return 0
 
 

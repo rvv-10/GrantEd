@@ -1,0 +1,65 @@
+# Higher-education providers and their research checklist (blueprint §6.3). Started on Day 4, 22 Dec 2026.
+# Interim shape until docs/database.md (Day 5); validated by backend/scripts/validate_research.py.
+#
+# Each checklist item is either a missing-value marker (ADR 0004) or a mapping with `source`
+# (an id in sources.yaml) and an optional `note`. The page's URL lives in its source entry.
+# `participation` records, scheme by scheme, whether the provider takes part in a national scheme.
+# It is never assumed from the provider being a college (blueprint §6.3): every `participates` value
+# needs a source, or is `unknown` with a question.
+#
+# Ids: INST-<JUR>-<SHORT> (proposed 22 Dec, to confirm in docs/database.md).
+
+checklist_items:
+  - official_website
+  - student_finance_page
+  - access_office
+  - scholarships_and_bursaries
+  - hardship_support
+  - disability_support
+  - accommodation_support
+  - international_funding
+  - department_scholarships
+  - deadlines_and_application_links
+
+institutions:
+  - id: INST-ROI-UCD
+    name: University College Dublin
+    jurisdiction: ROI
+    provider_type: university
+    publicly_funded: not_researched
+    checklist:
+      official_website: not_researched
+      student_finance_page: not_researched
+      access_office: not_researched
+      scholarships_and_bursaries: not_researched
+      hardship_support: not_researched
+      disability_support: not_researched
+      accommodation_support: not_researched
+      international_funding: not_researched
+      department_scholarships: not_researched
+      deadlines_and_application_links: not_researched
+    participation: not_researched
+    notes: >-
+      Chosen for Day 4 by the owner (22 Dec). www.ucd.ie refuses automated requests (CloudFront
+      403, even for robots.txt), so Claude couldn't read any page. Flagged for the owner (ADR 0005).
+
+  - id: INST-NI-QUB
+    name: Queen's University Belfast
+    jurisdiction: NI
+    provider_type: university
+    publicly_funded: not_researched
+    checklist:
+      official_website: not_researched
+      student_finance_page: not_researched
+      access_office: not_researched
+      scholarships_and_bursaries: not_researched
+      hardship_support: not_researched
+      disability_support: not_researched
+      accommodation_support: not_researched
+      international_funding: not_researched
+      department_scholarships: not_researched
+      deadlines_and_application_links: not_researched
+    participation: not_researched
+    notes: >-
+      Chosen for Day 4 by the owner (22 Dec). www.qub.ac.uk refuses automated requests (CloudFront
+      403, even for robots.txt), so Claude couldn't read any page. Flagged for the owner (ADR 0005).
