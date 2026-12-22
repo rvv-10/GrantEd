@@ -17,7 +17,7 @@ Read `research/README.md`, `docs/database.md` (shapes and fixed lists) and `docs
 - **Never edit a published version file.** If one exists for that year, create a new version file and write a `change_summary`.
 - **Amounts** always carry `currency`, `benefit_type`, `paid_to` and `effective_from`, `effective_to` and `amount_type` (`exact` or `up_to`). A rate that changes mid-year is two rows, not one.
 - **Tax reliefs:** record who may claim (student, parent or other fee payer). Never present a parent's relief as money paid to the student.
-- **Discretionary decisions** (committees, access offices) are `manual` conditions, never guessed.
+- **Discretionary decisions** (committees, access offices) are `manual` conditions, never guessed. Give each a `kind`: `check`, or `exception` for another way in (ADR 0008).
 
 Steps:
 

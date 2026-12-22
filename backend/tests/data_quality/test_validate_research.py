@@ -1,0 +1,159 @@
+"""The research validator: the real files pass, and each kind of mistake is caught."""
+
+import json
+import shutil
+from collections.abc import Callable
+from pathlib import Path
+
+import pytest
+
+from scripts import validate_research as validator
+
+REPO = Path(__file__).resolve().parents[3]
+RTC = "research/schemes/sch-roi-rtc/2026.yaml"
+SCL = "research/schemes/sch-ni-scl/2026-27.yaml"
+SCL_SCHEME = "research/schemes/sch-ni-scl/scheme.yaml"
+SOURCES = "research/sources.yaml"
+INSTITUTIONS = "research/institutions.yaml"
+AWARDS = "research/award_screening.yaml"
+FIXTURE = REPO / "backend" / "tests" / "fixtures" / "rent_tax_credit_2026.json"
+
+Run = Callable[[], list[str]]
+
+
+def point_validator_at(monkeypatch: pytest.MonkeyPatch, root: Path) -> None:
+    monkeypatch.setattr(validator, "ROOT", root)
+    monkeypatch.setattr(validator, "RESEARCH", root / "research")
+    monkeypatch.setattr(validator, "errors", [])
+
+
+@pytest.fixture
+def copy(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    """A private copy of the research files that a test can break."""
+    shutil.copytree(REPO / "research", tmp_path / "research")
+    (tmp_path / "docs").mkdir()
+    shutil.copy(REPO / "docs" / "fields.md", tmp_path / "docs")
+    point_validator_at(monkeypatch, tmp_path)
+    return tmp_path
+
+
+def replace_once(path: Path, old: str, new: str) -> None:
+    text = path.read_text(encoding="utf-8")
+    assert old in text, f"test is out of date: {old!r} isn't in {path.name}"
+    path.write_text(text.replace(old, new, 1), encoding="utf-8")
+
+
+def test_the_real_research_files_are_valid(monkeypatch: pytest.MonkeyPatch) -> None:
+    point_validator_at(monkeypatch, REPO)
+    assert validator.main() == 0, validator.errors
+
+
+OWNER_BLOCK = """verification_status: verified
+verification:
+  verified_by: {by}
+  verified_on: 2026-12-23
+  recorded_by: claude
+"""
+
+MISTAKES = [
+    # blanks and evidence (ADR 0004)
+    ("blank value", SOURCES, "    tier: 1\n", "    tier:\n", "blank value"),
+    ("unknown source", RTC, "source: SRC-REV-RTC-PPR", "source: SRC-NOPE", "unknown source"),
+    ("missing quote", SCL, 'quote: "normally live', 'quoted: "normally live', "missing quote"),
+    ("unknown with no question", RTC, "opens: not_stated", "opens: unknown", "link a question"),
+    # rules and fields (R5, ADR 0008)
+    ("field typo", RTC, "field: rent_payer", "field: rent_payr", "isn't in docs/fields.md"),
+    ("value not allowed", SCL, "value: ROI", "value: roi", "isn't an allowed value"),
+    ("unknown operator", RTC, "operator: less_than", "operator: eval", "unknown operator"),
+    ("removed operator", RTC, "operator: less_than", "operator: missing", "unknown operator"),
+    ("order on a word", SCL, "operator: equals", "operator: less_than", "only works on numbers"),
+    ("in without a list", SCL, "operator: equals", "operator: in", "needs a list"),
+    ("manual with no kind", RTC, "kind: check", "kind: maybe", "kind must be one of"),
+    ("two trees per claimant", RTC, "claimant: parent", "claimant: student", "one rule tree"),
+    # versions, dates and amounts (docs/database.md)
+    ("wrong year", RTC, "tax_year: 2026", "tax_year: 2025", "matches the file name"),
+    ("closes first", SCL, "closes: 2027-05-31", "closes: 2026-01-01", "end date is before"),
+    ("overlap", RTC, "credit, jointly assessed couple", "credit, single claimant", "overlapping"),
+    ("bad category", SCL_SCHEME, "category: government_loan", "category: Loan", "category must be"),
+    ("unknown body", SCL_SCHEME, "organisation: ORG-SFNI", "organisation: ORG-X", "unknown org"),
+    # status rules (ADRs 0004 to 0006)
+    (
+        "published but not verified",
+        RTC,
+        "publication_status: unpublished",
+        "publication_status: published",
+        "published requires verified",
+    ),
+    (
+        "published without its related scheme",
+        SCL,
+        "publication_status: unpublished",
+        "publication_status: published",
+        "has no record",
+    ),
+    (
+        "no second check",
+        SCL,
+        "verification_status: researching",
+        "verification_status: awaiting_verification",
+        "second check",
+    ),
+    (
+        "verified without the owner",
+        RTC,
+        "verification_status: researching\n",
+        OWNER_BLOCK.format(by="claude"),
+        "verified_by must be owner",
+    ),
+    (
+        "no owner's words",
+        RTC,
+        "verification_status: researching\n",
+        OWNER_BLOCK.format(by="owner"),
+        "copied exactly",
+    ),
+    # registers
+    ("bad institution id", INSTITUTIONS, "id: INST-NI-QUB", "id: QUB", "id must look like"),
+    ("checklist typo", INSTITUTIONS, "access_office:", "acces_office:", "exactly the items"),
+    (
+        "unclear counted as eligible",
+        AWARDS,
+        "\n    decision: needs_evidence",
+        "\n    decision: include",
+        "unclear doesn't count",
+    ),
+]
+
+
+@pytest.mark.parametrize(
+    ("file", "old", "new", "message"), [m[1:] for m in MISTAKES], ids=[m[0] for m in MISTAKES]
+)
+def test_a_mistake_is_caught(copy: Path, file: str, old: str, new: str, message: str) -> None:
+    replace_once(copy / file, old, new)
+    assert validator.main() == 1
+    assert any(message in error for error in validator.errors), validator.errors
+
+
+def test_a_changed_page_must_be_explained(copy: Path) -> None:
+    """ADR 0007: a second check with a different hash needs `change`."""
+    second = "      - date: 2030-01-01\n        by: claude\n        content_hash: sha256:new\n"
+    path = copy / SOURCES
+    lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
+    line = next(x for x in lines if x.startswith("        content_hash: sha256:"))
+    replace_once(path, line, line + second)
+    assert validator.main() == 1
+    assert any("the hash changed" in error for error in validator.errors)
+
+
+def test_rent_tax_credit_fixture_follows_the_rule_format(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The engine's worked example uses the same node shapes and fields as real records."""
+    point_validator_at(monkeypatch, REPO)
+    fixture = json.loads(FIXTURE.read_text(encoding="utf-8"))
+    fields = validator.load_fields()
+    source_ids = set(validator.check_sources(validator.check_organisations()))
+    ids: list[str] = []
+    for entry in fixture["rules"]:
+        validator.check_rule_node(entry["claimant"], entry["rule"], source_ids, ids, fields)
+    assert validator.errors == []
+    assert [entry["claimant"] for entry in fixture["rules"]] == ["student", "parent"]
+    assert len(ids) == len(set(ids)) == 22

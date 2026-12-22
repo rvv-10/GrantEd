@@ -1,6 +1,22 @@
 # Backend
 
-FastAPI modular monolith. Python tooling (`pyproject.toml`, pytest, ruff) is set up on Week 1, Day 6.
+FastAPI modular monolith. Needs Python 3.12 or later.
+
+```bash
+python3 -m venv .venv
+```
+
+```bash
+source .venv/bin/activate
+```
+
+```bash
+pip install -e ".[dev]"
+```
+
+```bash
+pytest
+```
 
 ```
 backend/
@@ -10,10 +26,10 @@ backend/
 │   ├── eligibility/   # PURE engine: rule models, operators, 3-valued logic, explanations
 │   ├── profile/       # field registry + the student profile schema
 │   ├── schemes/       # schemes, versions, amounts, relationships
-│   ├── sources/       # source register, change events
+│   ├── sources/       # source register, check history, evidence
 │   ├── institutions/  # providers and scheme participation
 │   ├── assessment/    # stateless evaluation: profile → grouped, explained results
-│   └── review/        # read-only admin: review tasks, change history, audit log
+│   └── review/        # read-only admin: verification queue, changed sources, history
 ├── alembic/           # database migrations (Week 2)
 ├── scripts/           # validate_research.py, load_research.py, check_sources.py
 └── tests/

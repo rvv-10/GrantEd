@@ -14,6 +14,7 @@ from __future__ import annotations
 import datetime as dt
 import re
 import sys
+from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
@@ -30,23 +31,43 @@ QUESTION_STATUS = {"open", "answered", "resolved"}
 BASIS = {"official", "interpretation"}
 GEO_VERDICTS = {"stated", "open_to_all", "conditional", "unclear", "excluded"}
 GEO_ELIGIBLE = {"stated", "open_to_all", "conditional"}
-OPERATORS = {
-    "equals", "not_equals", "less_than", "less_than_or_equal", "greater_than",
-    "greater_than_or_equal", "in", "not_in", "exists", "missing",
-}
+ORDER_OPERATORS = {"less_than", "less_than_or_equal", "greater_than", "greater_than_or_equal"}
+LIST_OPERATORS = {"in", "not_in"}
+OPERATORS = (
+    {"equals", "not_equals"} | ORDER_OPERATORS | LIST_OPERATORS
+)  # docs/eligibility-engine.md
+MANUAL_KINDS = {"check", "exception"}  # ADR 0008
 CHECKERS = {"claude", "owner"}
 FACT_KEYS = ("source", "locator", "quote")
 # Fixed lists from docs/database.md
 JURISDICTIONS = {"ROI", "NI"}
 ORG_TYPES = {
-    "government_department", "government_body", "regulator", "university", "charity", "media",
+    "government_department",
+    "government_body",
+    "regulator",
+    "university",
+    "charity",
+    "media",
 }
 CATEGORIES = {
-    "government_grant", "government_loan", "tax_relief", "hardship", "bursary", "scholarship",
-    "disability", "accommodation", "charitable",
+    "government_grant",
+    "government_loan",
+    "tax_relief",
+    "hardship",
+    "bursary",
+    "scholarship",
+    "disability",
+    "accommodation",
+    "charitable",
 }
 BENEFIT_TYPES = {
-    "grant", "loan", "scholarship", "tax_credit", "tax_relief", "fee_payment", "service",
+    "grant",
+    "loan",
+    "scholarship",
+    "tax_credit",
+    "tax_relief",
+    "fee_payment",
+    "service",
 }
 AMOUNT_ENUMS = {
     "currency": {"EUR", "GBP"},
@@ -77,7 +98,7 @@ def is_date(value: Any) -> bool:
     return isinstance(value, dt.date)
 
 
-def walk(value: Any, path: str = ""):
+def walk(value: Any, path: str = "") -> Iterator[tuple[str, Any, Any, Any]]:
     """Yield (path, key, value, parent) for every mapping entry and list item."""
     if isinstance(value, dict):
         for key, child in value.items():
@@ -145,11 +166,14 @@ def check_field_use(where: str, body: dict, fields: dict[str, tuple[str, set[str
         return
     kind, allowed = fields[name]
     value, operator = body.get("value"), body.get("operator")
-    if operator in ("exists", "missing"):
-        return
-    if operator in ("in", "not_in") and not isinstance(value, list):
+    if operator in LIST_OPERATORS and not (isinstance(value, list) and value):
         err(where, f"operator {operator} needs a list")
         return
+    if operator not in LIST_OPERATORS and isinstance(value, list):
+        err(where, f"operator {operator} needs a single value")
+        return
+    if operator in ORDER_OPERATORS and kind != "integer":
+        err(where, f"operator {operator} only works on numbers, and {name} is {kind}")
     for item in value if isinstance(value, list) else [value]:
         if kind == "enum" and item not in allowed:
             err(where, f"{item!r} isn't an allowed value of {name}")
@@ -270,8 +294,7 @@ def check_inventory(source_ids: set[str]) -> dict[str, dict]:
     return {s.get("id"): s for s in items}
 
 
-def check_item_value(where: str, value: Any, source_ids: set[str],
-                     question_ids: set[str]) -> None:
+def check_item_value(where: str, value: Any, source_ids: set[str], question_ids: set[str]) -> None:
     """A checklist value is a marker, or a mapping that cites a source."""
     if isinstance(value, str):
         if value not in MARKERS:
@@ -288,8 +311,9 @@ def check_item_value(where: str, value: Any, source_ids: set[str],
         err(where, "must be a missing-value marker or a mapping with a source")
 
 
-def check_institutions(source_ids: set[str], question_ids: set[str], scheme_ids: set[str],
-                       org_ids: set[str]) -> None:
+def check_institutions(
+    source_ids: set[str], question_ids: set[str], scheme_ids: set[str], org_ids: set[str]
+) -> None:
     path = RESEARCH / "institutions.yaml"
     if not path.exists():
         return
@@ -308,8 +332,9 @@ def check_institutions(source_ids: set[str], question_ids: set[str], scheme_ids:
         check_enum(w, "jurisdiction", inst.get("jurisdiction"), JURISDICTIONS)
         if inst.get("organisation") not in org_ids:
             err(w, f"unknown organisation {inst.get('organisation')}")
-        check_item_value(f"{w} publicly_funded", inst.get("publicly_funded"), source_ids,
-                         question_ids)
+        check_item_value(
+            f"{w} publicly_funded", inst.get("publicly_funded"), source_ids, question_ids
+        )
         checklist = inst.get("checklist") or {}
         if sorted(checklist) != sorted(items):
             err(w, "checklist must have exactly the items in checklist_items")
@@ -370,8 +395,13 @@ def check_award_screening(source_ids: set[str]) -> None:
 
 
 # ------------------------------------------------------------------ scheme records
-def check_rule_node(where: str, node: Any, source_ids: set[str], ids: list[str],
-                    fields: dict[str, tuple[str, set[str]]]) -> None:
+def check_rule_node(
+    where: str,
+    node: Any,
+    source_ids: set[str],
+    ids: list[str],
+    fields: dict[str, tuple[str, set[str]]],
+) -> None:
     if not isinstance(node, dict) or len(node) != 1:
         err(where, "each rule node must have exactly one of all/any/not/condition/manual")
         return
@@ -393,6 +423,8 @@ def check_rule_node(where: str, node: Any, source_ids: set[str], ids: list[str],
         if body.get("basis") not in BASIS:
             err(w, f"basis must be one of {sorted(BASIS)}")
         check_fact(w, body, source_ids)
+        if kind == "manual":
+            check_enum(w, "kind", body.get("kind"), MANUAL_KINDS)
         if kind == "condition":
             for key in ("field", "operator", "value"):
                 if key not in body:
@@ -464,8 +496,14 @@ def check_dates_and_amounts(where: str, v: dict) -> None:
         periods.setdefault(name, []).append((start, end))
 
 
-def check_version(path: Path, scheme: dict, sources: dict[str, dict], questions: dict[str, dict],
-                  fields: dict[str, tuple[str, set[str]]], recorded: set[str]) -> None:
+def check_version(
+    path: Path,
+    scheme: dict,
+    sources: dict[str, dict],
+    questions: dict[str, dict],
+    fields: dict[str, tuple[str, set[str]]],
+    recorded: set[str],
+) -> None:
     scheme_id = scheme.get("id", "")
     w = str(path.relative_to(ROOT))
     v = load(path)
@@ -492,8 +530,9 @@ def check_version(path: Path, scheme: dict, sources: dict[str, dict], questions:
     for path_, key, value, parent in walk(v):
         if key == "quote" and isinstance(parent, dict):
             check_fact(f"{w} {path_}", parent, source_ids)
-        if value == "unknown" and not (parent.get("question") or parent.get("questions")
-                                       if isinstance(parent, dict) else False):
+        if value == "unknown" and not (
+            parent.get("question") or parent.get("questions") if isinstance(parent, dict) else False
+        ):
             err(w, f"'unknown' at {path_}.{key} must link a question (ADR 0004)")
 
     for amount in v.get("amounts", []):
@@ -504,8 +543,7 @@ def check_version(path: Path, scheme: dict, sources: dict[str, dict], questions:
         err(w, "one rule tree per claimant (approved 22 Dec)")
     ids: list[str] = []
     for r in v.get("rules", []):
-        check_rule_node(f"{w} [{r.get('claimant')}]", r.get("rule"), source_ids, ids,
-                        fields)
+        check_rule_node(f"{w} [{r.get('claimant')}]", r.get("rule"), source_ids, ids, fields)
     dupes = {i for i in ids if ids.count(i) > 1}
     if dupes:
         err(w, f"condition ids must be unique within a version: {sorted(dupes)}")
@@ -538,9 +576,13 @@ def check_version(path: Path, scheme: dict, sources: dict[str, dict], questions:
                 err(w, f"published with unresolved blocking question {qid}")
 
 
-def check_schemes(sources: dict[str, dict], questions: dict[str, dict],
-                  inventory: dict[str, dict], org_ids: set[str],
-                  fields: dict[str, tuple[str, set[str]]]) -> None:
+def check_schemes(
+    sources: dict[str, dict],
+    questions: dict[str, dict],
+    inventory: dict[str, dict],
+    org_ids: set[str],
+    fields: dict[str, tuple[str, set[str]]],
+) -> None:
     recorded = {p.parent.name.upper() for p in (RESEARCH / "schemes").glob("*/scheme.yaml")}
     for folder in sorted((RESEARCH / "schemes").glob("*/")):
         w = str(folder.relative_to(ROOT))
@@ -589,13 +631,18 @@ def main() -> int:
             print(f"  - {line}")
         return 1
     versions = len([p for p in (RESEARCH / "schemes").glob("*/*.yaml") if p.name != "scheme.yaml"])
-    institutions = (load(RESEARCH / "institutions.yaml") or {}).get("institutions", []) \
-        if (RESEARCH / "institutions.yaml").exists() else []
-    print(f"research/ is valid: {len(org_ids)} organisations, {len(sources)} sources, "
-          f"{len(questions)} questions, "
-          f"{len(fields)} rule fields, "
-          f"{len(inventory)} schemes in the inventory, {len(institutions)} institutions, "
-          f"{versions} version files")
+    institutions = (
+        (load(RESEARCH / "institutions.yaml") or {}).get("institutions", [])
+        if (RESEARCH / "institutions.yaml").exists()
+        else []
+    )
+    print(
+        f"research/ is valid: {len(org_ids)} organisations, {len(sources)} sources, "
+        f"{len(questions)} questions, "
+        f"{len(fields)} rule fields, "
+        f"{len(inventory)} schemes in the inventory, {len(institutions)} institutions, "
+        f"{versions} version files"
+    )
     return 0
 
 

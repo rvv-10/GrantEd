@@ -121,6 +121,7 @@ rules:
             quote: "You cannot claim the Rent Tax Credit if your landlord is a Housing Association or Approved Housing Body."
         - manual:
             id: tenancy_registered
+            kind: check
             plain_english: >-
               If your tenancy type must be registered with the Residential Tenancies Board (this
               includes student accommodation), it is registered. Check with your landlord or the RTB.
@@ -189,6 +190,7 @@ rules:
                     quote: "the tenancy is of a type which is required to be registered with the Residential Tenancies Board (RTB)"
                 - manual:
                     id: related_landlord_tenancy_registered
+                    kind: check
                     plain_english: >-
                       Because your landlord is a relative, the tenancy must be a type that has to be
                       registered with the RTB, and it must be registered. "Digs" with a relative don't qualify.
@@ -297,6 +299,7 @@ rules:
             quote: "You cannot claim the Rent Tax Credit if your landlord is a Housing Association or Approved Housing Body."
         - manual:
             id: tenancy_registered_child
+            kind: check
             plain_english: >-
               If the tenancy type must be registered with the RTB (this includes student
               accommodation), it is registered.
