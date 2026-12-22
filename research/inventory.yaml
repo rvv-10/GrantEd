@@ -117,8 +117,10 @@ schemes:
     discretionary: false
     priority: 8
     primary_source: SRC-SFNI-GUIDE-2627
-    triage_status: researching
-    notes: Repayable, GBP; amount depends on where you study.
+    triage_status: recorded
+    notes: >-
+      Recorded 22 Dec in research/schemes/sch-ni-tfl/ (2026-27 drafted): full-time courses in the
+      UK. Study in ROI is covered by SCH-NI-SCL instead.
 
   - id: SCH-NI-MAINT
     name: SFNI Maintenance Loan and Grant
