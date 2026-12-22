@@ -172,8 +172,8 @@ def check_item_value(where: str, value: Any, source_ids: set[str],
         if value.get("status") == "unknown":
             if value.get("question") not in question_ids:
                 err(where, "'unknown' must link an existing question")
-        elif value.get("source") not in source_ids:
-            err(where, f"unknown source {value.get('source')}")
+        else:
+            check_fact(where, value, source_ids)
     else:
         err(where, "must be a missing-value marker or a mapping with a source")
 
@@ -195,6 +195,8 @@ def check_institutions(source_ids: set[str], question_ids: set[str],
         for key in ("name", "jurisdiction", "provider_type", "publicly_funded"):
             if key not in inst:
                 err(w, f"missing {key}")
+        check_item_value(f"{w} publicly_funded", inst.get("publicly_funded"), source_ids,
+                         question_ids)
         checklist = inst.get("checklist") or {}
         if sorted(checklist) != sorted(items):
             err(w, "checklist must have exactly the items in checklist_items")

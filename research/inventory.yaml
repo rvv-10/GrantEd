@@ -158,6 +158,21 @@ schemes:
     triage_status: researching
     notes: NI counterpart to SCH-ROI-FSD. The SFNI guide refers to a separate DSA guide, which may be a better primary source (Day 4).
 
+  - id: SCH-NI-SUPPORTFUNDS
+    name: Higher Education Support Funds (NI)
+    jurisdiction: NI
+    benefit_type: grant
+    category: Hardship
+    provider: Department for the Economy via institutions
+    applies_to: current
+    discretionary: true
+    priority: 16
+    primary_source: SRC-DFE-HE-SUPPORT
+    triage_status: discovered
+    notes: >-
+      Discovered 22 Dec (Day 4) while researching QUB: the NI counterpart of the Student Assistance
+      Fund. Usually a grant, sometimes a loan; the institution decides. Not yet in the v1.0 record list.
+
   # Placeholders until Day 4 picks the universities. These ids will be replaced, so they are
   # not yet covered by "ids never change" (review C9).
   - id: SCH-INST-ROI-1

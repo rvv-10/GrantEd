@@ -294,6 +294,104 @@ sources:
         content_hash: not_applicable
     notes: "Added 22 Dec (Q-008), reached from Revenue's Budget 2027 page. gov.ie blocks automated requests, so the owner read it. A Budget announcement, subject to the Finance Act."
 
+  - id: SRC-HEA-HEIS
+    title: "HEA: Higher Education Institutions"
+    organisation: "Higher Education Authority"
+    tier: 1
+    jurisdiction: ROI
+    url: https://hea.ie/higher-education-institutions/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:ba6381f98d1e84526ae986b00676372a0678820e8129dc17834f97486daaec67
+    notes: "Added 22 Dec (Day 4). Lists the HEIs the HEA works with under statute or that receive core public funding; UCD is listed."
+
+  - id: SRC-HEA-PATH2-2627
+    title: "HEA: PATH 2 (1916 Bursary) Guidelines 2026/27"
+    organisation: "Higher Education Authority"
+    tier: 1
+    jurisdiction: ROI
+    url: https://hea.ie/assets/uploads/2024/12/PATH-2-Guidelines-2026_27.pdf
+    source_type: pdf
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:0e970bd980e18166e3b71494e0090c5682d42b1c80bf843c2199765805f19f0b
+    notes: "Added 22 Dec (Day 4). Table 1 allocates 2026/27 bursaries by cluster; UCD is in Leinster Pillar I. No publication date on the document itself (file metadata doesn't count)."
+
+  - id: SRC-1916-COLLEGES
+    title: "1916 Bursary: participating colleges"
+    organisation: "1916 Bursary (HEA and participating colleges)"
+    tier: 1
+    jurisdiction: ROI
+    url: https://1916bursary.ie/participating-colleges/
+    source_type: webpage
+    publication_date: 2026-07-27
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:00fd28ddb03bd0a74492f3ac5bd5d6238e68cb0c9b59c4451559b288478ba5aa
+    notes: "Added 22 Dec (Day 4). The scheme's official site, linked from HEA's 1916 Bursary page. Lists UCD and links to UCD's own 1916 Bursary page (www.ucd.ie, which Claude can't fetch). Date from the publisher's own page metadata (article:modified_time), not visible text."
+
+  - id: SRC-NID-UNIS
+    title: "nidirect: Universities and colleges in Northern Ireland"
+    organisation: "nidirect (NI Executive)"
+    tier: 1
+    jurisdiction: NI
+    url: https://www.nidirect.gov.uk/articles/universities-and-colleges-northern-ireland
+    source_type: webpage
+    publication_date: 2026-10-09
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:95892e26d6b2225f5b145bc8e4be58a99fffc0921434349d0c97fc144c47bb4c
+    notes: "Added 22 Dec (Day 4). Official NI government site; describes QUB and links to www.qub.ac.uk. robots.txt asks for a 10-second crawl delay, which was respected. Date from the publisher's own page metadata (article:modified_time), not visible text."
+
+  - id: SRC-NID-SUPPORTFUNDS
+    title: "nidirect: Support Funds"
+    organisation: "nidirect (NI Executive)"
+    tier: 1
+    jurisdiction: NI
+    url: https://www.nidirect.gov.uk/articles/support-funds
+    source_type: webpage
+    publication_date: 2026-07-15
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:aea4dbb56244b0bb607c56e90e8e7a62d656bc515dc91c3fa95ff6feb2a1ef7f
+    notes: "Added 22 Dec (Day 4). NI hardship Support Funds; per-university application routes, including QUB's Student Financial Support page and Student Finance Office. Date from the publisher's own page metadata (article:modified_time), not visible text."
+
+  - id: SRC-DFE-HE-SUPPORT
+    title: "Department for the Economy: Higher education student support"
+    organisation: "Department for the Economy (NI)"
+    tier: 1
+    jurisdiction: NI
+    url: https://www.economy-ni.gov.uk/articles/higher-education-student-support
+    source_type: webpage
+    publication_date: 2026-11-18
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:7b3617eda7cc8ed7207113abc477b33eefdb9425ab982a5585c9158d97412811
+    notes: "Added 22 Dec (Day 4). DfE provides Support Funds through the NI higher education institutions. Date from the publisher's own page metadata (article:modified_time), not visible text."
+
+  - id: SRC-DFE-SUPPORTFUNDS-2627
+    title: "Department for the Economy: Support Funds 2026-2027, conditions of funding for HEIs"
+    organisation: "Department for the Economy (NI)"
+    tier: 1
+    jurisdiction: NI
+    url: https://www.economy-ni.gov.uk/sites/default/files/2026-06/DfE%20Support%20Funds%202026-2027.pdf
+    source_type: pdf
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:aa3dcb461bd7a480e20c4c63d14d5b03d818abd6bd7924a0579d6ff4040f809f
+    notes: "Added 22 Dec (Day 4). Conditions for the NI Support Funds (purpose, eligible students, payment). Doesn't name individual institutions."
+
   - id: SRC-QQI
     title: "Quality and Qualifications Ireland"
     organisation: "QQI"
