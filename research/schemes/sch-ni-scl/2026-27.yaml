@@ -13,7 +13,7 @@ valid_source:
   quote: "The academic year which applies to you depends on your course start date."
 verification_status: researching
 publication_status: unpublished
-questions: [Q-007]           # resolved by owner decision: public ROI colleges only (cautious reading)
+questions: [Q-007, Q-009]    # Q-007 resolved by the owner: public ROI colleges only. Q-009: is the contribution now €2,350?
 
 sources:
   - SRC-SFNI-SCL-WHAT
@@ -94,7 +94,8 @@ amounts:
     effective_from: 2026-08-01   # the academic year (valid_source)
     effective_to: 2027-07-31
     calculation_note: >-
-      Up to the contribution your college charges, at most €2,500. Paid in euro; the 2026/27
+      Up to the contribution your college charges, at most €2,500. HEA gives the 2026/27
+      contribution as €2,350, so the loan may be lower (Q-009). Paid in euro; the 2026/27
       sterling equivalent is £2,133.75 at the agreed rate of 0.8535. Repayable with interest.
     source: SRC-SFNI-SCL-HOWMUCH
     locator: "3. How much can I get?"
@@ -178,16 +179,27 @@ rules:
             quote: "Both your course and place of study must be eligible for funding from us. Your university or college will be able to confirm this."
         - any:
             - all:
-                - condition:
-                    id: uk_or_irish_citizen_or_settled
-                    plain_english: You're a UK or Irish citizen, or have settled status in the UK.
-                    field: nationality_status
-                    operator: in
-                    value: [uk_citizen, irish_citizen, uk_settled_status]
-                    basis: official
-                    source: SRC-SFNI-SCL-WHO
-                    locator: Nationality and residency
-                    quote: "A UK or an Irish Citizen or someone with settled status in the UK"
+                - any:
+                    - condition:
+                        id: uk_or_irish_citizen
+                        plain_english: You're a UK or Irish citizen.
+                        field: citizenship
+                        operator: in
+                        value: [uk, irish]
+                        basis: official
+                        source: SRC-SFNI-SCL-WHO
+                        locator: Nationality and residency
+                        quote: "A UK or an Irish Citizen or someone with settled status in the UK"
+                    - condition:
+                        id: uk_settled_status
+                        plain_english: You have settled status in the UK.
+                        field: uk_immigration_status
+                        operator: equals
+                        value: settled
+                        basis: official
+                        source: SRC-SFNI-SCL-WHO
+                        locator: Nationality and residency
+                        quote: "A UK or an Irish Citizen or someone with settled status in the UK"
                 - condition:
                     id: normally_live_in_ni
                     plain_english: You normally live in Northern Ireland.
@@ -224,9 +236,9 @@ rules:
             - condition:
                 id: no_previous_honours_degree
                 plain_english: You don't already have an honours degree.
-                field: has_previous_honours_degree
-                operator: equals
-                value: false
+                field: highest_qualification
+                operator: not_in
+                value: [honours_degree, postgraduate]
                 basis: interpretation
                 source: SRC-SFNI-SCL-WHO
                 locator: Previous study

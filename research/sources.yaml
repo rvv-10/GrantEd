@@ -105,6 +105,136 @@ sources:
         content_hash: sha256:a0837eae60e51035f0d32faf11c1a7128761fc95633a6241c47128b1b5cdade0
     notes: "Added 22 Dec (Q-006). Lists by Universities, Institutes of Technology, HEIs and prescribed courses; names CAO institutions whose courses are not eligible."
 
+  - id: SRC-SUSI-NATIONALITY
+    title: "SUSI: Nationality criteria"
+    organisation: ORG-SUSI
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.susi.ie/eligibility-criteria/nationality-criteria/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:d9701910f744ce0b016ab5416e3f21188f7663febc15648ef89dfe5e1df2135e
+
+  - id: SRC-SUSI-RESIDENCY
+    title: "SUSI: Residency criteria"
+    organisation: ORG-SUSI
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.susi.ie/eligibility-criteria/residency-criteria/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:91fe5758b5d8127717eb02b569807bca8ae5dfd2bbdf4c222be639bdb6ee22f6
+
+  - id: SRC-SUSI-PROGRESSION
+    title: "SUSI: Previous education and progression"
+    organisation: ORG-SUSI
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.susi.ie/eligibility-criteria/previous-education-and-progression/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:d1465135162b6925800442ac08bd0087cc65b5865b7061917806f5c4e950e07e
+
+  - id: SRC-SUSI-LATE
+    title: "SUSI: Late applications process 2026/27"
+    organisation: ORG-SUSI
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.susi.ie/how-to-apply/late-applications-process/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:29e336c4d67b09f8342206e6b7577158b47bafa6b650b700662afd0d0bb8da08
+
+  - id: SRC-SUSI-OPEN2627
+    title: "SUSI: Applications open for academic year 2026/27"
+    organisation: ORG-SUSI
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.susi.ie/news/susi-is-now-open-for-new-applications-for-academic-year-202627/
+    source_type: announcement
+    publication_date: 2026-04-01
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:5975c6bef51fa5772884658b3859e93fc41a41d1ea7aaeb4477e08abc4d9106c
+
+  - id: SRC-SUSI-HOWAPPLY
+    title: "SUSI: How to apply"
+    organisation: ORG-SUSI
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.susi.ie/how-to-apply/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:02729b9654cc378c48898664fd64f7d9dcbdcdd4b21b45578e7b0727482f1573
+
+  - id: SRC-SUSI-GRANTS
+    title: "SUSI: What grants are available?"
+    organisation: ORG-SUSI
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.susi.ie/how-to-apply/what-grants-are-available/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:d7b4607e122a30d845260b3c1c26936df74ec61cc6466bc54298bcf27c165c5a
+
+  - id: SRC-SUSI-PAYMENTS
+    title: "SUSI: Receiving your grant payment 2026/27"
+    organisation: ORG-SUSI
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.susi.ie/payments/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:7fa613c903372bf8257e2331ed1bbea3cd0b66375dad2ec181578cdad483e723
+
+  - id: SRC-SUSI-RELEVANT-PERSON
+    title: "SUSI: Relevant person in further and higher education"
+    organisation: ORG-SUSI
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.susi.ie/eligibility-criteria/income/relevant-person-in-further-and-higher-education/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:28773004b7f8ff9e8386af1d1426bd71ee8aa653b89022431ce1bd7226a3d1e2
+
+  - id: SRC-SUSI-FIELDTRIP
+    title: "SUSI: Compulsory field trips"
+    organisation: ORG-SUSI
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.susi.ie/applications-in-progress-next-steps/compulsory-field-trips-susi/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:e040d5bcd04bcaff501ff71e092ac4a41145dd17873c3a775f33f27869a23886
+
   - id: SRC-DFHERIS
     title: "Department of Further and Higher Education, Research, Innovation and Science"
     organisation: ORG-DFHERIS
@@ -341,6 +471,20 @@ sources:
         by: claude
         content_hash: sha256:0e970bd980e18166e3b71494e0090c5682d42b1c80bf843c2199765805f19f0b
     notes: "Added 22 Dec (Day 4). Table 1 allocates 2026/27 bursaries by cluster; UCD is in Leinster Pillar I. No publication date on the document itself (file metadata doesn't count)."
+
+  - id: SRC-HEA-FREEFEES
+    title: "HEA: Free Fees Initiative"
+    organisation: ORG-HEA
+    tier: 1
+    jurisdiction: ROI
+    url: https://hea.ie/funding-governance-performance/funding/student-finance/course-fees/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:c2c2a6a975213dd472d7086d0619d40125c3f60be4afc4e560545091eef5e3d5
+    notes: "Gives the 2026/27 student contribution as €2,350, which conflicts with SFNI (Q-009)."
 
   - id: SRC-1916-COLLEGES
     title: "1916 Bursary: participating colleges"

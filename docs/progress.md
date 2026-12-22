@@ -36,6 +36,7 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
   - [x] Repository review, Q-004, README, Week 2 issues and handover (22 Dec)
   - [ ] Claude's second check, at least 24 hours after the first: Rent Tax Credit on 23 Dec at 01:20 UTC, SFNI loan on 23 Dec at 13:25 UTC. A trial run on 22 Dec found 39 of 40 pages unchanged, no fact changed, and every quote it could check still there. It also found three gaps in the Rent Tax Credit record, to be fixed with the check
   - [ ] Owner reviews the flagged items and decides `verified` (ADR 0006)
+- [ ] The other 13 v1.0 schemes (issue 14), brought forward on 22 Dec at the owner's request, one PR each. Income limits were designed first (ADR 0009). Drafted so far, 1 of 13: `SCH-ROI-SUSI-FEE`. All are `researching`: each still needs a second check at least 24 hours later, then the owner's review
 
 **Week 1 is done when:** ADRs are committed, both records are verified or have logged blockers, `database.md` and `eligibility-engine.md` exist, and `pytest` passes.
 
@@ -43,7 +44,7 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 
 | Component | Status |
 | --- | --- |
-| Research database | Implemented as Git registers and validated in CI: 69 sources, 3 version files (2 schemes), 18 schemes in the inventory. Nothing verified yet; second check on 23 Dec |
+| Research database | Implemented as Git registers and validated in CI: 80 sources, 4 version files (3 schemes), 20 schemes in the inventory. Nothing verified yet; second check on 23 Dec |
 | Data model | Designed (`docs/database.md`, ADR 0007); constraints tried in a throwaway PostgreSQL. No models or migrations yet (Week 2) |
 | Eligibility engine | Designed (`docs/eligibility-engine.md`, ADR 0008); the three logic functions are implemented and tested. No rule models, operators or `evaluate` yet (Week 2) |
 | API | Designed |
@@ -53,14 +54,13 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 
 ## Open research questions
 
-The only copy is `research/questions.yaml` (ADR 0005). Open: Q-005 (income bands), which blocks the SUSI records. Answered, not yet reviewed by the owner: Q-004. Resolved: Q-001, Q-002, Q-003, Q-006, Q-007, Q-008.
+The only copy is `research/questions.yaml` (ADR 0005). Open: Q-009 (is the 2026/27 student contribution €2,350 or €2,500?). Answered, not yet reviewed by the owner: Q-004, Q-005. Resolved: Q-001, Q-002, Q-003, Q-006, Q-007, Q-008.
 
 ## Owner review queue (ADR 0005: quick checks only Claude can't do)
 
 - **Q-004:** the tuition fee disregard for 2026 is €2,350 / €1,175 once the Finance Act 2026 is enacted. Check the quote on [Revenue's calculation page](https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/education/tuition-fees-paid-for-third-level-education/how-do-you-calculate-the-relief.aspx). Not urgent: it's needed for the tuition fee relief record.
 - **Flagged items** for Rent Tax Credit 2026 and the SFNI loan: Claude lists them after each second check on 23 Dec.
 - **Optional:** the exact gov.ie sentence that gives the Rent Tax Credit increase's start date (Q-008 relies on the owner's summary).
-- **When the other 13 v1.0 schemes get researched:** the schedule has no slot for them (issue 14).
 
 ## Review findings still open (22 Dec cross-review)
 
@@ -80,7 +80,6 @@ _None yet._
 - `backend/scripts/validate_research.py` is hand-written, now with pytest tests. In Week 2, replace its checks with the Pydantic models, and `docs/fields.md` parsing with the `app/profile/` module.
 - CI doesn't yet reject edits to a published version file, though ADR 0002 says it should. Needed before the first record is published (issue 13).
 - Rent Tax Credit 2027 can't be verified yet: Revenue's amount page still gives €1,000 / €2,000 "For 2024 to 2028", and the 2027 application method is `not_researched`.
-- The SFNI loan can't be published until `SCH-ROI-SUSI-FEE` is recorded (its relationship needs both, ADR 0007).
 
 ## Decisions needing an ADR
 
