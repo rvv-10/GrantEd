@@ -11,7 +11,7 @@ valid_from: 2026-01-01
 valid_to: 2026-12-31
 verification_status: researching
 publication_status: unpublished
-questions: [Q-008]   # Budget 2027 increase: start year unknown; blocks verifying the amounts
+questions: []        # Q-008 resolved: the Budget 2027 increase starts in tax year 2027, so 2026 keeps these amounts
 
 sources:
   - SRC-REV-RTC
@@ -56,7 +56,6 @@ amounts:
     source: SRC-REV-RTC-AMOUNT
     locator: "How much can you claim?"
     quote: "€1,000 for all other cases."
-    questions: [Q-008]
   - component: maximum credit, jointly assessed couple
     amount: 2000
     currency: EUR
@@ -69,7 +68,6 @@ amounts:
     source: SRC-REV-RTC-AMOUNT
     locator: "How much can you claim?"
     quote: "€2,000 for a jointly assessed couple"
-    questions: [Q-008]
 
 rules:
   # ---------------------------------------------------------------- the student pays their own rent

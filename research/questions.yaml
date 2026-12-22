@@ -160,7 +160,21 @@ questions:
     why_it_matters: Decides whether the 2027 version can use the current Revenue figures (2024 to 2028, max €1,000 / €2,000).
     blocking: true
     raised: 2026-12-22
-    status: open
+    status: resolved
+    answer: >-
+      Budget 2027 raises the Rent Tax Credit to €1,150 (single) and €2,300 (couple) from tax year
+      2027, starting 1 January 2027. Tax year 2026 keeps €1,000 / €2,000. This is a Budget
+      announcement, subject to the Finance Act; Revenue's pages haven't been updated yet.
+    answer_source: SRC-GOV-BUDGET27-GUIDE
+    locator: "Search: Rent Tax Credit"
+    quote: "Rent Tax credit is being increased by €150 to €1,150 for single claimant and by €300 to €2,300 for a couple"
+    quote_note: >-
+      The owner reported the start date ("2027 tax year, from 1 January 2027") in chat on 22 Dec,
+      without the exact sentence. Add that sentence when available.
+    answered: 2026-12-22
+    answered_by: owner
+    resolved: 2026-12-22
+    reviewed_by: owner
     findings:
       - source: SRC-REV-RTC-AMOUNT
         locator: "How much can you claim?"
