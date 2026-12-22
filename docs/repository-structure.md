@@ -8,7 +8,7 @@ This file explains every folder in the repo, when it gets content, and the reaso
 GrantEd/
 ├── .github/
 │   ├── pull_request_template.md   # Definition of Done + research re-check (now)
-│   └── workflows/                 # ci.yml, source-check.yml (Week 5)
+│   └── workflows/                 # validate-research.yml (22 Dec); ci.yml, source-check.yml (Week 5)
 ├── docs/
 │   ├── architecture.md            # system overview (now)
 │   ├── repository-structure.md    # this file (now)
@@ -20,7 +20,8 @@ GrantEd/
 │   └── deployment.md              # runbook (Week 4)
 ├── research/
 │   ├── README.md                  # rules for research data (now)
-│   ├── sources.yaml, organisations.yaml, institutions.yaml   # (Day 3+)
+│   ├── inventory.yaml, sources.yaml, questions.yaml           # (22 Dec, ADR 0005)
+│   ├── organisations.yaml, institutions.yaml                 # (Day 3+)
 │   ├── schemes/<scheme-id>/       # scheme.yaml + one file per year (Day 3+)
 │   └── notes/                     # working notes, never loaded
 ├── backend/

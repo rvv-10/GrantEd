@@ -9,7 +9,7 @@ GrantEd is a **modular monolith**: one FastAPI application, deployed as one cont
 ```
 Browser (React) → Caddy (HTTPS) → FastAPI → eligibility engine
                                        ↓
-                                  PostgreSQL (published scheme data only)
+                                  PostgreSQL (all merged versions; public routes return published only)
 ```
 
 Answers stay in the browser and in the request. The API never stores them (ADR 0001).
@@ -18,11 +18,12 @@ Answers stay in the browser and in the request. The API never stores them (ADR 0
 
 ```
 Source checker (scheduled GitHub Action) → opens issue
-  → you edit research/*.yaml → pull request + CI validation → merge
-  → load_research.py seeds PostgreSQL
+  → Claude edits research/*.yaml, checks sources twice (≥ 24 h apart)
+  → pull request + CI validation → owner reviews flagged items, sets `verified`
+  → merge → load_research.py seeds PostgreSQL
 ```
 
-Nothing reaches the database without a merged PR (ADR 0002).
+Nothing reaches the database without a merged PR (ADR 0002). Merging is not verification: only the owner's `verified` status is, and only `published` versions reach students (ADRs 0004, 0005).
 
 ## Dependency rule inside the backend
 

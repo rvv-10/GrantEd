@@ -1,0 +1,205 @@
+# Research questions (ADR 0005). This is the only copy; docs/progress.md points here.
+# A record field set to `unknown` must list the question that tracks it (ADR 0004).
+#
+# status: open → answered (Claude found an answer with a quote; owner has not reviewed it)
+#              → resolved (owner found the quote on the page and accepted the answer;
+#                          records `resolved` date and `reviewed_by: owner`)
+# `answer`, `answer_source`, `locator`, `quote`, `answered` and `answered_by` are required once
+# status is `answered` or `resolved`. `findings` holds leads for questions that are still open.
+# blocking: true stops the linked version from reaching `verified`.
+#
+# Migrated from the spreadsheet's Questions tab (raised 2026-11-14) on 2026-12-22.
+
+questions:
+  - id: Q-001
+    relates_to: SCH-ROI-RTC
+    question: Can a parent claim the Rent Tax Credit for a student child's rent, and under which conditions?
+    why_it_matters: Decides whether results show a separate fee-payer action.
+    blocking: true
+    raised: 2026-11-14
+    status: resolved
+    answer: >-
+      Yes. A parent who pays the rent may claim, if all the general conditions are met and:
+      the property is used by the child to attend an approved course (the same approved-course
+      list as tuition fee relief); it is a residential property in the State; it is the child's
+      principal residence during term time (going home at weekends is fine); neither the parent nor
+      the child is related to the landlord in any way; and the child was under 23 at the start of
+      the tax year in which they first started an approved course. Since Budget 2024/2025, "digs"
+      arrangements qualify on this path for 2022 to 2028. The credit reduces the parent's Income
+      Tax, so results should show it as a parent action, not money paid to the student.
+    answer_source: SRC-REV-RTC-CHILD
+    locator: "Further conditions where a property is used by your child, opening paragraph"
+    quote: "Parents who pay rent for their children may be entitled to claim the Rent Tax Credit."
+    answered: 2026-12-22
+    answered_by: claude
+    resolved: 2026-12-22
+    reviewed_by: owner
+
+  - id: Q-002
+    relates_to: SCH-ROI-SUSI-MAINT
+    question: >-
+      How will SUSI publish the Budget 2027 4.5% maintenance increase from January 2027:
+      new tables or pro-rata amounts, as in January 2026?
+    why_it_matters: Sets the effective_from / effective_to rows in the amount schedule.
+    blocking: false
+    raised: 2026-11-14
+    status: resolved
+    answer: >-
+      As a pro-rata increase for payments from January to May 2027, with a revised total value
+      for AY 2026/27 and a monthly amount for each rate. That is the same pattern as January 2026.
+      Unlike January 2026, it covers all maintenance grant holders, adjacent and non-adjacent.
+      Example: Special Rate non-adjacent, +€199, total €8,134.32 for AY 2026/27, monthly €921.44.
+      (The rate table sits in a collapsed section on the page.)
+      The page gives amounts, not a percentage. The "4.5%" figure came only from the Irish Times.
+      SUSI says all measures are subject to legislation.
+    answer_source: SRC-SUSI-BUDGET27
+    locator: "Budget Measures Effective from January 2027, item 1"
+    quote: "This pro rata increase will begin from January 2027 in respect of payments for January to May 2027."
+    answered: 2026-12-22
+    answered_by: claude
+    resolved: 2026-12-22
+    reviewed_by: owner
+
+  - id: Q-003
+    relates_to: SCH-NI-SCL
+    question: What is the maximum Student Contribution Loan for 2026/27, and is it in EUR or GBP?
+    why_it_matters: Amount and currency on the card.
+    blocking: false
+    raised: 2026-11-14
+    status: resolved
+    answer: >-
+      Up to €2,500 for 2026/27, paid in euro. At the agreed 2026/27 exchange rate of 0.8535, the
+      sterling maximum is £2,133.75. The 2026/27 guide states the same €2,500 student contribution
+      charge (PDF page 9).
+    answer_source: SRC-SFNI-SCL-HOWMUCH
+    locator: "3. How much can I get?"
+    quote: "you could get up to €2,500 for the academic year 2026 to 2027. The loan is paid in Euros."
+    answered: 2026-12-22
+    answered_by: claude
+    resolved: 2026-12-22
+    reviewed_by: owner
+
+  - id: Q-004
+    relates_to: SCH-ROI-TFR
+    question: What is the ineligible amount for tax year 2026, and what does Budget 2027 change for 2027?
+    why_it_matters: Tax-year versioning of the relief.
+    blocking: false
+    raised: 2026-11-14
+    status: open
+    findings:
+      - source: SRC-REV-TFR
+        locator: "Overview, Note"
+        quote: "Budget 2027 increases tuition fees tax relief for 2026 by reducing the disregard amount to €2,350 for full-time and €1,175 for part-time students."
+        note: >-
+          FLAGGED: the same page's body still says the disregard is €3,000 (full-time) and €1,500
+          (part-time), without naming a year. Tax year 2027 isn't stated. Check the "How do you
+          calculate the relief?" subpage on Day 3+.
+
+  - id: Q-005
+    relates_to: questionnaire
+    question: Which income-band edges line up with the SUSI 2026/27 thresholds once dependent children are counted?
+    why_it_matters: Avoids bands that always straddle a threshold (R6).
+    blocking: true
+    raised: 2026-11-14
+    status: open
+
+  - id: Q-006
+    relates_to: institutions
+    question: >-
+      Which official register or registers define approved institutions for SUSI,
+      and for SFNI-funded study in ROI?
+    why_it_matters: Sets the scope of the provider inventory.
+    blocking: false
+    raised: 2026-11-14
+    status: resolved
+    answer: >-
+      SUSI publishes its own approved lists for each level and year. For full-time undergraduates,
+      that's "Approved Undergraduate Institutions and Courses 2026/27", grouped into Universities,
+      Institutes of Technology, Higher Education Institutions and prescribed courses. It also names
+      CAO institutions whose courses are not eligible. A course that isn't listed at an approved
+      public institution can still be assessed.
+      SFNI publishes no list for ROI. The 2026/27 Entitlement guide requires a publicly funded
+      institution in the UK or ROI, and SFNI says "your university or college will be able to
+      confirm this". The SFNI pages conflict on private ROI colleges (see Q-007).
+      Not checked: the legal instruments behind both lists (the Student Grant Scheme on gov.ie,
+      which blocks automated requests, and the NI Student Support Regulations on
+      legislation.gov.uk, which isn't an allowed host).
+    answer_source: SRC-SUSI-APPROVED-UG-FT
+    locator: "Approved Undergraduate Institutions and Courses 2026/27 - Full-Time"
+    quote: "If the course you intend to pursue is in an approved public institution but is not listed below, you may still submit an application and the eligibility of your course will be determined."
+    answered: 2026-12-22
+    answered_by: claude
+    resolved: 2026-12-22
+    reviewed_by: owner
+
+  - id: Q-007
+    relates_to: SCH-NI-SCL
+    question: >-
+      Can the Student Contribution Loan be used at a privately funded college in ROI? The loan's
+      eligibility page says the place of study "can be private or public", but the 2026/27
+      Entitlement guide (PDF page 8) allows private institutions only in the UK, and only with a
+      specific designation.
+    why_it_matters: Two tier-1 SFNI sources disagree on an eligibility condition for the cross-border record.
+    blocking: true
+    raised: 2026-12-22
+    status: resolved
+    findings:
+      - source: SRC-SFNI-SCL-WHO
+        locator: Course
+        quote: "Your place of study can be private or public, however it must be in the Republic of Ireland and be eligible for funding from us."
+      - source: SRC-SFNI-ENTITLE-2627
+        locator: "3. Your University or College, PDF page 8"
+        quote: "publicly funded (paid for by Government) and in the UK or Republic of Ireland"
+    answer: >-
+      Owner decision (22 Dec): until SFNI resolves the conflict, follow the stricter source, the
+      2026/27 Entitlement guide. Only publicly funded ROI colleges count as eligible. A student at a
+      private ROI college gets UNKNOWN for this condition (shown as "check with Student Finance NI"),
+      never "eligible". This is a cautious reading of conflicting official sources, not a confirmed
+      fact: reopen it if SFNI clarifies, or when the 2027/28 guide is published.
+    answer_source: SRC-SFNI-ENTITLE-2627
+    locator: "3. Your University or College, PDF page 8"
+    quote: "publicly funded (paid for by Government) and in the UK or Republic of Ireland"
+    answered: 2026-12-22
+    answered_by: owner
+    resolved: 2026-12-22
+    reviewed_by: owner
+
+  - id: Q-008
+    relates_to: SCH-ROI-RTC
+    question: >-
+      Did Budget 2027 change the Rent Tax Credit for tax year 2027 or later (amount, end year or
+      conditions)? Revenue's Rent Tax Credit pages are dated 1 January 2026, before Budget 2027,
+      and Revenue's Budget 2027 page only links to gov.ie, which blocks automated requests.
+    why_it_matters: Decides whether the 2027 version can use the current Revenue figures (2024 to 2028, max €1,000 / €2,000).
+    blocking: true
+    raised: 2026-12-22
+    status: resolved
+    answer: >-
+      Budget 2027 raises the Rent Tax Credit to €1,150 (single) and €2,300 (couple) from tax year
+      2027, starting 1 January 2027. Tax year 2026 keeps €1,000 / €2,000. This is a Budget
+      announcement, subject to the Finance Act; Revenue's pages haven't been updated yet.
+    answer_source: SRC-GOV-BUDGET27-GUIDE
+    locator: "Search: Rent Tax Credit"
+    quote: "Rent Tax credit is being increased by €150 to €1,150 for single claimant and by €300 to €2,300 for a couple"
+    quote_note: >-
+      The owner reported the start date ("2027 tax year, from 1 January 2027") in chat on 22 Dec,
+      without the exact sentence. Add that sentence when available.
+    answered: 2026-12-22
+    answered_by: owner
+    resolved: 2026-12-22
+    reviewed_by: owner
+    findings:
+      - source: SRC-REV-RTC-AMOUNT
+        locator: "How much can you claim?"
+        quote: "For 2024 to 2028, the maximum amount you can claim is:"
+        note: Revenue's current figures (dated 1 January 2026, before Budget 2027).
+      - source: SRC-GOV-BUDGET27-GUIDE
+        locator: "Search: Rent Tax Credit"
+        quote: "Rent Tax credit is being increased by €150 to €1,150 for single claimant and by €300 to €2,300 for a couple"
+        found_by: owner
+        found: 2026-12-22
+        note: >-
+          Budget 2027 increases the credit. STILL OPEN: the quote doesn't say which tax year the
+          increase starts. If it were 2026, the 2026 maximums (€1,000 / €2,000) would be wrong, so
+          this blocks verifying the 2026 amounts as well as the 2027 version. Next step: check
+          whether the same gov.ie page names the tax year, or wait for Revenue to update its page.

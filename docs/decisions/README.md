@@ -7,6 +7,11 @@ An ADR records one significant decision: the context, what was decided, the alte
 | [0001](0001-guest-only-stateless-v1.md) | Guest-only, stateless assessment for v1.0 | Accepted | 2026-11-17 |
 | [0002](0002-research-records-yaml-in-git.md) | Research records as YAML in Git, approved by PR | Accepted | 2026-11-17 |
 | [0003](0003-defer-redis-rq-and-terraform.md) | Defer Redis/RQ and Terraform to v1.1 | Accepted | 2026-11-17 |
+| [0004](0004-record-status-and-missing-values.md) | Record status model and explicit missing-value markers | Accepted | 2026-12-22 |
+| [0005](0005-research-checked-by-claude-signed-off-by-owner.md) | Claude researches and checks sources; owner signs off; tracking moves into Git | Accepted | 2026-12-22 |
+| [0006](0006-claude-records-owner-verification.md) | Claude records the owner's verification, on the owner's explicit confirmation | Accepted | 2026-12-22 |
+
+ADR 0002 is partly superseded: by 0004 (merging is not verification) and by 0005 (spreadsheet frozen; who does the re-check). ADRs 0004 and 0005 are partly superseded by 0006: the owner still decides `verified` and `published`, but Claude may record that decision.
 
 ## Template
 

@@ -1,0 +1,460 @@
+# Source register (ADR 0002, ADR 0005). This is the only copy; the research spreadsheet is a frozen 14 Nov 2026 snapshot.
+#
+# Interim shape until docs/database.md (Day 5):
+#   checks: history of who read the page and when. [] means no one has checked it yet.
+#     Each entry: {date: YYYY-MM-DD, by: claude | owner, content_hash: sha256 of normalised text}
+#   publication_date: a date, or a marker from ADR 0004 (not_researched / not_stated / unknown).
+#   tier: 1 verifies, 2 explains, 3 only discovers.
+#
+# Migrated from the spreadsheet on 2026-12-22, then checked by Claude the same day (Day 2).
+# content_hash: sha256 of the page's visible text with scripts/styles removed and whitespace collapsed
+# (PDFs: pdftotext -layout). Interim method until the source checker (Week 5) defines it.
+# Notes summarise what the page says; the facts themselves go into scheme records with quotes.
+# Owner checks are made in a browser, so they record content_hash: not_applicable.
+# publication_date counts a date the publisher shows on the page or in its own publishing metadata
+# (e.g. GOV.UK's public-updated-at); server Last-Modified headers and PDF file metadata don't count.
+
+
+sources:
+  - id: SRC-SUSI-HOME
+    title: "SUSI home"
+    organisation: "SUSI"
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.susi.ie/
+    source_type: website
+    publication_date: not_applicable
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:19f165dc43d7b3aa110690a5e6c97b13a1330813ec95fe43adb538047d4b7637
+    notes: "Homepage: no single publication date applies."
+
+  - id: SRC-SUSI-INCOME
+    title: "SUSI: Income (reckonable income, applicant classes)"
+    organisation: "SUSI"
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.susi.ie/eligibility-criteria/income/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:58f9f100cc2d81288a4d8526810974c0073f369d6fed60fcb050b58a03a40833
+
+  - id: SRC-SUSI-THRESH
+    title: "SUSI: Full-time undergraduate income thresholds and grant award rates 2026/27"
+    organisation: "SUSI"
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.susi.ie/eligibility-criteria/income/full-time-undergraduate-income-thresholds-and-grant-award-rates/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:eaf7f90f10c9762e59450201533288dd7e88044ab6dc5c915db47096aca75df1
+    notes: "Canonical host is www.susi.ie (susi.ie redirects; review C9 settled). Headed 'Academic Year 2026/27'; says its table already reflects the January 2027 changes. Also lists the €500 Student Contribution grant at €120,000."
+
+  - id: SRC-SUSI-BUDGET26
+    title: "SUSI: Budget 2026"
+    organisation: "SUSI"
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.susi.ie/news/budget-2026/
+    source_type: announcement
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:5098a81f3650db4f83429cb4986cbd827950b3c04070b9440675fe98f40a0501
+    notes: "January 2026 and September 2026 measures; 'All measures are subject to legislation'. Special Rate non-adjacent €7,936 from the start of AY 2026/27 (matches the snapshot's AMT-0001 figure)."
+
+  - id: SRC-SUSI-BUDGET27
+    title: "SUSI: Budget 2027"
+    organisation: "SUSI"
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.susi.ie/news/budget-2027-/
+    source_type: announcement
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:f9aaf270a2cecc2308ae641b158019dbeae489920bd3db065e405216950708f6
+    notes: "Added 22 Dec. January 2027 pro-rata maintenance increase for all maintenance grant holders; September 2027 measures; subject to legislation. Official replacement for SRC-IT-BUDGET27 on SUSI measures (Q-002)."
+
+  - id: SRC-SUSI-APPROVED-UG-FT
+    title: "SUSI: Approved undergraduate institutions and courses 2026/27, full-time"
+    organisation: "SUSI"
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.susi.ie/eligibility-criteria/approved-courses/undergraduate-students-approved-institutions-and-courses---full-time-courses/
+    source_type: register
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:a0837eae60e51035f0d32faf11c1a7128761fc95633a6241c47128b1b5cdade0
+    notes: "Added 22 Dec (Q-006). Lists by Universities, Institutes of Technology, HEIs and prescribed courses; names CAO institutions whose courses are not eligible."
+
+  - id: SRC-DFHERIS
+    title: "Department of Further and Higher Education, Research, Innovation and Science"
+    organisation: "DFHERIS"
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.gov.ie/en/department-of-further-and-higher-education-research-innovation-and-science/
+    source_type: website
+    publication_date: not_applicable
+    checks:
+      - date: 2026-12-22
+        by: owner
+        content_hash: not_applicable
+    notes: "www.gov.ie refuses automated requests (HTTP 403 from its CDN), so the owner checked it in a browser on 22 Dec: the right page, and the URL is unchanged. Department landing page: no single publication date applies."
+
+  - id: SRC-HEA-SF
+    title: "HEA: Student finance"
+    organisation: "Higher Education Authority"
+    tier: 1
+    jurisdiction: ROI
+    url: https://hea.ie/funding-governance-performance/funding/student-finance/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:86190f547977e643496ac8caf93c06b39f839ca204386e3cc5760f6df76782f4
+
+  - id: SRC-HEA-1916
+    title: "HEA: 1916 Bursary"
+    organisation: "Higher Education Authority"
+    tier: 1
+    jurisdiction: ROI
+    url: https://hea.ie/funding-governance-performance/funding/student-finance/1916-bursary/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:7303217e8f8ae62816252e917a16f18390d5c27fc75799ad113543edd448ceee
+    notes: "Co-funded by the Government and the EU through DFHERIS; colleges award it. Points to a separate 1916 Bursary website, not yet in this register."
+
+  - id: SRC-HEA-SAF
+    title: "HEA: Student Assistance Fund"
+    organisation: "Higher Education Authority"
+    tier: 1
+    jurisdiction: ROI
+    url: https://hea.ie/funding-governance-performance/funding/student-finance/student-assistance-fund/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:7b68803d87c0530ace6420daff88fbe058ffc49c942c49107eb797cac7332581
+    notes: "Apply through the college's access or student services office; lists participating colleges."
+
+  - id: SRC-HEA-FSD
+    title: "HEA: Fund for Students with Disabilities"
+    organisation: "Higher Education Authority"
+    tier: 1
+    jurisdiction: ROI
+    url: https://hea.ie/funding-governance-performance/funding/student-finance/fund-for-students-with-disabilities/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:b2e4cf0f3ac88cef918bc1dc0d4e575448680510796809d66baaebe38c348c09
+    notes: "Also supports Irish students on approved courses in the UK, including NI. PLC (further education) part moved to SOLAS in 2020/21."
+
+  - id: SRC-REV-TFR
+    title: "Revenue: Tuition fees paid for third-level education"
+    organisation: "Revenue Commissioners"
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/education/tuition-fees-paid-for-third-level-education/index.aspx
+    source_type: webpage
+    publication_date: 2026-11-19
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:19dd13d0f73716f9e56ffb38e19135e58e3bf9a9465fd6bd120f465957b021df
+    notes: "Page shows 'Published: 19 November 2026'. Its Budget 2027 note reduces the tax year 2026 disregard to €2,350 FT / €1,175 PT, but the body still says €3,000 / €1,500: conflict flagged (Q-004)."
+
+  - id: SRC-REV-RTC
+    title: "Revenue: Rent Tax Credit"
+    organisation: "Revenue Commissioners"
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/land-and-property/rent-credit/index.aspx
+    source_type: webpage
+    publication_date: 2026-01-01
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:43f45c27652ea14c940186a8b5ec28418bd9f11c1fa6752e219b7e1be8f7632b
+    notes: "Page shows 'Published: 01 January 2026'. Credit available for tax years 2022 to 2028; covers rent for a property used by your child to attend an approved course (lead for Q-001, Day 3)."
+
+  - id: SRC-REV-RTC-ALL
+    title: "Revenue: Rent Tax Credit, qualifying conditions for all claimants"
+    organisation: "Revenue Commissioners"
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/land-and-property/rent-credit/qualifying-conditions.aspx
+    source_type: webpage
+    publication_date: 2026-01-01
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:f4803f5bd3203453c3894f60a56b12a8137389a6f2b68e8c0efca66d02e3e47f
+    notes: "Added 22 Dec (Day 3). Page shows Published: 01 January 2026. Tenancy (RTB registration where required, incl. student-specific accommodation), property in the State, no State housing support (HAP, Rent Supplement, RAS), landlord not a Housing Association or Approved Housing Body."
+
+  - id: SRC-REV-RTC-PPR
+    title: "Revenue: Rent Tax Credit, property used as principal private residence"
+    organisation: "Revenue Commissioners"
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/land-and-property/rent-credit/principal-residence.aspx
+    source_type: webpage
+    publication_date: 2026-01-01
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:74c277e354a8d6535756cc9b28c1a2810bbc0c00a9ebea8537d990a574e65b2c
+    notes: "Added 22 Dec (Day 3). Page shows Published: 01 January 2026. Not available where claimant and landlord are parent and child; other relatives only where the tenancy is RTB-registered."
+
+  - id: SRC-REV-RTC-SECOND
+    title: "Revenue: Rent Tax Credit, property used as second home"
+    organisation: "Revenue Commissioners"
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/land-and-property/rent-credit/second-home.aspx
+    source_type: webpage
+    publication_date: 2026-01-01
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:c471e6b8822dd5d6ce95c23013abf7e1ad017a03bc8f7051ad27d5f7bf5c2640
+    notes: "Added 22 Dec (Day 3). Page shows Published: 01 January 2026. Second home must facilitate employment, office, trade, profession or an approved course."
+
+  - id: SRC-REV-RTC-CHILD
+    title: "Revenue: Rent Tax Credit, property used by your child"
+    organisation: "Revenue Commissioners"
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/land-and-property/rent-credit/used-by-child.aspx
+    source_type: webpage
+    publication_date: 2026-01-01
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:919344c5d31f1cbb53e7dbcf49480945095e03162055467de82010345d3f8ae4
+    notes: "Added 22 Dec (Day 3). Page shows Published: 01 January 2026. The parent-claim path (Q-001): approved course (same meaning as tuition fee relief), child's term-time principal residence, no family relationship with the landlord, child under 23 at the start of the tax year they first started an approved course."
+
+  - id: SRC-REV-RTC-AMOUNT
+    title: "Revenue: Rent Tax Credit, how much can you claim"
+    organisation: "Revenue Commissioners"
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/land-and-property/rent-credit/how-much-claim.aspx
+    source_type: webpage
+    publication_date: 2026-01-01
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:edef66ff7885b88dc4bd450b6dbf29b5f2e0e3159b47d0aece313a96753e682d
+    notes: "Added 22 Dec (Day 3). Page shows Published: 01 January 2026. Relief at 20%; maximum €1,000 (€2,000 jointly assessed couple) for 2024 to 2028; limited to the claimant's Income Tax liability; no relief against USC or PRSI."
+
+  - id: SRC-REV-RTC-CLAIM
+    title: "Revenue: Rent Tax Credit, how to claim"
+    organisation: "Revenue Commissioners"
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/land-and-property/rent-credit/how-to-claim.aspx
+    source_type: webpage
+    publication_date: 2026-01-01
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:c4192d4713ae124eff5e07242bab323f95fc9a7a8b7b51181c88ec0368e8e3de
+    notes: "Added 22 Dec (Day 3). Page shows Published: 01 January 2026. 2026: PAYE claims in-year through myAccount, or on the 2026 Income Tax Return in 2027. Earlier years via the Income Tax Return."
+
+  - id: SRC-GOV-BUDGET27-GUIDE
+    title: "gov.ie: Your guide to Budget 2027"
+    organisation: "Department of Public Expenditure, Infrastructure, Public Service Reform and Digitalisation"
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.gov.ie/en/department-of-public-expenditure-infrastructure-public-service-reform-and-digitalisation/publications/your-guide-to-budget-2027/
+    source_type: announcement
+    publication_date: not_researched
+    checks:
+      - date: 2026-12-22
+        by: owner
+        content_hash: not_applicable
+    notes: "Added 22 Dec (Q-008), reached from Revenue's Budget 2027 page. gov.ie blocks automated requests, so the owner read it. A Budget announcement, subject to the Finance Act."
+
+  - id: SRC-QQI
+    title: "Quality and Qualifications Ireland"
+    organisation: "QQI"
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.qqi.ie/
+    source_type: website
+    publication_date: not_applicable
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:1479fdb72829eafb43c04eaeff59583e9c6a711b59354a1e5d518949dce84d5b
+    notes: "Homepage. For the provider inventory; each scheme's own approved list still decides eligibility (Q-006)."
+
+  - id: SRC-SFNI-HOME
+    title: "Student Finance NI"
+    organisation: "Student Finance NI"
+    tier: 1
+    jurisdiction: NI
+    url: https://www.studentfinanceni.co.uk/
+    source_type: website
+    publication_date: not_applicable
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:9dfa04c1601bb6b817a9c389436ec66e055712f1c4ecb8b34f711e003bd18212
+    notes: "Homepage: no single publication date applies."
+
+  - id: SRC-SFNI-GUIDE-2627
+    title: "SFNI full-time undergraduate guide 2026/27"
+    organisation: "Student Finance NI"
+    tier: 1
+    jurisdiction: NI
+    url: https://www.studentfinanceni.co.uk/media/2bhpn4lq/sfni_ft_main_guide_2627_o.pdf
+    source_type: pdf_guide
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:ae61a9fc1658c93874d1965a9a5497da9f3dc60fedc6410c25606121a7c03bdc
+    notes: "URL updated 22 Dec: the old /media/1889/ address redirects here. States it 'applies to the 2026/27 academic year only'. PDF file metadata says modified 2026-03-19 (file metadata, not a publisher date). Lists Tuition Fee Loan, Maintenance Grant, Maintenance Loan and DSA; refers to a separate DSA guide."
+
+  - id: SRC-SFNI-ENTITLE-2627
+    title: "SFNI: Entitlement to support and payment guide 2026/27"
+    organisation: "Student Finance NI"
+    tier: 1
+    jurisdiction: NI
+    url: https://www.studentfinanceni.co.uk/media/3zxllcgi/sfni_hyap_guide_2627_o.pdf
+    source_type: pdf_guide
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:e58ecc5ecce34c8111c82c865e84a05256321490835b221749e126cd87b4e20b
+    notes: "Added 22 Dec (Q-006, Q-007). PDF page 8: the institution must be publicly funded in the UK or ROI, or privately funded in the UK with a specific designation from the Department for the Economy."
+
+  - id: SRC-SFNI-SCL-WHAT
+    title: "SFNI: Student Contribution Loan, what is it"
+    organisation: "Student Finance NI"
+    tier: 1
+    jurisdiction: NI
+    url: https://www.studentfinanceni.co.uk/types-of-finance/undergraduate/full-time/tuition-fee-and-living-cost-students/student-contribution-loan/what-is-it/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:c9f967a6b96b4eaef7f818bcf32b5337b7c512fe6852a8b680fb2d55a69d29a7
+    notes: "Added 22 Dec (review D4). Paid to the college; repayable with interest; apply within 9 months of the first day of the academic year; can't be funded by both SUSI and SFNI for the same purpose."
+
+  - id: SRC-SFNI-SCL-WHO
+    title: "SFNI: Student Contribution Loan, who can get this loan"
+    organisation: "Student Finance NI"
+    tier: 1
+    jurisdiction: NI
+    url: https://www.studentfinanceni.co.uk/types-of-finance/undergraduate/full-time/tuition-fee-and-living-cost-students/student-contribution-loan/who-can-get-this-loan/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:b4123354861cbfec94e18c37739f7719270c9a6c7206052e8a1fe690eaf5defb
+    notes: "States the SUSI exclusion. Says the ROI place of study 'can be private or public', which conflicts with SRC-SFNI-ENTITLE-2627 (Q-007)."
+
+  - id: SRC-SFNI-SCL-HOWMUCH
+    title: "SFNI: Student Contribution Loan, how much can I get"
+    organisation: "Student Finance NI"
+    tier: 1
+    jurisdiction: NI
+    url: https://www.studentfinanceni.co.uk/types-of-finance/undergraduate/full-time/tuition-fee-and-living-cost-students/student-contribution-loan/how-much-can-i-get/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:503b81560f1471639301374361f78d9ccf886df943b8163411c5252bd3c5f72b
+    notes: "Added 22 Dec (Q-003). Up to €2,500 for 2026 to 2027, paid in euro."
+
+  - id: SRC-DFE-NI
+    title: "Department for the Economy (NI)"
+    organisation: "Department for the Economy"
+    tier: 1
+    jurisdiction: NI
+    url: https://www.economy-ni.gov.uk/
+    source_type: website
+    publication_date: not_applicable
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:6a350b1f4e585edd88c63b6f5fe8e39dc17e6726c760dc4bdcb0edefeb7069b6
+    notes: "Homepage: no single publication date applies."
+
+  - id: SRC-GOVUK-SF
+    title: "GOV.UK: Student finance"
+    organisation: "UK Government"
+    tier: 1
+    jurisdiction: NI
+    url: https://www.gov.uk/student-finance
+    source_type: website
+    publication_date: 2025-01-02
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:6a1a1544d8819566a801fd4d903e6d0721c1ac2361738f9b68c0a40f2b7503d6
+    notes: "Date from GOV.UK's public-updated-at publishing metadata (no date is shown in the page text). Mostly England; use only where it states NI rules."
+
+  - id: SRC-DPC
+    title: "Data Protection Commission"
+    organisation: "DPC"
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dataprotection.ie/
+    source_type: guidance
+    publication_date: not_applicable
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:3ae2f8d77fce2eba6d2662a22e6c993f297c3977d176b6fc137d01c977a615ad
+    notes: "Homepage (redirects to /en). Regulator, so tier 1 for privacy facts; not a scheme source (review D4)."
+
+  - id: SRC-ICO
+    title: "Information Commissioner's Office"
+    organisation: "ICO"
+    tier: 1
+    jurisdiction: NI
+    url: https://ico.org.uk/
+    source_type: guidance
+    publication_date: not_applicable
+    checks:
+      - date: 2026-12-22
+        by: owner
+        content_hash: not_applicable
+    notes: "ico.org.uk serves a bot challenge (HTTP 403), so the owner checked it in a browser on 22 Dec: the right site, and the URL is unchanged. Homepage: no single publication date applies. Regulator, so tier 1 for privacy facts; not a scheme source (review D4)."
+
+  - id: SRC-IT-BUDGET27
+    title: "Irish Times: Budget 2027 student measures"
+    organisation: "The Irish Times"
+    tier: 3
+    jurisdiction: ROI
+    url: https://www.irishtimes.com/your-money/2026/10/06/students-set-for-lower-fees-as-budget-brings-increase-in-education-spending/
+    source_type: news
+    publication_date: 2026-10-06
+    checks: []
+    notes: "Discovery only, never verifies; not checked (host not allowed). publication_date taken from the URL path. Superseded for SUSI measures by SRC-SUSI-BUDGET27."

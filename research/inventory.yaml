@@ -1,0 +1,213 @@
+# Scheme triage list (ADR 0004 triage status, ADR 0005). Never loaded into the app.
+# triage_status: discovered | researching | recorded (a research/schemes/<id>/ folder exists) | dropped
+# Day 2 (22 Dec, Claude): name, provider and primary source confirmed against the primary source for
+# the 11 named schemes, which moved to `researching`. The four institution placeholders wait for Day 4.
+# primary_source: a source id from sources.yaml, or not_researched.
+
+schemes:
+  - id: SCH-ROI-RTC
+    name: Rent Tax Credit
+    jurisdiction: ROI
+    benefit_type: tax_credit
+    category: Tax relief
+    provider: Revenue Commissioners
+    applies_to: both
+    discretionary: false
+    priority: 1
+    primary_source: SRC-REV-RTC
+    triage_status: recorded
+    notes: Vertical slice. Recorded 22 Dec in research/schemes/sch-roi-rtc/ (2026 and 2027 drafted; 2027 amounts come from the Budget 2027 announcement).
+
+  - id: SCH-ROI-SUSI-MAINT
+    name: "SUSI Student Grant: maintenance"
+    jurisdiction: ROI
+    benefit_type: grant
+    category: Government grant
+    provider: SUSI
+    applies_to: both
+    discretionary: false
+    priority: 2
+    primary_source: SRC-SUSI-THRESH
+    triage_status: researching
+    notes: >-
+      snapshot: rates changed mid-year in Jan 2026; Budget 2027 +4.5% from Jan 2027 (Q-002).
+      The snapshot has a draft version and one amount row (AMT-0001, unchecked; review D1).
+
+  - id: SCH-ROI-SUSI-FEE
+    name: "SUSI Student Grant: student contribution / fee"
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: Government grant
+    provider: SUSI
+    applies_to: both
+    discretionary: false
+    priority: 3
+    primary_source: SRC-SUSI-THRESH
+    triage_status: researching
+    notes: >-
+      Primary source changed on 22 Dec from the Budget 2026 announcement to the standing 2026/27 rates
+      page, which lists the €500 Student Contribution grant at €120,000 (review D2; owner agreed 22 Dec).
+
+  - id: SCH-ROI-TFR
+    name: Tuition fee tax relief
+    jurisdiction: ROI
+    benefit_type: tax_relief
+    category: Tax relief
+    provider: Revenue Commissioners
+    applies_to: both
+    discretionary: false
+    priority: 4
+    primary_source: SRC-REV-TFR
+    triage_status: researching
+    notes: >-
+      Revenue's page title is "Tuition fees paid for third level education". Claimed by whoever
+      paid the fees. Budget 2027 changed the 2026 disregard; the page conflicts (Q-004).
+
+  - id: SCH-ROI-SAF
+    name: Student Assistance Fund
+    jurisdiction: ROI
+    benefit_type: grant
+    category: Hardship
+    provider: HEA via institutions
+    applies_to: current
+    discretionary: true
+    priority: 5
+    primary_source: SRC-HEA-SAF
+    triage_status: researching
+    notes: Institution decides; check participation per institution.
+
+  - id: SCH-ROI-1916
+    name: 1916 Bursary
+    jurisdiction: ROI
+    benefit_type: grant
+    category: Bursary
+    provider: HEA via institutions
+    applies_to: both
+    discretionary: true
+    priority: 6
+    primary_source: SRC-HEA-1916
+    triage_status: researching
+    notes: Target groups plus institutional selection. HEA says it's co-funded by the Government and the EU through DFHERIS, and colleges award it (review C12).
+
+  - id: SCH-ROI-FSD
+    name: Fund for Students with Disabilities
+    jurisdiction: ROI
+    benefit_type: service
+    category: Disability
+    provider: HEA via institutions
+    applies_to: both
+    discretionary: true
+    priority: 7
+    primary_source: SRC-HEA-FSD
+    triage_status: researching
+    notes: Opt-in question; never collect a diagnosis. Also supports Irish students studying in NI and the UK. The PLC part is run by SOLAS.
+
+  - id: SCH-NI-TFL
+    name: SFNI Tuition Fee Loan
+    jurisdiction: NI
+    benefit_type: loan
+    category: Government loan
+    provider: Student Finance NI
+    applies_to: both
+    discretionary: false
+    priority: 8
+    primary_source: SRC-SFNI-GUIDE-2627
+    triage_status: researching
+    notes: Repayable, GBP; amount depends on where you study.
+
+  - id: SCH-NI-MAINT
+    name: SFNI Maintenance Loan and Grant
+    jurisdiction: NI
+    benefit_type: loan
+    category: Government loan
+    provider: Student Finance NI
+    applies_to: both
+    discretionary: false
+    priority: 9
+    primary_source: SRC-SFNI-GUIDE-2627
+    triage_status: researching
+    notes: The SFNI 2026/27 guide describes the Maintenance Grant and Maintenance Loan as separate products (review C3).
+
+  - id: SCH-NI-SCL
+    name: SFNI Student Contribution Loan (study in ROI)
+    jurisdiction: NI
+    benefit_type: loan
+    category: Government loan
+    provider: Student Finance NI
+    applies_to: both
+    discretionary: false
+    priority: 10
+    primary_source: SRC-SFNI-SCL-WHO
+    triage_status: recorded
+    notes: >-
+      Cross-border case; excluded if eligible for a grant covering the same cost (review C6).
+      Recorded 22 Dec in research/schemes/sch-ni-scl/ (2026-27 drafted), replacing the snapshot's
+      draft version and 4 unchecked conditions. Q-003 resolved (up to €2,500, paid in euro);
+      Q-007 resolved by owner decision: public ROI colleges only.
+
+  - id: SCH-NI-DSA
+    name: Disabled Students' Allowance (NI)
+    jurisdiction: NI
+    benefit_type: grant
+    category: Disability
+    provider: Student Finance NI
+    applies_to: both
+    discretionary: false
+    priority: 11
+    primary_source: SRC-SFNI-GUIDE-2627
+    triage_status: researching
+    notes: NI counterpart to SCH-ROI-FSD. The SFNI guide refers to a separate DSA guide, which may be a better primary source (Day 4).
+
+  # Placeholders until Day 4 picks the universities. These ids will be replaced, so they are
+  # not yet covered by "ids never change" (review C9).
+  - id: SCH-INST-ROI-1
+    name: not_researched
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: Scholarship
+    provider: not_researched
+    applies_to: both
+    discretionary: true
+    priority: 12
+    primary_source: not_researched
+    triage_status: discovered
+    notes: Pick one ROI university (Day 4).
+
+  - id: SCH-INST-ROI-2
+    name: not_researched
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: Bursary
+    provider: not_researched
+    applies_to: both
+    discretionary: true
+    priority: 13
+    primary_source: not_researched
+    triage_status: discovered
+    notes: Same university as SCH-INST-ROI-1.
+
+  - id: SCH-INST-NI-1
+    name: not_researched
+    jurisdiction: NI
+    benefit_type: scholarship
+    category: Scholarship
+    provider: not_researched
+    applies_to: both
+    discretionary: true
+    priority: 14
+    primary_source: not_researched
+    triage_status: discovered
+    notes: Pick one NI university (Day 4).
+
+  - id: SCH-INST-NI-2
+    name: not_researched
+    jurisdiction: NI
+    benefit_type: scholarship
+    category: Bursary
+    provider: not_researched
+    applies_to: both
+    discretionary: true
+    priority: 15
+    primary_source: not_researched
+    triage_status: discovered
+    notes: Same university as SCH-INST-NI-1.

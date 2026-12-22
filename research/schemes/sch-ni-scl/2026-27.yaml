@@ -1,0 +1,183 @@
+# SFNI Student Contribution Loan, academic year 2026/27. Drafted by Claude on 2026-12-22 (ADR 0005).
+# Replaces the unchecked 14 Nov spreadsheet draft (VER-NI-SCL-2627, COND-0001 to COND-0004).
+# Interim shape until docs/database.md (Day 5); same node format as the Rent Tax Credit record.
+
+scheme: SCH-NI-SCL
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: not_stated       # SFNI says "academic year 2026 to 2027" without dates
+valid_to: not_stated
+verification_status: researching
+publication_status: unpublished
+questions: [Q-007]           # resolved by owner decision: public ROI colleges only (cautious reading)
+
+sources:
+  - SRC-SFNI-SCL-WHAT
+  - SRC-SFNI-SCL-WHO
+  - SRC-SFNI-SCL-HOWMUCH
+  - SRC-SFNI-ENTITLE-2627
+  - SRC-SFNI-GUIDE-2627
+
+application:
+  opens: not_stated
+  closes: not_applicable     # a rolling deadline relative to each student's start date; see closes_rule
+  closes_rule: Apply within 9 months of the first day of your academic year.
+  closes_rule_source:
+    source: SRC-SFNI-SCL-WHAT
+    locator: "1. What is it?"
+    quote: "The deadline for applying to Student Finance NI is 9 months from the first day of your academic year."
+  method: Apply online through your Student Finance NI account, on its own or with other student finance.
+  method_source:
+    source: SRC-SFNI-SCL-WHAT
+    locator: "1. What is it?"
+    quote: "You can apply for a Student Contribution Loan on its own or alongside any other available finance as part of your student finance application each year."
+  url: https://www.studentfinanceni.co.uk/types-of-finance/undergraduate/full-time/tuition-fee-and-living-cost-students/student-contribution-loan/applying/
+  required_documents: not_researched   # the "Applying" page hasn't been read yet
+
+amounts:
+  - component: maximum loan towards the student contribution
+    amount: 2500
+    currency: EUR
+    benefit_type: loan
+    paid_to: institution
+    frequency: per_academic_year
+    effective_from: not_stated
+    effective_to: not_stated
+    calculation_note: >-
+      Up to the contribution your college charges, at most €2,500. Paid in euro; the 2026/27
+      sterling equivalent is £2,133.75 at the agreed rate of 0.8535. Repayable with interest.
+    source: SRC-SFNI-SCL-HOWMUCH
+    locator: "3. How much can I get?"
+    quote: "you could get up to €2,500 for the academic year 2026 to 2027. The loan is paid in Euros."
+    paid_to_source:
+      source: SRC-SFNI-SCL-WHAT
+      locator: "1. What is it?"
+      quote: "If your application is successful, your Student Contribution Loan is paid to your university or college on your behalf."
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: study_in_roi
+            plain_english: You study at a university or college in the Republic of Ireland.
+            field: study_jurisdiction
+            operator: equals
+            value: roi
+            basis: official
+            source: SRC-SFNI-SCL-WHO
+            locator: Place of study
+            quote: "A Student Contribution Loan is only available to eligible students from Northern Ireland who choose to study a course at a university or college in the Republic of Ireland."
+        - condition:
+            id: full_time_undergraduate
+            plain_english: You're a full-time undergraduate.
+            field: study_level_and_mode
+            operator: equals
+            value: full_time_undergraduate
+            basis: official
+            source: SRC-SFNI-SCL-WHO
+            locator: Opening paragraph
+            quote: "The following can contribute to your eligibility for a Student Contribution Loan as a full-time undergraduate tuition fee and living cost student."
+        - condition:
+            id: course_leads_to_eligible_qualification
+            plain_english: >-
+              Your course leads to a first degree, a Foundation Degree, a Certificate or Diploma of
+              Higher Education, an HNC or an HND.
+            field: course_qualification
+            operator: in
+            value: [first_degree, foundation_degree, cert_he, dip_he, hnc, hnd]
+            basis: official
+            source: SRC-SFNI-SCL-WHO
+            locator: Course
+            quote: "Your eligible course must result in one of the following qualifications:"
+        - condition:
+            id: roi_college_publicly_funded
+            plain_english: Your college in the Republic of Ireland is publicly funded.
+            field: institution_publicly_funded
+            operator: equals
+            value: true
+            basis: interpretation
+            source: SRC-SFNI-ENTITLE-2627
+            locator: "3. Your University or College, PDF page 8"
+            quote: "publicly funded (paid for by Government) and in the UK or Republic of Ireland"
+            note: >-
+              FLAGGED: SFNI's loan page says the ROI place of study "can be private or public"; the
+              2026/27 Entitlement guide says publicly funded. Owner decision 22 Dec (Q-007): use the
+              stricter guide. A private-college student must not be told they're eligible; the
+              results page should say "check with Student Finance NI". How the engine shows this
+              (FALSE vs UNKNOWN) is part of review C5, Day 6.
+        - manual:
+            id: course_and_college_eligible
+            plain_english: >-
+              Student Finance NI must accept your course and college as eligible. Your university or
+              college can confirm this.
+            basis: official
+            source: SRC-SFNI-SCL-WHO
+            locator: Place of study
+            quote: "Both your course and place of study must be eligible for funding from us. Your university or college will be able to confirm this."
+        - any:
+            - all:
+                - condition:
+                    id: uk_or_irish_citizen_or_settled
+                    plain_english: You're a UK or Irish citizen, or have settled status in the UK.
+                    field: nationality_status
+                    operator: in
+                    value: [uk_citizen, irish_citizen, uk_settled_status]
+                    basis: official
+                    source: SRC-SFNI-SCL-WHO
+                    locator: Nationality and residency
+                    quote: "A UK or an Irish Citizen or someone with settled status in the UK"
+                - condition:
+                    id: normally_live_in_ni
+                    plain_english: You normally live in Northern Ireland.
+                    field: ordinary_residence
+                    operator: equals
+                    value: ni
+                    basis: official
+                    source: SRC-SFNI-SCL-WHO
+                    locator: Nationality and residency
+                    quote: "normally live in Northern Ireland"
+                - condition:
+                    id: three_years_uk_residence
+                    plain_english: >-
+                      You lived in the UK, the Channel Islands or the Isle of Man for the 3 years before
+                      your course started.
+                    field: lived_in_uk_ci_iom_3_years_before_course
+                    operator: equals
+                    value: true
+                    basis: official
+                    source: SRC-SFNI-SCL-WHO
+                    locator: Nationality and residency
+                    quote: "have been living in the UK, the Channel Islands or the Isle of Man for the three years before the first day of your first academic year"
+            - manual:
+                id: exception_residency_type
+                plain_english: >-
+                  You may also qualify under an exception, for example as a refugee, under humanitarian
+                  protection, or as their immediate family. Student Finance NI decides.
+                basis: official
+                source: SRC-SFNI-SCL-WHO
+                locator: An eligible exception residency type
+                quote: "Our eligible exception residency types can include refugees, those under humanitarian protection or their immediate family members."
+        - any:
+            - condition:
+                id: no_previous_honours_degree
+                plain_english: You don't already have an honours degree.
+                field: has_previous_honours_degree
+                operator: equals
+                value: false
+                basis: interpretation
+                source: SRC-SFNI-SCL-WHO
+                locator: Previous study
+                quote: "You'll usually get student finance for your first higher education degree (honours) but exceptions can apply."
+                note: >-
+                  FLAGGED: "usually" plus listed exceptions. This is modelled as "first degree, or an
+                  exception Student Finance NI decides", rather than as a hard exclusion.
+            - manual:
+                id: previous_study_exception
+                plain_english: >-
+                  If you've studied before, you may still get limited funding, for example when changing
+                  course, topping up an HNC or HND, or studying medicine, dentistry, teaching or social work.
+                basis: official
+                source: SRC-SFNI-SCL-WHO
+                locator: Previous study
+                quote: "You could get limited funding if, for example:"

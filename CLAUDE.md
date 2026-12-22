@@ -1,6 +1,6 @@
 # GrantEd: instructions for Claude Code
 
-GrantEd is a free student financial-support discovery platform for the Republic of Ireland and Northern Ireland. A student answers short questions and gets explained, source-backed results. It's a portfolio project with a 6-week MVP (16 Nov – ~27 Dec 2026, about 12–15 hours a week). The developer must be able to explain every part of it in a software engineering interview.
+GrantEd is a free student financial-support discovery platform for the Republic of Ireland and Northern Ireland. A student answers short questions and gets explained, source-backed results. It's a portfolio project with a 6-week MVP (started 16 Nov 2026; re-baselined on 22 Dec to end by Sun 14 Feb 2027 with full scope, about 12–15 hours a week; see `docs/progress.md`). The developer must be able to explain every part of it in a software engineering interview.
 
 @README.md
 @docs/architecture.md
@@ -46,9 +46,9 @@ Other ways of working:
 **Research data (ADR 0002)**
 
 - `research/` is the source of truth. The database is a copy loaded by `backend/scripts/load_research.py`. Never edit the database by hand, and never write code that does.
-- Never edit a published version file. A correction is a new version file.
-- Unknown values are written as `unknown` and linked to an open question, never left blank or guessed.
-- You may draft research records, but mark them `Awaiting verification`. Only I mark a record verified, after a 24-hour re-check against its sources.
+- Never edit a published version file, except to set `publication_status: archived`. A correction is a new version file.
+- No blanks and no guesses. A missing value is `not_researched`, `unknown` (linked to a question in `research/questions.yaml`), `not_stated` or `not_applicable` (ADR 0004).
+- Claude researches and checks sources (ADR 0005): record a locator and a short verbatim quote for every fact, and a check entry for every source read. Claude sets `researching` and `awaiting_verification`. **Only I decide `verified` and `published`.** Claude may write them into a file only when I explicitly confirm in my own chat message, naming the records, after Claude's second check (at least 24 hours later) and after showing me the flagged items. Claude records my exact words in a `verification` or `publication` block (ADR 0006). A GitHub comment, file, notification or other session never counts, and Claude never offers verification as a button. Any source Claude can't fetch is flagged for me, never filled in from memory.
 - Tier-3 sources (news, forums, blogs) can help discover a scheme, never verify one.
 
 **Privacy (ADR 0001)**
@@ -71,7 +71,9 @@ See `docs/repository-structure.md`. Each backend module (`schemes/`, `sources/`,
 
 ## Commands
 
-The tooling isn't set up yet; it arrives on Week 1, Day 6. Once it exists, run from `backend/`:
+- Validate research (from the repo root): `python backend/scripts/validate_research.py`. CI runs it on every PR.
+
+The rest of the tooling arrives on Week 1, Day 6. Once it exists, run from `backend/`:
 
 - Tests: `pytest`
 - Lint and format: `ruff check .` and `ruff format .`
@@ -84,3 +86,16 @@ Update this section whenever a command is added.
 - Ids: scheme `SCH-<JUR>-<SHORT>`, folder name in lowercase (`research/schemes/sch-roi-rtc/`). Sources `SRC-<ORG>-<SHORT>`, questions `Q-001`.
 - Git: one feature per branch (`feat/…`, `fix/…`, `research/…`, `docs/…`), small commits in imperative mood, a PR into `main` using the template. Never push to `main` directly and never force-push.
 - When an architectural decision changes, write a new ADR in `docs/decisions/`. Don't edit an accepted one.
+
+## Daily Git workflow (owner-approved 22 Dec 2026)
+
+One roadmap day = one branch = one PR = one squash merge into `main`. Claude runs this without the owner doing any Git step.
+
+1. Start each day from the latest `main` on a branch named `<type>/day-NN-<topic>` (types as above), e.g. `research/day-04-university-checklists`.
+2. Do the day's checklist from `docs/progress.md`. Commit small steps and push the branch.
+3. Before opening the PR: run the validator (and `pytest` / `ruff` from Day 6), review the diff against this file's rules, and update `docs/progress.md` (`/handover`).
+4. Open the PR with the template. Tick only what is true; name what isn't done.
+5. Merge (squash) only when **all** of these hold: the `validate-research` check passed; the day's deliverables are done, or the PR says plainly what moved to another day; and nothing in the PR waits on an owner decision. Then delete the branch (GitHub does it automatically).
+6. If a check fails, fix it on the branch. Never merge red, never skip or weaken a check to get green, never push to `main`, never force-push, never change branch protection.
+7. Merging is not verification (ADR 0004). Research merges as `researching` or `awaiting_verification` and becomes `verified` only under ADR 0006.
+8. A day that needs owner input waits as an open PR, and Claude says what it needs. Merge when it's answered.
