@@ -11,7 +11,7 @@ Scheme: $ARGUMENTS
 Read `research/README.md`, `docs/database.md` (shapes and fixed lists) and `docs/fields.md` (fields a rule may use) first. Follow these rules without exception:
 
 - **Only tier-1 sources verify.** These are government departments, SUSI, HEA, Revenue, Student Finance NI, official institution pages and official guidance documents. Tier-2 sources (Citizens Information, for example) can explain a rule. Tier-3 sources (news, blogs, forums) can only help you discover one.
-- **Never invent or infer a rule.** If the source is vague, write `unknown`. Then add an open question to `docs/progress.md` saying exactly what is unclear.
+- **Never invent or infer a rule.** If the source is vague, write `unknown`. Then add an open question to `research/questions.yaml` (the only copy) saying exactly what is unclear.
 - **For every condition, amount and date,** record the source id, a locator (section heading or paragraph) and a short verbatim quote. Mark whether it's an `official` condition or an `interpretation` (your paraphrase).
 - **Every source you read** gets a check entry in `research/sources.yaml` (`{date, by: claude, content_hash}`). No blanks: use the ADR 0004 markers.
 - **Never edit a published version file.** If one exists for that year, create a new version file and write a `change_summary`.

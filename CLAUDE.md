@@ -101,3 +101,12 @@ One roadmap day = one branch = one PR = one squash merge into `main`. Claude run
 6. If a check fails, fix it on the branch. Never merge red, never skip or weaken a check to get green, never push to `main`, never force-push, never change branch protection.
 7. Merging is not verification (ADR 0004). Research merges as `researching` or `awaiting_verification` and becomes `verified` only under ADR 0006.
 8. A day that needs owner input waits as an open PR, and Claude says what it needs. Merge when it's answered.
+
+### Keeping `docs/progress.md` current (owner request, 22 Dec 2026)
+
+Claude maintains `docs/progress.md` by itself: no approval, and no need to show the diff first.
+
+- **When:** as each task is finished, in the same branch, so the log merges with the work it describes. If something changes outside a PR (a GitHub setting, an owner decision, work finished after the day's PR merged), use a small `docs/progress-<topic>` PR. It's extra to the day's PR, and merges once the required checks pass.
+- **Still through a PR.** `main` stays protected, so "directly" means without waiting for the owner, not pushing to `main`.
+- **Write only what the repository shows.** Check against `git log`, merged PRs, test and validator output, and GitHub itself, never memory. Tick a task only when it's done, use the status words above, and correct stale lines.
+- **The limits:** this covers `docs/progress.md` only. It never records an owner decision, `verified` or `published` that the owner hasn't given in chat, and changing v1.0 scope or the end date is still the owner's decision.
