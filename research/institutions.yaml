@@ -41,35 +41,63 @@ institutions:
         source: SRC-1916-COLLEGES
         locator: Participating colleges list, the University College Dublin link
         quote: "University College Cork University College Dublin University of Galway"
-        note: The link points to a page on www.ucd.ie. Claude can't fetch www.ucd.ie (CloudFront 403).
-      student_finance_page: not_researched
+        note: The link points to a page on www.ucd.ie.
+      student_finance_page:
+        url: https://www.ucd.ie/all/supportswhilestudying/financialsupports/
+        source: SRC-UCD-CNF
+        locator: Breadcrumb, the Financial Supports link
+        quote: "Supports while Studying Financial Supports Undergraduate Students Cothrom Na Féinne"
+        note: Address taken from the link. The section page itself hasn't been read.
       access_office:
-        source: SRC-1916-COLLEGES
-        locator: Text below the participating colleges list
-        quote: "All participating colleges have an Access Office that can advise you on how to apply for the 1916 Bursary"
-        note: Confirms UCD has an Access Office. Its page and contact details are on www.ucd.ie, so they are not researched yet.
+        url: https://www.ucd.ie/all/aboutus/contactus/
+        source: SRC-UCD-CNF
+        locator: Page footer; address from the Contact Us link
+        quote: "UCD Access and Lifelong Learning University College Dublin, Belfield, Dublin 4, Ireland. T: +353 1 716 7123"
       scholarships_and_bursaries:
-        source: SRC-SUSI-INCOME
-        locator: List of income that is disregarded
-        quote: "UCD Cothrom na Féinne Scholarship"
+        url: https://www.ucd.ie/all/supportswhilestudying/financialsupports/undergraduatestudents/
+        source: SRC-UCD-CNF
+        locator: What is the Cothrom na Féinne Scholarship?
+        quote: "UCD Cothrom na Féinne Scholarships range from €2,500 - €7,000 per year for the normal duration of your programme of study."
         note: >-
-          One named UCD scholarship, found on SUSI's site. UCD's own scholarships page is on
-          www.ucd.ie. Also: UCD's 1916 Bursary page, per the 1916 Bursary site's link:
-          https://www.ucd.ie/all/supportswhilestudying/financialsupports/undergraduatestudents/1916bursary/
+          The same section also has Think Again (SRC-UCD-THINKAGAIN), Sanctuary (SRC-UCD-SANCTUARY and
+          SRC-UCD-SANCTUARY-PAL), the 1916 Bursary (SRC-UCD-1916) and an NUI disability award
+          (SRC-UCD-NUI-DIS). These are access supports; UCD's merit or entrance scholarships aren't researched.
       hardship_support:
-        source: SRC-HEA-SAF
-        locator: "Which colleges participate in the Student Assistance Fund?"
-        quote: "University College Cork University College Dublin University of Galway"
-        note: UCD takes part in the Student Assistance Fund. UCD's own application page isn't researched.
+        url: https://www.ucd.ie/all/supportswhilestudying/financialsupports/financialsupports/studentassistancefund/
+        source: SRC-UCD-SAF
+        locator: Opening section
+        quote: "For the 2026-27 academic year, eligible students registered to the full academic year will receive a once-off payment of €700. Eligible part-time students will receive a once-off payment of €350."
       disability_support:
-        source: SRC-HEA-FSD
-        locator: "Which colleges participate in the FSD?"
-        quote: "University College Cork University College Dublin University of Galway"
-        note: UCD takes part in the Fund for Students with Disabilities. UCD's disability service page isn't researched.
-      accommodation_support: not_researched
+        url: https://www.ucd.ie/all/supportswhilestudying/disabilitysupport/
+        source: SRC-UCD-NUI-DIS
+        locator: NUI Scholarship for Students with a Disability; address from the Disability Support menu link
+        quote: "If you are unsure if you are eligible or would like assistance with your application, please contact us for help at"
+        note: >-
+          Contact is disability@ucd.ie. UCD also takes part in the Fund for Students with Disabilities
+          (see participation). The Disability Support page itself hasn't been read.
+      accommodation_support:
+        url: https://www.ucd.ie/all/supportswhilestudying/financialsupports/financialsupports/studentaccommodationsupportfund/
+        source: SRC-UCD-SAA
+        locator: Opening section
+        quote: "The student accommodation assistance is open for Traveller, Roma, and Care-experienced students who are living independently while attending third-level education."
+        note: Up to €6,000 for 2026/27. Only for these groups; no general UCD housing support has been found.
       international_funding: not_researched
-      department_scholarships: not_researched
-      deadlines_and_application_links: not_researched
+      department_scholarships:
+        source: SRC-UCD-CNF
+        locator: What is the Cothrom na Féinne Scholarship?
+        quote: "UCD Cothrom na Féinne J. Higgins Scholarship in Engineering - The J. Higgins scholarship will support a student in Engineering. The value of this scholarship is €4,000 per year of study."
+        note: >-
+          One example. The page also names awards for Law, Medicine, Computer Science, Veterinary
+          Medicine, Agricultural Science, Arts and others. Awards run by the schools themselves aren't researched.
+      deadlines_and_application_links:
+        url: https://hub.ucd.ie/usis/W_HU_MENU.P_PUBLISH?p_tag=BNAG
+        source: SRC-UCD-CNF
+        locator: Deadlines; address from the UCD Scholarship Application System link
+        quote: "Closing date for applications is Friday 9th October 2026."
+        note: >-
+          Cothrom na Féinne opened on 27 August 2026. Other 2026-27 closing dates: Think Again 19 August
+          (full-time) and 21 September (part-time); Sanctuary 17 July; accommodation 16 October. The
+          Student Assistance Fund was open when the page was saved (22 Dec) and is assessed on a rolling basis.
     participation:
       - scheme: SCH-ROI-SAF
         participates: true
@@ -87,10 +115,15 @@ institutions:
         locator: "Table 1: Bursary Allocation by Cluster (2026/27)"
         quote: "(UCD, TCD, NCAD, IADT, MIE, RCSI University of Medicine and Health Sciences)"
         note: UCD is in the Leinster Pillar I cluster. The 1916 Bursary site (SRC-1916-COLLEGES) lists UCD too.
+      - scheme: SCH-ROI-SAA
+        participates: true
+        source: SRC-UCD-SAA
+        locator: Is the Student Accommodation Assistance available in my college?
+        quote: "Trinity College Dublin University College Cork University College Dublin University of Galway"
     notes: >-
-      Chosen for Day 4 by the owner (22 Dec). www.ucd.ie refuses automated requests (CloudFront 403,
-      even for robots.txt). Filled from official national sources instead (HEA, SUSI, the 1916
-      Bursary site). Items still not_researched exist only on www.ucd.ie: flagged for the owner (ADR 0005).
+      Chosen for Day 4 by the owner (22 Dec). www.ucd.ie refuses automated requests (CloudFront 403),
+      so the owner saved 8 UCD pages in a browser on 22 Dec and Claude read those copies
+      (via: owner_copy in sources.yaml). Only international_funding is still missing.
 
   - id: INST-NI-QUB
     name: Queen's University Belfast

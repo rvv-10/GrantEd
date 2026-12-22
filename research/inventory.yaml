@@ -173,6 +173,22 @@ schemes:
       Discovered 22 Dec (Day 4) while researching QUB: the NI counterpart of the Student Assistance
       Fund. Usually a grant, sometimes a loan; the institution decides. Not yet in the v1.0 record list.
 
+  - id: SCH-ROI-SAA
+    name: Student Accommodation Assistance
+    jurisdiction: ROI
+    benefit_type: grant
+    category: Accommodation
+    provider: Government of Ireland via institutions
+    applies_to: both
+    discretionary: true
+    priority: 17
+    primary_source: SRC-UCD-SAA
+    triage_status: discovered
+    notes: >-
+      Discovered 22 Dec (Day 4) on a UCD page. For Traveller, Roma and care-experienced students, up to
+      €6,000 for 2026/27 only. The page describes a national scheme with many participating colleges;
+      find the government's own page before recording it. Not yet in the v1.0 record list.
+
   # Placeholders until Day 4 picks the universities. These ids will be replaced, so they are
   # not yet covered by "ids never change" (review C9).
   - id: SCH-INST-ROI-1
