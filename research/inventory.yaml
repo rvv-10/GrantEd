@@ -300,10 +300,11 @@ schemes:
     discretionary: false
     priority: 14
     primary_source: SRC-QUB-BURSARIES
-    triage_status: researching
+    triage_status: recorded
     notes: >-
-      £490 for 2026-27 for full-time undergraduates and PGCE students with household income up to
-      £19,203. The page names only NI and GB students, so ROI students are excluded.
+      Recorded 22 Dec in research/schemes/sch-ni-qub-bursary/ (2026-27 drafted, from the owner's
+      saved copy). Paid automatically. The page names only NI and GB students, so ROI students are
+      excluded.
 
   - id: SCH-NI-QUB-UFAF
     name: University Financial Assistance Fund (QUB)

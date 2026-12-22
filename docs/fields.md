@@ -15,11 +15,11 @@
 | Field | Type | Allowed values | Question | Used by |
 | --- | --- | --- | --- | --- |
 | `study_jurisdiction` | enum | `ROI`, `NI`, `GB`, `other` | Where is your college or university? | SCL, SF, SM, TFR student, TFR parent, TFL, NM, DSA, FSD |
-| `study_level` | enum | `undergraduate`, `postgraduate` | What level is your course? | SCL, SF, SM, TFR student, TFR parent, DSA, 1916, FSD, CNF, TA |
-| `study_mode` | enum | `full_time`, `part_time` | Do you study full-time or part-time? | SCL, SF, SM, TFR student, TFR parent, TFL, NM, DSA, FSD, CNF |
-| `course_qualification` | enum | `first_degree`, `foundation_degree`, `cert_he`, `dip_he`, `hnc`, `hnd`, `pgce_or_ite`, `graduate_entry_medicine`, `other` | What will your course lead to? | SCL, TFL, NM, DSA |
+| `study_level` | enum | `undergraduate`, `postgraduate` | What level is your course? | SCL, SF, SM, TFR student, TFR parent, DSA, 1916, FSD, CNF, TA, QB |
+| `study_mode` | enum | `full_time`, `part_time` | Do you study full-time or part-time? | SCL, SF, SM, TFR student, TFR parent, TFL, NM, DSA, FSD, CNF, QB |
+| `course_qualification` | enum | `first_degree`, `foundation_degree`, `cert_he`, `dip_he`, `hnc`, `hnd`, `pgce_or_ite`, `graduate_entry_medicine`, `other` | What will your course lead to? | SCL, TFL, NM, DSA, QB |
 | `institution_publicly_funded` | boolean | `true`, `false` | Not asked. Filled in from `institutions` when the student picks their college | SCL, SM, TFR student, TFR parent, NM, DSA, FSD |
-| `ordinary_residence` | enum | `ROI`, `NI`, `GB`, `other` | Where do you normally live, when you're not away studying? | SCL, TFL, NM, DSA |
+| `ordinary_residence` | enum | `ROI`, `NI`, `GB`, `other` | Where do you normally live, when you're not away studying? | SCL, TFL, NM, DSA, QB |
 | `lived_in_uk_ci_iom_3_years_before_course` | boolean | `true`, `false` | Did you live in the UK, the Channel Islands or the Isle of Man for the 3 years before your course started? | SCL, TFL, NM, DSA |
 | `rent_payer` | enum | `student`, `parent`, `other`, `nobody` | Who pays your rent? | RTC student, RTC parent |
 | `rental_property_in_state` | boolean | `true`, `false` | Is the home you rent in the Republic of Ireland? | RTC student, RTC parent |
@@ -47,7 +47,7 @@
 | `student_tuition_fees_eur` | money | `EUR` | How much do you pay yourself in tuition fees and student contribution this tax year? Leave out levies and anything a grant, scholarship or employer paid, and count at most €7,000 a course | TFR student |
 | `parent_tuition_fees_eur` | money | `EUR` | How much does your parent pay in tuition fees and student contributions this tax year, for you and any other students? Leave out levies and anything a grant, scholarship or employer paid, and count at most €7,000 a course | TFR parent |
 | `age_at_course_start` | integer | 0 to 120 | How old were you on the first day of your course's first academic year? | NM |
-| `household_income_gbp` | money | `GBP` | What was your household's total income before tax in the tax year the scheme looks at (2024-25, for 2026/27)? | NM |
+| `household_income_gbp` | money | `GBP` | What was your household's total income before tax in the tax year the scheme looks at (2024-25, for 2026/27)? | NM, QB |
 | `has_disability_affecting_study` | boolean | `true`, `false` | Do you have a disability, long-term health condition, mental-health condition or learning difficulty that affects your studies? You can skip this | DSA, FSD |
 | `college_in_saf` | boolean | `true`, `false` | Not asked. Filled in from `institutions` when the student picks their college | SAF |
 | `course_nfq_level` | integer | 1 to 10 | What level is your course on the National Framework of Qualifications (NFQ)? An honours degree is 8 | SAF, 1916, FSD |
@@ -56,12 +56,12 @@
 | `first_time_in_higher_education` | boolean | `true`, `false` | Is your current course your first time in higher education? | 1916, TA |
 | `household_long_term_welfare_payment` | boolean | `true`, `false` | Did you or anyone in your household get a long-term social welfare payment in the year the scheme looks at (2025, for 2026/27)? | 1916 |
 | `college_in_fsd` | boolean | `true`, `false` | Not asked. Filled in from `institutions` when the student picks their college | FSD |
-| `college` | enum | `ucd`, `qub`, `other` | Which college or university are you at, or starting at? | CNF, TA |
+| `college` | enum | `ucd`, `qub`, `other` | Which college or university are you at, or starting at? | CNF, TA, QB |
 | `is_first_year` | boolean | `true`, `false` | Are you starting, or in, the first year of your course? | CNF |
 | `is_woman` | boolean | `true`, `false` | Do you identify as female? You can skip this | TA |
 | `age_on_1_january_of_entry_year` | integer | 0 to 120 | How old were you on 1 January of the year you started this course? | TA |
 
-RTC = Rent Tax Credit. SCL = SFNI Student Contribution Loan. SF = SUSI fee grant. SM = SUSI maintenance grant. TFR = tuition fee tax relief. TFL = SFNI Tuition Fee Loan. NM = SFNI Maintenance Loan and Grant. DSA = Disabled Students' Allowance (NI). SAF = Student Assistance Fund. 1916 = 1916 Bursary. FSD = Fund for Students with Disabilities. CNF = UCD Cothrom na Féinne. TA = UCD Think Again.
+RTC = Rent Tax Credit. SCL = SFNI Student Contribution Loan. SF = SUSI fee grant. SM = SUSI maintenance grant. TFR = tuition fee tax relief. TFL = SFNI Tuition Fee Loan. NM = SFNI Maintenance Loan and Grant. DSA = Disabled Students' Allowance (NI). SAF = Student Assistance Fund. 1916 = 1916 Bursary. FSD = Fund for Students with Disabilities. CNF = UCD Cothrom na Féinne. TA = UCD Think Again. QB = Queen's Bursary.
 
 ## Design notes
 

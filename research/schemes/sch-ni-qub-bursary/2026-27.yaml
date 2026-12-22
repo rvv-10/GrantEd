@@ -1,0 +1,152 @@
+# Queen's Bursary, academic year 2026/27. Drafted by Claude on 2026-12-22 (ADR 0005) from a copy of the
+# page saved by the owner, because Queen's blocks automated requests.
+# Queen's page doesn't give the year's first and last day, so the dates are Student Finance NI's. That is an interpretation.
+
+scheme: SCH-NI-QUB-BURSARY
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-08-01
+valid_to: 2027-07-31
+valid_source:
+  source: SRC-SFNI-ACADYEAR
+  locator: "How to work out your academic year, row: 1 August 2026 to 31 July 2027"
+  quote: "The academic year which applies to you depends on your course start date."
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-SFNI-ACADYEAR
+  - SRC-QUB-BURSARIES
+
+application:
+  windows:
+    - applies_to: No application needed
+      opens: not_applicable
+      closes: not_applicable
+  closes_rule: >-
+    There's no application. Queen's pays it in mid-February, using the household income already
+    checked for your student finance.
+  closes_rule_source:
+    source: SRC-QUB-BURSARIES
+    locator: Queen's Bursary Payment Regulations
+    quote: "The bursary will be paid in mid February on the basis of a student’s verified household income."
+  method: Queen's writes to you if you're eligible, then pays it into your bank account.
+  method_source:
+    source: SRC-QUB-BURSARIES
+    locator: University Bursaries
+    quote: "Students will receive a letter, notifying them that they are eligible, prior to payment of the award in February."
+  url: https://www.qub.ac.uk/Study/Feesandfinance/student-financial-support/UniversityBursaries/
+  required_documents: not_stated
+
+amounts:
+  - component: bursary
+    amount: 490
+    amount_type: exact
+    currency: GBP
+    benefit_type: grant
+    paid_to: student
+    frequency: per_academic_year
+    effective_from: 2026-08-01
+    effective_to: 2027-07-31
+    calculation_note: One payment, normally by February.
+    source: SRC-QUB-BURSARIES
+    locator: "Table 1, Household income: Up to £19,203"
+    quote: "Up to £19,203 £490 £95"
+    paid_to_source:
+      source: SRC-QUB-BURSARIES
+      locator: University Bursaries
+      quote: "The QUEEN'S BURSARY is paid directly to an eligible student's bank account in one instalment, normally by February."
+  - component: bursary, compulsory year out
+    amount: 95
+    amount_type: exact
+    currency: GBP
+    benefit_type: grant
+    paid_to: student
+    frequency: per_academic_year
+    effective_from: 2026-08-01
+    effective_to: 2027-07-31
+    calculation_note: "For students on a compulsory \"year out\"."
+    source: SRC-QUB-BURSARIES
+    locator: "Table 1, Household income: Up to £19,203"
+    quote: "Up to £19,203 £490 £95"
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_qub
+            plain_english: You study at Queen's University Belfast.
+            field: college
+            operator: equals
+            value: qub
+            basis: official
+            source: SRC-QUB-BURSARIES
+            locator: University Bursaries
+            quote: "The entitlement of full-time NI/GB undergraduate and PGCE students to the Queen’s Bursary is assessed on the basis of household income and payment of the full NI or GB fee."
+        - condition:
+            id: full_time
+            plain_english: You study full-time.
+            field: study_mode
+            operator: equals
+            value: full_time
+            basis: official
+            source: SRC-QUB-BURSARIES
+            locator: University Bursaries
+            quote: "The entitlement of full-time NI/GB undergraduate and PGCE students to the Queen’s Bursary is assessed on the basis of household income and payment of the full NI or GB fee."
+        - any:
+            - condition:
+                id: undergraduate
+                plain_english: You're an undergraduate.
+                field: study_level
+                operator: equals
+                value: undergraduate
+                basis: official
+                source: SRC-QUB-BURSARIES
+                locator: University Bursaries
+                quote: "The entitlement of full-time NI/GB undergraduate and PGCE students to the Queen’s Bursary is assessed on the basis of household income and payment of the full NI or GB fee."
+            - condition:
+                id: pgce
+                plain_english: You're on a PGCE.
+                field: course_qualification
+                operator: equals
+                value: pgce_or_ite
+                basis: official
+                source: SRC-QUB-BURSARIES
+                locator: University Bursaries
+                quote: "The entitlement of full-time NI/GB undergraduate and PGCE students to the Queen’s Bursary is assessed on the basis of household income and payment of the full NI or GB fee."
+        - condition:
+            id: from_ni_or_gb
+            plain_english: You normally live in Northern Ireland or Great Britain.
+            field: ordinary_residence
+            operator: in
+            value: [NI, GB]
+            basis: interpretation
+            source: SRC-QUB-BURSARIES
+            locator: University Bursaries
+            quote: "The entitlement of full-time NI/GB undergraduate and PGCE students to the Queen’s Bursary is assessed on the basis of household income and payment of the full NI or GB fee."
+            note: >-
+              FLAGGED: the page says "NI/GB" students without defining it. The record reads it as
+              where the student normally lives. Students from the Republic of Ireland aren't
+              mentioned.
+        - condition:
+            id: income_up_to_limit
+            plain_english: Your household income is £19,203 or less.
+            field: household_income_gbp
+            operator: less_than_or_equal
+            value: 19203
+            basis: official
+            source: SRC-QUB-BURSARIES
+            locator: "Table 1, Household income: Up to £19,203"
+            quote: "Up to £19,203 £490 £95"
+        - manual:
+            id: pays_full_fee
+            kind: check
+            plain_english: >-
+              You must be charged the full Northern Ireland or Great Britain tuition fee. Students
+              on a compulsory year out get a smaller amount.
+            basis: official
+            source: SRC-QUB-BURSARIES
+            locator: University Bursaries
+            quote: "The entitlement of full-time NI/GB undergraduate and PGCE students to the Queen’s Bursary is assessed on the basis of household income and payment of the full NI or GB fee."
