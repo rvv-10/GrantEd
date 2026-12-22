@@ -1,0 +1,43 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-NI-DSA
+name: Disabled Students' Allowance (NI)
+organisation: ORG-SFNI
+jurisdiction: NI
+category: disability
+benefit_type: grant
+discretionary: false
+year_basis: academic_year
+claimants: [student]
+repayable: false
+repayable_source:
+  source: SRC-SFNI-DSA-WHAT
+  locator: Does it need to be paid back?
+  quote: "No - Disabled Students' Allowance does not need to be repaid, unless you're overpaid or leave your course early."
+official_url: https://www.studentfinanceni.co.uk/types-of-finance/undergraduate/full-time/tuition-fee-and-living-cost-students/disabled-students-allowance/what-is-it/
+description: >-
+  Money for extra study costs caused by a disability, long-term health condition, mental-health
+  condition or learning difficulty such as dyslexia. It depends on what the student needs, and
+  household income doesn't count.
+description_source:
+  source: SRC-SFNI-DSA-WHAT
+  locator: "1. What is it?"
+  quote: "It's additional funding to help students with extra essential costs as a direct result of a disability"
+
+# Shown as notes on the card in v1.0, not evaluated by the engine (R7).
+relationships:
+  - type: stacks_with
+    related_scheme: SCH-NI-TFL
+    plain_english: You can get this as well as the Tuition Fee Loan.
+    basis: official
+    source: SRC-SFNI-DSA-WHAT
+    locator: "1. What is it?"
+    quote: "You can apply for Disabled Students' Allowance on it's own or alongside any other available finance as part of your student finance application."
+  - type: stacks_with
+    related_scheme: SCH-NI-MAINT
+    plain_english: You can get this as well as the Maintenance Loan and Grant.
+    basis: official
+    source: SRC-SFNI-DSA-WHAT
+    locator: "1. What is it?"
+    quote: "You can apply for Disabled Students' Allowance on it's own or alongside any other available finance as part of your student finance application."

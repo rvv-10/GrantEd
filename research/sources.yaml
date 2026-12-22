@@ -1370,6 +1370,110 @@ sources:
         by: claude
         content_hash: sha256:5ff2536c80b394b7b0731b9aa11248a2252fdca154dc94677bdaca26a86aefed
 
+  - id: SRC-SFNI-DSA-WHAT
+    title: "Student Finance NI: Disabled Students' Allowance, full-time undergraduate, what is it?"
+    organisation: ORG-SFNI
+    tier: 1
+    jurisdiction: NI
+    url: https://www.studentfinanceni.co.uk/types-of-finance/undergraduate/full-time/tuition-fee-and-living-cost-students/disabled-students-allowance/what-is-it/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:79bf604e15918134805241407ced779ff5ea469a0a928d23a06f310e0314085d
+
+  - id: SRC-SFNI-DSA-WHO
+    title: "Student Finance NI: Disabled Students' Allowance, full-time undergraduate, who can get it?"
+    organisation: ORG-SFNI
+    tier: 1
+    jurisdiction: NI
+    url: https://www.studentfinanceni.co.uk/types-of-finance/undergraduate/full-time/tuition-fee-and-living-cost-students/disabled-students-allowance/who-can-get-this-allowance/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:2f58e7fd901cb9e70c348aa8cc3767133078f1443ffd15314d4c33cb7dadf439
+
+  - id: SRC-SFNI-DSA-HOWMUCH
+    title: "Student Finance NI: Disabled Students' Allowance, full-time undergraduate, how much can I get?"
+    organisation: ORG-SFNI
+    tier: 1
+    jurisdiction: NI
+    url: https://www.studentfinanceni.co.uk/types-of-finance/undergraduate/full-time/tuition-fee-and-living-cost-students/disabled-students-allowance/how-much-can-i-get/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:0958735c6fce4f0c766abf8175a3dcc318b83c21577f55de71d251fa32f5fa4d
+
+  - id: SRC-SFNI-DSA-APPLY
+    title: "Student Finance NI: Disabled Students' Allowance, full-time undergraduate, applying"
+    organisation: ORG-SFNI
+    tier: 1
+    jurisdiction: NI
+    url: https://www.studentfinanceni.co.uk/types-of-finance/undergraduate/full-time/tuition-fee-and-living-cost-students/disabled-students-allowance/applying/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:40d84740ec4598387818a15af156b61ab570df5e06acc3d465c0e068d23c41ff
+
+  - id: SRC-SFNI-DSA-PG-WHO
+    title: "Student Finance NI: Disabled Students' Allowance, postgraduate, who can get it?"
+    organisation: ORG-SFNI
+    tier: 1
+    jurisdiction: NI
+    url: https://www.studentfinanceni.co.uk/types-of-finance/postgraduate/tuition-fee-and-extra-help-student/disabled-students-allowance/who-can-get-this-allowance/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:46f3baeb757469a124f561e5d663f9ecbc3197903e519dd7b1c8358cf78ed177
+
+  - id: SRC-SFNI-DSA-PG-HOWMUCH
+    title: "Student Finance NI: Disabled Students' Allowance, postgraduate, how much can I get?"
+    organisation: ORG-SFNI
+    tier: 1
+    jurisdiction: NI
+    url: https://www.studentfinanceni.co.uk/types-of-finance/postgraduate/tuition-fee-and-extra-help-student/disabled-students-allowance/how-much-can-i-get/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:2fe15ecf3a4534485bdb96263e7255676dd9dc699f67a150bce26ebe4dc65296
+
+  - id: SRC-SFNI-DSA-PT-WHO
+    title: "Student Finance NI: Disabled Students' Allowance, part-time undergraduate, who can get it?"
+    organisation: ORG-SFNI
+    tier: 1
+    jurisdiction: NI
+    url: https://www.studentfinanceni.co.uk/types-of-finance/undergraduate/part-time/tuition-fee-and-living-cost-students/disabled-students-allowance/who-can-get-these-allowances/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:e728e503623749e973e1288f996ced2aeebe6571a46cd79f4a75e03429ca9898
+
+  - id: SRC-SFNI-DSA-PT-HOWMUCH
+    title: "Student Finance NI: Disabled Students' Allowance, part-time undergraduate, how much can I get?"
+    organisation: ORG-SFNI
+    tier: 1
+    jurisdiction: NI
+    url: https://www.studentfinanceni.co.uk/types-of-finance/undergraduate/part-time/tuition-fee-and-living-cost-students/disabled-students-allowance/how-much-can-i-get/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:03be09ee91b234fb4d3c6972524af1e02fb639f706871481a63cb91842be1cd1
+
   - id: SRC-DFE-NI
     title: "Department for the Economy (NI)"
     organisation: ORG-DFE-NI

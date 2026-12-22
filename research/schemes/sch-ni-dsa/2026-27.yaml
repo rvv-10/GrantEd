@@ -1,0 +1,365 @@
+# Disabled Students' Allowance (NI), academic year 2026/27. Drafted by Claude on 2026-12-22 (ADR 0005).
+# Covers full-time and part-time undergraduates and postgraduates: the same maximum, but different course and place rules.
+# No age limit, no income test, and earlier study does not matter.
+
+scheme: SCH-NI-DSA
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-08-01
+valid_to: 2027-07-31
+valid_source:
+  source: SRC-SFNI-ACADYEAR
+  locator: "How to work out your academic year, row: 1 August 2026 to 31 July 2027"
+  quote: "The academic year which applies to you depends on your course start date."
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-SFNI-ACADYEAR
+  - SRC-SFNI-DSA-APPLY
+  - SRC-SFNI-DSA-WHO
+  - SRC-SFNI-DSA-HOWMUCH
+  - SRC-SFNI-DSA-PT-HOWMUCH
+  - SRC-SFNI-DSA-PG-HOWMUCH
+  - SRC-SFNI-DSA-PT-WHO
+  - SRC-SFNI-DSA-PG-WHO
+
+application:
+  windows:
+    - applies_to: Everyone
+      opens: not_stated
+      closes: not_applicable
+  closes_rule: There's no closing date, but apply as early as possible.
+  closes_rule_source:
+    source: SRC-SFNI-DSA-APPLY
+    locator: Application deadline
+    quote: "There is no deadline for applying for Disabled Students' Allowance but you should apply as early as possible."
+  method: >-
+    Fill in the short form if you've already applied for other student finance, or the full form if
+    you haven't. Both are in your Student Finance NI account or at your local Education Authority
+    office.
+  method_source:
+    source: SRC-SFNI-DSA-APPLY
+    locator: Apply online
+    quote: "The quickest way to apply is to sign into your student finance account and download a DSA Application form."
+  url: https://www.studentfinanceni.co.uk/types-of-finance/undergraduate/full-time/tuition-fee-and-living-cost-students/disabled-students-allowance/applying/
+  required_documents: >-
+    You'll be asked for proof, such as a letter from your doctor or a diagnostic assessment. Send it
+    to Student Finance NI only. GrantEd never asks for it.
+  required_documents_source:
+    source: SRC-SFNI-DSA-WHO
+    locator: Your disability, condition or learning difficulty
+    quote: "You'll be asked to send proof such as a report or letter from your doctor or consultant or a diagnostic assessment from a psychologist or suitably qualified teacher."
+
+amounts:
+  - component: allowance, full-time undergraduates
+    amount: 27500
+    amount_type: up_to
+    currency: GBP
+    benefit_type: grant
+    paid_to: student
+    frequency: per_academic_year
+    effective_from: 2026-08-01
+    effective_to: 2027-07-31
+    calculation_note: >-
+      What you get depends on a Study Needs Assessment. It can pay for equipment, a helper and other
+      study costs. Help with extra travel costs is separate and has no fixed amount.
+    source: SRC-SFNI-DSA-HOWMUCH
+    locator: How much is available?
+    quote: "For 2026 to 2027 you could get up to £27,500"
+  - component: allowance, part-time undergraduates
+    amount: 27500
+    amount_type: up_to
+    currency: GBP
+    benefit_type: grant
+    paid_to: student
+    frequency: per_academic_year
+    effective_from: 2026-08-01
+    effective_to: 2027-07-31
+    calculation_note: >-
+      What you get depends on a Study Needs Assessment. It can pay for equipment, a helper and other
+      study costs. Help with extra travel costs is separate and has no fixed amount.
+    source: SRC-SFNI-DSA-PT-HOWMUCH
+    locator: How much is available in academic years 2026 to 2027 and 2025 to 2026?
+    quote: "You could get up to £27,500 each year."
+  - component: allowance, postgraduates
+    amount: 27500
+    amount_type: up_to
+    currency: GBP
+    benefit_type: grant
+    paid_to: student
+    frequency: per_academic_year
+    effective_from: 2026-08-01
+    effective_to: 2027-07-31
+    calculation_note: >-
+      What you get depends on a Study Needs Assessment. It can pay for equipment, a helper and other
+      study costs. Help with extra travel costs is separate and has no fixed amount. The
+      postgraduate page doesn't name the academic year.
+    source: SRC-SFNI-DSA-PG-HOWMUCH
+    locator: "3. How much can I get?"
+    quote: "you could get up to £27,500 for each year of study."
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: disability_affects_study
+            plain_english: >-
+              You have a disability, long-term health condition, mental-health condition or learning
+              difficulty that affects your studies.
+            field: has_disability_affecting_study
+            operator: equals
+            value: true
+            basis: official
+            source: SRC-SFNI-DSA-WHO
+            locator: Your disability, condition or learning difficulty
+            quote: "you must have a disability that meets the definition of disability under the Equality Act 2010 and that impacts your ability to study."
+            note: >-
+              GrantEd only asks yes or no, never which condition. Student Finance NI asks for
+              evidence and decides.
+        - any:
+            - all:
+                - condition:
+                    id: full_time
+                    plain_english: You study full-time.
+                    field: study_mode
+                    operator: equals
+                    value: full_time
+                    basis: official
+                    source: SRC-SFNI-DSA-WHO
+                    locator: Opening paragraph
+                    quote: "for full-time undergraduate tuition fee and living cost students."
+                - condition:
+                    id: full_time_qualification
+                    plain_english: >-
+                      Your course leads to a first degree, Foundation Degree, CertHE, DipHE, HNC,
+                      HND, PGCE or another initial teacher education qualification.
+                    field: course_qualification
+                    operator: in
+                    value: [first_degree, foundation_degree, cert_he, dip_he, hnc, hnd, pgce_or_ite]
+                    basis: official
+                    source: SRC-SFNI-DSA-WHO
+                    locator: Course
+                    quote: "your course must result in one of the following qualifications:"
+                - any:
+                    - all:
+                        - condition:
+                            id: full_time_in_uk_or_roi
+                            plain_english: You study in the UK or the Republic of Ireland.
+                            field: study_jurisdiction
+                            operator: in
+                            value: [ROI, NI, GB]
+                            basis: official
+                            source: SRC-SFNI-DSA-WHO
+                            locator: Place of study
+                            quote: "a publicly funded institution based in the UK or Republic of Ireland"
+                        - condition:
+                            id: full_time_publicly_funded_college
+                            plain_english: Your university or college is publicly funded.
+                            field: institution_publicly_funded
+                            operator: equals
+                            value: true
+                            basis: official
+                            source: SRC-SFNI-DSA-WHO
+                            locator: Place of study
+                            quote: "a publicly funded institution based in the UK or Republic of Ireland"
+                    - manual:
+                        id: designated_private_course
+                        kind: exception
+                        plain_english: >-
+                          A private UK college can count, if your course has 'specific designation'
+                          from the Department for the Economy.
+                        basis: official
+                        source: SRC-SFNI-DSA-WHO
+                        locator: Place of study
+                        quote: "a privately funded institution based in the UK that runs individual courses which attract public (Student Finance NI) funding."
+            - all:
+                - condition:
+                    id: part_time
+                    plain_english: You study part-time.
+                    field: study_mode
+                    operator: equals
+                    value: part_time
+                    basis: official
+                    source: SRC-SFNI-DSA-PT-WHO
+                    locator: Opening paragraph
+                    quote: "for part-time undergraduate tuition fee and living cost students."
+                - condition:
+                    id: part_time_qualification
+                    plain_english: >-
+                      Your course leads to a first degree, Foundation Degree, CertHE, DipHE, HNC or
+                      HND.
+                    field: course_qualification
+                    operator: in
+                    value: [first_degree, foundation_degree, cert_he, dip_he, hnc, hnd]
+                    basis: official
+                    source: SRC-SFNI-DSA-PT-WHO
+                    locator: Course
+                    quote: "your course must result in one of the following qualifications:"
+                - condition:
+                    id: part_time_in_uk
+                    plain_english: You study in the UK.
+                    field: study_jurisdiction
+                    operator: in
+                    value: [NI, GB]
+                    basis: official
+                    source: SRC-SFNI-DSA-PT-WHO
+                    locator: Place of study
+                    quote: "it must be a UK based university or college and you need to study at least 50% of your course in the UK."
+            - all:
+                - condition:
+                    id: postgraduate
+                    plain_english: You're a postgraduate.
+                    field: study_level
+                    operator: equals
+                    value: postgraduate
+                    basis: official
+                    source: SRC-SFNI-DSA-PG-WHO
+                    locator: Opening paragraph
+                    quote: "for full-time postgraduate tuition fee and extra help students."
+                    note: >-
+                      The same page also covers part-time postgraduate master's courses, up to three
+                      times the length of the full-time course.
+                - manual:
+                    id: postgraduate_course
+                    kind: check
+                    plain_english: Your course is a postgraduate Certificate, Diploma or Master's.
+                    basis: official
+                    source: SRC-SFNI-DSA-PG-WHO
+                    locator: Course
+                    quote: "a postgraduate Certificate, Diploma or Master's course."
+                - any:
+                    - condition:
+                        id: postgraduate_in_uk
+                        plain_english: You study in the UK.
+                        field: study_jurisdiction
+                        operator: in
+                        value: [NI, GB]
+                        basis: official
+                        source: SRC-SFNI-DSA-PG-WHO
+                        locator: Place of study
+                        quote: "It must be a UK based university or college, or selected universities and colleges in the Republic of Ireland (ROI), and you need to study at least 50% of your course in the UK."
+                    - manual:
+                        id: postgraduate_in_roi
+                        kind: exception
+                        plain_english: >-
+                          Selected universities and colleges in the Republic of Ireland count too.
+                          Ask yours, or Student Finance NI.
+                        basis: official
+                        source: SRC-SFNI-DSA-PG-WHO
+                        locator: Course
+                        quote: "selected universities and colleges in the Republic of Ireland (ROI)"
+        - manual:
+            id: course_and_college_eligible
+            kind: check
+            plain_english: >-
+              Student Finance NI must accept your course and college. Your university or college can
+              confirm this.
+            basis: official
+            source: SRC-SFNI-DSA-WHO
+            locator: Place of study
+            quote: "Both your course and place of study must be eligible for funding from us."
+        - any:
+            - all:
+                - any:
+                    - condition:
+                        id: uk_or_irish_citizen
+                        plain_english: You're a UK or Irish citizen.
+                        field: citizenship
+                        operator: in
+                        value: [uk, irish]
+                        basis: official
+                        source: SRC-SFNI-DSA-WHO
+                        locator: Nationality and residency
+                        quote: "A UK or Irish Citizen or someone with settled status in the UK"
+                    - condition:
+                        id: uk_settled_status
+                        plain_english: You have settled status in the UK.
+                        field: uk_immigration_status
+                        operator: equals
+                        value: settled
+                        basis: official
+                        source: SRC-SFNI-DSA-WHO
+                        locator: Nationality and residency
+                        quote: "A UK or Irish Citizen or someone with settled status in the UK"
+                    - all:
+                        - condition:
+                            id: eu_national
+                            plain_english: You're an EU, EEA or Swiss citizen.
+                            field: citizenship
+                            operator: equals
+                            value: eu_eea_swiss
+                            basis: interpretation
+                            source: SRC-SFNI-DSA-WHO
+                            locator: Nationality and residency
+                            quote: "An EU National"
+                            note: >-
+                              FLAGGED: SFNI says "EU National". The question groups EU, EEA and
+                              Swiss citizens, so an EEA or Swiss citizen with pre-settled status
+                              should check with Student Finance NI.
+                        - condition:
+                            id: eu_pre_settled_status
+                            plain_english: You have pre-settled status in the UK.
+                            field: uk_immigration_status
+                            operator: equals
+                            value: pre_settled
+                            basis: official
+                            source: SRC-SFNI-DSA-WHO
+                            locator: Nationality and residency
+                            quote: "have settled or pre-settled status under the EU Settlement scheme"
+                - condition:
+                    id: normally_live_in_ni
+                    plain_english: You normally live in Northern Ireland.
+                    field: ordinary_residence
+                    operator: equals
+                    value: NI
+                    basis: official
+                    source: SRC-SFNI-DSA-WHO
+                    locator: Nationality and residency
+                    quote: "normally live in Northern Ireland"
+                    note: >-
+                      Moving to Northern Ireland only to study doesn't count. Students from
+                      elsewhere in the UK apply to their home funding body.
+                - condition:
+                    id: three_years_uk_residence
+                    plain_english: >-
+                      You lived in the UK, the Channel Islands or the Isle of Man for the 3 years
+                      before your course started.
+                    field: lived_in_uk_ci_iom_3_years_before_course
+                    operator: equals
+                    value: true
+                    basis: official
+                    source: SRC-SFNI-DSA-WHO
+                    locator: Nationality and residency
+                    quote: "for the three years before the first day of your first academic year"
+            - manual:
+                id: exception_residency_type
+                kind: exception
+                plain_english: >-
+                  You may also qualify under an exception, for example as a refugee, under
+                  humanitarian protection, as their immediate family, or as a UK national who lived
+                  in the EEA or Switzerland by the end of 2020. Student Finance NI decides.
+                basis: official
+                source: SRC-SFNI-DSA-WHO
+                locator: An eligible exception residency type
+                quote: "Our eligible exception residency types can include refugees, those under humanitarian protection or their immediate family members."
+        - manual:
+            id: no_other_disability_funding
+            kind: check
+            plain_english: >-
+              You aren't getting a health care bursary, a research council award, an NHS social work
+              bursary, or university support equal to this allowance.
+            basis: official
+            source: SRC-SFNI-DSA-WHO
+            locator: Eligibility for disability related funding from another source
+            quote: "You're not eligible for Disabled Students' Allowance from Student Finance NI if you're:"
+        - manual:
+            id: study_needs_assessment
+            kind: check
+            plain_english: A Study Needs Assessment decides what support you get.
+            basis: official
+            source: SRC-SFNI-DSA-HOWMUCH
+            locator: You'll be asked to attend a Study Needs Assessment
+            quote: "This assessment is held at an approved assessment centre and helps us understand your individual needs"
