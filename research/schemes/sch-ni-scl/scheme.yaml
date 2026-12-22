@@ -1,0 +1,38 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Interim shape until docs/database.md (Day 5).
+
+id: SCH-NI-SCL
+name: SFNI Student Contribution Loan (study in ROI)
+provider: Student Finance NI           # organisations.yaml not created yet
+jurisdiction: NI                       # provider's jurisdiction; study happens in ROI (review C8)
+category: Government loan
+benefit_type: loan
+discretionary: false
+year_basis: academic_year
+claimants: [student]
+repayable: true
+repayable_source:
+  source: SRC-SFNI-SCL-WHAT
+  locator: "Does it need to be paid back?"
+  quote: "Yes - Student Contribution Loans are repaid. Interest is charged on any amount borrowed from the date the first payment is made to your university or college."
+official_url: https://www.studentfinanceni.co.uk/types-of-finance/undergraduate/full-time/tuition-fee-and-living-cost-students/student-contribution-loan/what-is-it/
+description: >-
+  A repayable loan from Student Finance NI towards the Student Contribution Fee charged by
+  universities and colleges in the Republic of Ireland, for eligible students from Northern Ireland.
+description_source:
+  source: SRC-SFNI-SCL-WHAT
+  locator: "1. What is it?"
+  quote: "It's a loan to help pay the Student Contribution Fee charged by universities and colleges in the Republic of Ireland."
+
+# Scheme relationships (R7): shown as a note on the card in v1.0, not evaluated by the engine.
+# Whether this should become engine logic is review finding C6 (Day 6).
+relationships:
+  - type: excludes_if_eligible
+    related_scheme: SCH-ROI-SUSI-FEE
+    plain_english: >-
+      You can't get this loan if SUSI (or another source) gives you a grant for the same cost.
+      If SUSI pays your contribution fee, apply to SUSI first.
+    basis: official
+    source: SRC-SFNI-SCL-WHO
+    locator: Available alternative funding
+    quote: "To qualify for Student Contribution Loan from Student Finance NI you cannot be eligible for a grant to cover this cost from an alternative source such as Student Universal Support Ireland."

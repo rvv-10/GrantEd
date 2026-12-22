@@ -138,11 +138,12 @@ schemes:
     discretionary: false
     priority: 10
     primary_source: SRC-SFNI-SCL-WHO
-    triage_status: researching
+    triage_status: recorded
     notes: >-
       Cross-border case; excluded if eligible for a grant covering the same cost (review C6).
-      The snapshot has a draft version and 4 unchecked conditions (COND-0001 to COND-0004).
-      Q-003 answered (up to €2,500, paid in euro); Q-007 (private ROI colleges) is blocking.
+      Recorded 22 Dec in research/schemes/sch-ni-scl/ (2026-27 drafted), replacing the snapshot's
+      draft version and 4 unchecked conditions. Q-003 resolved (up to €2,500, paid in euro);
+      Q-007 (private ROI colleges) still blocks verification.
 
   - id: SCH-NI-DSA
     name: Disabled Students' Allowance (NI)
