@@ -12,7 +12,8 @@ Read `research/README.md` and ADR 0002 first. Follow these rules without excepti
 
 - **Only tier-1 sources verify.** These are government departments, SUSI, HEA, Revenue, Student Finance NI, official institution pages and official guidance documents. Tier-2 sources (Citizens Information, for example) can explain a rule. Tier-3 sources (news, blogs, forums) can only help you discover one.
 - **Never invent or infer a rule.** If the source is vague, write `unknown`. Then add an open question to `docs/progress.md` saying exactly what is unclear.
-- **For every condition, amount and date,** record the source id and a locator (section heading or paragraph) for the passage. Mark whether it's an `official` condition or an `interpretation` (your paraphrase).
+- **For every condition, amount and date,** record the source id, a locator (section heading or paragraph) and a short verbatim quote. Mark whether it's an `official` condition or an `interpretation` (your paraphrase).
+- **Every source you read** gets a check entry in `research/sources.yaml` (`{date, by: claude, content_hash}`). No blanks: use the ADR 0004 markers.
 - **Never edit a published version file.** If one exists for that year, create a new version file and write a `change_summary`.
 - **Amounts** always carry `currency`, `benefit_type`, `paid_to` and `effective_from`, with `effective_to` if known. A rate that changes mid-year is two rows, not one.
 - **Tax reliefs:** record who may claim (student, parent or other fee payer). Never present a parent's relief as money paid to the student.
@@ -23,7 +24,7 @@ Steps:
 1. List the sources you'll use, with tier and URL. Add any missing ones to `research/sources.yaml`.
 2. Read each source. If you can't fetch a page, say so and ask me to open it. Don't fill the gap from memory.
 3. Draft `research/schemes/<scheme-id-lowercase>/scheme.yaml` (if new) and the year file.
-4. Set `verification_status: awaiting_verification`. Never set `verified` or `published`; only I do that, after a 24-hour re-check.
+4. Set `verification_status: researching`. Re-fetch every source at least 24 hours later, confirm each quote still matches, add a second check entry, then set `awaiting_verification`. Never set `verified` or `published`; only I do that (ADR 0005).
 5. Summarise the record in a table: condition → value → source → official/interpretation.
 6. List the unknowns and open questions you found.
 7. Suggest a branch name (`research/<scheme-id>`) and a PR description that fills in the research section of the PR template.

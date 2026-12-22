@@ -21,13 +21,16 @@
 
 - [ ] Every new or changed condition, amount and date has a tier-1 source in `research/sources.yaml`
 - [ ] Each condition says whether it is an official condition or an interpretation
-- [ ] Unknowns are written as `unknown` with a linked question, never left blank
-- [ ] No published version file was edited. Corrections are a new version file
-- [ ] **24-hour re-check:** I re-read each source on ____ (date), at least a day after drafting
+- [ ] No blanks: missing values use `not_researched` / `unknown` (with a question) / `not_stated` / `not_applicable` (ADR 0004)
+- [ ] No published version file was edited, except to archive it. Corrections are a new version file
+- [ ] Every fact has a locator and a short verbatim quote
+- [ ] **Claude's two checks:** first on ____, second on ____ (at least 24 hours later); quotes still match (ADR 0005)
 
-Sources re-checked:
+Flagged for owner review (unreachable sources, `interpretation` facts, tier-2/3-only facts, changed or conflicting figures, `unknown`s):
 
-- <!-- SRC-ID — what was confirmed -->
+- <!-- SRC-ID / fact — why it is flagged -->
+
+- [ ] **Owner sign-off:** I checked the quotes against the links and reviewed every flagged item on ____ (owner only)
 
 ## Status after merge
 

@@ -1,6 +1,6 @@
 # GrantEd: instructions for Claude Code
 
-GrantEd is a free student financial-support discovery platform for the Republic of Ireland and Northern Ireland. A student answers short questions and gets explained, source-backed results. It's a portfolio project with a 6-week MVP (16 Nov – ~27 Dec 2026, about 12–15 hours a week). The developer must be able to explain every part of it in a software engineering interview.
+GrantEd is a free student financial-support discovery platform for the Republic of Ireland and Northern Ireland. A student answers short questions and gets explained, source-backed results. It's a portfolio project with a 6-week MVP (started 16 Nov 2026; re-baselined on 22 Dec to end by Sun 14 Feb 2027 with full scope, about 12–15 hours a week; see `docs/progress.md`). The developer must be able to explain every part of it in a software engineering interview.
 
 @README.md
 @docs/architecture.md
@@ -46,9 +46,9 @@ Other ways of working:
 **Research data (ADR 0002)**
 
 - `research/` is the source of truth. The database is a copy loaded by `backend/scripts/load_research.py`. Never edit the database by hand, and never write code that does.
-- Never edit a published version file. A correction is a new version file.
-- Unknown values are written as `unknown` and linked to an open question, never left blank or guessed.
-- You may draft research records, but mark them `Awaiting verification`. Only I mark a record verified, after a 24-hour re-check against its sources.
+- Never edit a published version file, except to set `publication_status: archived`. A correction is a new version file.
+- No blanks and no guesses. A missing value is `not_researched`, `unknown` (linked to a question in `research/questions.yaml`), `not_stated` or `not_applicable` (ADR 0004).
+- Claude researches and checks sources (ADR 0005): record a locator and a short verbatim quote for every fact, and a check entry for every source read. Claude may set `researching` and `awaiting_verification` only. Only I set `verified`, after Claude's second check at least 24 hours later and my review of the flagged items. Any source Claude can't fetch is flagged for me, never filled in from memory.
 - Tier-3 sources (news, forums, blogs) can help discover a scheme, never verify one.
 
 **Privacy (ADR 0001)**

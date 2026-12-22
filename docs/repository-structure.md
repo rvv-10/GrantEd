@@ -20,7 +20,8 @@ GrantEd/
 │   └── deployment.md              # runbook (Week 4)
 ├── research/
 │   ├── README.md                  # rules for research data (now)
-│   ├── sources.yaml, organisations.yaml, institutions.yaml   # (Day 3+)
+│   ├── inventory.yaml, sources.yaml, questions.yaml           # (22 Dec, ADR 0005)
+│   ├── organisations.yaml, institutions.yaml                 # (Day 3+)
 │   ├── schemes/<scheme-id>/       # scheme.yaml + one file per year (Day 3+)
 │   └── notes/                     # working notes, never loaded
 ├── backend/
