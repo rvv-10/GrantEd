@@ -165,8 +165,10 @@ schemes:
     discretionary: false
     priority: 11
     primary_source: SRC-SFNI-GUIDE-2627
-    triage_status: researching
-    notes: NI counterpart to SCH-ROI-FSD. The SFNI guide refers to a separate DSA guide, which may be a better primary source (Day 4).
+    triage_status: recorded
+    notes: >-
+      Recorded 22 Dec in research/schemes/sch-ni-dsa/ (2026-27 drafted): full-time and part-time
+      undergraduates, and postgraduates.
 
   - id: SCH-NI-SUPPORTFUNDS
     name: Higher Education Support Funds (NI)
