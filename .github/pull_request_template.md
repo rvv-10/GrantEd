@@ -30,7 +30,8 @@ Flagged for owner review (unreachable sources, `interpretation` facts, tier-2/3-
 
 - <!-- SRC-ID / fact — why it is flagged -->
 
-- [ ] **Owner sign-off:** I checked the quotes against the links and reviewed every flagged item on ____ (owner only)
+- [ ] **Owner verification** (ADR 0006): confirmed in the owner's own chat message on ____, naming the records; the exact words are in each version's `verification` block. Leave unticked if not yet verified; the PR can still merge as unverified research
+- [ ] `python backend/scripts/validate_research.py` passes (CI: `validate-research`)
 
 ## Status after merge
 

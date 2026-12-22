@@ -34,6 +34,17 @@ research/
    - `publication_status` (`unpublished` → `published` → `archived`)
 
    "Expired" and "open" are never stored. They are worked out from dates.
-4. Only the owner sets `verified`. That happens after Claude has checked the facts twice, at least 24 hours apart, and the owner has reviewed the flagged items (ADR 0005).
+4. Only the owner decides `verified` (and `published`). After Claude has checked the facts twice, at least 24 hours apart, Claude lists the record's flagged items. The owner reviews them and says so in chat, naming the records ("I've verified SCH-ROI-RTC 2026"). Claude then records the decision in the version file, with the owner's exact words (ADR 0006):
+
+   ```yaml
+   verification_status: verified
+   verification:
+     verified_by: owner
+     verified_on: 2026-12-23
+     recorded_by: claude
+     owner_confirmation: "I've verified SCH-ROI-RTC 2026."
+   ```
+
+   `python backend/scripts/validate_research.py` enforces these rules, and CI runs it on every PR.
 5. A published version file is never edited, except to change `publication_status` to `archived`. A correction is a new version file.
 6. Tier-3 sources (news, forums) can help you discover a scheme, but never verify one.

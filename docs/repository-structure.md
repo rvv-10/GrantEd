@@ -8,7 +8,7 @@ This file explains every folder in the repo, when it gets content, and the reaso
 GrantEd/
 ├── .github/
 │   ├── pull_request_template.md   # Definition of Done + research re-check (now)
-│   └── workflows/                 # ci.yml, source-check.yml (Week 5)
+│   └── workflows/                 # validate-research.yml (22 Dec); ci.yml, source-check.yml (Week 5)
 ├── docs/
 │   ├── architecture.md            # system overview (now)
 │   ├── repository-structure.md    # this file (now)

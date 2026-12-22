@@ -24,6 +24,7 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 - [x] Commit Claude Code setup: CLAUDE.md, .claude/settings.json, skills, this file (PR #1)
 - [x] Protect `main` (confirmed via GitHub API, 21 Dec)
 - [ ] Create a GitHub Project board with Week 1 issues
+- [x] Daily Git workflow (22 Dec): owner set `main` to 0 approvals + auto-merge + delete merged branches; CI `validate-research` added; workflow written into CLAUDE.md; ADR 0006 (Claude records the owner's verification on explicit chat confirmation). **Owner to-do:** once the check has run, mark `validate-research` as a required status check on `main`
 - [x] Foundation cross-review: spreadsheet + foundation PDF + repo (22 Dec). Owner answered Q1–Q4 → ADR 0004 (status model, missing-value markers), ADR 0005 (Claude checks, owner signs off, tracking moves into Git)
 - [x] Migrate the frozen spreadsheet into `research/inventory.yaml`, `sources.yaml` and `questions.yaml`, all unchecked (22 Dec)
 - [x] Day 2 (Claude, 22 Dec): 22 of 25 sources checked (date, check entry, hash), and 6 new official sources added. The 11 named schemes were confirmed and moved to `researching`. Q-006 answered; Q-002 and Q-003 answered early. gov.ie and ico.org.uk block automated checks, so the owner checked them in a browser (22 Dec)
@@ -87,7 +88,7 @@ _None yet._
 
 ## Technical debt
 
-- YAML shapes for `inventory.yaml`, `sources.yaml` and `questions.yaml` are interim until `docs/database.md` (Day 5), and nothing validates them until `validate_research.py` (Week 2).
+- YAML shapes for `inventory.yaml`, `sources.yaml` and `questions.yaml` are interim until `docs/database.md` (Day 5). An interim `backend/scripts/validate_research.py` (22 Dec) checks structure and status rules in CI, but it has no pytest tests yet (it was tested by hand against 13 broken copies). Add the tests on Day 6, and replace its hand-written checks with the Pydantic models in Week 2.
 
 ## Decisions needing an ADR
 
@@ -95,6 +96,11 @@ _None yet._
 - Approved 22 Dec, to record in an ADR or `docs/database.md` on Day 5: one rule tree per claimant in each version (`eligibility_rules` keyed by version + claimant); natural keys instead of VER/COND/AMT ids; new `paid_to: claimant` value for tax credits.
 
 ## Session log
+
+### 2026-12-22 (later)
+- **Built:** Day 3 and the loan half of Day 4: Rent Tax Credit 2026 + 2027 and SFNI Student Contribution Loan 2026/27 records (researching, quotes machine-checked); Q-001, Q-007 and Q-008 resolved; ADR 0006; interim research validator + CI workflow (implemented, hand-tested; not yet a required check); daily Git workflow in CLAUDE.md
+- **Learned:** why the owner's decision is recorded with their exact words; why GitHub can't let an author approve their own PR; what a required status check protects
+- **Next task:** after the second source check (23 Dec), merge PR #2 as the first daily merge; then Day 4's university checklists on `research/day-04-university-checklists`
 
 ### 2026-12-22
 - **Built:** cross-review of the spreadsheet, foundation PDF and repo (30 findings); ADR 0004 and ADR 0005 (written); research registers migrated into Git (implemented, unchecked); schedule re-baselined to 14 Feb 2027; CLAUDE.md, architecture, PR template and research skill updated to match
