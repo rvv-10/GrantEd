@@ -1,0 +1,134 @@
+# University Financial Assistance Fund at Queen's, academic year 2026/27. Drafted by Claude on 2026-12-22 (ADR 0005)
+# from a copy of the page saved by the owner, because Queen's blocks automated requests.
+# Queen's page doesn't give the year's first and last day, so the dates are Student Finance NI's. That is an interpretation.
+
+scheme: SCH-NI-QUB-UFAF
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-08-01
+valid_to: 2027-07-31
+valid_source:
+  source: SRC-SFNI-ACADYEAR
+  locator: "How to work out your academic year, row: 1 August 2026 to 31 July 2027"
+  quote: "The academic year which applies to you depends on your course start date."
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-SFNI-ACADYEAR
+  - SRC-QUB-FINSUPPORT
+
+application:
+  windows:
+    - applies_to: Everyone
+      opens: not_stated
+      closes: not_stated
+  closes_rule: >-
+    No closing date is given. Assessment normally takes about 30 working days, longer over
+    Christmas.
+  closes_rule_source:
+    source: SRC-QUB-FINSUPPORT
+    locator: What happens next?
+    quote: "assessment normally takes about 30 working days from receipt of a complete application to date of payment."
+  method: Apply online through your Qsis student account.
+  method_source:
+    source: SRC-QUB-FINSUPPORT
+    locator: How to apply
+    quote: "You can only apply to the fund using an ONLINE application, available by logging into their Qsis Student Account"
+  url: https://www.qub.ac.uk/Study/Feesandfinance/student-financial-support/
+  required_documents: >-
+    Two months of statements for every bank account, proof of housing costs and any funding, and
+    evidence of what happened. Send these to Queen's only; GrantEd never asks for them. You also
+    need a UK bank account.
+  required_documents_source:
+    source: SRC-QUB-FINSUPPORT
+    locator: What documentation do I need to submit?
+    quote: "bank statements for all accounts for two months up to the application date to show your income and living costs."
+
+amounts: not_stated
+amounts_note: >-
+  Queen's publishes no amount. It decides after looking at your money coming in and your living
+  costs.
+amounts_source:
+  source: SRC-QUB-FINSUPPORT
+  locator: What documentation do I need to submit?
+  quote: "We assess a student's access to funding and their living costs to determine eligibility for an award."
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_qub
+            plain_english: You study at Queen's University Belfast.
+            field: college
+            operator: equals
+            value: qub
+            basis: official
+            source: SRC-QUB-FINSUPPORT
+            locator: Applications to University Financial Assistance Fund
+            quote: "The University Financial Assistance Fund is a discretionary fund which may provide financial assistance to students from ROI, EU and Overseas who encounter financial difficulty whilst studying."
+        - any:
+            - condition:
+                id: from_outside_the_uk
+                plain_english: >-
+                  You normally live outside the UK, for example in the Republic of Ireland.
+                field: ordinary_residence
+                operator: in
+                value: [ROI, other]
+                basis: interpretation
+                source: SRC-QUB-FINSUPPORT
+                locator: Who is eligible for the University Financial Assistance Fund?
+                quote: "ROI, EU and International students, and UK students who have not been assessed by a UK Funding Body."
+                note: >-
+                  FLAGGED: Queen's says "ROI, EU and International students" without defining it.
+                  The record reads it as where the student normally lives.
+            - condition:
+                id: not_assessed_by_uk_funding_body
+                plain_english: No UK funding body, such as Student Finance NI, has assessed you.
+                field: assessed_by_uk_funding_body
+                operator: equals
+                value: false
+                basis: official
+                source: SRC-QUB-FINSUPPORT
+                locator: Who is eligible for the University Financial Assistance Fund?
+                quote: "ROI, EU and International students, and UK students who have not been assessed by a UK Funding Body."
+        - condition:
+            id: not_distance_learning
+            plain_english: You don't study by distance learning.
+            field: studies_by_distance_learning
+            operator: equals
+            value: false
+            basis: official
+            source: SRC-QUB-FINSUPPORT
+            locator: Who is not eligible for the Support Fund?
+            quote: "Students studying on distance learning programmes."
+        - manual:
+            id: exceptional_circumstances
+            kind: check
+            plain_english: >-
+              Something exceptional must have happened since you started the 2026-27 year, and you
+              must be able to show it.
+            basis: official
+            source: SRC-QUB-FINSUPPORT
+            locator: Who is eligible for the University Financial Assistance Fund?
+            quote: "ONLY STUDENTS WHO CAN DEMONSTRATE EXCEPTIONAL CIRCUMSTANCES WHICH HAVE ARISEN SINCE THEY COMMENCED THE ACADEMIC YEAR 2026-27."
+        - manual:
+            id: used_other_funding
+            kind: check
+            plain_english: You must have used every other source of funding open to you first.
+            basis: official
+            source: SRC-QUB-FINSUPPORT
+            locator: Who is eligible for the University Financial Assistance Fund?
+            quote: "You have already exhausted all other possible sources of funding, including the Student Loans Company and any other grants that may be available to you."
+        - manual:
+            id: not_excluded
+            kind: check
+            plain_english: >-
+              You can't apply if you've withdrawn or been suspended, study at the GIFT City campus,
+              or are at a partner college whose courses Queen's only validates.
+            basis: official
+            source: SRC-QUB-FINSUPPORT
+            locator: Who is not eligible for the Support Fund?
+            quote: "Students who have withdrawn, or been suspended from their programme of study."

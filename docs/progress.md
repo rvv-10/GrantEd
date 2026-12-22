@@ -36,7 +36,7 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
   - [x] Repository review, Q-004, README, Week 2 issues and handover (22 Dec)
   - [ ] Claude's second check, at least 24 hours after the first: Rent Tax Credit on 23 Dec at 01:20 UTC, SFNI loan on 23 Dec at 13:25 UTC. A trial run on 22 Dec found 39 of 40 pages unchanged, no fact changed, and every quote it could check still there. It also found three gaps in the Rent Tax Credit record, to be fixed with the check
   - [ ] Owner reviews the flagged items and decides `verified` (ADR 0006)
-- [ ] The other 13 v1.0 schemes (issue 14), brought forward on 22 Dec at the owner's request, one PR each. Income limits were designed first (ADR 0009). Drafted so far, 12 of 13: `SCH-ROI-SUSI-FEE`, `SCH-ROI-SUSI-MAINT`, `SCH-ROI-TFR`, `SCH-NI-TFL`, `SCH-NI-MAINT`, `SCH-ROI-SAF`, `SCH-ROI-1916`, `SCH-ROI-FSD`, `SCH-NI-DSA`, `SCH-ROI-UCD-CNF`, `SCH-ROI-UCD-THINKAGAIN`, `SCH-NI-QUB-BURSARY`. All are `researching`: each still needs a second check at least 24 hours later, then the owner's review
+- [x] The other 13 v1.0 schemes (issue 14), brought forward on 22 Dec at the owner's request, one PR each. Income limits were designed first (ADR 0009). Drafted so far, 13 of 13: `SCH-ROI-SUSI-FEE`, `SCH-ROI-SUSI-MAINT`, `SCH-ROI-TFR`, `SCH-NI-TFL`, `SCH-NI-MAINT`, `SCH-ROI-SAF`, `SCH-ROI-1916`, `SCH-ROI-FSD`, `SCH-NI-DSA`, `SCH-ROI-UCD-CNF`, `SCH-ROI-UCD-THINKAGAIN`, `SCH-NI-QUB-BURSARY`, `SCH-NI-QUB-UFAF`. All are `researching`: each still needs a second check at least 24 hours later, then the owner's review
 
 **Week 1 is done when:** ADRs are committed, both records are verified or have logged blockers, `database.md` and `eligibility-engine.md` exist, and `pytest` passes.
 
@@ -44,7 +44,7 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 
 | Component | Status |
 | --- | --- |
-| Research database | Implemented as Git registers and validated in CI: 118 sources, 15 version files (14 schemes), 20 schemes in the inventory. Nothing verified yet; second check on 23 Dec |
+| Research database | Implemented as Git registers and validated in CI: 118 sources, 16 version files (15 schemes), 20 schemes in the inventory. Nothing verified yet; second check on 23 Dec |
 | Data model | Designed (`docs/database.md`, ADR 0007); constraints tried in a throwaway PostgreSQL. No models or migrations yet (Week 2) |
 | Eligibility engine | Designed (`docs/eligibility-engine.md`, ADR 0008); the three logic functions are implemented and tested. No rule models, operators or `evaluate` yet (Week 2) |
 | API | Designed |
