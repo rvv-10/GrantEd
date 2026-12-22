@@ -36,7 +36,9 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
   - [x] Repository review, Q-004, README, Week 2 issues and handover (22 Dec)
   - [ ] Claude's second check, at least 24 hours after the first: Rent Tax Credit on 23 Dec at 01:20 UTC, SFNI loan on 23 Dec at 13:25 UTC. A trial run on 22 Dec found 39 of 40 pages unchanged, no fact changed, and every quote it could check still there. It also found three gaps in the Rent Tax Credit record, to be fixed with the check
   - [ ] Owner reviews the flagged items and decides `verified` (ADR 0006)
-- [x] The other 13 v1.0 schemes (issue 14), brought forward on 22 Dec at the owner's request, one PR each. Income limits were designed first (ADR 0009). Drafted so far, 13 of 13: `SCH-ROI-SUSI-FEE`, `SCH-ROI-SUSI-MAINT`, `SCH-ROI-TFR`, `SCH-NI-TFL`, `SCH-NI-MAINT`, `SCH-ROI-SAF`, `SCH-ROI-1916`, `SCH-ROI-FSD`, `SCH-NI-DSA`, `SCH-ROI-UCD-CNF`, `SCH-ROI-UCD-THINKAGAIN`, `SCH-NI-QUB-BURSARY`, `SCH-NI-QUB-UFAF`. All are `researching`: each still needs a second check at least 24 hours later, then the owner's review
+- [x] The other 13 v1.0 schemes (issue 14), brought forward on 22 Dec at the owner's request, one PR each (PRs 17–29). Income limits were designed first (ADR 0009, PR 16). All 13 are drafted and `researching`; none is verified
+- [ ] Claude's second check of those 13: scheduled for 23 Dec at 17:10 UTC. The four UCD and QUB records need fresh copies of 4 pages from the owner first
+- [ ] Owner reviews the flagged items for those 13 and decides `verified`
 
 **Week 1 is done when:** ADRs are committed, both records are verified or have logged blockers, `database.md` and `eligibility-engine.md` exist, and `pytest` passes.
 
@@ -44,7 +46,7 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 
 | Component | Status |
 | --- | --- |
-| Research database | Implemented as Git registers and validated in CI: 118 sources, 16 version files (15 schemes), 20 schemes in the inventory. Nothing verified yet; second check on 23 Dec |
+| Research database | Implemented as Git registers and validated in CI: 118 sources, 16 version files (15 schemes), 20 schemes in the inventory. Nothing verified yet; second checks on 23 Dec at 01:20, 13:25 and 17:10 UTC |
 | Data model | Designed (`docs/database.md`, ADR 0007); constraints tried in a throwaway PostgreSQL. No models or migrations yet (Week 2) |
 | Eligibility engine | Designed (`docs/eligibility-engine.md`, ADR 0008); the three logic functions are implemented and tested. No rule models, operators or `evaluate` yet (Week 2) |
 | API | Designed |
@@ -58,8 +60,12 @@ The only copy is `research/questions.yaml` (ADR 0005). Open: Q-010 (is a low inc
 
 ## Owner review queue (ADR 0005: quick checks only Claude can't do)
 
-- **Q-004:** the tuition fee disregard for 2026 is €2,350 / €1,175 once the Finance Act 2026 is enacted. Check the quote on [Revenue's calculation page](https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/education/tuition-fees-paid-for-third-level-education/how-do-you-calculate-the-relief.aspx). Not urgent: it's needed for the tuition fee relief record.
-- **Flagged items** for Rent Tax Credit 2026 and the SFNI loan: Claude lists them after each second check on 23 Dec.
+- **Q-004:** the tuition fee disregard for 2026 is €2,350 / €1,175 once the Finance Act 2026 is enacted. Check the quote on [Revenue's calculation page](https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/education/tuition-fees-paid-for-third-level-education/how-do-you-calculate-the-relief.aspx). No confirmation of enactment was found on 22 Dec. `SCH-ROI-TFR` can't be verified until it is.
+- **Flagged items** for all 15 schemes: Claude lists them after each second check on 23 Dec. Until then, each PR (17–29) lists its own.
+- **Q-005, Q-009 and Q-010:** agree with the answers, or with following the stricter applicant guidelines for the 1916 Bursary (Q-010).
+- **Two sensitive questions, both skippable:** a yes-or-no question about disability (needed for `SCH-ROI-FSD` and `SCH-NI-DSA`), and whether the student identifies as female (needed only for `SCH-ROI-UCD-THINKAGAIN`).
+- **Fresh page copies** for the second check: UCD Cothrom na Féinne, UCD Think Again, QUB University Bursaries, QUB Student Financial Support.
+- **Scope:** do `SCH-NI-SUPPORTFUNDS`, `SCH-ROI-SAA`, `SCH-ROI-UVERSITY`, `SCH-ROI-SUSI-PG` and `SCH-ROI-SUSI-PT` join v1.0? They were found on the way and are only `discovered`.
 - **Optional:** the exact gov.ie sentence that gives the Rent Tax Credit increase's start date (Q-008 relies on the owner's summary).
 
 ## Review findings still open (22 Dec cross-review)
@@ -85,6 +91,12 @@ _None yet._
 _None right now. R4–R9 and the Day 3 approvals are in ADR 0007._
 
 ## Session log
+
+### 2026-12-22 (the 13 remaining schemes)
+- **Built:** ADR 0009 and its validator checks (implemented, tested); 13 scheme records with every quote machine-checked against its page (drafted, not verified); 49 new official sources; new question fields in `docs/fields.md`
+- **Learned:** why income is asked as a band; why "can't hold two awards" is a check for the college and not a rule about eligibility; why a page's own wording ("less than" or "or less") has to be recorded even when it contradicts itself
+- **Found on the way:** the student contribution for 2026/27 is €2,350 (Q-009); HEA's two 1916 Bursary documents disagree on the welfare payment (Q-010); the Fund for Students with Disabilities also covers ROI students in Northern Ireland and Great Britain
+- **Next task:** the three second checks on 23 Dec, then the owner's review. After that, Day 8 (issue 6)
 
 ### 2026-12-22 (Day 7, first part)
 - **Built:** README; Week 2 issues and milestones; Q-004 answered; a trial run of the second source check. Claude now maintains this file without asking (CLAUDE.md, `/handover`)
