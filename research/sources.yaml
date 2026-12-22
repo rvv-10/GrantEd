@@ -1240,6 +1240,136 @@ sources:
         by: claude
         content_hash: sha256:89b57791727264d242a35797df69f444f0bb9f2f9c67a43be38d89bae4b4803c
 
+  - id: SRC-SFNI-ML-WHAT
+    title: "Student Finance NI: Maintenance Loan, what is it?"
+    organisation: ORG-SFNI
+    tier: 1
+    jurisdiction: NI
+    url: https://www.studentfinanceni.co.uk/types-of-finance/undergraduate/full-time/tuition-fee-and-living-cost-students/maintenance-loan/what-is-it/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:5ea39a49ada338b7796b8355abfb7e0788253b284b2bf9a12843dfd380f16193
+
+  - id: SRC-SFNI-ML-WHO
+    title: "Student Finance NI: Maintenance Loan, who can get it?"
+    organisation: ORG-SFNI
+    tier: 1
+    jurisdiction: NI
+    url: https://www.studentfinanceni.co.uk/types-of-finance/undergraduate/full-time/tuition-fee-and-living-cost-students/maintenance-loan/who-can-get-this-loan/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:c9794c6cb993adff9306d88c3c120bd09be0a0338b2ee679b807e288586fc6b2
+
+  - id: SRC-SFNI-ML-HOWMUCH
+    title: "Student Finance NI: Maintenance Loan, how much can I get?"
+    organisation: ORG-SFNI
+    tier: 1
+    jurisdiction: NI
+    url: https://www.studentfinanceni.co.uk/types-of-finance/undergraduate/full-time/tuition-fee-and-living-cost-students/maintenance-loan/how-much-can-i-get/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:8f275cfab3b491776374c189145310b9a86a6c9ea53cb8e0ddf2f2e7400d714c
+
+  - id: SRC-SFNI-MG-WHAT
+    title: "Student Finance NI: Maintenance Grant, what is it?"
+    organisation: ORG-SFNI
+    tier: 1
+    jurisdiction: NI
+    url: https://www.studentfinanceni.co.uk/types-of-finance/undergraduate/full-time/tuition-fee-and-living-cost-students/maintenance-grant/what-is-it/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:972ffc112274be8a09d0faabb46cba4ba28ff328c02756f50451d6c6f08b8c42
+
+  - id: SRC-SFNI-MG-WHO
+    title: "Student Finance NI: Maintenance Grant, who can get it?"
+    organisation: ORG-SFNI
+    tier: 1
+    jurisdiction: NI
+    url: https://www.studentfinanceni.co.uk/types-of-finance/undergraduate/full-time/tuition-fee-and-living-cost-students/maintenance-grant/who-can-get-this-grant/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:d25feb2663d2cc168c220e4edaec335ac63e2002bdddb1526c7208fa584a52cc
+
+  - id: SRC-SFNI-MG-HOWMUCH
+    title: "Student Finance NI: Maintenance Grant, how much can I get?"
+    organisation: ORG-SFNI
+    tier: 1
+    jurisdiction: NI
+    url: https://www.studentfinanceni.co.uk/types-of-finance/undergraduate/full-time/tuition-fee-and-living-cost-students/maintenance-grant/how-much-can-i-get/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:756d7b79da44cb4356a820c67f29a43c92c804b7e077a8cdb4ca456e7806a395
+
+  - id: SRC-SFNI-SSG-WHAT
+    title: "Student Finance NI: Special Support Grant, what is it?"
+    organisation: ORG-SFNI
+    tier: 1
+    jurisdiction: NI
+    url: https://www.studentfinanceni.co.uk/types-of-finance/undergraduate/full-time/tuition-fee-and-living-cost-students/special-support-grant/what-is-it/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:67ab5b5085c09f5272cf030ffed8a02a00609857fb3b50581aa06a84b8d93b84
+
+  - id: SRC-SFNI-SSG-WHO
+    title: "Student Finance NI: Special Support Grant, who can get it?"
+    organisation: ORG-SFNI
+    tier: 1
+    jurisdiction: NI
+    url: https://www.studentfinanceni.co.uk/types-of-finance/undergraduate/full-time/tuition-fee-and-living-cost-students/special-support-grant/who-can-get-this-grant/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:450f48a649c1c6076f8056a6ec67aa0f16dac1c697f527965fc2902939442e6c
+
+  - id: SRC-SFNI-SSG-HOWMUCH
+    title: "Student Finance NI: Special Support Grant, how much can I get?"
+    organisation: ORG-SFNI
+    tier: 1
+    jurisdiction: NI
+    url: https://www.studentfinanceni.co.uk/types-of-finance/undergraduate/full-time/tuition-fee-and-living-cost-students/special-support-grant/how-much-can-i-get/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:8f4435e955ed48b46eb6ec0fbdb490e2438cd0828f4ebaeb61d14274e1aa9b94
+
+  - id: SRC-SFNI-ML-APPLY
+    title: "Student Finance NI: Maintenance Loan, applying"
+    organisation: ORG-SFNI
+    tier: 1
+    jurisdiction: NI
+    url: https://www.studentfinanceni.co.uk/types-of-finance/undergraduate/full-time/tuition-fee-and-living-cost-students/maintenance-loan/applying/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:5ff2536c80b394b7b0731b9aa11248a2252fdca154dc94677bdaca26a86aefed
+
   - id: SRC-DFE-NI
     title: "Department for the Economy (NI)"
     organisation: ORG-DFE-NI
