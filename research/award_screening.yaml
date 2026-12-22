@@ -442,30 +442,36 @@ awards:
   - id: qub-queens-bursary
     name: "Queen's Bursary"
     institution: INST-NI-QUB
-    level: not_researched
-    amount: "not_researched"
-    ni: unclear
-    roi: unclear
-    decision: needs_evidence
-    why: "Named here, but the criteria are on the University Bursaries page, which hasn't been read."
+    level: ug
+    amount: "£490 a year (£95 for a year out)"
+    ni: stated
+    roi: excluded
+    decision: include
+    why: "Full-time undergraduates and PGCE students with household income up to £19,203. Paid normally by February; the page mentions no application. The page limits it to NI and GB students."
     evidence:
-      - source: SRC-QUB-FINSUPPORT
-        locator: "Queen's Bursary"
-        quote: "Find out about the Queen's Bursary, which can help you fund your study at Queen's."
+      - source: SRC-QUB-BURSARIES
+        locator: "University Bursaries, Queen's Bursary"
+        quote: "The entitlement of full-time NI/GB undergraduate and PGCE students to the Queen’s Bursary is assessed on the basis of household income and payment of the full NI or GB fee."
+      - source: SRC-QUB-BURSARIES
+        locator: "Table 1, 2026-27"
+        quote: "Up to £19,203 £490 £95"
 
-  - id: qub-care-leavers
-    name: "Queen's Care Leavers Bursary"
+  - id: qub-care-experienced
+    name: "Care Experienced Bursary"
     institution: INST-NI-QUB
-    level: not_researched
-    amount: "£1,000 (two instalments of £500)"
-    ni: unclear
-    roi: unclear
-    decision: needs_evidence
-    why: "The amount is given, but who qualifies is on the Care Experienced Bursary page, which hasn't been read. Care experience is sensitive information (ADR 0001)."
+    level: ug_pg
+    amount: "£1,000 a year, in two instalments"
+    ni: stated
+    roi: stated
+    decision: include
+    why: "Full-time undergraduates and postgraduates on a full course, normally under 25, who were in care for three months or more. ROI students can get it only if funding allows. The criteria name UK care bodies, so how an ROI student proves care isn't stated. Care experience is sensitive information (ADR 0001)."
     evidence:
-      - source: SRC-QUB-FINSUPPORT
-        locator: "Queen’s Care Leavers Bursary"
-        quote: "is paid in two instalments of £500, at the start of each semester."
+      - source: SRC-QUB-CAREEXP
+        locator: "Care Experienced Bursary criteria"
+        quote: "ordinarily resident in the UK (also available to students from Republic of Ireland, subject to funding)"
+      - source: SRC-QUB-CAREEXP
+        locator: "Care Experienced Bursary criteria"
+        quote: "able to demonstrate that you were in the care of a Health and Social Care Trust or Local Authority for three months or more at any time"
 
   - id: qub-business-school
     name: "Queen's Business School Scholarship"

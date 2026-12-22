@@ -153,15 +153,20 @@ institutions:
         source: SRC-QUB-FINSUPPORT
         locator: Student Financial Support, opening paragraph
         quote: "Financial support is available to students experiencing financial difficulties whilst studying and comprises two funds, the Department for the Economy (DfE) Student Support Fund and the University Financial Assistance Fund."
-      access_office: not_researched
+      access_office:
+        url: https://www.qub.ac.uk/directorates/sgc/wpu/
+        source: SRC-QUB-CAREEXP
+        locator: Care Experienced Bursary criteria; address from the Widening Participation breadcrumb link
+        quote: "Staff in Widening Participation Unit will consult with Student Finance and look at each application on a case by case basis."
+        note: QUB's access office is its Widening Participation Unit. The Unit's own page hasn't been read.
       scholarships_and_bursaries:
         url: https://www.qub.ac.uk/directorates/academic-services/AcademicAffairs/ScholarshipsandAwards/ScholarshipOpportunities/
         source: SRC-QUB-SCHOL-OPPS
         locator: Entrance Scholarships, opening paragraph
         quote: "These scholarships are awarded by the University's Student Scholarships and Awards Group."
         note: >-
-          Each award is screened for NI and ROI students in award_screening.yaml. The Queen's Bursary and
-          Care Leavers Bursary pages haven't been read.
+          Each award is screened for NI and ROI students in award_screening.yaml. The Queen's Bursary
+          (SRC-QUB-BURSARIES) and Care Experienced Bursary (SRC-QUB-CAREEXP) have their own pages.
       hardship_support:
         url: https://www.qub.ac.uk/Study/Feesandfinance/student-financial-support/
         source: SRC-QUB-FINSUPPORT
@@ -170,8 +175,21 @@ institutions:
         note: >-
           Two funds split by where the student is from: NI (and GB) students use the DfE Student Support
           Fund; ROI, EU and international students use the University Financial Assistance Fund.
-      disability_support: not_researched
-      accommodation_support: not_researched
+      disability_support:
+        basis: interpretation
+        source: SRC-QUB-FINSUPPORT
+        locator: Useful Contacts
+        quote: "Accessible Learning Support accessiblelearning@qub.ac.uk"
+        note: >-
+          FLAGGED: QUB's page gives this contact but doesn't say it's the disability service. nidirect says
+          every university has a disability advisor or learning support coordinator (SRC-NID-DISAB-HE). The
+          money itself is the Disabled Students' Allowance (SCH-NI-DSA), not a QUB award.
+      accommodation_support:
+        url: https://www.qub.ac.uk/accommodation/
+        source: SRC-QUB-ACCOM
+        locator: Accommodation at Queen's, opening section
+        quote: "We have options for you to live in a village type setting close to campus or in the city centre and affordable rooms to suit your budget and lifestyle."
+        note: This is the accommodation service. No QUB financial help with housing costs was found on the page.
       international_funding:
         url: https://www.qub.ac.uk/Study/international-students/international-scholarships/
         source: SRC-QUB-INTL-UG
@@ -198,6 +216,5 @@ institutions:
         quote: "For the support funds application process including guidance notes, information on evidence requirements and the application visit QUB Student Financial Support"
     notes: >-
       Chosen for Day 4 by the owner (22 Dec). www.qub.ac.uk refuses automated requests (CloudFront 403),
-      so the owner saved 8 QUB pages in a browser on 22 Dec and Claude read those copies
-      (via: owner_copy in sources.yaml). Still missing: access office, disability support and
-      accommodation support.
+      so the owner saved 11 QUB pages in a browser on 22 Dec and Claude read those copies
+      (via: owner_copy in sources.yaml). All 10 items are filled; nothing is verified yet.
