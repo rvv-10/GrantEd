@@ -93,8 +93,11 @@ schemes:
     discretionary: true
     priority: 6
     primary_source: SRC-HEA-1916
-    triage_status: researching
-    notes: Target groups plus institutional selection. HEA says it's co-funded by the Government and the EU through DFHERIS, and colleges award it (review C12).
+    triage_status: recorded
+    notes: >-
+      Recorded 22 Dec in research/schemes/sch-roi-1916/ (2026-27 drafted). GrantEd does not ask
+      which priority group a student is in. The financial test is worded differently in two official
+      documents (Q-010).
 
   - id: SCH-ROI-FSD
     name: Fund for Students with Disabilities

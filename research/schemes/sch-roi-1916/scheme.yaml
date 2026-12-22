@@ -1,0 +1,44 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-1916
+name: "1916 Bursary"
+organisation: ORG-1916
+jurisdiction: ROI
+category: bursary
+benefit_type: grant
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://1916bursary.ie/
+description: >-
+  A yearly award for new undergraduates from groups that are under-represented in college. Groups of
+  colleges choose who gets one, and there are fewer bursaries than eligible students.
+description_source:
+  source: SRC-1916-FAQ
+  locator: What is the 1916 Bursary?
+  quote: "The 1916 Bursary is a financial award to encourage the participation and success of students from sections of society that are significantly under-represented in higher education."
+
+# Shown as notes on the card in v1.0, not evaluated by the engine (R7).
+relationships:
+  - type: stacks_with
+    related_scheme: SCH-ROI-SUSI-MAINT
+    plain_english: You can get this as well as a SUSI grant. SUSI doesn't count it as income.
+    basis: official
+    source: SRC-1916-FAQ
+    locator: Can I get the 1916 Bursary and any other Scholarship or Grant?
+    quote: "you can get the 1916 Bursary with your SUSI grants and any Social Welfare payment you have."
+  - type: stacks_with
+    related_scheme: SCH-ROI-SAF
+    plain_english: You can still apply for the Student Assistance Fund.
+    basis: official
+    source: SRC-1916-FAQ
+    locator: Can I get the 1916 Bursary and any other Scholarship or Grant?
+    quote: "You can apply for the Student Assistance Fund or Fund for Students with Disabilities."
+  - type: stacks_with
+    related_scheme: SCH-ROI-FSD
+    plain_english: You can still get support from the Fund for Students with Disabilities.
+    basis: official
+    source: SRC-1916-FAQ
+    locator: Can I get the 1916 Bursary and any other Scholarship or Grant?
+    quote: "You can apply for the Student Assistance Fund or Fund for Students with Disabilities."

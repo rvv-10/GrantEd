@@ -261,3 +261,24 @@ questions:
         locator: "How much is the Compulsory Field Trip grant?, example table"
         quote: "Student Contribution Fee €2,500 €2,500"
         note: An example, so it may be out of date.
+
+  - id: Q-010
+    relates_to: SCH-ROI-1916
+    question: >-
+      For the 1916 Bursary, must a household meet the income limit AND have a long-term social
+      welfare payment, or is one enough? The applicant guidelines list both. HEA's guidelines for
+      colleges say "and/or".
+    why_it_matters: >-
+      A student with a low income but no long-term welfare payment would get a different answer. The
+      record follows the applicant guidelines, which are written for students and are stricter.
+    blocking: false
+    raised: 2026-12-22
+    status: open
+    findings:
+      - source: SRC-1916-GUIDELINES
+        locator: Financial Criteria
+        quote: "Be in receipt of an eligible long-term Department of Social Protection payment."
+      - source: SRC-HEA-PATH2-2627
+        locator: "2.1.1"
+        quote: "All applicants must demonstrate that they would qualify for the special rate of maintenance grant under the Student Grant Scheme (SUSI) and/or are in receipt of a Department of Social Protection (DSP) long-term means-tested social welfare payment"
+        note: The SUSI special rate itself needs a long-term payment, so the two may mean the same thing in practice.

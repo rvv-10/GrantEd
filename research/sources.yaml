@@ -618,6 +618,71 @@ sources:
         content_hash: sha256:00fd28ddb03bd0a74492f3ac5bd5d6238e68cb0c9b59c4451559b288478ba5aa
     notes: "Added 22 Dec (Day 4). The scheme's official site, linked from HEA's 1916 Bursary page. Lists UCD and links to UCD's own 1916 Bursary page (www.ucd.ie, which Claude can't fetch). Date from the publisher's own page metadata (article:modified_time), not visible text."
 
+  - id: SRC-1916-HOME
+    title: "1916 Bursary: home page"
+    organisation: ORG-1916
+    tier: 1
+    jurisdiction: ROI
+    url: https://1916bursary.ie/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:a66b4f64833df3869501888faaffbf8165f581a600f35bdea108c9f9e9b72e90
+
+  - id: SRC-1916-GUIDELINES
+    title: "1916 Bursary: applicant guidelines"
+    organisation: ORG-1916
+    tier: 1
+    jurisdiction: ROI
+    url: https://1916bursary.ie/applicant-guidelines/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:e25eb25fd40ef935b7bae37487054d199b29312a705edd9813cbc18825fc39d3
+
+  - id: SRC-1916-FAQ
+    title: "1916 Bursary: frequently asked questions"
+    organisation: ORG-1916
+    tier: 1
+    jurisdiction: ROI
+    url: https://1916bursary.ie/faqs/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:b3c6a0494fc70c25f84334fc3f7d02d3af2d083e1b7f6960822563d43a705044
+
+  - id: SRC-1916-WORTH
+    title: "1916 Bursary: how much is it worth?"
+    organisation: ORG-1916
+    tier: 1
+    jurisdiction: ROI
+    url: https://1916bursary.ie/how-much-is-the-1916-bursary-worth/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:04ef7554194ebe4e7cb457beaa8df14a39a579a56462cd53e6fbbe0b83d5d4de
+
+  - id: SRC-1916-HOWAPPLY
+    title: "1916 Bursary: how do I apply?"
+    organisation: ORG-1916
+    tier: 1
+    jurisdiction: ROI
+    url: https://1916bursary.ie/how-to-apply/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        content_hash: sha256:b2971779fcd42a7faf746c944a5487fb2607904903f71c75b00d4a85cf8a04ae
+
   - id: SRC-NID-UNIS
     title: "nidirect: Universities and colleges in Northern Ireland"
     organisation: ORG-NIDIRECT
