@@ -157,3 +157,65 @@ def test_rent_tax_credit_fixture_follows_the_rule_format(monkeypatch: pytest.Mon
     assert validator.errors == []
     assert [entry["claimant"] for entry in fixture["rules"]] == ["student", "parent"]
     assert len(ids) == len(set(ids)) == 22
+
+
+INCOME_LIMIT = {
+    "id": "income_under_limit",
+    "plain_english": "Your household income is under the limit.",
+    "field": "household_income_eur",
+    "operator": "less_than",
+    "value": 120000,
+    "basis": "official",
+    "source": "SRC-SUSI-THRESH",
+    "locator": "table",
+    "quote": "Reckonable income must be under €120,000",
+    "increase": {
+        "amount": 4950,
+        "for_each": "other_household_students",
+        "source": "SRC-SUSI-THRESH",
+        "locator": "table",
+        "quote": "+€4,950",
+    },
+}
+
+
+def income_errors(monkeypatch: pytest.MonkeyPatch, **changes: object) -> list[str]:
+    point_validator_at(monkeypatch, REPO)
+    node = {"condition": {**INCOME_LIMIT, **changes}}
+    validator.check_rule_node("test", node, {"SRC-SUSI-THRESH"}, [], validator.load_fields())
+    return validator.errors
+
+
+def test_an_income_limit_that_grows_with_the_household_is_valid(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    assert income_errors(monkeypatch) == []
+
+
+@pytest.mark.parametrize(
+    ("changes", "message"),
+    [
+        ({"operator": "equals"}, "can't use equals"),
+        ({"value": "120000"}, "needs a whole number"),
+        ({"operator": "greater_than"}, "only works on an upper limit"),
+        ({"field": "dependent_children"}, "only works on an upper limit"),
+        ({"increase": 4950}, "must have amount, for_each"),
+        ({"increase": {**INCOME_LIMIT["increase"], "amount": 0}}, "above 0"),
+        ({"increase": {**INCOME_LIMIT["increase"], "for_each": "study_mode"}}, "whole-number"),
+        ({"increase": {**INCOME_LIMIT["increase"], "quote": ""}}, "missing quote"),
+    ],
+)
+def test_a_broken_income_limit_is_caught(
+    monkeypatch: pytest.MonkeyPatch, changes: dict, message: str
+) -> None:
+    errors = income_errors(monkeypatch, **changes)
+    assert any(message in error for error in errors), errors
+
+
+def test_a_version_without_amounts_must_say_why(copy: Path) -> None:
+    path = copy / SCL
+    text = path.read_text(encoding="utf-8")
+    start, end = text.index("amounts:\n"), text.index("rules:\n")
+    path.write_text(text[:start] + "amounts: not_stated\n\n" + text[end:], encoding="utf-8")
+    assert validator.main() == 1
+    assert any("needs an amounts_note" in error for error in validator.errors), validator.errors

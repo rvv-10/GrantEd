@@ -36,7 +36,7 @@ PK = primary key. "→" = foreign key. Every column is required unless it says *
 | --- | --- | --- | --- |
 | `organisations` | Who runs a scheme, publishes a source or is a college | `id` text (`ORG-REVENUE`) | `name` unique, `org_type`, `jurisdiction` |
 | `schemes` | A scheme's permanent identity | `id` text (`SCH-ROI-RTC`) | `organisation_id` →, `name`, `description`, `category`, `benefit_type`, `discretionary`, `jurisdiction`, `year_basis`, `official_url` |
-| `scheme_versions` | One scheme in one year | `id` generated; **unique** (`scheme_id`, `year`) | `valid_from`, `valid_to`, `application_method`, `application_url`, `required_documents`, `verification_status`, `publication_status`, `verified_on`, `verified_by`, `recorded_by`, `owner_confirmation`, `published_on`, `missing_values` |
+| `scheme_versions` | One scheme in one year | `id` generated; **unique** (`scheme_id`, `year`) | `valid_from`, `valid_to`, `application_method`, `application_url`, `required_documents`, `amounts_note` *nullable*, `verification_status`, `publication_status`, `verified_on`, `verified_by`, `recorded_by`, `owner_confirmation`, `published_on`, `missing_values` |
 | `application_windows` | When each group of applicants can apply | (`scheme_version_id`, `applies_to`) | `opens_on`, `closes_on`, `missing_values` |
 | `amount_schedule` | One row per amount and period | `id` generated | `scheme_version_id` →, `component`, `amount`, `amount_type`, `currency`, `benefit_type`, `paid_to`, `frequency`, `calculation_note` *nullable*, `effective_from`, `effective_to` |
 | `eligibility_rules` | One rule tree per claimant | (`scheme_version_id`, `claimant`) | `rule_schema_version`, `rule_definition` JSONB |
@@ -75,7 +75,7 @@ One spelling each, used in both the YAML and the database.
 
 **`discretionary` isn't the same as a `Manual` rule node.** `discretionary` means that meeting every rule doesn't guarantee the money, because places or funds are limited. A `Manual` node is one requirement GrantEd can't check. The Rent Tax Credit has a `Manual` node (is the tenancy registered?) but isn't discretionary.
 
-**`benefit_type` is on both schemes and amounts.** The amount's value is the truth. The scheme's is the headline used for filtering, needed because some schemes publish no amount.
+**`benefit_type` is on both schemes and amounts.** The amount's value is the truth. The scheme's is the headline used for filtering, needed because some schemes publish no amount. For those, the version's `amounts` is `not_stated` or `not_applicable` with an `amounts_note`: no `amount_schedule` rows, and the reason goes in `missing_values`.
 
 **Participation has no year.** HEA and nidirect list colleges without saying which year the list is for. A year column would be a guess.
 

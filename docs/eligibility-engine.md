@@ -47,7 +47,7 @@ A rule is a tree. Each node is an object with **exactly one key**, the same in Y
 | `all` | two or more nodes | `and3` of its children |
 | `any` | two or more nodes | `or3` of its children |
 | `not` | one node | `not3` of its child |
-| `condition` | `id`, `plain_english`, `field`, `operator`, `value`, plus evidence | the operator's answer, or UNKNOWN if the field is absent |
+| `condition` | `id`, `plain_english`, `field`, `operator`, `value`, plus evidence; `increase` for some money limits | the operator's answer, or UNKNOWN if the field is absent |
 | `manual` | `id`, `plain_english`, `kind`, plus evidence | always UNKNOWN |
 
 Evidence is `basis`, `source`, `locator` and `quote`. Ids are unique within a version. `rule_schema_version` is 1.
@@ -64,11 +64,25 @@ A fixed dictionary maps each name to a function. A name that isn't in it is reje
 | --- | --- | --- |
 | `equals`, `not_equals` | any type | is, or isn't, the value |
 | `in`, `not_in` | any type; the value is a list | is, or isn't, in the list |
-| `less_than`, `less_than_or_equal`, `greater_than`, `greater_than_or_equal` | integers | compares that way |
+| `less_than`, `less_than_or_equal`, `greater_than`, `greater_than_or_equal` | integers and money | compares that way |
 
 **The missing-value rule:** if the field isn't in the profile, the condition is UNKNOWN, for every operator. That includes `not_equals` and `not_in`: "not answered" isn't the same as "different".
 
-The plan also listed `exists` and `missing`. They're left out: no rule uses them, and `missing` would turn an unanswered question into TRUE. Income bands (R6) arrive with the SUSI record.
+The plan also listed `exists` and `missing`. They're left out: no rule uses them, and `missing` would turn an unanswered question into TRUE.
+
+## Money (ADR 0009)
+
+A `money` answer is a band `[low, high)`: at least `low`, less than `high`. An exact figure `x` is `[x, x + 1)`. A comparison is only certain when the whole band agrees:
+
+| Income band | `less_than 58470` |
+| --- | --- |
+| €50,840 to €58,470 | TRUE |
+| €58,470 to €64,315 | FALSE |
+| €55,000 to €60,000 | UNKNOWN, because it straddles the limit |
+
+A limit may have an `increase`, for example €4,785 `for_each` other student in the household. With two, €58,470 becomes €68,040. If that question is unanswered, the limit is *at least* €58,470: an income under it is TRUE, and anything else is UNKNOWN.
+
+If the income is known but the limit isn't, the engine reports the `for_each` field as `unanswered`. If the band straddles the limit, it reports the income field, and the form can ask for a closer figure.
 
 ## Manual checks: unknown, and why
 
