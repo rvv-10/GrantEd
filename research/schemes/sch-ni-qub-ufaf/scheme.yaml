@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-NI-QUB-UFAF
+name: University Financial Assistance Fund (QUB)
+organisation: ORG-QUB
+jurisdiction: NI
+category: hardship
+benefit_type: grant
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.qub.ac.uk/Study/Feesandfinance/student-financial-support/
+description: >-
+  Emergency help for students at Queen's University Belfast from the Republic of Ireland, the EU and
+  elsewhere, if something exceptional has caused money problems since the year began.
+description_source:
+  source: SRC-QUB-FINSUPPORT
+  locator: Applications to University Financial Assistance Fund
+  quote: "The University Financial Assistance Fund is a discretionary fund which may provide financial assistance to students from ROI, EU and Overseas who encounter financial difficulty whilst studying."
