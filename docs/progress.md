@@ -27,7 +27,7 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 - [x] Foundation cross-review: spreadsheet + foundation PDF + repo (22 Dec). Owner answered Q1–Q4 → ADR 0004 (status model, missing-value markers), ADR 0005 (Claude checks, owner signs off, tracking moves into Git)
 - [x] Migrate the frozen spreadsheet into `research/inventory.yaml`, `sources.yaml` and `questions.yaml`, all unchecked (22 Dec)
 - [x] Day 2 (Claude, 22 Dec): 22 of 25 sources checked (date, check entry, hash), and 6 new official sources added. The 11 named schemes were confirmed and moved to `researching`. Q-006 answered; Q-002 and Q-003 answered early. gov.ie and ico.org.uk block automated checks, so the owner checked them in a browser (22 Dec)
-- [ ] Day 3: Rent Tax Credit record (tax year 2026, plus 2027 if published); answer Q-001
+- [x] Day 3 (Claude, 22 Dec): Rent Tax Credit researched (6 Revenue pages); Q-001 resolved; `research/schemes/sch-roi-rtc/` drafted with `scheme.yaml` + `2026.yaml` (status `researching`; 27 quotes machine-checked against the pages; student and parent rule trees). **2027 version waits on Q-008** (Budget 2027 raises the credit to €1,150 / €2,300; start year not yet confirmed)
 - [ ] Day 4: one ROI and one NI university checklist; SFNI Student Contribution Loan record; answer Q-003
 - [ ] Day 5: check the ER diagram against both records; write `docs/database.md` and `docs/fields.md`; settle the Day 5 review findings below
 - [ ] Day 6: write `docs/eligibility-engine.md`; set up `backend/pyproject.toml`, pytest, ruff; write `and3`/`or3`/`not3` with table-driven tests; hand-encode the Rent Tax Credit rule as a JSON fixture (restored from the foundation plan, review A3)
@@ -49,15 +49,13 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 
 ## Open research questions
 
-The only copy is `research/questions.yaml` (ADR 0005). Open and blocking: Q-005 (income bands), Q-007 (private ROI colleges for the Student Contribution Loan), Q-008 (Budget 2027 and the Rent Tax Credit). Answered by Claude, waiting for owner review: Q-001. Open: Q-004 (conflicting disregard figures). Resolved (owner-reviewed 22 Dec): Q-002, Q-003, Q-006.
+The only copy is `research/questions.yaml` (ADR 0005). Open and blocking: Q-005 (income bands), Q-007 (private ROI colleges for the Student Contribution Loan), Q-008 (which tax year the Budget 2027 Rent Tax Credit increase starts). Resolved: Q-001. Open: Q-004 (conflicting disregard figures). Resolved (owner-reviewed 22 Dec): Q-001, Q-002, Q-003, Q-006.
 
 ## Owner review queue (ADR 0005: quick checks only Claude can't do)
 
 Cleared on 22 Dec: the gov.ie and ico.org.uk pages were checked in a browser; the SUSI fee primary-source change was agreed; the quotes for Q-002, Q-003 and Q-006 were found, so those questions are resolved.
 
-Waiting on the owner (Day 3, about 3 minutes):
-1. **Q-001 quote check:** open https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/land-and-property/rent-credit/used-by-child.aspx and search for "Parents who pay rent for their children may be entitled to claim the Rent Tax Credit."
-2. **Q-008 (gov.ie blocks Claude):** open gov.ie's "Your guide to Budget 2027" (linked from https://www.revenue.ie/en/corporate/press-office/budget-information/current-year/index.aspx), search for "Rent Tax Credit", and report what it says.
+Waiting on the owner: nothing right now. Q-001 was resolved on 22 Dec, and the Q-008 Budget 2027 quote was found on gov.ie.
 
 Coming up:
 - **Q-004** (conflicting Revenue figures) and **Q-007** (conflicting SFNI pages): Claude researches these in Week 1; each may come back as a short decision for the owner.
@@ -65,7 +63,7 @@ Coming up:
 
 ## Review findings still open (22 Dec cross-review)
 
-Each is raised again on the day it's needed. A4, A7, B1, B2, B3, B6 and D3 were settled on 22 Dec (ADRs 0004/0005, new schedule). D4 was settled on Day 2: the "what is it" page was added, and DPC and ICO stay tier 1 as regulators for privacy facts.
+Each is raised again on the day it's needed. A4, A7, B1, B2, B3, B6 and D3 were settled on 22 Dec (ADRs 0004/0005, new schedule). D4 was settled on Day 2: the "what is it" page was added, and DPC and ICO stay tier 1 as regulators for privacy facts. On Day 3 the owner approved: C7 (rule trees exist only in YAML), C9 (natural keys: scheme id; scheme + year; per-version condition ids; amount component + start date) and C14 (one rule tree per claimant per version). D2 was settled too: standing rates pages over announcements.
 
 | Id | When | Question |
 | --- | --- | --- |
@@ -79,11 +77,9 @@ Each is raised again on the day it's needed. A4, A7, B1, B2, B3, B6 and D3 were 
 | C3, C4 | Day 5/6 | `benefit_type` on scheme vs amount; `discretionary` column vs `Manual` nodes |
 | C5 | Day 6 | What does a `Manual` node evaluate to? (affects the "UNKNOWN never TRUE" rule) |
 | C6 | Day 6 | Scheme relationships as card notes only in v1.0, accepting that the SFNI Student Contribution Loan may show as likely for a SUSI-eligible student? |
-| C7 | Day 3 | Rule tree grouping (AND/OR/NOT) is built only when writing YAML? |
 | C8 | Day 5 | What a scheme's jurisdiction means; one value vocabulary |
-| C9 | Day 3 | Which ids are stored in the database as stable keys; VER, COND and AMT formats (the SUSI URL host is settled: www.susi.ie) |
-| C10–C14 | Day 5 | Year columns, `courses` dropped?, funder vs administrator, category list, ERD cardinality |
-| D1, D2 | Day 3 | Should amounts cite announcements or rates pages? (AMT-0001's start date was a guess) |
+| C10–C13 | Day 5 | Year columns, `courses` dropped?, funder vs administrator, category list |
+| D1 | SUSI record | AMT-0001's start date was a guess; re-derive it from the rates page (D2 rule) |
 
 ## Known bugs
 
@@ -96,6 +92,7 @@ _None yet._
 ## Decisions needing an ADR
 
 - R4–R10 from the foundation plan (review A6), pending the owner's answer.
+- Approved 22 Dec, to record in an ADR or `docs/database.md` on Day 5: one rule tree per claimant in each version (`eligibility_rules` keyed by version + claimant); natural keys instead of VER/COND/AMT ids; new `paid_to: claimant` value for tax credits.
 
 ## Session log
 

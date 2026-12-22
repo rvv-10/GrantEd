@@ -280,6 +280,20 @@ sources:
         content_hash: sha256:c4192d4713ae124eff5e07242bab323f95fc9a7a8b7b51181c88ec0368e8e3de
     notes: "Added 22 Dec (Day 3). Page shows Published: 01 January 2026. 2026: PAYE claims in-year through myAccount, or on the 2026 Income Tax Return in 2027. Earlier years via the Income Tax Return."
 
+  - id: SRC-GOV-BUDGET27-GUIDE
+    title: "gov.ie: Your guide to Budget 2027"
+    organisation: "Department of Public Expenditure, Infrastructure, Public Service Reform and Digitalisation"
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.gov.ie/en/department-of-public-expenditure-infrastructure-public-service-reform-and-digitalisation/publications/your-guide-to-budget-2027/
+    source_type: announcement
+    publication_date: not_researched
+    checks:
+      - date: 2026-12-22
+        by: owner
+        content_hash: not_applicable
+    notes: "Added 22 Dec (Q-008), reached from Revenue's Budget 2027 page. gov.ie blocks automated requests, so the owner read it. A Budget announcement, subject to the Finance Act."
+
   - id: SRC-QQI
     title: "Quality and Qualifications Ireland"
     organisation: "QQI"

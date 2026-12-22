@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Interim shape until docs/database.md (Day 5).
+
+id: SCH-ROI-RTC
+name: Rent Tax Credit
+provider: Revenue Commissioners        # organisations.yaml not created yet
+jurisdiction: ROI
+category: Tax relief
+benefit_type: tax_credit
+discretionary: false
+year_basis: tax_year
+claimants: [student, parent]           # one rule tree per claimant in each version (approved 22 Dec)
+official_url: https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/land-and-property/rent-credit/index.aspx
+description: >-
+  A credit that reduces Income Tax for people who pay rent. A student can claim for their own rent,
+  or a parent can claim for rent they pay for a student child. It is not money paid to the student.
+description_source:
+  source: SRC-REV-RTC
+  locator: Overview
+  quote: "The Rent Tax Credit reduces the amount of Income Tax that you are due to pay for a tax year."

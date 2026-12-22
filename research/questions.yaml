@@ -17,7 +17,7 @@ questions:
     why_it_matters: Decides whether results show a separate fee-payer action.
     blocking: true
     raised: 2026-11-14
-    status: answered
+    status: resolved
     answer: >-
       Yes. A parent who pays the rent may claim, if all the general conditions are met and:
       the property is used by the child to attend an approved course (the same approved-course
@@ -32,6 +32,8 @@ questions:
     quote: "Parents who pay rent for their children may be entitled to claim the Rent Tax Credit."
     answered: 2026-12-22
     answered_by: claude
+    resolved: 2026-12-22
+    reviewed_by: owner
 
   - id: Q-002
     relates_to: SCH-ROI-SUSI-MAINT
@@ -163,7 +165,14 @@ questions:
       - source: SRC-REV-RTC-AMOUNT
         locator: "How much can you claim?"
         quote: "For 2024 to 2028, the maximum amount you can claim is:"
+        note: Revenue's current figures (dated 1 January 2026, before Budget 2027).
+      - source: SRC-GOV-BUDGET27-GUIDE
+        locator: "Search: Rent Tax Credit"
+        quote: "Rent Tax credit is being increased by €150 to €1,150 for single claimant and by €300 to €2,300 for a couple"
+        found_by: owner
+        found: 2026-12-22
         note: >-
-          OWNER CHECK NEEDED: open gov.ie's "Your guide to Budget 2027" (linked from Revenue's
-          Budget 2027 page), search for "Rent Tax Credit", and report what it says. Blocks only the
-          2027 version; 2026 can go ahead.
+          Budget 2027 increases the credit. STILL OPEN: the quote doesn't say which tax year the
+          increase starts. If it were 2026, the 2026 maximums (€1,000 / €2,000) would be wrong, so
+          this blocks verifying the 2026 amounts as well as the 2027 version. Next step: check
+          whether the same gov.ie page names the tax year, or wait for Revenue to update its page.

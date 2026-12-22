@@ -15,8 +15,8 @@ schemes:
     discretionary: false
     priority: 1
     primary_source: SRC-REV-RTC
-    triage_status: researching
-    notes: Vertical slice. Q-001 (can a parent claim?).
+    triage_status: recorded
+    notes: Vertical slice. Recorded 22 Dec in research/schemes/sch-roi-rtc/ (2026 drafted; 2027 waits on Q-008).
 
   - id: SCH-ROI-SUSI-MAINT
     name: "SUSI Student Grant: maintenance"
