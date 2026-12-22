@@ -114,7 +114,18 @@ questions:
     why_it_matters: Avoids bands that always straddle a threshold (R6).
     blocking: true
     raised: 2026-11-14
-    status: open
+    status: answered
+    answer: >-
+      No fixed list can fit. SUSI's limits depend on the number of dependent children and rise again
+      for each other person in college, so the edges are worked out for each household from the limits
+      in the recorded rules (ADR 0009). For a household with fewer than 4 dependent children and no one
+      else in college, the 2026/27 full-time undergraduate limits are €28,600, €47,010, €48,270,
+      €51,040, €58,470, €64,315, €71,300 and €120,000.
+    answer_source: SRC-SUSI-THRESH
+    locator: "Opening section, before the Academic Year 2026/27 tables"
+    quote: "Income thresholds may increase based on Dependent Children and/or Relevant Persons in further and higher education."
+    answered: 2026-12-22
+    answered_by: claude
 
   - id: Q-006
     relates_to: institutions

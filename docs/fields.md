@@ -35,6 +35,10 @@
 | `student_has_income_tax_liability` | boolean | `true`, `false` | Will you pay any Income Tax in Ireland for this tax year? | RTC student |
 | `parent_has_income_tax_liability` | boolean | `true`, `false` | Does the parent who pays your rent pay Income Tax in Ireland? | RTC parent |
 
+| `dependent_children` | integer | 0 to 20 | How many dependent children are in your household? | not used yet |
+| `other_household_students` | integer | 0 to 20 | How many other people in your household are in full-time college or further education (or an approved part-time course) this year? | not used yet |
+| `household_income_eur` | money | `EUR` | What was your household's total income before tax last calendar year? | not used yet |
+
 RTC = Rent Tax Credit. SCL = SFNI Student Contribution Loan.
 
 ## Design notes
@@ -44,7 +48,8 @@ RTC = Rent Tax Credit. SCL = SFNI Student Contribution Loan.
 - **`age_at_start_of_first_course_tax_year` asks for an age, not a date of birth.** It's the only thing the rule needs.
 - **Someone with both UK and Irish citizenship** can pick either. The rule accepts both.
 - **`landlord_relationship`** covers the parent's relatives too, because Revenue excludes a parent's claim if the landlord is related to either of them "in any way". If only the parent is related, the answer is `other_relative`.
-- **Income bands aren't here yet.** No recorded rule uses income. They arrive with SUSI, as `[low, high)` intervals (R6), once Q-005 is resolved.
+- **`money` is a band, not an exact figure** (ADR 0009). The form builds the bands from the limits in the recorded rules, after asking about children and other students, so no band straddles a limit. An exact figure is optional.
+- **`household_income_eur` is only as exact as the question.** SUSI counts *reckonable* income, which leaves out some payments, such as Child Benefit. Results close to a limit must say so.
 
 ## Adding a field
 

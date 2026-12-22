@@ -2,8 +2,8 @@
 
 An early, interim version of the Week 2 validator (brought forward on 22 Dec 2026 for CI).
 It checks the shapes in docs/database.md, the fields in docs/fields.md and the rules in ADRs
-0004 to 0007. It does NOT fetch
-sources, so it can't confirm that a quote is still on its page: that's Claude's source check.
+0004 to 0009. It does NOT fetch sources, so it can't confirm that a quote is still on its page:
+that's Claude's source check.
 
 Usage (from the repository root):  python backend/scripts/validate_research.py
 Exit code 0 means valid; 1 means errors (listed one per line).
@@ -94,6 +94,11 @@ def load(path: Path) -> Any:
         return None
 
 
+def listed(value: Any) -> list:
+    """The list itself, or an empty list when the field holds a missing-value marker."""
+    return value if isinstance(value, list) else []
+
+
 def is_date(value: Any) -> bool:
     return isinstance(value, dt.date)
 
@@ -150,12 +155,39 @@ def load_fields() -> dict[str, tuple[str, set[str]]]:
             name = cells[0].strip("`")
             if name in fields:
                 err("fields.md", f"duplicate field {name}")
-            if cells[1] not in ("enum", "boolean", "integer"):
+            if cells[1] not in ("enum", "boolean", "integer", "money"):
                 err("fields.md", f"{name}: unknown type {cells[1]}")
-            fields[name] = (cells[1], set(re.findall(r"`(\w+)`", cells[2])))
+            allowed = set(re.findall(r"`(\w+)`", cells[2]))
+            if cells[1] == "money" and allowed not in ({"EUR"}, {"GBP"}):
+                err("fields.md", f"{name}: a money field needs one currency, `EUR` or `GBP`")
+            fields[name] = (cells[1], allowed)
     if not fields:
         err("fields.md", "no fields found; has the table format changed?")
     return fields
+
+
+def is_whole(value: Any) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def check_increase(
+    where: str, body: dict, fields: dict[str, tuple[str, set[str]]], source_ids: set[str]
+) -> None:
+    """ADR 0009: a money limit that grows with a whole-number answer."""
+    increase = body["increase"]
+    if not isinstance(increase, dict):
+        err(where, "increase must have amount, for_each and evidence")
+        return
+    if fields.get(body.get("field"), ("",))[0] != "money" or body.get("operator") not in (
+        "less_than",
+        "less_than_or_equal",
+    ):
+        err(where, "increase only works on an upper limit for a money field")
+    if not is_whole(increase.get("amount")) or increase["amount"] <= 0:
+        err(where, "increase amount must be a whole number above 0")
+    if fields.get(increase.get("for_each"), ("",))[0] != "integer":
+        err(where, "increase for_each must be a whole-number field in docs/fields.md")
+    check_fact(f"{where} increase", increase, source_ids)
 
 
 def check_field_use(where: str, body: dict, fields: dict[str, tuple[str, set[str]]]) -> None:
@@ -172,14 +204,16 @@ def check_field_use(where: str, body: dict, fields: dict[str, tuple[str, set[str
     if operator not in LIST_OPERATORS and isinstance(value, list):
         err(where, f"operator {operator} needs a single value")
         return
-    if operator in ORDER_OPERATORS and kind != "integer":
+    if operator in ORDER_OPERATORS and kind not in ("integer", "money"):
         err(where, f"operator {operator} only works on numbers, and {name} is {kind}")
+    if kind == "money" and operator not in ORDER_OPERATORS:
+        err(where, f"{name} is a band of money, so it can't use {operator} (ADR 0009)")
     for item in value if isinstance(value, list) else [value]:
         if kind == "enum" and item not in allowed:
             err(where, f"{item!r} isn't an allowed value of {name}")
         if kind == "boolean" and not isinstance(item, bool):
             err(where, f"{name} needs true or false, not {item!r}")
-        if kind == "integer" and (isinstance(item, bool) or not isinstance(item, int)):
+        if kind in ("integer", "money") and not is_whole(item):
             err(where, f"{name} needs a whole number, not {item!r}")
 
 
@@ -432,6 +466,8 @@ def check_rule_node(
             if body.get("operator") not in OPERATORS:
                 err(w, f"unknown operator {body.get('operator')}")
             check_field_use(w, body, fields)
+            if "increase" in body:
+                check_increase(w, body, fields, source_ids)
     else:
         err(where, f"unknown rule node '{kind}'")
 
@@ -481,8 +517,13 @@ def check_dates_and_amounts(where: str, v: dict) -> None:
     unique(f"{where} windows", windows, "applies_to")
     for w in windows:
         in_order(where, w.get("opens"), w.get("closes"), f"window '{w.get('applies_to')}'")
+    if v.get("amounts") in ("not_stated", "not_applicable"):
+        if not v.get("amounts_note"):
+            err(where, "a version with no amounts needs an amounts_note saying why")
+    elif not isinstance(v.get("amounts"), list) or not v["amounts"]:
+        err(where, "amounts must be a list, or not_stated / not_applicable with an amounts_note")
     periods: dict[str, list[tuple]] = {}
-    for a in v.get("amounts", []):
+    for a in listed(v.get("amounts")):
         name = a.get("component")
         for key, allowed in AMOUNT_ENUMS.items():
             check_enum(f"{where} amount '{name}'", key, a.get(key), allowed)
@@ -535,7 +576,7 @@ def check_version(
         ):
             err(w, f"'unknown' at {path_}.{key} must link a question (ADR 0004)")
 
-    for amount in v.get("amounts", []):
+    for amount in listed(v.get("amounts")):
         check_fact(f"{w} amount '{amount.get('component')}'", amount, source_ids)
 
     claimants = [r.get("claimant") for r in v.get("rules", [])]
