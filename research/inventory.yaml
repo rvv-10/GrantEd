@@ -1,7 +1,8 @@
 # Scheme triage list (ADR 0004 triage status, ADR 0005). Never loaded into the app.
 # triage_status: discovered | researching | recorded (a research/schemes/<id>/ folder exists) | dropped
 # Day 2 (22 Dec, Claude): name, provider and primary source confirmed against the primary source for
-# the 11 named schemes, which moved to `researching`. The four institution placeholders wait for Day 4.
+# the 11 named schemes, which moved to `researching`. The institution
+# placeholders are replaced on Day 4: UCD done, QUB waiting.
 # primary_source: a source id from sources.yaml, or not_researched.
 
 schemes:
@@ -189,34 +190,40 @@ schemes:
       €6,000 for 2026/27 only. The page describes a national scheme with many participating colleges;
       find the government's own page before recording it. Not yet in the v1.0 record list.
 
-  # Placeholders until Day 4 picks the universities. These ids will be replaced, so they are
-  # not yet covered by "ids never change" (review C9).
-  - id: SCH-INST-ROI-1
-    name: not_researched
+  # UCD awards, chosen by the owner on 22 Dec. They replace SCH-INST-ROI-1 and SCH-INST-ROI-2.
+  - id: SCH-ROI-UCD-CNF
+    name: UCD Cothrom na Féinne Scholarship (undergraduate)
     jurisdiction: ROI
     benefit_type: scholarship
     category: Scholarship
-    provider: not_researched
+    provider: UCD Access and Lifelong Learning
     applies_to: both
     discretionary: true
     priority: 12
-    primary_source: not_researched
-    triage_status: discovered
-    notes: Pick one ROI university (Day 4).
+    primary_source: SRC-UCD-CNF
+    triage_status: researching
+    notes: >-
+      For new full-time undergraduates, €2,500 to €7,000 a year. Limited places, so meeting the
+      criteria doesn't guarantee an award. Can't be held with another significant scholarship or bursary.
 
-  - id: SCH-INST-ROI-2
-    name: not_researched
+  - id: SCH-ROI-UCD-THINKAGAIN
+    name: UCD Think Again Scholarship
     jurisdiction: ROI
     benefit_type: scholarship
-    category: Bursary
-    provider: not_researched
+    category: Scholarship
+    provider: UCD Access and Lifelong Learning
     applies_to: both
     discretionary: true
     priority: 13
-    primary_source: not_researched
-    triage_status: discovered
-    notes: Same university as SCH-INST-ROI-1.
+    primary_source: SRC-UCD-THINKAGAIN
+    triage_status: researching
+    notes: >-
+      For mature women students from low-income households, up to €7,000 a year full-time. UCD lists
+      it among the Cothrom na Féinne scholarships, but it has its own application, deadline and income
+      limit, so it's a separate scheme. This slot was planned as a bursary; the owner agreed to a scholarship.
 
+  # Placeholders until Day 4 picks the QUB awards. These ids will be replaced, so they are
+  # not yet covered by "ids never change" (review C9).
   - id: SCH-INST-NI-1
     name: not_researched
     jurisdiction: NI
