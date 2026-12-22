@@ -515,6 +515,66 @@ sources:
         content_hash: sha256:41a055e499c74e782bddb5f1e4d26810239a678900624ff9f7c923bb2611199b
     notes: "Added 22 Dec (Day 4). Points to an NUI award (not run by UCD) and gives the UCD disability contact. Quotes 2011 NUI wording, so use the NUI site for facts."
 
+  - id: SRC-UCD-SCHOL-UG
+    title: "UCD: Scholarships for prospective undergraduate students"
+    organisation: "University College Dublin"
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.ucd.ie/students/scholarships/prospectiveundergraduatestudents/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        via: owner_copy
+        content_hash: sha256:1dbb56891583a5a614fe3cff75745e5090a31b9edd9f73374724920b914a0fa4
+    notes: "Added 22 Dec (Day 4). Merit, performing arts, sports and international scholarships. FLAGGED: some text looks old (it describes Ad Astra rules \"from September 2015 onwards\"), so confirm any amount or date on the award's own page."
+
+  - id: SRC-UCD-FUND-NONEU
+    title: "UCD: Funding for students paying non-EU fees"
+    organisation: "University College Dublin"
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.ucd.ie/studentadvisers/studentguides/financefees/fundingforstudentspayingnon-eufees/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        via: owner_copy
+        content_hash: sha256:604f022a94009489ad52d1e9aea78ded7179c25ef89975f499653cc4f59c4c6a
+    notes: "Added 22 Dec (Day 4). UCD Global scholarships, US Federal Aid and the Student Emergency Fund."
+
+  - id: SRC-UCD-FUND-EU
+    title: "UCD: Funding for students paying EU fees"
+    organisation: "University College Dublin"
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.ucd.ie/studentadvisers/studentguides/financefees/fundingforstudentspayingeufees/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        via: owner_copy
+        content_hash: sha256:5ea5bf7d100423e80df3c9b55b410322e8017687fd59b20977d6f8a8a6dbc3dd
+    notes: "Added 22 Dec (Day 4). Overview of SUSI, Back to Education Allowance, UCD scholarships, Student Support Fund and Student Emergency Fund."
+
+  - id: SRC-UCD-FUND-MATURE
+    title: "UCD: Funding for mature students"
+    organisation: "University College Dublin"
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.ucd.ie/studentadvisers/studentguides/financefees/fundingformaturestudents/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-22
+        by: claude
+        via: owner_copy
+        content_hash: sha256:2bc959dfbcc3dd7ca6314ed993e8db72b9ea3dc74019919fd7a912446211570e
+    notes: "Added 22 Dec (Day 4). Same overview for mature students, plus the Uversity scholarship (not run by UCD)."
+
   - id: SRC-QQI
     title: "Quality and Qualifications Ireland"
     organisation: "QQI"

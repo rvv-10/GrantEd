@@ -61,12 +61,17 @@ institutions:
         note: >-
           The same section also has Think Again (SRC-UCD-THINKAGAIN), Sanctuary (SRC-UCD-SANCTUARY and
           SRC-UCD-SANCTUARY-PAL), the 1916 Bursary (SRC-UCD-1916) and an NUI disability award
-          (SRC-UCD-NUI-DIS). These are access supports; UCD's merit or entrance scholarships aren't researched.
+          (SRC-UCD-NUI-DIS). Those are access supports. Merit awards (Ad Astra Academy, Entrance
+          Scholars, performing arts and sports) are on SRC-UCD-SCHOL-UG.
       hardship_support:
         url: https://www.ucd.ie/all/supportswhilestudying/financialsupports/financialsupports/studentassistancefund/
         source: SRC-UCD-SAF
         locator: Opening section
         quote: "For the 2026-27 academic year, eligible students registered to the full academic year will receive a once-off payment of €700. Eligible part-time students will receive a once-off payment of €350."
+        note: >-
+          For students with EU fee status. UCD also runs a discretionary Student Emergency Fund for acute,
+          unexpected difficulties; UCD lists it for both EU and non-EU fee payers (SRC-UCD-FUND-EU,
+          SRC-UCD-FUND-NONEU).
       disability_support:
         url: https://www.ucd.ie/all/supportswhilestudying/disabilitysupport/
         source: SRC-UCD-NUI-DIS
@@ -81,7 +86,14 @@ institutions:
         locator: Opening section
         quote: "The student accommodation assistance is open for Traveller, Roma, and Care-experienced students who are living independently while attending third-level education."
         note: Up to €6,000 for 2026/27. Only for these groups; no general UCD housing support has been found.
-      international_funding: not_researched
+      international_funding:
+        url: https://www.ucd.ie/global/study-at-ucd/scholarshipsfinances/scholarships/
+        source: SRC-UCD-SCHOL-UG
+        locator: Undergraduate Scholarships for Non-EU Fee-paying Students; address from the link
+        quote: "UCD Global administers a range of scholarships opportunities available prospective students on non-EU fee rates. This includes the prestigious Global Excellence Scholarship and partial Global Scholarships."
+        note: >-
+          Amounts and criteria are on the UCD Global page, which hasn't been read. UCD's page for
+          non-EU fee payers (SRC-UCD-FUND-NONEU) also lists US Federal Aid loans and the Student Emergency Fund.
       department_scholarships:
         source: SRC-UCD-CNF
         locator: What is the Cothrom na Féinne Scholarship?
@@ -122,8 +134,8 @@ institutions:
         quote: "Trinity College Dublin University College Cork University College Dublin University of Galway"
     notes: >-
       Chosen for Day 4 by the owner (22 Dec). www.ucd.ie refuses automated requests (CloudFront 403),
-      so the owner saved 8 UCD pages in a browser on 22 Dec and Claude read those copies
-      (via: owner_copy in sources.yaml). Only international_funding is still missing.
+      so the owner saved 12 UCD pages in a browser on 22 Dec and Claude read those copies
+      (via: owner_copy in sources.yaml). All 10 items are filled; nothing is verified yet.
 
   - id: INST-NI-QUB
     name: Queen's University Belfast
