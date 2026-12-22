@@ -36,7 +36,7 @@ schemes:
       The snapshot has a draft version and one amount row (AMT-0001, unchecked; review D1).
 
   - id: SCH-ROI-SUSI-FEE
-    name: "SUSI Student Grant: student contribution / fee"
+    name: "SUSI fee grant (undergraduate)"
     jurisdiction: ROI
     benefit_type: fee_payment
     category: government_grant
@@ -45,10 +45,11 @@ schemes:
     discretionary: false
     priority: 3
     primary_source: SRC-SUSI-THRESH
-    triage_status: researching
+    triage_status: recorded
     notes: >-
-      Primary source changed on 22 Dec from the Budget 2026 announcement to the standing 2026/27 rates
-      page, which lists the €500 Student Contribution grant at €120,000 (review D2; owner agreed 22 Dec).
+      Recorded 22 Dec in research/schemes/sch-roi-susi-fee/ (2026-27 drafted): full-time
+      undergraduates in ROI. Sources conflict on the student contribution (Q-009). Income limits
+      follow ADR 0009.
 
   - id: SCH-ROI-TFR
     name: Tuition fee tax relief
@@ -207,6 +208,37 @@ schemes:
       Discovered 22 Dec (Day 4). An all-island scholarship for adult learners aged 23 or over, with clear
       published criteria for both NI and ROI residents. Jurisdiction is the provider's (review C8).
       Applications open 1 February 2027. Not yet in the v1.0 record list.
+
+  - id: SCH-ROI-SUSI-PG
+    name: SUSI Postgraduate grant
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: government_grant
+    provider: SUSI
+    applies_to: both
+    discretionary: false
+    priority: 19
+    primary_source: not_researched
+    triage_status: discovered
+    notes: >-
+      Discovered 22 Dec while recording the undergraduate grants. A fee contribution of up to €4,500, or
+      up to €6,270 plus maintenance at the special rate, with its own income limits. Also covers
+      postgraduate courses at four colleges in Northern Ireland. Not in the v1.0 record list.
+
+  - id: SCH-ROI-SUSI-PT
+    name: SUSI Part-time undergraduate fee grant
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: government_grant
+    provider: SUSI
+    applies_to: both
+    discretionary: false
+    priority: 20
+    primary_source: not_researched
+    triage_status: discovered
+    notes: >-
+      Discovered 22 Dec. €750 to €7,500 a year by number of credits, for specified part-time courses only,
+      with one income limit. Not in the v1.0 record list.
 
   # UCD awards, chosen by the owner on 22 Dec. They replace SCH-INST-ROI-1 and SCH-INST-ROI-2.
   - id: SCH-ROI-UCD-CNF

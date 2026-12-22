@@ -227,3 +227,26 @@ questions:
           increase starts. If it were 2026, the 2026 maximums (€1,000 / €2,000) would be wrong, so
           this blocks verifying the 2026 amounts as well as the 2027 version. Next step: check
           whether the same gov.ie page names the tax year, or wait for Revenue to update its page.
+
+  - id: Q-009
+    relates_to: SCH-ROI-SUSI-FEE
+    question: >-
+      Is the 2026/27 student contribution in the Republic of Ireland €2,350 or €2,500? HEA says
+      €2,350. SFNI's 2026/27 guide says €2,500, and SUSI's field trip page uses €2,500 in an example.
+    why_it_matters: >-
+      It's what the SUSI fee grant pays, and it caps the SFNI Student Contribution Loan (SCH-NI-SCL).
+      A cut to €2,350 after SFNI wrote its guide would explain it, but no page read so far says so.
+    blocking: false
+    raised: 2026-12-22
+    status: open
+    findings:
+      - source: SRC-HEA-FREEFEES
+        locator: Opening section
+        quote: "students who are eligible for the Free Fees Initiative are required to pay a student contribution charge of €2,350 per year (2026/27 academic year)"
+      - source: SRC-SFNI-GUIDE-2627
+        locator: Student Contribution Loan section
+        quote: "However, you will be required to pay a student contribution charge of €2,500."
+      - source: SRC-SUSI-FIELDTRIP
+        locator: "How much is the Compulsory Field Trip grant?, example table"
+        quote: "Student Contribution Fee €2,500 €2,500"
+        note: An example, so it may be out of date.

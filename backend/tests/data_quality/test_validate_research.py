@@ -85,13 +85,6 @@ MISTAKES = [
         "published requires verified",
     ),
     (
-        "published without its related scheme",
-        SCL,
-        "publication_status: unpublished",
-        "publication_status: published",
-        "has no record",
-    ),
-    (
         "no second check",
         SCL,
         "verification_status: researching",
@@ -132,6 +125,18 @@ def test_a_mistake_is_caught(copy: Path, file: str, old: str, new: str, message:
     replace_once(copy / file, old, new)
     assert validator.main() == 1
     assert any(message in error for error in validator.errors), validator.errors
+
+
+def test_publishing_needs_the_related_scheme_recorded(copy: Path) -> None:
+    """ADR 0007: a student must never see one scheme without the other it warns about."""
+    replace_once(
+        copy / SCL_SCHEME,
+        "related_scheme: SCH-ROI-SUSI-FEE",
+        "related_scheme: SCH-ROI-UVERSITY",  # in the inventory, but only discovered
+    )
+    replace_once(copy / SCL, "publication_status: unpublished", "publication_status: published")
+    assert validator.main() == 1
+    assert any("has no record" in error for error in validator.errors), validator.errors
 
 
 def test_a_changed_page_must_be_explained(copy: Path) -> None:

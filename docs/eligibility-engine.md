@@ -155,4 +155,4 @@ The plan had separate "pass" and "fail" wording. One `plain_english` line plus t
 ## Known limits
 
 - **It can ask one question too many.** For the Rent Tax Credit, "it's your only home" or "it's a second home for an approved course" covers every student on an approved course. The logic treats the two parts separately, so it still asks about the first. That's safe, only slightly longer.
-- **One scheme can't look at another's result.** "Not if SUSI covers the same cost" is a note on the card in v1.0 (R7). The SFNI loan has a manual check that always applies, so it can never show as "Likely eligible" to a SUSI student. It also can't be published until the SUSI fee grant is recorded (ADR 0007).
+- **One scheme can't look at another's result.** "Not if SUSI covers the same cost" is a note on the card in v1.0 (R7). The SFNI loan has a manual check that always applies, so it can never show as "Likely eligible" to a SUSI student.

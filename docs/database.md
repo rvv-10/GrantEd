@@ -115,7 +115,7 @@ With about 20 schemes, no index is needed for speed. These two evidence indexes 
 
 Running it twice changes nothing, because the YAML decides the final state.
 
-**Relationships.** The SFNI loan excludes students whose fee is covered by SUSI, but `SCH-ROI-SUSI-FEE` has no record yet, so its foreign key would fail. The loader skips the link and says so. The validator refuses to **publish** a version while a relationship points to an unrecorded scheme, so a student never sees the loan without its warning.
+**Relationships.** A relationship may point to a scheme that has no record yet, so its foreign key would fail. The loader skips that link and says so. The validator refuses to **publish** a version while a relationship points to an unrecorded scheme, so a student never sees one scheme without the warning about the other.
 
 ## The review queue and history, without extra tables
 
