@@ -1,0 +1,133 @@
+# Student Assistance Fund, academic year 2026/27. Drafted by Claude on 2026-12-22 (ADR 0005).
+# Each college runs its own fund, so closing dates and amounts are set college by college.
+
+scheme: SCH-ROI-SAF
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-10-01
+valid_to: 2027-09-30
+valid_source:
+  source: SRC-HEA-SAF-GUIDE-2627
+  locator: "4.1 Financial period for the Student Assistance Fund"
+  quote: "The financial year for the 2026/27 SAF is 1 October 2026 – 30 September 2027."
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-HEA-SAF-GUIDE-2627
+  - SRC-HEA-SAF
+
+application:
+  windows:
+    - applies_to: Everyone; each college sets its own dates
+      opens: not_stated
+      closes: not_stated
+  closes_rule: Apply as soon as you can. Some colleges have a closing date, so check with yours.
+  closes_rule_source:
+    source: SRC-HEA-SAF
+    locator: How do I apply?
+    quote: "Some colleges have a closing date for applications and you should check when this is."
+  method: Contact the access or student services office in your college.
+  method_source:
+    source: SRC-HEA-SAF
+    locator: How do I apply?
+    quote: "you should contact the access or student services office in your college for more information on how to apply for the Student Assistance Fund."
+  url: https://hea.ie/funding-governance-performance/funding/student-finance/student-assistance-fund/
+  required_documents: >-
+    Your college will tell you. It may ask for proof of your own or your parents' income, and
+    receipts. GrantEd never asks for these.
+  required_documents_source:
+    source: SRC-HEA-SAF
+    locator: What documentation do I need to apply?
+    quote: "Your college will advise you on the documentation needed to support your application to the Student Assistance Fund."
+
+amounts: not_stated
+amounts_note: >-
+  HEA publishes no amount. Each college decides what to give after looking at the application.
+amounts_source:
+  source: SRC-HEA-SAF
+  locator: What are the funding amounts?
+  quote: "Funding amounts vary and will be determined by your college following an assessment process."
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: college_takes_part
+            plain_english: Your college takes part in the Student Assistance Fund.
+            field: college_in_saf
+            operator: equals
+            value: true
+            basis: official
+            source: SRC-HEA-SAF
+            locator: Which colleges participate in the Student Assistance Fund?
+            quote: "Which colleges participate in the Student Assistance Fund?"
+        - condition:
+            id: course_at_least_1_year
+            plain_english: Your course lasts at least 1 year.
+            field: course_length_years
+            operator: greater_than_or_equal
+            value: 1
+            basis: official
+            source: SRC-HEA-SAF-GUIDE-2627
+            locator: "2.1 Student eligibility"
+            quote: "Applications for the SAF can be made by students registered on higher education courses of not less than one year in duration."
+        - condition:
+            id: course_nfq_level_6_or_higher
+            plain_english: Your course leads to an award at NFQ level 6 to 10.
+            field: course_nfq_level
+            operator: greater_than_or_equal
+            value: 6
+            basis: official
+            source: SRC-HEA-SAF
+            locator: Who can apply?
+            quote: "Students on full- or part-time courses leading to a higher education award (National Framework of Qualifications level 6-10) in Irish universities, institutes of technology and other approved colleges can apply."
+        - condition:
+            id: not_paying_international_fees
+            plain_english: You don't pay international (non-EU) fees.
+            field: fee_status
+            operator: not_in
+            value: [international]
+            basis: official
+            source: SRC-HEA-SAF-GUIDE-2627
+            locator: "2.1 Student eligibility"
+            quote: "International/non-EU fee paying students are not eligible for funding."
+            note: Students from outside the EU who qualify for free or reduced fees can apply.
+        - any:
+            - condition:
+                id: course_is_a_step_up
+                plain_english: >-
+                  Your course leads to a higher qualification than any you already have.
+                field: course_above_highest_award
+                operator: equals
+                value: true
+                basis: interpretation
+                source: SRC-HEA-SAF-GUIDE-2627
+                locator: "2.1 Student eligibility"
+                quote: "Students with a previous higher education qualification at the same NFQ level, or who, in the past, attended higher education without ultimately obtaining a qualification, may be considered for support on a case-by-case basis"
+                note: >-
+                  FLAGGED: the guidelines only say that students with an award at the same level are
+                  looked at case by case. The record reads that as: a higher award is fine, and
+                  anything else is up to the college.
+            - manual:
+                id: same_level_case_by_case
+                kind: exception
+                plain_english: >-
+                  If you already have a qualification at the same level, your college can still
+                  consider you.
+                basis: official
+                source: SRC-HEA-SAF-GUIDE-2627
+                locator: "2.1 Student eligibility"
+                quote: "Students with a previous higher education qualification at the same NFQ level, or who, in the past, attended higher education without ultimately obtaining a qualification, may be considered for support on a case-by-case basis"
+        - manual:
+            id: college_decides
+            kind: check
+            plain_english: >-
+              Your college looks at your finances and decides. It can't pay for tuition fees,
+              registration fees or student loans.
+            basis: official
+            source: SRC-HEA-SAF
+            locator: How will my application be assessed?
+            quote: "Your individual circumstances and financial means will be taken into consideration by your college when assessing your application to the Student Assistance Fund."
