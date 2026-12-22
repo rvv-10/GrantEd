@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-UCD-CNF
+name: UCD Cothrom na Féinne Scholarship (undergraduate)
+organisation: ORG-UCD
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.ucd.ie/all/supportswhilestudying/financialsupports/undergraduatestudents/cothromnafeinne/
+description: >-
+  Over 100 scholarships a year for new first-year students at UCD from low-income households or
+  groups under-represented there. Also gives a mentor, workshops and personal support.
+description_source:
+  source: SRC-UCD-CNF
+  locator: What is the Cothrom na Féinne Scholarship?
+  quote: "There are over 100 Cothrom na Féinne Scholarships available each year"

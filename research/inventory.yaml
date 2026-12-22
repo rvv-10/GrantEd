@@ -268,10 +268,10 @@ schemes:
     discretionary: true
     priority: 12
     primary_source: SRC-UCD-CNF
-    triage_status: researching
+    triage_status: recorded
     notes: >-
-      For new full-time undergraduates, €2,500 to €7,000 a year. Limited places, so meeting the
-      criteria doesn't guarantee an award. Can't be held with another significant scholarship or bursary.
+      Recorded 22 Dec in research/schemes/sch-roi-ucd-cnf/ (2026-27 drafted, from the owner's saved
+      copy). Limited places, so meeting the criteria doesn't guarantee an award.
 
   - id: SCH-ROI-UCD-THINKAGAIN
     name: UCD Think Again Scholarship
