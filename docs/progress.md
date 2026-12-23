@@ -35,6 +35,8 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 - [ ] Day 7, in three parts:
   - [x] Repository review, Q-004, README, Week 2 issues and handover (22 Dec)
   - [ ] Claude's second check, at least 24 hours after the first: Rent Tax Credit on 23 Dec at 01:20 UTC, SFNI loan on 23 Dec at 13:25 UTC. A trial run on 22 Dec found 39 of 40 pages unchanged, no fact changed, and every quote it could check still there. It also found three gaps in the Rent Tax Credit record, to be fixed with the check
+    - [x] Part 1 (23 Dec, 01:20 UTC): all 22 pages read again. 21 unchanged; the DfE NI homepage changed only in its news and publications lists. Every quote citing them is still there. The three gaps are fixed, and an unsupported "no documents are uploaded" was removed. `SCH-ROI-RTC` 2026 is `awaiting_verification`; 2027 stays `researching`
+    - [ ] Part 2: SFNI loan, 13:25 UTC
   - [ ] Owner reviews the flagged items and decides `verified` (ADR 0006)
 - [x] The other 13 v1.0 schemes (issue 14), brought forward on 22 Dec at the owner's request, one PR each (PRs 17–29). Income limits were designed first (ADR 0009, PR 16). All 13 are drafted and `researching`; none is verified
 - [ ] Claude's second check of those 13: scheduled for 23 Dec at 17:10 UTC. The four UCD and QUB records need fresh copies of 4 pages from the owner first
@@ -46,7 +48,7 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 
 | Component | Status |
 | --- | --- |
-| Research database | Implemented as Git registers and validated in CI: 118 sources, 16 version files (15 schemes), 20 schemes in the inventory. Nothing verified yet; second checks on 23 Dec at 01:20, 13:25 and 17:10 UTC |
+| Research database | Implemented as Git registers and validated in CI: 118 sources, 16 version files (15 schemes), 20 schemes in the inventory. Nothing verified yet. `SCH-ROI-RTC` 2026 is awaiting the owner's verification; the other second checks are on 23 Dec at 13:25 and 17:10 UTC |
 | Data model | Designed (`docs/database.md`, ADR 0007); constraints tried in a throwaway PostgreSQL. No models or migrations yet (Week 2) |
 | Eligibility engine | Designed (`docs/eligibility-engine.md`, ADR 0008); the three logic functions are implemented and tested. No rule models, operators or `evaluate` yet (Week 2) |
 | API | Designed |
@@ -61,7 +63,13 @@ The only copy is `research/questions.yaml` (ADR 0005). Open: Q-010 (is a low inc
 ## Owner review queue (ADR 0005: quick checks only Claude can't do)
 
 - **Q-004:** the tuition fee disregard for 2026 is €2,350 / €1,175 once the Finance Act 2026 is enacted. Check the quote on [Revenue's calculation page](https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/education/tuition-fees-paid-for-third-level-education/how-do-you-calculate-the-relief.aspx). No confirmation of enactment was found on 22 Dec. `SCH-ROI-TFR` can't be verified until it is.
-- **Flagged items** for all 15 schemes: Claude lists them after each second check on 23 Dec. Until then, each PR (17–29) lists its own.
+- **`SCH-ROI-RTC` 2026 is ready to verify.** Five flagged items:
+  1. *Interpretation:* Revenue allows a second home for work or for an approved course. GrantEd models only the course.
+  2. *Interpretation:* in the parent's claim, the "no HAP, Rent Supplement or RAS" rule is applied to the student's tenancy. Revenue only says "you".
+  3. *From an example:* "in digs, only the room part counts" comes from Revenue's example of John in student digs, not from a stated rule.
+  4. *Relies on the owner's summary:* 2026 keeps €1,000 / €2,000 because the Budget 2027 increase starts on 1 January 2027 (Q-008). Revenue's page agrees for 2026.
+  5. *Old wording:* Revenue's conditions page still describes claiming for 2025, so the claim steps come from its "How to claim for 2026" section. It gives no opening or closing date (`not_stated`).
+- **Flagged items** for the other 14 schemes: Claude lists them after each second check on 23 Dec. Until then, each PR (17–29) lists its own.
 - **Q-005, Q-009 and Q-010:** agree with the answers, or with following the stricter applicant guidelines for the 1916 Bursary (Q-010).
 - **Fresh page copies** for the second check, saved after 13:15 on 23 Dec (24 hours after the first copies were read): UCD Cothrom na Féinne, UCD Think Again, QUB University Bursaries, QUB Student Financial Support.
 - **Scope:** do `SCH-NI-SUPPORTFUNDS`, `SCH-ROI-SAA`, `SCH-ROI-UVERSITY`, `SCH-ROI-SUSI-PG` and `SCH-ROI-SUSI-PT` join v1.0? They were found on the way and are only `discovered`.
@@ -83,13 +91,18 @@ _None yet._
 
 - `backend/scripts/validate_research.py` is hand-written, now with pytest tests. In Week 2, replace its checks with the Pydantic models, and `docs/fields.md` parsing with the `app/profile/` module.
 - CI doesn't yet reject edits to a published version file, though ADR 0002 says it should. Needed before the first record is published (issue 13).
-- Rent Tax Credit 2027 can't be verified yet: Revenue's amount page still gives €1,000 / €2,000 "For 2024 to 2028", and the 2027 application method is `not_researched`.
+- Rent Tax Credit 2027 can't be verified yet: on 23 Dec Revenue's amount page still gave €1,000 / €2,000 "For 2024 to 2028", and the 2027 application method is `not_researched`.
 
 ## Decisions needing an ADR
 
 _None right now. R4–R9 and the Day 3 approvals are in ADR 0007._
 
 ## Session log
+
+### 2026-12-23 (second check, part 1)
+- **Built:** second check of the 22 pages first read by 01:12 UTC on 22 Dec; Rent Tax Credit record corrected (two new checks for the student or parent to confirm, a digs note, a stronger quote); status tests in `test_validate_research.py` no longer depend on where a real record has got to (tested)
+- **Learned:** why a page with an unchanged hash can still hold a rule the record missed; why a test should set up its own state instead of borrowing it from live data
+- **Next task:** the owner's review of `SCH-ROI-RTC` 2026; part 2 at 13:25 UTC and part 3 at 17:10 UTC
 
 ### 2026-12-22 (the 13 remaining schemes)
 - **Owner decided:** GrantEd may ask both skippable yes-or-no questions, about disability (`SCH-ROI-FSD`, `SCH-NI-DSA`) and identifying as female (`SCH-ROI-UCD-THINKAGAIN`)
