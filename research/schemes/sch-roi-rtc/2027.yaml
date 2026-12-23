@@ -1,6 +1,8 @@
 # Rent Tax Credit, tax year 2027. Drafted by Claude on 2026-12-22 (ADR 0005).
 # Rules copied from 2026: Revenue's condition pages cover tax years 2022 to 2028.
-# Amounts come from the Budget 2027 announcement (Q-008): re-check against Revenue once it updates.
+# Amounts come from the Budget 2027 announcement (Q-008). They conflict with Revenue's amount page, which
+# still gave €1,000 / €2,000 "For 2024 to 2028" at the second check on 2026-12-23. So this version stays
+# `researching` until Revenue updates that page and its claim page covers 2027.
 # Shape: docs/database.md. Rule nodes follow the planned engine format: each node
 # is exactly one of `all`, `any`, `not`, `condition` or `manual`.
 # Field names and values are defined in docs/fields.md.
@@ -33,8 +35,8 @@ application:
   method: not_researched     # Revenue's claim page describes 2026 only; re-check in January 2027
   url: https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/land-and-property/rent-credit/how-to-claim.aspx
   required_documents: >-
-    No documents are uploaded. Give the RTB number for the tenancy where one applies, and keep all
-    rental records in case Revenue asks for them.
+    Give the RTB number for the tenancy where one applies, and keep all rental records in case
+    Revenue asks for them.
   required_documents_source:
     source: SRC-REV-RTC-CLAIM
     locator: "How to claim, opening paragraphs"
@@ -51,8 +53,18 @@ amounts:
     effective_from: 2027-01-01
     effective_to: 2027-12-31
     calculation_note: >-
-      Budget 2027 figure, subject to the Finance Act. The Budget quote doesn't say whether the
-      20% rate and the Income Tax cap change; confirm with Revenue before verifying.
+      FLAGGED: a Budget 2027 figure, subject to the Finance Act. On 23 Dec 2026 Revenue's page still
+      gave €1,000 "For 2024 to 2028". The Budget quote doesn't say whether the 20% rate and the
+      Income Tax cap change; confirm with Revenue before verifying. In digs, only the part paid for
+      the room counts, not the part for food and board.
+    calculation_note_source:
+      source: SRC-REV-RTC-ALL
+      locator: "Tenancy: example of student digs"
+      quote: "John will have to apportion his monthly rental payment between: … the amount attributed to the food and board provided to him"
+    conflicting_source:
+      source: SRC-REV-RTC-AMOUNT
+      locator: "How much can you claim?"
+      quote: "For 2024 to 2028, the maximum amount you can claim is:"
     source: SRC-GOV-BUDGET27-GUIDE
     locator: "Search: Rent Tax Credit"
     quote: "Rent Tax credit is being increased by €150 to €1,150 for single claimant and by €300 to €2,300 for a couple"
@@ -65,7 +77,18 @@ amounts:
     frequency: per_tax_year
     effective_from: 2027-01-01
     effective_to: 2027-12-31
-    calculation_note: Budget 2027 figure, subject to the Finance Act.
+    calculation_note: >-
+      FLAGGED: a Budget 2027 figure, subject to the Finance Act. On 23 Dec 2026 Revenue's page still
+      gave €2,000 "For 2024 to 2028". In digs, only the part paid for the room counts, not the part
+      for food and board.
+    calculation_note_source:
+      source: SRC-REV-RTC-ALL
+      locator: "Tenancy: example of student digs"
+      quote: "John will have to apportion his monthly rental payment between: … the amount attributed to the food and board provided to him"
+    conflicting_source:
+      source: SRC-REV-RTC-AMOUNT
+      locator: "How much can you claim?"
+      quote: "For 2024 to 2028, the maximum amount you can claim is:"
     source: SRC-GOV-BUDGET27-GUIDE
     locator: "Search: Rent Tax Credit"
     quote: "Rent Tax credit is being increased by €150 to €1,150 for single claimant and by €300 to €2,300 for a couple"
@@ -82,10 +105,10 @@ rules:
             operator: equals
             value: student
             basis: official
-            source: SRC-REV-RTC
-            locator: Overview
-            quote: "your principal private residence"
-            note: The overview lists rent "you pay" for your principal private residence or a property used to attend an approved course.
+            source: SRC-REV-RTC-PPR
+            locator: Opening paragraph
+            quote: "The Rent Tax Credit is available where you pay rent in respect of your principal private residence."
+            note: Rent you pay for a second home, used to attend an approved course, can also count (see second_home_for_course).
         - condition:
             id: property_in_state
             plain_english: The rented home is a residential property in the Republic of Ireland.
@@ -116,6 +139,23 @@ rules:
             source: SRC-REV-RTC-ALL
             locator: Landlord
             quote: "You cannot claim the Rent Tax Credit if your landlord is a Housing Association or Approved Housing Body."
+        - manual:
+            id: tenancy_with_landlord_consent
+            kind: check
+            plain_english: >-
+              The rent is paid under a tenancy, and the landlord agreed to it.
+            basis: official
+            source: SRC-REV-RTC-ALL
+            locator: Tenancy
+            quote: "The payment must have been made under a tenancy. A tenancy must have been entered into with the consent of the landlord."
+        - manual:
+            id: rent_due_and_paid_in_year
+            kind: check
+            plain_english: The rent was both due and paid in the tax year of the claim.
+            basis: official
+            source: SRC-REV-RTC-ALL
+            locator: Formal claim
+            quote: "Your claim must relate to rental payments which were due, and were paid, during the relevant tax year."
         - manual:
             id: tenancy_registered
             kind: check
@@ -294,6 +334,23 @@ rules:
             source: SRC-REV-RTC-ALL
             locator: Landlord
             quote: "You cannot claim the Rent Tax Credit if your landlord is a Housing Association or Approved Housing Body."
+        - manual:
+            id: tenancy_with_landlord_consent_child
+            kind: check
+            plain_english: >-
+              The rent is paid under a tenancy, and the landlord agreed to it.
+            basis: official
+            source: SRC-REV-RTC-ALL
+            locator: Tenancy
+            quote: "The payment must have been made under a tenancy. A tenancy must have been entered into with the consent of the landlord."
+        - manual:
+            id: rent_due_and_paid_in_year_child
+            kind: check
+            plain_english: The rent was both due and paid in the tax year of the claim.
+            basis: official
+            source: SRC-REV-RTC-ALL
+            locator: Formal claim
+            quote: "Your claim must relate to rental payments which were due, and were paid, during the relevant tax year."
         - manual:
             id: tenancy_registered_child
             kind: check

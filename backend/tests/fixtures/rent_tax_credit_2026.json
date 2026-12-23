@@ -15,10 +15,10 @@
               "operator": "equals",
               "value": "student",
               "basis": "official",
-              "source": "SRC-REV-RTC",
-              "locator": "Overview",
-              "quote": "your principal private residence",
-              "note": "The overview lists rent \"you pay\" for your principal private residence or a property used to attend an approved course."
+              "source": "SRC-REV-RTC-PPR",
+              "locator": "Opening paragraph",
+              "quote": "The Rent Tax Credit is available where you pay rent in respect of your principal private residence.",
+              "note": "Rent you pay for a second home, used to attend an approved course, can also count (see second_home_for_course)."
             }
           },
           {
@@ -58,6 +58,28 @@
               "source": "SRC-REV-RTC-ALL",
               "locator": "Landlord",
               "quote": "You cannot claim the Rent Tax Credit if your landlord is a Housing Association or Approved Housing Body."
+            }
+          },
+          {
+            "manual": {
+              "id": "tenancy_with_landlord_consent",
+              "kind": "check",
+              "plain_english": "The rent is paid under a tenancy, and the landlord agreed to it.",
+              "basis": "official",
+              "source": "SRC-REV-RTC-ALL",
+              "locator": "Tenancy",
+              "quote": "The payment must have been made under a tenancy. A tenancy must have been entered into with the consent of the landlord."
+            }
+          },
+          {
+            "manual": {
+              "id": "rent_due_and_paid_in_year",
+              "kind": "check",
+              "plain_english": "The rent was both due and paid in the tax year of the claim.",
+              "basis": "official",
+              "source": "SRC-REV-RTC-ALL",
+              "locator": "Formal claim",
+              "quote": "Your claim must relate to rental payments which were due, and were paid, during the relevant tax year."
             }
           },
           {
@@ -287,6 +309,28 @@
               "source": "SRC-REV-RTC-ALL",
               "locator": "Landlord",
               "quote": "You cannot claim the Rent Tax Credit if your landlord is a Housing Association or Approved Housing Body."
+            }
+          },
+          {
+            "manual": {
+              "id": "tenancy_with_landlord_consent_child",
+              "kind": "check",
+              "plain_english": "The rent is paid under a tenancy, and the landlord agreed to it.",
+              "basis": "official",
+              "source": "SRC-REV-RTC-ALL",
+              "locator": "Tenancy",
+              "quote": "The payment must have been made under a tenancy. A tenancy must have been entered into with the consent of the landlord."
+            }
+          },
+          {
+            "manual": {
+              "id": "rent_due_and_paid_in_year_child",
+              "kind": "check",
+              "plain_english": "The rent was both due and paid in the tax year of the claim.",
+              "basis": "official",
+              "source": "SRC-REV-RTC-ALL",
+              "locator": "Formal claim",
+              "quote": "Your claim must relate to rental payments which were due, and were paid, during the relevant tax year."
             }
           },
           {

@@ -34,6 +34,9 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:19f165dc43d7b3aa110690a5e6c97b13a1330813ec95fe43adb538047d4b7637
+      - date: 2026-12-23
+        by: claude
+        content_hash: sha256:19f165dc43d7b3aa110690a5e6c97b13a1330813ec95fe43adb538047d4b7637
     notes: "Homepage: no single publication date applies."
 
   - id: SRC-SUSI-INCOME
@@ -48,6 +51,9 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:58f9f100cc2d81288a4d8526810974c0073f369d6fed60fcb050b58a03a40833
+      - date: 2026-12-23
+        by: claude
+        content_hash: sha256:58f9f100cc2d81288a4d8526810974c0073f369d6fed60fcb050b58a03a40833
 
   - id: SRC-SUSI-THRESH
     title: "SUSI: Full-time undergraduate income thresholds and grant award rates 2026/27"
@@ -59,6 +65,9 @@ sources:
     publication_date: not_stated
     checks:
       - date: 2026-12-22
+        by: claude
+        content_hash: sha256:eaf7f90f10c9762e59450201533288dd7e88044ab6dc5c915db47096aca75df1
+      - date: 2026-12-23
         by: claude
         content_hash: sha256:eaf7f90f10c9762e59450201533288dd7e88044ab6dc5c915db47096aca75df1
     notes: "Canonical host is www.susi.ie (susi.ie redirects; review C9 settled). Headed 'Academic Year 2026/27'; says its table already reflects the January 2027 changes. Also lists the €500 Student Contribution grant at €120,000."
@@ -75,6 +84,9 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:5098a81f3650db4f83429cb4986cbd827950b3c04070b9440675fe98f40a0501
+      - date: 2026-12-23
+        by: claude
+        content_hash: sha256:5098a81f3650db4f83429cb4986cbd827950b3c04070b9440675fe98f40a0501
     notes: "January 2026 and September 2026 measures; 'All measures are subject to legislation'. Special Rate non-adjacent €7,936 from the start of AY 2026/27 (matches the snapshot's AMT-0001 figure)."
 
   - id: SRC-SUSI-BUDGET27
@@ -89,6 +101,9 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:f9aaf270a2cecc2308ae641b158019dbeae489920bd3db065e405216950708f6
+      - date: 2026-12-23
+        by: claude
+        content_hash: sha256:f9aaf270a2cecc2308ae641b158019dbeae489920bd3db065e405216950708f6
     notes: "Added 22 Dec. January 2027 pro-rata maintenance increase for all maintenance grant holders; September 2027 measures; subject to legislation. Official replacement for SRC-IT-BUDGET27 on SUSI measures (Q-002)."
 
   - id: SRC-SUSI-APPROVED-UG-FT
@@ -101,6 +116,9 @@ sources:
     publication_date: not_stated
     checks:
       - date: 2026-12-22
+        by: claude
+        content_hash: sha256:a0837eae60e51035f0d32faf11c1a7128761fc95633a6241c47128b1b5cdade0
+      - date: 2026-12-23
         by: claude
         content_hash: sha256:a0837eae60e51035f0d32faf11c1a7128761fc95633a6241c47128b1b5cdade0
     notes: "Added 22 Dec (Q-006). Lists by Universities, Institutes of Technology, HEIs and prescribed courses; names CAO institutions whose courses are not eligible."
@@ -313,6 +331,9 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:86190f547977e643496ac8caf93c06b39f839ca204386e3cc5760f6df76782f4
+      - date: 2026-12-23
+        by: claude
+        content_hash: sha256:86190f547977e643496ac8caf93c06b39f839ca204386e3cc5760f6df76782f4
 
   - id: SRC-HEA-1916
     title: "HEA: 1916 Bursary"
@@ -324,6 +345,9 @@ sources:
     publication_date: not_stated
     checks:
       - date: 2026-12-22
+        by: claude
+        content_hash: sha256:7303217e8f8ae62816252e917a16f18390d5c27fc75799ad113543edd448ceee
+      - date: 2026-12-23
         by: claude
         content_hash: sha256:7303217e8f8ae62816252e917a16f18390d5c27fc75799ad113543edd448ceee
     notes: "Co-funded by the Government and the EU through DFHERIS; colleges award it. Points to a separate 1916 Bursary website, not yet in this register."
@@ -340,6 +364,9 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:7b68803d87c0530ace6420daff88fbe058ffc49c942c49107eb797cac7332581
+      - date: 2026-12-23
+        by: claude
+        content_hash: sha256:7b68803d87c0530ace6420daff88fbe058ffc49c942c49107eb797cac7332581
     notes: "Apply through the college's access or student services office; lists participating colleges."
 
   - id: SRC-HEA-FSD
@@ -354,6 +381,9 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:b2e4cf0f3ac88cef918bc1dc0d4e575448680510796809d66baaebe38c348c09
+      - date: 2026-12-23
+        by: claude
+        content_hash: sha256:b2e4cf0f3ac88cef918bc1dc0d4e575448680510796809d66baaebe38c348c09
     notes: "Also supports Irish students on approved courses in the UK, including NI. PLC (further education) part moved to SOLAS in 2020/21."
 
   - id: SRC-REV-TFR
@@ -366,6 +396,9 @@ sources:
     publication_date: 2026-11-19
     checks:
       - date: 2026-12-22
+        by: claude
+        content_hash: sha256:19dd13d0f73716f9e56ffb38e19135e58e3bf9a9465fd6bd120f465957b021df
+      - date: 2026-12-23
         by: claude
         content_hash: sha256:19dd13d0f73716f9e56ffb38e19135e58e3bf9a9465fd6bd120f465957b021df
     notes: "Page shows 'Published: 19 November 2026'. Its Budget 2027 note reduces the tax year 2026 disregard to €2,350 FT / €1,175 PT, but the body still gives the earlier €3,000 / €1,500 (explained in Q-004)."
@@ -396,6 +429,9 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:43f45c27652ea14c940186a8b5ec28418bd9f11c1fa6752e219b7e1be8f7632b
+      - date: 2026-12-23
+        by: claude
+        content_hash: sha256:43f45c27652ea14c940186a8b5ec28418bd9f11c1fa6752e219b7e1be8f7632b
     notes: "Page shows 'Published: 01 January 2026'. Credit available for tax years 2022 to 2028; covers rent for a property used by your child to attend an approved course (lead for Q-001, Day 3)."
 
   - id: SRC-REV-RTC-ALL
@@ -408,6 +444,9 @@ sources:
     publication_date: 2026-01-01
     checks:
       - date: 2026-12-22
+        by: claude
+        content_hash: sha256:f4803f5bd3203453c3894f60a56b12a8137389a6f2b68e8c0efca66d02e3e47f
+      - date: 2026-12-23
         by: claude
         content_hash: sha256:f4803f5bd3203453c3894f60a56b12a8137389a6f2b68e8c0efca66d02e3e47f
     notes: "Added 22 Dec (Day 3). Page shows Published: 01 January 2026. Tenancy (RTB registration where required, incl. student-specific accommodation), property in the State, no State housing support (HAP, Rent Supplement, RAS), landlord not a Housing Association or Approved Housing Body."
@@ -424,6 +463,9 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:74c277e354a8d6535756cc9b28c1a2810bbc0c00a9ebea8537d990a574e65b2c
+      - date: 2026-12-23
+        by: claude
+        content_hash: sha256:74c277e354a8d6535756cc9b28c1a2810bbc0c00a9ebea8537d990a574e65b2c
     notes: "Added 22 Dec (Day 3). Page shows Published: 01 January 2026. Not available where claimant and landlord are parent and child; other relatives only where the tenancy is RTB-registered."
 
   - id: SRC-REV-RTC-SECOND
@@ -436,6 +478,9 @@ sources:
     publication_date: 2026-01-01
     checks:
       - date: 2026-12-22
+        by: claude
+        content_hash: sha256:c471e6b8822dd5d6ce95c23013abf7e1ad017a03bc8f7051ad27d5f7bf5c2640
+      - date: 2026-12-23
         by: claude
         content_hash: sha256:c471e6b8822dd5d6ce95c23013abf7e1ad017a03bc8f7051ad27d5f7bf5c2640
     notes: "Added 22 Dec (Day 3). Page shows Published: 01 January 2026. Second home must facilitate employment, office, trade, profession or an approved course."
@@ -452,6 +497,9 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:919344c5d31f1cbb53e7dbcf49480945095e03162055467de82010345d3f8ae4
+      - date: 2026-12-23
+        by: claude
+        content_hash: sha256:919344c5d31f1cbb53e7dbcf49480945095e03162055467de82010345d3f8ae4
     notes: "Added 22 Dec (Day 3). Page shows Published: 01 January 2026. The parent-claim path (Q-001): approved course (same meaning as tuition fee relief), child's term-time principal residence, no family relationship with the landlord, child under 23 at the start of the tax year they first started an approved course."
 
   - id: SRC-REV-RTC-AMOUNT
@@ -466,6 +514,9 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:edef66ff7885b88dc4bd450b6dbf29b5f2e0e3159b47d0aece313a96753e682d
+      - date: 2026-12-23
+        by: claude
+        content_hash: sha256:edef66ff7885b88dc4bd450b6dbf29b5f2e0e3159b47d0aece313a96753e682d
     notes: "Added 22 Dec (Day 3). Page shows Published: 01 January 2026. Relief at 20%; maximum €1,000 (€2,000 jointly assessed couple) for 2024 to 2028; limited to the claimant's Income Tax liability; no relief against USC or PRSI."
 
   - id: SRC-REV-RTC-CLAIM
@@ -478,6 +529,9 @@ sources:
     publication_date: 2026-01-01
     checks:
       - date: 2026-12-22
+        by: claude
+        content_hash: sha256:c4192d4713ae124eff5e07242bab323f95fc9a7a8b7b51181c88ec0368e8e3de
+      - date: 2026-12-23
         by: claude
         content_hash: sha256:c4192d4713ae124eff5e07242bab323f95fc9a7a8b7b51181c88ec0368e8e3de
     notes: "Added 22 Dec (Day 3). Page shows Published: 01 January 2026. 2026: PAYE claims in-year through myAccount, or on the 2026 Income Tax Return in 2027. Earlier years via the Income Tax Return."
@@ -1153,6 +1207,9 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:1479fdb72829eafb43c04eaeff59583e9c6a711b59354a1e5d518949dce84d5b
+      - date: 2026-12-23
+        by: claude
+        content_hash: sha256:1479fdb72829eafb43c04eaeff59583e9c6a711b59354a1e5d518949dce84d5b
     notes: "Homepage. For the provider inventory; each scheme's own approved list still decides eligibility (Q-006)."
 
   - id: SRC-SFNI-HOME
@@ -1593,6 +1650,10 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:6a350b1f4e585edd88c63b6f5fe8e39dc17e6726c760dc4bdcb0edefeb7069b6
+      - date: 2026-12-23
+        by: claude
+        content_hash: sha256:6bf1e45eef6c36ab8d021843554a641350ed7b3b93ad7095db726217961ccfb7
+        change: none_to_facts     # only the rotating news and publications lists
     notes: "Homepage: no single publication date applies."
 
   - id: SRC-GOVUK-SF
@@ -1607,6 +1668,9 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:6a1a1544d8819566a801fd4d903e6d0721c1ac2361738f9b68c0a40f2b7503d6
+      - date: 2026-12-23
+        by: claude
+        content_hash: sha256:6a1a1544d8819566a801fd4d903e6d0721c1ac2361738f9b68c0a40f2b7503d6
     notes: "Date from GOV.UK's public-updated-at publishing metadata (no date is shown in the page text). Mostly England; use only where it states NI rules."
 
   - id: SRC-DPC
@@ -1619,6 +1683,9 @@ sources:
     publication_date: not_applicable
     checks:
       - date: 2026-12-22
+        by: claude
+        content_hash: sha256:3ae2f8d77fce2eba6d2662a22e6c993f297c3977d176b6fc137d01c977a615ad
+      - date: 2026-12-23
         by: claude
         content_hash: sha256:3ae2f8d77fce2eba6d2662a22e6c993f297c3977d176b6fc137d01c977a615ad
     notes: "Homepage (redirects to /en). Regulator, so tier 1 for privacy facts; not a scheme source (review D4)."

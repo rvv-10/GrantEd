@@ -1,4 +1,4 @@
-# Rent Tax Credit, tax year 2026. Drafted by Claude on 2026-12-22 (ADR 0005).
+# Rent Tax Credit, tax year 2026. Drafted by Claude on 2026-12-22, second check 2026-12-23 (ADR 0005).
 # Shape: docs/database.md. Rule nodes follow the planned engine format: each node
 # is exactly one of `all`, `any`, `not`, `condition` or `manual`.
 # Field names and values are defined in docs/fields.md.
@@ -9,7 +9,7 @@ tax_year: 2026
 academic_year: not_applicable
 valid_from: 2026-01-01
 valid_to: 2026-12-31
-verification_status: researching
+verification_status: awaiting_verification
 publication_status: unpublished
 questions: []        # Q-008 resolved: the Budget 2027 increase starts in tax year 2027, so 2026 keeps these amounts
 
@@ -36,8 +36,8 @@ application:
     quote: "If you are a PAYE taxpayer, you are able to claim the credit in-year through myAccount, for rent paid in 2026."
   url: https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/land-and-property/rent-credit/how-to-claim.aspx
   required_documents: >-
-    No documents are uploaded. Give the RTB number for the tenancy where one applies, and keep all
-    rental records in case Revenue asks for them.
+    Give the RTB number for the tenancy where one applies, and keep all rental records in case
+    Revenue asks for them.
   required_documents_source:
     source: SRC-REV-RTC-CLAIM
     locator: "How to claim, opening paragraphs"
@@ -55,7 +55,12 @@ amounts:
     effective_to: 2026-12-31
     calculation_note: >-
       The credit is the lowest of: 20% of the rent paid; €1,000; and the claimant's Income Tax
-      liability. It gives no relief against USC or PRSI.
+      liability. It gives no relief against USC or PRSI. In digs, only the part paid for the room
+      counts, not the part for food and board.
+    calculation_note_source:
+      source: SRC-REV-RTC-ALL
+      locator: "Tenancy: example of student digs"
+      quote: "John will have to apportion his monthly rental payment between: … the amount attributed to the food and board provided to him"
     source: SRC-REV-RTC-AMOUNT
     locator: "How much can you claim?"
     quote: "€1,000 for all other cases."
@@ -68,7 +73,13 @@ amounts:
     frequency: per_tax_year
     effective_from: 2026-01-01
     effective_to: 2026-12-31
-    calculation_note: The lowest of 20% of the rent paid, €2,000 and the couple's Income Tax liability.
+    calculation_note: >-
+      The lowest of 20% of the rent paid, €2,000 and the couple's Income Tax liability. In digs, only
+      the part paid for the room counts, not the part for food and board.
+    calculation_note_source:
+      source: SRC-REV-RTC-ALL
+      locator: "Tenancy: example of student digs"
+      quote: "John will have to apportion his monthly rental payment between: … the amount attributed to the food and board provided to him"
     source: SRC-REV-RTC-AMOUNT
     locator: "How much can you claim?"
     quote: "€2,000 for a jointly assessed couple"
@@ -85,10 +96,10 @@ rules:
             operator: equals
             value: student
             basis: official
-            source: SRC-REV-RTC
-            locator: Overview
-            quote: "your principal private residence"
-            note: The overview lists rent "you pay" for your principal private residence or a property used to attend an approved course.
+            source: SRC-REV-RTC-PPR
+            locator: Opening paragraph
+            quote: "The Rent Tax Credit is available where you pay rent in respect of your principal private residence."
+            note: Rent you pay for a second home, used to attend an approved course, can also count (see second_home_for_course).
         - condition:
             id: property_in_state
             plain_english: The rented home is a residential property in the Republic of Ireland.
@@ -119,6 +130,23 @@ rules:
             source: SRC-REV-RTC-ALL
             locator: Landlord
             quote: "You cannot claim the Rent Tax Credit if your landlord is a Housing Association or Approved Housing Body."
+        - manual:
+            id: tenancy_with_landlord_consent
+            kind: check
+            plain_english: >-
+              The rent is paid under a tenancy, and the landlord agreed to it.
+            basis: official
+            source: SRC-REV-RTC-ALL
+            locator: Tenancy
+            quote: "The payment must have been made under a tenancy. A tenancy must have been entered into with the consent of the landlord."
+        - manual:
+            id: rent_due_and_paid_in_year
+            kind: check
+            plain_english: The rent was both due and paid in the tax year of the claim.
+            basis: official
+            source: SRC-REV-RTC-ALL
+            locator: Formal claim
+            quote: "Your claim must relate to rental payments which were due, and were paid, during the relevant tax year."
         - manual:
             id: tenancy_registered
             kind: check
@@ -297,6 +325,23 @@ rules:
             source: SRC-REV-RTC-ALL
             locator: Landlord
             quote: "You cannot claim the Rent Tax Credit if your landlord is a Housing Association or Approved Housing Body."
+        - manual:
+            id: tenancy_with_landlord_consent_child
+            kind: check
+            plain_english: >-
+              The rent is paid under a tenancy, and the landlord agreed to it.
+            basis: official
+            source: SRC-REV-RTC-ALL
+            locator: Tenancy
+            quote: "The payment must have been made under a tenancy. A tenancy must have been entered into with the consent of the landlord."
+        - manual:
+            id: rent_due_and_paid_in_year_child
+            kind: check
+            plain_english: The rent was both due and paid in the tax year of the claim.
+            basis: official
+            source: SRC-REV-RTC-ALL
+            locator: Formal claim
+            quote: "Your claim must relate to rental payments which were due, and were paid, during the relevant tax year."
         - manual:
             id: tenancy_registered_child
             kind: check
