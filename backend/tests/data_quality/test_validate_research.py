@@ -1,11 +1,13 @@
 """The research validator: the real files pass, and each kind of mistake is caught."""
 
 import json
+import re
 import shutil
 from collections.abc import Callable
 from pathlib import Path
 
 import pytest
+import yaml
 
 from scripts import validate_research as validator
 
@@ -84,27 +86,6 @@ MISTAKES = [
         "publication_status: published",
         "published requires verified",
     ),
-    (
-        "no second check",
-        SCL,
-        "verification_status: researching",
-        "verification_status: awaiting_verification",
-        "second check",
-    ),
-    (
-        "verified without the owner",
-        RTC,
-        "verification_status: researching\n",
-        OWNER_BLOCK.format(by="claude"),
-        "verified_by must be owner",
-    ),
-    (
-        "no owner's words",
-        RTC,
-        "verification_status: researching\n",
-        OWNER_BLOCK.format(by="owner"),
-        "copied exactly",
-    ),
     # registers
     ("bad institution id", INSTITUTIONS, "id: INST-NI-QUB", "id: QUB", "id must look like"),
     ("checklist typo", INSTITUTIONS, "access_office:", "acces_office:", "exactly the items"),
@@ -125,6 +106,35 @@ def test_a_mistake_is_caught(copy: Path, file: str, old: str, new: str, message:
     replace_once(copy / file, old, new)
     assert validator.main() == 1
     assert any(message in error for error in validator.errors), validator.errors
+
+
+def set_verification(path: Path, block: str) -> None:
+    """Swap the status whatever it is now, so these tests outlive each record's real progress."""
+    text = path.read_text(encoding="utf-8")
+    pattern = r"^verification_status: .*\n(?:verification:\n(?:  .*\n)+)?"
+    text, count = re.subn(pattern, lambda _: block, text, count=1, flags=re.MULTILINE)
+    assert count == 1
+    path.write_text(text, encoding="utf-8")
+
+
+@pytest.mark.parametrize(
+    ("by", "message"), [("claude", "verified_by must be owner"), ("owner", "copied exactly")]
+)
+def test_verified_needs_the_owner_and_their_words(copy: Path, by: str, message: str) -> None:
+    set_verification(copy / RTC, OWNER_BLOCK.format(by=by))
+    assert validator.main() == 1
+    assert any(message in error for error in validator.errors), validator.errors
+
+
+def test_awaiting_verification_needs_a_second_check(copy: Path) -> None:
+    path = copy / SOURCES
+    register = yaml.safe_load(path.read_text(encoding="utf-8"))
+    for source in register["sources"]:
+        source["checks"] = source["checks"][:1]
+    path.write_text(yaml.safe_dump(register, allow_unicode=True), encoding="utf-8")
+    set_verification(copy / SCL, "verification_status: awaiting_verification\n")
+    assert validator.main() == 1
+    assert any("second check" in error for error in validator.errors), validator.errors
 
 
 def test_publishing_needs_the_related_scheme_recorded(copy: Path) -> None:
@@ -161,7 +171,7 @@ def test_rent_tax_credit_fixture_follows_the_rule_format(monkeypatch: pytest.Mon
         validator.check_rule_node(entry["claimant"], entry["rule"], source_ids, ids, fields)
     assert validator.errors == []
     assert [entry["claimant"] for entry in fixture["rules"]] == ["student", "parent"]
-    assert len(ids) == len(set(ids)) == 22
+    assert len(ids) == len(set(ids)) == 26
 
 
 INCOME_LIMIT = {
