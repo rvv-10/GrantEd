@@ -13,8 +13,8 @@ In development. Planned end of v1.0: 14 February 2027.
 | Research records | 15 schemes recorded (16 yearly versions), checked by CI. 13 versions verified by Claude, none published yet |
 | Database | 12 tables, filled from the research records by a tested loader |
 | Eligibility engine | Implemented and tested against every recorded rule |
-| API | Implemented and tested: browse the schemes, or send answers and get explained results |
-| Website | Started: a home page and a list of schemes. Tested |
+| API | Implemented and tested: browse the schemes, get the next question, or send answers and get explained results |
+| Website | Started: a home page, the questionnaire and a list of schemes. Tested. It doesn't show results yet |
 | Deployment | Designed |
 
 Designed ≠ implemented ≠ tested ≠ verified ≠ deployed. Day-to-day detail is in [docs/progress.md](docs/progress.md).
@@ -78,7 +78,7 @@ Fill them with the research. Run this again whenever `research/` changes:
 python -m scripts.load_research
 ```
 
-No scheme is published yet, so the results would be empty. While developing, you can preview the verified ones:
+No scheme is published yet, so there would be no questions and no results. While developing, you can preview the verified ones:
 
 ```bash
 export GRANTED_PREVIEW_VERIFIED=true

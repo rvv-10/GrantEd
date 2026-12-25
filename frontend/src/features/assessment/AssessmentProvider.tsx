@@ -1,0 +1,24 @@
+import { createContext, useContext, useState, type ReactNode } from 'react'
+import type { Question } from '../../services/api'
+import type { Step } from './steps'
+
+/** `questions` is null until the first answer. Before that, the page uses what its loader got. */
+type Progress = { steps: Step[]; questions: Question[] | null }
+
+export const NOTHING_YET: Progress = { steps: [], questions: null }
+
+const Context = createContext<[Progress, (progress: Progress) => void] | null>(null)
+
+/**
+ * Keeps the answers while the student looks at other pages. They're only ever in this tab's memory:
+ * never in the address, `localStorage` or `sessionStorage`. Closing or reloading the tab clears them.
+ */
+export function AssessmentProvider({ children }: { children: ReactNode }) {
+  return <Context value={useState(NOTHING_YET)}>{children}</Context>
+}
+
+export function useProgress() {
+  const context = useContext(Context)
+  if (!context) throw new Error('useProgress needs an AssessmentProvider above it')
+  return context
+}

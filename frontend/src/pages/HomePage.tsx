@@ -31,9 +31,12 @@ export function HomePage() {
           Grants, loans, tax credits, hardship funds, bursaries and scholarships for college
           students in the Republic of Ireland and Northern Ireland, explained in plain English.
         </p>
-        <Link to="/schemes" className="button">
-          Browse the schemes
-        </Link>
+        <div className={styles.actions}>
+          <Link to="/assessment" className="button">
+            Start your assessment
+          </Link>
+          <Link to="/schemes">Browse the schemes</Link>
+        </div>
       </div>
 
       <section aria-labelledby="promises">

@@ -133,7 +133,7 @@ _ALL = (
     ),
     choice(
         "residence_last_5_years",
-        "In the 5 years before your course, where did you live for at least 3 of them? roi means 3 years in the Republic of Ireland; uk_eu_eea_swiss means 3 years in total across those places, but not 3 in the Republic",
+        "In the 5 years before your course, where did you live for at least 3 of them? Pick the first one that's true",
         "roi",
         "uk_eu_eea_swiss",
         "other",
@@ -204,7 +204,7 @@ _ALL = (
     ),
     choice(
         "fee_status",
-        "What kind of tuition fees are you charged? free_fees means the State pays them",
+        "What kind of tuition fees are you charged?",
         "free_fees",
         "eu",
         "international",

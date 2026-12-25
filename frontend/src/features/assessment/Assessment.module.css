@@ -1,0 +1,196 @@
+.assessment {
+  max-width: var(--text-width);
+}
+
+.assessment h1 {
+  font-size: clamp(1.625rem, 1.3rem + 1.5vw, 2.25rem);
+}
+
+/* How far along: the highlighter fills in as the questions go by. */
+.progress {
+  margin-bottom: var(--space-5);
+}
+
+.progress p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--space-4);
+}
+
+.progress span {
+  color: var(--ink-soft);
+}
+
+.progress progress {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 0.75rem;
+  margin-top: var(--space-2);
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.progress progress::-webkit-progress-bar {
+  background: var(--paper);
+}
+
+.progress progress::-webkit-progress-value {
+  border-right: 2px solid var(--ink); /* so the end shows without relying on yellow */
+  background: var(--marker);
+}
+
+.progress progress::-moz-progress-bar {
+  border-right: 2px solid var(--ink);
+  background: var(--marker);
+}
+
+.assessment .hint {
+  margin-top: var(--space-3);
+  color: var(--ink-soft);
+}
+
+.mistake {
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-left: 4px solid var(--alert);
+  background: var(--alert-wash);
+}
+
+.choices {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.choice {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  min-height: 3.25rem;
+  padding: var(--space-2) var(--space-4);
+  border: 2px solid var(--line-strong);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.choice:hover {
+  border-color: var(--pen);
+}
+
+.choice:has(:checked) {
+  border-color: var(--ink);
+  background: var(--marker);
+}
+
+.choice input {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+/* The whole row shows the keyboard's position, not only the small circle. */
+.choice:has(:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.choice input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.number {
+  width: 8rem;
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border: 2px solid var(--line-strong);
+  border-radius: var(--radius);
+  color: inherit;
+  font: inherit;
+  font-size: 1.25rem;
+}
+
+.number[aria-invalid='true'] {
+  border-color: var(--alert);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+}
+
+.skip {
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border: 2px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--pen);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.skip:hover {
+  border-color: var(--pen);
+}
+
+.textButton {
+  margin-top: var(--space-4);
+  padding: var(--space-1) 0;
+  border: 0;
+  background: none;
+  color: var(--pen);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.textButton:hover {
+  color: var(--pen-dark);
+}
+
+.privacy {
+  margin-top: var(--space-6);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+.topic {
+  margin-top: var(--space-5);
+}
+
+.answered {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 0 var(--space-4);
+  padding-block: var(--space-3);
+  border-top: 1px solid var(--line);
+}
+
+.answered dt {
+  grid-column: 1 / -1;
+  color: var(--ink-soft);
+}
+
+.answered dd {
+  font-weight: 650;
+}
+
+.answered .textButton {
+  margin-top: 0;
+}

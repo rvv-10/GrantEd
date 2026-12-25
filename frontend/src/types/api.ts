@@ -87,6 +87,29 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/eligibility/questions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * List Questions
+         * @description The questions still worth asking. The list gets shorter as they're answered.
+         *
+         *     Send the answers so far, or `{}` to start. Nothing is stored. A skipped question stays in the
+         *     list, because the answers don't say that it was skipped.
+         */
+        post: operations["list_questions_api_v1_eligibility_questions_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -237,7 +260,7 @@ export interface components {
             citizenship?: "irish" | "uk" | "eu_eea_swiss" | "other";
             /**
              * Residence Last 5 Years
-             * @description In the 5 years before your course, where did you live for at least 3 of them? roi means 3 years in the Republic of Ireland; uk_eu_eea_swiss means 3 years in total across those places, but not 3 in the Republic
+             * @description In the 5 years before your course, where did you live for at least 3 of them? Pick the first one that's true
              * @enum {string}
              */
             residence_last_5_years?: "roi" | "uk_eu_eea_swiss" | "other";
@@ -301,7 +324,7 @@ export interface components {
             course_nfq_level?: number;
             /**
              * Fee Status
-             * @description What kind of tuition fees are you charged? free_fees means the State pays them
+             * @description What kind of tuition fees are you charged?
              * @enum {string}
              */
             fee_status?: "free_fees" | "eu" | "international";
@@ -387,6 +410,16 @@ export interface components {
             last_checked_on: string | null;
         };
         /**
+         * Choice
+         * @description One possible answer. Send `value` back exactly as it is.
+         */
+        Choice: {
+            /** Value */
+            value: boolean | string | components["schemas"]["MoneyBand"];
+            /** Label */
+            label: string;
+        };
+        /**
          * Claimant
          * @enum {string}
          */
@@ -467,11 +500,61 @@ export interface components {
              */
             high: number | null;
         };
+        /** NextQuestions */
+        NextQuestions: {
+            /**
+             * Questions
+             * @description The questions still worth asking, in order. An answered one is only here if a closer figure would help
+             */
+            questions: components["schemas"]["Question"][];
+            /**
+             * Unneeded
+             * @description Answers that no longer apply, because of an earlier one. Leave them out
+             */
+            unneeded: string[];
+        };
         /**
          * PaidTo
          * @enum {string}
          */
         PaidTo: "student" | "claimant" | "institution";
+        /**
+         * Question
+         * @description A question that could still change a result. With no `choices`, the answer is a number.
+         */
+        Question: {
+            /**
+             * Name
+             * @description The key to send the answer under
+             */
+            name: string;
+            /** Topic */
+            topic: string;
+            /** Question */
+            question: string;
+            /**
+             * Hint
+             * @description Help with answering, or empty
+             */
+            hint: string;
+            /** Choices */
+            choices: components["schemas"]["Choice"][];
+            /**
+             * Lowest
+             * @description The smallest number allowed
+             */
+            lowest: number | null;
+            /**
+             * Highest
+             * @description The largest number allowed
+             */
+            highest: number | null;
+            /**
+             * Sensitive
+             * @description Some students would rather not say
+             */
+            sensitive: boolean;
+        };
         /**
          * Reason
          * @description One requirement, how it came out, and the official words behind it.
@@ -948,6 +1031,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Assessment"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_questions_api_v1_eligibility_questions_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Answers"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NextQuestions"];
                 };
             };
             /** @description Validation Error */

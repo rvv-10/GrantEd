@@ -37,7 +37,7 @@ The API uses the same list in `backend/app/profile/fields.py`, and a test fails 
 | `other_household_students` | integer | 0 to 20 | How many other people in your household are in full-time college or further education (or an approved part-time course) this year? | SF, SM, 1916, TA |
 | `household_income_eur` | money | `EUR` | What was your household's total income before tax in the year the scheme looks at (2025, for 2026/27)? | SF, SM, 1916, CNF, TA |
 | `citizenship` | enum | `irish`, `uk`, `eu_eea_swiss`, `other` | What's your citizenship? If you have more than one, pick the first that applies | SF, SCL, SM, TFL, NM, DSA, FSD |
-| `residence_last_5_years` | enum | `roi`, `uk_eu_eea_swiss`, `other` | In the 5 years before your course, where did you live for at least 3 of them? `roi` means 3 years in the Republic of Ireland; `uk_eu_eea_swiss` means 3 years in total across those places, but not 3 in the Republic | SF, SM, 1916, FSD, CNF, TA |
+| `residence_last_5_years` | enum | `roi`, `uk_eu_eea_swiss`, `other` | In the 5 years before your course, where did you live for at least 3 of them? Pick the first one that's true | SF, SM, 1916, FSD, CNF, TA |
 | `course_on_susi_approved_list` | boolean | `true`, `false` | Are your course and college on SUSI's approved list? | SF, SM |
 | `course_above_highest_award` | boolean | `true`, `false` | Will your course give you a higher qualification than any you already have? | SF, SM, SAF |
 | `is_repeating` | boolean | `true`, `false` | Are you repeating any part of your course this year? | SF, SM |
@@ -52,7 +52,7 @@ The API uses the same list in `backend/app/profile/fields.py`, and a test fails 
 | `has_disability_affecting_study` | boolean | `true`, `false` | Do you have a disability, long-term health condition, mental-health condition or learning difficulty that affects your studies? You can skip this | DSA, FSD |
 | `college_in_saf` | boolean | `true`, `false` | Not asked. Filled in from `institutions` when the student picks their college | SAF |
 | `course_nfq_level` | integer | 1 to 10 | What level is your course on the National Framework of Qualifications (NFQ)? An honours degree is 8 | SAF, 1916, FSD |
-| `fee_status` | enum | `free_fees`, `eu`, `international` | What kind of tuition fees are you charged? `free_fees` means the State pays them | SAF, CNF |
+| `fee_status` | enum | `free_fees`, `eu`, `international` | What kind of tuition fees are you charged? | SAF, CNF |
 | `college_in_1916` | boolean | `true`, `false` | Not asked. Filled in from `institutions` when the student picks their college | 1916 |
 | `first_time_in_higher_education` | boolean | `true`, `false` | Is your current course your first time in higher education? | 1916, TA |
 | `household_long_term_welfare_payment` | boolean | `true`, `false` | Did you or anyone in your household get a long-term social welfare payment in the year the scheme looks at (2025, for 2026/27)? | 1916 |
@@ -68,6 +68,10 @@ RTC = Rent Tax Credit. SCL = SFNI Student Contribution Loan. SF = SUSI fee grant
 
 ## Design notes
 
+- **The order, topics and choice labels are in `backend/app/profile/questionnaire.py`.** They're wording only, so they can't change a result. The first topic holds the questions that rule out the most others.
+- **`residence_last_5_years`:** `roi` means at least 3 years in the Republic of Ireland. `uk_eu_eea_swiss` means at least 3 years in total across those places, but not 3 in the Republic.
+- **`fee_status`:** `free_fees` means the State pays the tuition fees.
+- **`study_jurisdiction` isn't asked if the student picks a college GrantEd knows.** It's filled in from the college.
 - **`study_level` and `study_mode` were one field** (`study_level_and_mode`). Two facts in one field can't be half-known: a student who knows they're an undergraduate but hasn't chosen a mode would have given UNKNOWN for both. Other schemes also need them separately.
 - **Places use the same codes everywhere:** `ROI`, `NI`, `GB`, `other`. GB is separate from NI because funding differs between them.
 - **`age_at_start_of_first_course_tax_year` asks for an age, not a date of birth.** It's the only thing the rule needs.

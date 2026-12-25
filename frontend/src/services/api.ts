@@ -2,6 +2,10 @@ import type { components } from '../types/api'
 
 /** The API's own shapes. `npm run types` writes them, so they can't be mistyped here. */
 export type SchemeSummary = components['schemas']['SchemeSummary']
+export type Answers = components['schemas']['Answers']
+export type Question = components['schemas']['Question']
+export type Choice = components['schemas']['Choice']
+export type NextQuestions = components['schemas']['NextQuestions']
 
 /** Why a request failed, as far as a student needs to know. */
 export type Problem = 'unreachable' | 'unavailable' | 'not_found' | 'unexpected'
@@ -19,14 +23,24 @@ export class ApiError extends Error {
 const TIME_LIMIT = 15_000 // milliseconds
 
 export function listSchemes(signal: AbortSignal): Promise<SchemeSummary[]> {
-  return get('/schemes', signal)
+  return request('/schemes', signal)
+}
+
+/** The questions still worth asking after these answers. Send `{}` to start. */
+export function listQuestions(answers: Answers, signal: AbortSignal): Promise<NextQuestions> {
+  return request('/eligibility/questions', signal, answers)
 }
 
 /** `signal` stops the request when the student goes to another page before it finishes. */
-async function get<T>(path: string, signal: AbortSignal): Promise<T> {
+async function request<T>(path: string, signal: AbortSignal, body?: object): Promise<T> {
   let response: Response
   try {
     response = await fetch(`/api/v1${path}`, {
+      ...(body && {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      }),
       signal: AbortSignal.any([signal, AbortSignal.timeout(TIME_LIMIT)]),
     })
   } catch (error) {

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation, useNavigation } from 'react-router'
+import { AssessmentProvider } from '../features/assessment/AssessmentProvider'
 import styles from './Layout.module.css'
 
 /** The header, footer and loading message around every page. */
@@ -29,7 +30,9 @@ export function Layout() {
       <output className={styles.status}>{isLoading && <span>Loading…</span>}</output>
 
       <main id="main" ref={main} tabIndex={-1} className={styles.main}>
-        <Outlet />
+        <AssessmentProvider>
+          <Outlet />
+        </AssessmentProvider>
       </main>
 
       <footer className={styles.footer}>

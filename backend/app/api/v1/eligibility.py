@@ -3,7 +3,8 @@
 from fastapi import APIRouter
 
 from app.api.dependencies import CurrentSettings, ReadOnlySession, Today
-from app.assessment.schemas import Assessment
+from app.assessment.questions import find_questions
+from app.assessment.schemas import Assessment, NextQuestions
 from app.assessment.service import assess
 from app.profile.schemas import Answers
 
@@ -20,3 +21,15 @@ def evaluate_answers(
     where browsers and servers keep them.
     """
     return assess(session, answers.as_profile(), today, preview=settings.preview_verified)
+
+
+@router.post("/questions")
+def list_questions(
+    answers: Answers, session: ReadOnlySession, settings: CurrentSettings, today: Today
+) -> NextQuestions:
+    """The questions still worth asking. The list gets shorter as they're answered.
+
+    Send the answers so far, or `{}` to start. Nothing is stored. A skipped question stays in the
+    list, because the answers don't say that it was skipped.
+    """
+    return find_questions(session, answers.as_profile(), today, preview=settings.preview_verified)
