@@ -6,6 +6,8 @@ export type Answers = components['schemas']['Answers']
 export type Question = components['schemas']['Question']
 export type Choice = components['schemas']['Choice']
 export type NextQuestions = components['schemas']['NextQuestions']
+export type Assessment = components['schemas']['Assessment']
+export type Result = components['schemas']['Result']
 
 /** Why a request failed, as far as a student needs to know. */
 export type Problem = 'unreachable' | 'unavailable' | 'not_found' | 'unexpected'
@@ -29,6 +31,11 @@ export function listSchemes(signal: AbortSignal): Promise<SchemeSummary[]> {
 /** The questions still worth asking after these answers. Send `{}` to start. */
 export function listQuestions(answers: Answers, signal: AbortSignal): Promise<NextQuestions> {
   return request('/eligibility/questions', signal, answers)
+}
+
+/** How these answers fit every scheme. Nothing is stored. */
+export function evaluate(answers: Answers, signal: AbortSignal): Promise<Assessment> {
+  return request('/eligibility/evaluate', signal, answers)
 }
 
 /** `signal` stops the request when the student goes to another page before it finishes. */

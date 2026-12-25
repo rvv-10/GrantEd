@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState, type SubmitEvent } from 'react'
-import { MESSAGES } from '../../components/messages'
+import { useRef, useState, type SubmitEvent } from 'react'
 import { PageHeading } from '../../components/PageHeading'
-import { ApiError, type Question } from '../../services/api'
+import type { Question } from '../../services/api'
 import styles from './Assessment.module.css'
 import { isSame, readNumber, SKIP_WORDS, type Answer, type Skip } from './steps'
+import { useSend, type Work } from './useSend'
 
 type Props = {
   question: Question
@@ -11,11 +11,12 @@ type Props = {
   position: number
   left: number // how many could still follow
   onAnswer: (answer: Answer, signal: AbortSignal) => Promise<void>
+  onResults: Work | undefined // nothing to work with before the first answer
   onBack: (() => void) | undefined
 }
 
 export function QuestionForm(props: Props) {
-  const { question, answer, position, left, onAnswer, onBack } = props
+  const { question, answer, position, left, onAnswer, onResults, onBack } = props
   const { choices } = question
   const isChoice = choices.length > 0
   const before = answer && 'value' in answer ? answer.value : undefined
@@ -24,42 +25,25 @@ export function QuestionForm(props: Props) {
   )
   const [typed, setTyped] = useState(isChoice || before === undefined ? '' : String(before))
   const [mistake, setMistake] = useState<string | null>(null)
-  const [problem, setProblem] = useState<string | null>(null)
-  const [isSending, setIsSending] = useState(false)
+  const { isSending, send, status } = useSend()
   const form = useRef<HTMLFormElement>(null)
-  const request = useRef<AbortController>(null)
   const skips: Skip[] = question.sensitive ? ['not_sure', 'rather_not_say'] : ['not_sure']
   const describedBy = [question.hint && 'hint', mistake && 'mistake'].filter(Boolean).join(' ')
 
-  // Leaving this question cancels its request, so a late reply can't move the student.
-  useEffect(() => () => request.current?.abort(), [])
-
-  async function send(given: Answer) {
-    if (isSending) return // a second click
-    const controller = new AbortController()
-    request.current = controller
+  function answerWith(given: Answer) {
     setMistake(null)
-    setProblem(null)
-    setIsSending(true)
-    try {
-      await onAnswer(given, controller.signal)
-    } catch (error) {
-      if (controller.signal.aborted) return
-      const { title, advice } = MESSAGES[error instanceof ApiError ? error.problem : 'unexpected']
-      setProblem(`${title}. ${advice} Your answers so far are still here.`)
-      setIsSending(false)
-    }
+    void send((signal) => onAnswer(given, signal))
   }
 
   function submit(event: SubmitEvent) {
     event.preventDefault()
     if (isChoice) {
       if (picked === -1) return refuse('Choose an answer, or “Not sure” if you don’t know.')
-      return void send({ value: choices[picked].value })
+      return answerWith({ value: choices[picked].value })
     }
     const number = readNumber(typed, question.lowest ?? 0, question.highest ?? Infinity)
     if (typeof number === 'string') return refuse(number)
-    void send({ value: number })
+    answerWith({ value: number })
   }
 
   function refuse(why: string) {
@@ -138,22 +122,32 @@ export function QuestionForm(props: Props) {
               type="button"
               className={styles.skip}
               aria-disabled={isSending}
-              onClick={() => void send({ skipped: skip })}
+              onClick={() => answerWith({ skipped: skip })}
             >
               {SKIP_WORDS[skip]}
             </button>
           ))}
         </div>
-        <p role="alert" className={problem ? styles.mistake : undefined}>
-          {problem}
-        </p>
+        {status}
       </form>
 
-      {onBack && (
-        <button type="button" className={styles.textButton} onClick={onBack}>
-          Previous question
-        </button>
-      )}
+      <div className={styles.actions}>
+        {onBack && (
+          <button type="button" className={styles.textButton} onClick={onBack}>
+            Previous question
+          </button>
+        )}
+        {onResults && (
+          <button
+            type="button"
+            className={styles.textButton}
+            aria-disabled={isSending}
+            onClick={() => void send(onResults)}
+          >
+            See results so far
+          </button>
+        )}
+      </div>
     </>
   )
 }

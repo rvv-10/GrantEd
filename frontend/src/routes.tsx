@@ -3,6 +3,7 @@ import { ErrorPage } from './components/ErrorPage'
 import { FirstLoad } from './components/FirstLoad'
 import { Layout } from './components/Layout'
 import { AssessmentPage } from './features/assessment/AssessmentPage'
+import { ResultsPage } from './features/results/ResultsPage'
 import { HomePage } from './pages/HomePage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { SchemesPage } from './pages/SchemesPage'
@@ -34,6 +35,7 @@ export const routes: RouteObject[] = [
             shouldRevalidate: () => false, // each answer brings the next questions with it
             Component: AssessmentPage,
           },
+          { path: '/results', Component: ResultsPage }, // the assessment has already fetched them
           { path: '*', Component: NotFoundPage },
         ],
       },

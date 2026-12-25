@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useLoaderData, useLocation, useNavigate } from 'react-router'
-import { listQuestions, type NextQuestions } from '../../services/api'
+import { evaluate, listQuestions, type NextQuestions } from '../../services/api'
 import styles from './Assessment.module.css'
 import { NOTHING_YET, useProgress } from './AssessmentProvider'
 import { QuestionForm } from './QuestionForm'
@@ -44,8 +44,14 @@ export function AssessmentPage() {
     const answered = withAnswer(steps, { question, answer })
     const next = await listQuestions(toAnswers(answered), signal)
     const tidied = tidy(answered, next)
-    setProgress({ steps: tidied, questions: next.questions })
+    setProgress({ steps: tidied, questions: next.questions, results: null })
     goTo(tidied.length)
+  }
+
+  async function showResults(signal: AbortSignal) {
+    const results = await evaluate(toAnswers(steps), signal)
+    setProgress({ steps, questions, results })
+    void navigate('/results')
   }
 
   return (
@@ -58,14 +64,20 @@ export function AssessmentPage() {
           position={position}
           left={(earlier ? steps.length - position : 0) + left.length - 1}
           onAnswer={send}
+          onResults={steps.length > 0 ? showResults : undefined}
           onBack={position > 0 ? () => goTo(position - 1) : undefined}
         />
       ) : (
-        <ReviewAnswers steps={steps} onChange={goTo} onStartAgain={startAgain} />
+        <ReviewAnswers
+          steps={steps}
+          onResults={showResults}
+          onChange={goTo}
+          onStartAgain={startAgain}
+        />
       )}
       <p className={styles.privacy}>
-        Your answers are used to choose your next question, and are never stored. Closing or
-        reloading this tab clears them.
+        Your answers choose your next question and work out your results. They’re never stored.
+        Closing or reloading this tab clears them.
       </p>
     </div>
   )

@@ -1,0 +1,28 @@
+.more {
+  max-width: var(--text-width);
+  margin-top: var(--space-4);
+}
+
+.group {
+  max-width: var(--text-width);
+  margin-top: var(--space-6);
+}
+
+.meaning {
+  margin-top: var(--space-2);
+  color: var(--ink-soft);
+}
+
+.group ul {
+  margin-top: var(--space-4);
+  list-style: none;
+}
+
+.group li {
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+.facts {
+  color: var(--ink-soft);
+}

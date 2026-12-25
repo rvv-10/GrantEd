@@ -1,7 +1,7 @@
 /** The questionnaire, against a small stand-in for the API with five questions. */
 import { screen, waitFor, within } from '@testing-library/react'
 import { beforeEach, expect, test } from 'vitest'
-import type { Answers, NextQuestions, Question } from '../../services/api'
+import type { Answers, Assessment, NextQuestions, Question, Result } from '../../services/api'
 import { heading, network, open } from '../../testing'
 
 const plain = { hint: '', choices: [], lowest: null, highest: null, sensitive: false }
@@ -57,12 +57,49 @@ function nextQuestions(answers: Answers): NextQuestions {
   }
 }
 
+const RESULT: Result = {
+  scheme_id: 'SCH-A',
+  name: 'Fund A',
+  year: '2026-27',
+  claimant: 'student',
+  group: 'likely_eligible',
+  discretionary: false,
+  needs_exception: false,
+  questions: [],
+  checks: [],
+  reasons: [],
+  official_url: 'https://example.org/a',
+  application_url: 'https://example.org/a/apply',
+  verified_on: '2026-12-25',
+  published: true,
+}
+const CREDIT: Result = { ...RESULT, scheme_id: 'SCH-B', name: 'Credit B', year: '2026' }
+const RESULTS: Assessment = {
+  notice: 'This is guidance, not an official decision.',
+  as_of: '2026-12-25',
+  results: [
+    RESULT,
+    { ...CREDIT, claimant: 'parent', group: 'potentially_eligible', needs_exception: true },
+    {
+      ...RESULT,
+      scheme_id: 'SCH-C',
+      name: 'Loan C',
+      group: 'more_information_needed',
+      questions: ['a'],
+    },
+    { ...CREDIT, group: 'not_matched' }, // the student's own claim. The parent's is listed
+    { ...RESULT, scheme_id: 'SCH-D', name: 'Bursary D', group: 'not_matched' },
+  ],
+}
+
 const sent = (): Answers[] => network.mock.calls.map(([, init]) => JSON.parse(String(init?.body)))
 const click = (name: string | RegExp) => screen.getByRole('button', { name })
 
 beforeEach(() => {
-  network.mockImplementation(async (_, init) =>
-    Response.json(nextQuestions(JSON.parse(String(init?.body)))),
+  network.mockImplementation(async (url, init) =>
+    Response.json(
+      String(url).endsWith('/evaluate') ? RESULTS : nextQuestions(JSON.parse(String(init?.body))),
+    ),
   )
 })
 
@@ -246,4 +283,111 @@ test('with nothing published, it says so', async () => {
   network.mockImplementation(async () => Response.json({ questions: [], unneeded: [] }))
   open('/assessment')
   await heading(/nothing to ask yet/i)
+})
+
+// --- Results -------------------------------------------------------------------------------------
+
+test('the finished answers are sent once, and the results are grouped', async () => {
+  const { user, router } = await finish()
+  const answers = sent().at(-1)
+  await user.click(click('See my results'))
+  const title = await heading('Your results')
+  await waitFor(() => expect(document.activeElement).toBe(title))
+  expect(network.mock.calls.at(-1)?.[0]).toBe('/api/v1/eligibility/evaluate')
+  expect(sent().at(-1)).toEqual(answers)
+
+  screen.getByText(RESULTS.notice)
+  const groups = screen.getAllByRole('heading', { level: 2 }).map((item) => item.textContent)
+  expect(groups).toEqual([
+    'Likely eligible (1)',
+    'Potentially eligible (1)',
+    'More information needed (1)',
+  ])
+  const credit = within(screen.getByRole('region', { name: /potentially/i }))
+  credit.getByText('2026, claimed by your parent')
+  credit.getByText(/only possible if .* exceptions applies/i)
+  screen.getByText(/1 question you haven’t answered/i)
+  screen.getByText(/1 other scheme doesn’t match/i)
+  expect(screen.queryByText('Bursary D')).toBeNull()
+  const link = screen.getByRole('link', { name: 'Official page for Fund A' })
+  expect(link.getAttribute('href')).toBe('https://example.org/a')
+
+  // Still nothing outside this tab's memory.
+  expect(router.state.location).toMatchObject({ pathname: '/results', search: '', state: null })
+  expect(localStorage).toHaveLength(0)
+  expect(sessionStorage).toHaveLength(0)
+})
+
+test('results can be seen early, and the questions carry on from there', async () => {
+  const { user } = open('/assessment')
+  await heading('Who pays your rent?')
+  expect(screen.queryByRole('button', { name: 'See results so far' })).toBeNull()
+  await user.click(screen.getByLabelText('I do'))
+  await user.click(click('Continue'))
+  await heading('Is your landlord a council?')
+
+  await user.click(click('See results so far'))
+  await heading('Your results so far')
+  expect(sent().at(-1)).toEqual({ rent_payer: 'student' })
+  screen.getByText(/up to 3 questions left/i)
+  await user.click(screen.getByRole('link', { name: 'Answer more questions' }))
+  await heading('Is your landlord a council?')
+})
+
+test('a new answer clears the old results', async () => {
+  const { user, router } = await finish()
+  await user.click(click('See my results'))
+  await heading('Your results')
+  await user.click(screen.getByRole('link', { name: 'Check or change your answers' }))
+  await heading('Check your answers')
+  await router.navigate(-1)
+  await heading('Your results') // nothing has changed yet
+  await user.click(screen.getByRole('link', { name: 'Check or change your answers' }))
+  await user.click(await screen.findByRole('button', { name: 'Change: How many children?' }))
+  await user.clear(await screen.findByRole('textbox'))
+  await user.type(screen.getByRole('textbox'), '1{Enter}')
+  await heading('Check your answers')
+  await router.navigate('/results')
+  await heading('No results to show yet')
+  await user.click(screen.getByRole('link', { name: 'Go back to your answers' }))
+  await heading('Check your answers')
+})
+
+test('the results address on its own leads to the questions', async () => {
+  open('/results')
+  await heading('No results to show yet')
+  screen.getByRole('link', { name: 'Start your assessment' })
+  expect(network).not.toHaveBeenCalled()
+})
+
+test('when nothing matches, it says so', async () => {
+  const { user } = await finish()
+  const none = RESULTS.results.map((result): Result => ({ ...result, group: 'not_matched' }))
+  network.mockResolvedValueOnce(Response.json({ ...RESULTS, results: none }))
+  await user.click(click('See my results'))
+  await screen.findByText(/none of the schemes GrantEd checks match/i)
+  expect(screen.queryByRole('heading', { level: 2 })).toBeNull()
+})
+
+test('if the results can’t be fetched, the answers stay and trying again works', async () => {
+  const { user } = await finish()
+  network.mockResolvedValueOnce(new Response('{}', { status: 503 }))
+  await user.click(click('See my results'))
+  await screen.findByText(/isn't available right now.*still here/i)
+  screen.getByText('€100 or more')
+  await user.click(click('See my results'))
+  await heading('Your results')
+})
+
+test('a reply that arrives after they leave doesn’t pull them back', async () => {
+  const { user } = await finish()
+  const answers: ((response: Response) => void)[] = []
+  network.mockImplementation(() => new Promise((resolve) => answers.push(resolve)))
+  await user.click(click('See my results'))
+  await screen.findByText('Checking…')
+  await user.click(screen.getByRole('link', { name: 'Schemes' }))
+  await waitFor(() => expect(answers).toHaveLength(2))
+  expect(network.mock.calls.at(-2)?.[1]?.signal?.aborted).toBe(true)
+  answers[1](Response.json([]))
+  await heading('Schemes')
 })

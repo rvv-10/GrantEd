@@ -1,15 +1,17 @@
-import { Link } from 'react-router'
 import { PageHeading } from '../../components/PageHeading'
 import styles from './Assessment.module.css'
 import { inWords, type Step } from './steps'
+import { useSend, type Work } from './useSend'
 
 type Props = {
   steps: Step[]
+  onResults: Work
   onChange: (position: number) => void
   onStartAgain: () => void
 }
 
-export function ReviewAnswers({ steps, onChange, onStartAgain }: Props) {
+export function ReviewAnswers({ steps, onResults, onChange, onStartAgain }: Props) {
+  const { isSending, send, status } = useSend()
   if (steps.length === 0) {
     return (
       <>
@@ -23,8 +25,8 @@ export function ReviewAnswers({ steps, onChange, onStartAgain }: Props) {
     <>
       <PageHeading title="Check your answers" />
       <p>
-        That’s every question that could make a difference for you. Your results aren’t ready to
-        show yet: they’re the next part of GrantEd being built.
+        That’s every question that could make a difference for you. Change anything that isn’t
+        right, then see your results.
       </p>
       {topics.map((topic) => (
         <section key={topic} className={styles.topic}>
@@ -52,13 +54,19 @@ export function ReviewAnswers({ steps, onChange, onStartAgain }: Props) {
         </section>
       ))}
       <div className={styles.actions}>
-        <Link to="/schemes" className="button">
-          Browse the schemes
-        </Link>
+        <button
+          type="button"
+          className="button"
+          aria-disabled={isSending}
+          onClick={() => void send(onResults)}
+        >
+          See my results
+        </button>
         <button type="button" className={styles.skip} onClick={onStartAgain}>
           Clear my answers and start again
         </button>
       </div>
+      {status}
     </>
   )
 }
