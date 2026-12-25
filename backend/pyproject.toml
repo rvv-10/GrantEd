@@ -7,11 +7,18 @@ name = "granted-backend"
 version = "0.1.0"
 description = "GrantEd API and eligibility engine"
 requires-python = ">=3.12"
-# FastAPI, SQLAlchemy and Pydantic arrive in Week 2, when code first uses them.
-dependencies = ["pyyaml==6.0.2"]
+# SQLAlchemy arrives on Day 9, when code first uses it.
+dependencies = [
+    "fastapi==0.168.4",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
+    "pyyaml==6.0.2",
+    "uvicorn==0.58.0",
+]
 
 [project.optional-dependencies]
-dev = ["pytest==9.2.0", "ruff==0.17.8"]
+# httpx2 is what FastAPI's TestClient sends requests with.
+dev = ["httpx2==2.18.2", "pytest==9.2.0", "ruff==0.17.8"]
 
 [tool.setuptools.packages.find]
 include = ["app*"]
