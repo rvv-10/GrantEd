@@ -1,0 +1,55 @@
+# The front door. Caddy serves the built website, and passes /api to the API.
+# GRANTED_SITE_ADDRESS is ":80" on your own computer. In production it's the domain name, and Caddy
+# then gets and renews the HTTPS certificate by itself.
+
+{
+	admin off
+	persist_config off
+
+	# Caddy keeps no access log. If a request fails, it does log that, but without the request
+	# itself, because that holds the student's IP address (ADR 0001).
+	log {
+		format filter {
+			request delete
+		}
+	}
+}
+
+{$GRANTED_SITE_ADDRESS::80} {
+	root /srv
+	encode zstd gzip
+
+	header {
+		# The browser may load only GrantEd's own files, so injected code from elsewhere won't run.
+		Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+		X-Content-Type-Options nosniff
+		# A provider's site isn't told which GrantEd page a student came from.
+		Referrer-Policy no-referrer
+		-Server
+	}
+
+	handle /api/* {
+		# A full set of answers is about 2 KB. Without a limit, the API reads any size into memory.
+		request_body {
+			max_size 64KB
+		}
+		reverse_proxy api:8000
+	}
+
+	# These files have a fingerprint in their name, so a browser can keep them for good.
+	@built {
+		path /assets/*
+		file
+	}
+	header @built Cache-Control "public, max-age=31536000, immutable"
+	handle /assets/* {
+		file_server
+	}
+
+	# Every other address is a page of the website, which React Router draws in the browser.
+	handle {
+		header Cache-Control no-cache
+		try_files {path} /index.html
+		file_server
+	}
+}

@@ -1,0 +1,83 @@
+# The whole of GrantEd on one computer:  docker compose up --build
+# Then open http://localhost:8080
+
+name: granted
+
+x-backend: &backend
+  image: granted-api
+  pull_policy: never  # it's built here (see api), not downloaded
+  environment:
+    # Production refuses to start with the preview on, so forgetting to turn it off is safe.
+    GRANTED_ENVIRONMENT: ${GRANTED_ENVIRONMENT:-development}
+    GRANTED_PREVIEW_VERIFIED: ${GRANTED_PREVIEW_VERIFIED:-true}
+    GRANTED_DATABASE_URL: postgresql+psycopg://granted:${GRANTED_DB_PASSWORD:-local-only}@db:5432/granted
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
+services:
+  # No ports, so only the other containers can reach it.
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: granted
+      POSTGRES_DB: granted
+      POSTGRES_PASSWORD: ${GRANTED_DB_PASSWORD:-local-only}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      # Over the network, not the socket: while PostgreSQL sets itself up, only the socket answers.
+      test: ["CMD", "pg_isready", "--host", "127.0.0.1", "--username", "granted"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+  # Creates the tables and copies the research in, then stops. Runs on every start, and changes
+  # nothing if nothing is new.
+  load:
+    <<: *backend
+    command: ["sh", "-c", "alembic upgrade head && python -m scripts.load_research"]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    <<: *backend
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    depends_on:
+      load:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/api/v1/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      start_interval: 1s
+    restart: unless-stopped
+
+  web:
+    image: granted-web
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    environment:
+      GRANTED_SITE_ADDRESS: ${GRANTED_SITE_ADDRESS:-:80}
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - caddy-data:/data  # HTTPS certificates, once there's a domain name
+    depends_on:
+      api:
+        condition: service_healthy
+    read_only: true
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]  # to use port 80
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+volumes:
+  db-data:
+  caddy-data:
