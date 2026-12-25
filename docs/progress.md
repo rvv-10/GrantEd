@@ -50,7 +50,7 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 - [x] Day 8 (25 Dec, issue 6): FastAPI foundation
 - [x] Day 9 (25 Dec, issue 7): SQLAlchemy models and first migration
 - [x] Day 10 (25 Dec, issue 8): load research into PostgreSQL
-- [ ] Day 11 (issue 9): rule models, operators and `evaluate`
+- [x] Day 11 (25 Dec, issue 9): rule models, operators and `evaluate`
 - [ ] Day 12 (issue 10): field registry and the evaluate endpoint
 - [ ] Day 13 (issue 11): read-only scheme catalogue API
 - [ ] Day 14 (issue 12): one set of validation models, and the Week 2 review
@@ -62,7 +62,7 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 | --- | --- |
 | Research database | Implemented as Git registers and validated in CI: 121 sources, 16 version files (15 schemes), 20 schemes in the inventory. 13 version files are verified by Claude (ADR 0010). `SCH-ROI-RTC` 2026 and `SCH-ROI-TFR` 2026 are due their last second check on 26 Dec; `SCH-ROI-RTC` 2027 waits for Revenue's 2027 claim page. Nothing is published |
 | Data model | Implemented and tested (Days 9–10): 12 tables, two migrations that can be undone, and a loader that fills them from `research/`. No route reads them yet (Day 13) |
-| Eligibility engine | Designed (`docs/eligibility-engine.md`, ADR 0008); the three logic functions are implemented and tested. No rule models, operators or `evaluate` yet (Week 2) |
+| Eligibility engine | Implemented and tested (Day 11): rule models, operators, money bands and `evaluate`, checked against all 19 recorded rule trees. No route uses it yet (Day 12) |
 | API | Foundation implemented and tested (Day 8): settings, safe logging, `GET /api/v1/health`. Scheme and evaluation routes are designed |
 | Frontend | Not started (Week 3) |
 | Source checker | Designed (ADR 0003) |
@@ -104,6 +104,12 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-25 (Day 11)
+- **Built:** the eligibility engine: strict rule models, operators from fixed dictionaries, and `evaluate` (implemented, tested). The nine made-up students from the design give the designed results. 2,850 random part-filled forms against the 19 real rules never reversed a decided result
+- **Checked the tests too:** five deliberate mistakes in the engine, such as counting a manual check as a yes, each made a test fail
+- **Learned:** why every node is judged even after a "no"; how "could still matter" falls out of walking back down through UNKNOWN nodes; why Python's `True == 1` needs a guard
+- **Next task:** the last second checks (26 Dec), then Day 12 (issue 10), the field registry and the evaluate endpoint
 
 ### 2026-12-25 (Day 10)
 - **Owner said:** they work in Git Bash inside VS Code on Windows. Recorded in CLAUDE.md, and the README now has commands for it
