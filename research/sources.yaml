@@ -1948,3 +1948,31 @@ sources:
     publication_date: 2026-10-06
     checks: []
     notes: "Discovery only, never verifies; not checked (host not allowed). publication_date taken from the URL path. Superseded for SUSI measures by SRC-SUSI-BUDGET27."
+
+  - id: SRC-OIR-FINANCE2-2026
+    title: "Finance (No. 2) Bill 2026, as passed by both Houses of the Oireachtas"
+    organisation: ORG-OIREACHTAS
+    tier: 1
+    jurisdiction: ROI
+    url: https://data.oireachtas.ie/ie/oireachtas/bill/2026/98/eng/ver_c/b98c26d.pdf
+    source_type: legislation
+    publication_date: 2026-12-16
+    checks:
+      - date: 2026-12-25
+        by: claude
+        content_hash: sha256:18c79577dd064b2864fe80f28f14173cbc9f244129e624be20fe103106373111
+    notes: "Added 25 Dec (Q-004). Section 4 is the Rent Tax Credit, section 6 the tuition fee relief. This is the text the President signed; swap to the Act on the Irish Statute Book once it's published there."
+
+  - id: SRC-ISB-ACTS-2026
+    title: "Irish Statute Book: Acts of the Oireachtas 2026"
+    organisation: ORG-ISB
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.irishstatutebook.ie/eli/2026/act/
+    source_type: legislation
+    publication_date: not_applicable
+    checks:
+      - date: 2026-12-25
+        by: claude
+        content_hash: sha256:697f415f81b4614599ee1db02620cecd3569e40e84a1b8ebfba892261ff467ac
+    notes: "Added 25 Dec (Q-004). Lists the Finance (No. 2) Act 2026 as Act 46 of 2026, so the Bill is law. A list that grows, so its hash will change."

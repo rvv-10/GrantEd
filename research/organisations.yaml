@@ -88,3 +88,13 @@ organisations:
     name: "The Irish Times"
     org_type: media
     jurisdiction: ROI
+
+  - id: ORG-OIREACHTAS
+    name: "Houses of the Oireachtas"
+    org_type: government_body
+    jurisdiction: ROI
+
+  - id: ORG-ISB
+    name: "Irish Statute Book (Office of the Attorney General)"
+    org_type: government_body
+    jurisdiction: ROI

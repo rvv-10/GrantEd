@@ -1,5 +1,6 @@
 # Tuition fee tax relief, tax year 2026. Drafted by Claude on 2026-12-22 (ADR 0005).
-# The lower 2026 disregard depends on the Finance Act 2026. On 22 Dec, Revenue still said "when … is enacted" (Q-004).
+# The lower 2026 disregard is law: section 6 of the Finance (No. 2) Act 2026 (Q-004). On 25 Dec Revenue's pages still
+# said "when the Finance Act 2026 is enacted".
 # Two rule trees, because whoever paid the fees claims: the student or a parent.
 
 scheme: SCH-ROI-TFR
@@ -18,6 +19,8 @@ sources:
   - SRC-REV-TFR-RESTRICTIONS
   - SRC-REV-TFR
   - SRC-REV-TFR-INSTALMENTS
+  - SRC-OIR-FINANCE2-2026
+  - SRC-ISB-ACTS-2026
 
 application:
   windows:
@@ -60,8 +63,11 @@ amounts:
     effective_to: 2026-12-31
     calculation_note: >-
       FLAGGED: worked out by Claude, not printed by Revenue. Relief is 20% of the qualifying fees
-      (at most €7,000 a course) after taking away €2,350: (€7,000 - €2,350) x 20% = €930. The €2,350
-      applies once the Finance Act 2026 is enacted; until then it's €3,000.
+      (at most €7,000 a course) after taking away €2,350: (€7,000 - €2,350) x 20% = €930.
+    calculation_note_source:
+      source: SRC-OIR-FINANCE2-2026
+      locator: Section 6
+      quote: "for the year of assessment 2026 and each subsequent year of assessment there shall be disregarded the first €2,350 or the full amount of those fees, whichever is the lesser"
     source: SRC-REV-TFR-CALC
     locator: Changes to the disregard amount 2026
     quote: "The disregard is reduced from €3,000 to €2,350 for full-time and €1,500 to €1,175 for part-time courses."
@@ -75,8 +81,11 @@ amounts:
     effective_from: 2026-01-01
     effective_to: 2026-12-31
     calculation_note: >-
-      FLAGGED: worked out by Claude. (€7,000 - €1,175) x 20% = €1,165. The €1,175 applies once the
-      Finance Act 2026 is enacted; until then it's €1,500.
+      FLAGGED: worked out by Claude. (€7,000 - €1,175) x 20% = €1,165.
+    calculation_note_source:
+      source: SRC-OIR-FINANCE2-2026
+      locator: Section 6
+      quote: "for the year of assessment 2026 and each subsequent year of assessment there shall be disregarded the first €1,175"
     source: SRC-REV-TFR-CALC
     locator: Changes to the disregard amount 2026
     quote: "The disregard is reduced from €3,000 to €2,350 for full-time and €1,500 to €1,175 for part-time courses."
@@ -242,8 +251,7 @@ rules:
                     quote: "The disregard is reduced from €3,000 to €2,350 for full-time and €1,500 to €1,175 for part-time courses."
                     note: >-
                       Relief only starts above the disregard. Revenue's Example 1 shows fees equal
-                      to the disregard give nothing. Until the Finance Act 2026 is enacted, the
-                      figures are €3,000 and €1,500 (Q-004).
+                      to the disregard give nothing.
             - all:
                 - condition:
                     id: part_time
@@ -267,8 +275,7 @@ rules:
                     quote: "The disregard is reduced from €3,000 to €2,350 for full-time and €1,500 to €1,175 for part-time courses."
                     note: >-
                       Relief only starts above the disregard. Revenue's Example 1 shows fees equal
-                      to the disregard give nothing. Until the Finance Act 2026 is enacted, the
-                      figures are €3,000 and €1,500 (Q-004).
+                      to the disregard give nothing.
         - condition:
             id: student_pays_income_tax
             plain_english: You pay Income Tax in Ireland.
@@ -427,8 +434,7 @@ rules:
                     quote: "The disregard is reduced from €3,000 to €2,350 for full-time and €1,500 to €1,175 for part-time courses."
                     note: >-
                       Relief only starts above the disregard. Revenue's Example 1 shows fees equal
-                      to the disregard give nothing. Until the Finance Act 2026 is enacted, the
-                      figures are €3,000 and €1,500 (Q-004).
+                      to the disregard give nothing.
             - all:
                 - condition:
                     id: parent_claim_part_time
@@ -452,8 +458,7 @@ rules:
                     quote: "The disregard is reduced from €3,000 to €2,350 for full-time and €1,500 to €1,175 for part-time courses."
                     note: >-
                       Relief only starts above the disregard. Revenue's Example 1 shows fees equal
-                      to the disregard give nothing. Until the Finance Act 2026 is enacted, the
-                      figures are €3,000 and €1,500 (Q-004).
+                      to the disregard give nothing.
         - condition:
             id: parent_pays_income_tax
             plain_english: Your parent pays Income Tax in Ireland.
