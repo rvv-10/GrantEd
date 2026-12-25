@@ -82,6 +82,7 @@ Run these from `backend/`, in a virtual environment. CI (`backend`) runs them on
 
 - Install: `pip install -e ".[dev]"`
 - Tests: `pytest`
+- Run the API: `GRANTED_ENVIRONMENT=development uvicorn app.main:create_app --factory --reload`
 - Lint and format: `ruff check .` and `ruff format .`
 
 Update this section whenever a command is added.

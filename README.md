@@ -13,7 +13,7 @@ In development. Planned end of v1.0: 14 February 2027.
 | Research records | 15 schemes recorded (16 yearly versions), checked by CI. 13 versions verified by Claude, none published yet |
 | Database | Designed |
 | Eligibility engine | Designed. The three-valued logic is implemented and tested |
-| API | Designed |
+| API | Started: a tested health check. The scheme and eligibility routes are designed |
 | Website | Not started |
 | Deployment | Designed |
 
@@ -42,6 +42,14 @@ pytest
 
 ```bash
 python scripts/validate_research.py
+```
+
+## Run the API
+
+From `backend/`, in the same virtual environment. It only has a health check so far, at http://127.0.0.1:8000/api/v1/health.
+
+```bash
+GRANTED_ENVIRONMENT=development uvicorn app.main:create_app --factory --reload
 ```
 
 ## Find your way around

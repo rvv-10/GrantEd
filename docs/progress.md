@@ -45,6 +45,17 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 
 **Week 1 is done when:** ADRs are committed, both records are verified or have logged blockers, `database.md` and `eligibility-engine.md` exist, and `pytest` passes.
 
+## Week 2 (4 – 10 Jan, started early on 25 Dec): FastAPI, PostgreSQL and the eligibility engine
+
+- [x] Day 8 (25 Dec, issue 6): FastAPI foundation
+- [ ] Day 9 (issue 7): SQLAlchemy models and first migration
+- [ ] Day 10 (issue 8): load research into PostgreSQL
+- [ ] Day 11 (issue 9): rule models, operators and `evaluate`
+- [ ] Day 12 (issue 10): field registry and the evaluate endpoint
+- [ ] Day 13 (issue 11): read-only scheme catalogue API
+- [ ] Day 14 (issue 12): one set of validation models, and the Week 2 review
+- [ ] CI rejects edits to a published version file (issue 13)
+
 ## Status by component
 
 | Component | Status |
@@ -52,7 +63,7 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 | Research database | Implemented as Git registers and validated in CI: 121 sources, 16 version files (15 schemes), 20 schemes in the inventory. 13 version files are verified by Claude (ADR 0010). `SCH-ROI-RTC` 2026 and `SCH-ROI-TFR` 2026 are due their last second check on 26 Dec; `SCH-ROI-RTC` 2027 waits for Revenue's 2027 claim page. Nothing is published |
 | Data model | Designed (`docs/database.md`, ADR 0007); constraints tried in a throwaway PostgreSQL. No models or migrations yet (Week 2) |
 | Eligibility engine | Designed (`docs/eligibility-engine.md`, ADR 0008); the three logic functions are implemented and tested. No rule models, operators or `evaluate` yet (Week 2) |
-| API | Designed |
+| API | Foundation implemented and tested (Day 8): settings, safe logging, `GET /api/v1/health`. Scheme and evaluation routes are designed |
 | Frontend | Not started (Week 3) |
 | Source checker | Designed (ADR 0003) |
 | Deployment | Designed (Week 4) |
@@ -93,6 +104,11 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-25 (Day 8)
+- **Built:** FastAPI app factory, settings from environment variables, a health check, and logging that leaves out bodies, query strings, unknown paths and error messages (implemented, tested, and tried on a running server)
+- **Learned:** why a crash message can leak an answer; why the app is built by a function and not a global; why a health check that says "up" shouldn't pretend to check the database
+- **Next task:** Day 9 (issue 7), SQLAlchemy models and the first migration
 
 ### 2026-12-25 (verification handed to Claude)
 - **Owner decided:** Claude verifies research, and works without stopping for routine steps. The owner is asked only about significant decisions, and still approves the launch
