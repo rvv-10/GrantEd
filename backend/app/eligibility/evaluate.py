@@ -3,6 +3,7 @@
 from collections.abc import Iterator, Mapping
 from dataclasses import dataclass
 from datetime import date
+from typing import Literal
 
 from app.eligibility.operators import COMPARING, MATCHING, Answer, Limit
 from app.eligibility.rules import (
@@ -26,7 +27,10 @@ class Explanation:
     """One requirement and how it came out. It never holds the student's answer."""
 
     id: str
+    kind: Literal["condition", "check", "exception"]
     result: Truth
+    could_matter: bool  # still open, and so is every group above it
+    missing: tuple[str, ...]  # the fields that would settle it
     plain_english: str
     basis: str
     source: str
@@ -39,7 +43,8 @@ class Evaluation:
     result: Truth
     explanations: tuple[Explanation, ...]  # every requirement, in the rule's order
     unanswered: tuple[str, ...]  # fields whose answer could still change the result
-    manual_checks: tuple[Manual, ...]  # checks someone else makes that could still change it
+    manual_checks: tuple[Explanation, ...]  # checks by someone else that could still change it
+    needs_exception: bool  # without an exception, the answer would be no
 
 
 @dataclass(frozen=True)
@@ -59,32 +64,37 @@ def evaluate(profile: Profile, rule: Node, as_of: date) -> Evaluation:
     operator uses it yet, but a rule about dates must never read the clock.
     """
     judged = _judge(rule, profile)
-    still_open = list(_still_open(judged))
-    unanswered = [name for leaf in still_open for name in leaf.missing]
+    explanations = tuple(_explain(judged))
+    still_open = [explanation for explanation in explanations if explanation.could_matter]
+    unanswered = [name for explanation in still_open for name in explanation.missing]
+    no_exceptions = _judge(rule, profile, exceptions=Truth.FALSE).result
     return Evaluation(
         result=judged.result,
-        explanations=tuple(_explain(leaf) for leaf in _leaves(judged)),
+        explanations=explanations,
         unanswered=tuple(dict.fromkeys(unanswered)),  # each field once, in the rule's order
-        manual_checks=tuple(
-            leaf.requirement for leaf in still_open if isinstance(leaf.requirement, Manual)
-        ),
+        manual_checks=tuple(e for e in still_open if e.kind != "condition"),
+        needs_exception=judged.result is Truth.UNKNOWN and no_exceptions is Truth.FALSE,
     )
 
 
-def _judge(node: Node, profile: Profile) -> _Judged:
-    """Work upwards from the leaves. Every node is judged, even once the result is settled."""
+def _judge(node: Node, profile: Profile, exceptions: Truth = Truth.UNKNOWN) -> _Judged:
+    """Work upwards from the leaves. Every node is judged, even once the result is settled.
+
+    An exception is UNKNOWN like any manual check. `evaluate` also asks "what if none applies?".
+    """
     match node:
         case AllNode():
-            children = tuple(_judge(child, profile) for child in node.all)
+            children = tuple(_judge(child, profile, exceptions) for child in node.all)
             return _Judged(and3(*(child.result for child in children)), children)
         case AnyNode():
-            children = tuple(_judge(child, profile) for child in node.any)
+            children = tuple(_judge(child, profile, exceptions) for child in node.any)
             return _Judged(or3(*(child.result for child in children)), children)
         case NotNode():
-            child = _judge(node.child, profile)
+            child = _judge(node.child, profile, exceptions)
             return _Judged(not3(child.result), (child,))
         case ManualNode():
-            return _Judged(Truth.UNKNOWN, requirement=node.manual)
+            result = exceptions if node.manual.kind == "exception" else Truth.UNKNOWN
+            return _Judged(result, requirement=node.manual)
         case ConditionNode():
             result, missing = _check(node.condition, profile)
             return _Judged(result, requirement=node.condition, missing=missing)
@@ -121,30 +131,22 @@ def _limit(condition: Condition, profile: Profile) -> Limit:
     return Limit(condition.value + increase.amount * count)
 
 
-def _still_open(judged: _Judged) -> Iterator[_Judged]:
-    """Leaves that could still change the result: UNKNOWN, with every node above UNKNOWN too."""
-    if judged.result is Truth.UNKNOWN:
-        if judged.requirement:
-            yield judged
-        for child in judged.children:
-            yield from _still_open(child)
-
-
-def _leaves(judged: _Judged) -> Iterator[_Judged]:
-    if judged.requirement:
-        yield judged
+def _explain(judged: _Judged, *, could_matter: bool = True) -> Iterator[Explanation]:
+    """Walk down to every leaf. One could still matter if it and every node above are UNKNOWN."""
+    could_matter = could_matter and judged.result is Truth.UNKNOWN
     for child in judged.children:
-        yield from _leaves(child)
-
-
-def _explain(leaf: _Judged) -> Explanation:
-    asked = leaf.requirement
-    return Explanation(
-        id=asked.id,
-        result=leaf.result,
-        plain_english=asked.plain_english,
-        basis=asked.basis,
-        source=asked.source,
-        locator=asked.locator,
-        quote=asked.quote,
-    )
+        yield from _explain(child, could_matter=could_matter)
+    asked = judged.requirement
+    if asked:
+        yield Explanation(
+            id=asked.id,
+            kind=asked.kind if isinstance(asked, Manual) else "condition",
+            result=judged.result,
+            could_matter=could_matter,
+            missing=judged.missing,
+            plain_english=asked.plain_english,
+            basis=asked.basis,
+            source=asked.source,
+            locator=asked.locator,
+            quote=asked.quote,
+        )

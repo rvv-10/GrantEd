@@ -34,7 +34,21 @@ class MissingValues:
 
 def make_engine(settings: Settings) -> Engine:
     """Opens no connection until one is used. SQL parameters are kept out of error messages."""
-    return create_engine(settings.database_url.get_secret_value(), hide_parameters=True)
+    return create_engine(
+        settings.database_url.get_secret_value(),
+        hide_parameters=True,
+        pool_pre_ping=True,  # replaces a connection the server has closed
+        connect_args={"connect_timeout": 5},
+    )
+
+
+def make_read_only(engine: Engine) -> Engine:
+    """The same connections, but each transaction can only read, and sees one moment in time.
+
+    PostgreSQL itself refuses a write, so no route can store an answer by mistake (ADR 0001). One
+    moment in time means a load can't change the data half way through a request.
+    """
+    return engine.execution_options(isolation_level="REPEATABLE READ", postgresql_readonly=True)
 
 
 def one_of(column: str, allowed: type[StrEnum]) -> CheckConstraint:

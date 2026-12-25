@@ -2,7 +2,7 @@
 
 from enum import StrEnum
 
-from pydantic import SecretStr, ValidationError, field_validator
+from pydantic import SecretStr, ValidationError, ValidationInfo, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -27,12 +27,24 @@ class Settings(BaseSettings):
     environment: Environment
     database_url: SecretStr  # holds the password, so printing the settings shows ********
     log_level: LogLevel = LogLevel.INFO
+    # Shows verified records nobody has approved for students yet. Never in production (ADR 0006).
+    preview_verified: bool = False
 
     @field_validator("database_url")
     @classmethod
     def name_the_driver(cls, value: SecretStr) -> SecretStr:
         if not value.get_secret_value().startswith("postgresql+psycopg://"):
             raise ValueError("must start with postgresql+psycopg://")
+        return value
+
+    @field_validator("preview_verified")
+    @classmethod
+    def never_preview_in_production(cls, value: bool, info: ValidationInfo) -> bool:
+        if value and info.data.get("environment") not in (
+            Environment.DEVELOPMENT,
+            Environment.TEST,
+        ):
+            raise ValueError("can only be true in development or test")
         return value
 
 

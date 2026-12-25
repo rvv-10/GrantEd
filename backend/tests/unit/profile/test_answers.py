@@ -1,0 +1,82 @@
+"""The questions match the documentation, and only valid answers get through."""
+
+import re
+from pathlib import Path
+
+import pytest
+from pydantic import ValidationError
+
+from app.eligibility.operators import Money
+from app.institutions.service import COLLEGES, TAKES_PART
+from app.profile.fields import COLLEGE_FACTS, FIELDS
+from app.profile.schemas import Answers
+
+DOCUMENT = Path(__file__).resolve().parents[4] / "docs" / "fields.md"
+
+
+def test_the_registry_matches_the_document() -> None:
+    documented = {}
+    for line in DOCUMENT.read_text(encoding="utf-8").splitlines():
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if len(cells) == 5 and re.fullmatch(r"`\w+`", cells[0]):
+            documented[cells[0].strip("`")] = cells[1:4]
+    assert list(FIELDS) == list(documented)
+    for name, (kind, allowed, question) in documented.items():
+        field = FIELDS[name]
+        assert field.kind == kind, name
+        if field.question is None:
+            assert question.startswith("Not asked."), name
+        else:
+            assert field.question == question.replace("`", ""), name
+        if kind == "enum":
+            assert list(field.choices) == re.findall(r"`(\w+)`", allowed), name
+        if kind == "integer":
+            assert f"{field.lowest} to {field.highest}" == allowed, name
+
+
+def test_every_college_and_college_fact_is_covered() -> None:
+    assert {*COLLEGES, "other"} == set(FIELDS["college"].choices)
+    assert {*TAKES_PART, "institution_publicly_funded"} == COLLEGE_FACTS
+
+
+def test_only_answered_questions_reach_the_engine() -> None:
+    answers = Answers.model_validate(
+        {
+            "college": "ucd",
+            "is_first_year": False,
+            "dependent_children": 0,
+            "household_income_eur": {"low": 40000, "high": None},
+        }
+    )
+    assert answers.as_profile() == {
+        "college": "ucd",
+        "is_first_year": False,
+        "dependent_children": 0,
+        "household_income_eur": Money(40000, None),
+    }
+    assert Answers().as_profile() == {}
+
+
+@pytest.mark.parametrize(
+    ("answers", "problem"),
+    [
+        ({"college": "UCD"}, "literal_error"),
+        ({"is_first_year": "true"}, "bool_type"),
+        ({"is_first_year": 1}, "bool_type"),
+        ({"is_first_year": None}, "bool_type"),
+        ({"dependent_children": True}, "int_type"),
+        ({"dependent_children": 2.5}, "int_type"),
+        ({"dependent_children": -1}, "greater_than_equal"),
+        ({"dependent_children": 21}, "less_than_equal"),
+        ({"household_income_eur": 40000}, "model_type"),
+        ({"household_income_eur": {"low": 1}}, "missing"),
+        ({"household_income_eur": {"low": 5, "high": 5}}, "value_error"),
+        ({"is_frist_year": True}, "extra_forbidden"),
+        ({"college_in_saf": True}, "extra_forbidden"),
+        ({"pps_number": "1234567A"}, "extra_forbidden"),
+    ],
+)
+def test_a_wrong_answer_is_refused_and_never_becomes_unknown(answers: dict, problem: str) -> None:
+    with pytest.raises(ValidationError) as caught:
+        Answers.model_validate(answers)
+    assert [error["type"] for error in caught.value.errors()] == [problem]

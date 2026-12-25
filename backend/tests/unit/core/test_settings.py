@@ -21,6 +21,24 @@ def test_settings_come_from_environment_variables(monkeypatch: pytest.MonkeyPatc
     assert settings.database_url.get_secret_value() == URL
 
 
+@pytest.mark.parametrize("environment", ["development", "test"])
+def test_a_preview_is_allowed_while_developing(
+    monkeypatch: pytest.MonkeyPatch, environment: str
+) -> None:
+    monkeypatch.setenv("GRANTED_ENVIRONMENT", environment)
+    assert load_settings().preview_verified is False
+    monkeypatch.setenv("GRANTED_PREVIEW_VERIFIED", "true")
+    assert load_settings().preview_verified is True
+
+
+def test_production_refuses_to_start_with_a_preview(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Students only ever see what the owner has published (ADR 0006)."""
+    monkeypatch.setenv("GRANTED_ENVIRONMENT", "production")
+    monkeypatch.setenv("GRANTED_PREVIEW_VERIFIED", "true")
+    with pytest.raises(ConfigurationError, match="GRANTED_PREVIEW_VERIFIED"):
+        load_settings()
+
+
 def test_printing_the_settings_hides_the_password(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("GRANTED_ENVIRONMENT", "test")
     assert "hunter2" not in repr(load_settings())

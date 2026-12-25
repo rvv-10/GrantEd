@@ -51,7 +51,7 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 - [x] Day 9 (25 Dec, issue 7): SQLAlchemy models and first migration
 - [x] Day 10 (25 Dec, issue 8): load research into PostgreSQL
 - [x] Day 11 (25 Dec, issue 9): rule models, operators and `evaluate`
-- [ ] Day 12 (issue 10): field registry and the evaluate endpoint
+- [x] Day 12 (25 Dec, issue 10): field registry and the evaluate endpoint
 - [ ] Day 13 (issue 11): read-only scheme catalogue API
 - [ ] Day 14 (issue 12): one set of validation models, and the Week 2 review
 - [ ] CI rejects edits to a published version file (issue 13)
@@ -61,9 +61,9 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 | Component | Status |
 | --- | --- |
 | Research database | Implemented as Git registers and validated in CI: 121 sources, 16 version files (15 schemes), 20 schemes in the inventory. 13 version files are verified by Claude (ADR 0010). `SCH-ROI-RTC` 2026 and `SCH-ROI-TFR` 2026 are due their last second check on 26 Dec; `SCH-ROI-RTC` 2027 waits for Revenue's 2027 claim page. Nothing is published |
-| Data model | Implemented and tested (Days 9–10): 12 tables, two migrations that can be undone, and a loader that fills them from `research/`. No route reads them yet (Day 13) |
-| Eligibility engine | Implemented and tested (Day 11): rule models, operators, money bands and `evaluate`, checked against all 19 recorded rule trees. No route uses it yet (Day 12) |
-| API | Foundation implemented and tested (Day 8): settings, safe logging, `GET /api/v1/health`. Scheme and evaluation routes are designed |
+| Data model | Implemented and tested (Days 9–10): 12 tables, two migrations that can be undone, and a loader that fills them from `research/` |
+| Eligibility engine | Implemented and tested (Day 11): rule models, operators, money bands and `evaluate`, checked against all 19 recorded rule trees |
+| API | Implemented and tested: health check (Day 8) and `POST /api/v1/eligibility/evaluate` (Day 12), read-only and with no answer in any log or query. The scheme catalogue is designed (Day 13) |
 | Frontend | Not started (Week 3) |
 | Source checker | Designed (ADR 0003) |
 | Deployment | Designed (Week 4) |
@@ -104,6 +104,13 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-25 (Day 12)
+- **Built:** the question registry, `POST /api/v1/eligibility/evaluate`, and the grouping of results (implemented, tested, and tried on a running server: 13 explained results in about 12 ms)
+- **Decided:** a development-only preview of verified records (`GRANTED_PREVIEW_VERIFIED`), because nothing is published yet and the website needs something to show. Production refuses to start with it. It isn't publishing, which is still the owner's decision
+- **Decided:** a fact about the college is never asked for. If GrantEd doesn't hold it, it becomes something to check
+- **Learned:** why the endpoint is a POST though it changes nothing; why a read-only transaction is stronger than a promise not to write; why reading every college is more private than looking one up
+- **Next task:** the last second checks (26 Dec), then Day 13 (issue 11), the scheme catalogue
 
 ### 2026-12-25 (Day 11)
 - **Built:** the eligibility engine: strict rule models, operators from fixed dictionaries, and `evaluate` (implemented, tested). The nine made-up students from the design give the designed results. 2,850 random part-filled forms against the 19 real rules never reversed a decided result

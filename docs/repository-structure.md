@@ -155,7 +155,7 @@ Creating empty folders for features you aren't building makes the project look b
 | `.editorconfig` | Consistent whitespace across editors: 4 spaces for Python, 2 for everything else, LF line endings. It keeps diffs clean, and clean diffs matter when PR review *is* the verification step. |
 | `README.md` | What GrantEd is, the v1.0 scope, and an honest status table. The table follows Rule 9 of the blueprint: designed ≠ implemented ≠ verified. |
 | `CLAUDE.md` | Instructions Claude Code loads at the start of every session: how to work with me, the rules that must never break, and the project conventions. It imports the README, architecture, ADR index and progress log. |
-| `.claude/settings.json` | Shared Claude Code permissions. Tests, lint and read-only git run without asking. Commits, pushes and installs ask first. `.env` reads and force-pushes are denied. |
+| `.claude/settings.json` | Shared Claude Code permissions. Routine commands run without asking. `.env` reads and force-pushes are denied. |
 | `.claude/skills/` | Project commands: `/feature` (the 9-step build cycle), `/research-record` (draft a sourced scheme record) and `/handover` (end-of-session update). |
 | `docs/progress.md` | Task list, open questions, bugs, technical debt and the session log (Part 19, Rule 8 of the blueprint). |
 | `docs/blueprint.md` | The full product blueprint, for reference. Not imported into CLAUDE.md because of its size. |

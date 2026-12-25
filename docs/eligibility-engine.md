@@ -1,6 +1,6 @@
 # Eligibility engine
 
-**Status: implemented and tested (Day 11, 25 Dec 2026).** No API route uses it yet (Day 12), and choosing what the student sees is still to come. The code is in `backend/app/eligibility/`:
+**Status: implemented and tested (Day 11, 25 Dec 2026).** `POST /api/v1/eligibility/evaluate` uses it (Day 12). The code is in `backend/app/eligibility/`:
 
 | File | What it holds |
 | --- | --- |
@@ -112,10 +112,10 @@ Each manual node has a `kind`:
 | TRUE | **Likely eligible** |
 | TRUE, but the scheme is `discretionary` | **Potentially eligible**: places or funds are limited, so the provider decides |
 | UNKNOWN with something `unanswered` | **More information needed**, naming the questions |
-| UNKNOWN with only `manual_checks` | **Potentially eligible**: the provider decides. If one is an `exception`, "only if an exception applies" |
+| UNKNOWN with only `manual_checks` | **Potentially eligible**: the provider decides. If the answer would be no without an `exception`, "only if an exception applies" |
 | FALSE | Not listed. The scheme's page offers "Why didn't this match?" |
 
-The engine returns the values. Choosing the group is the `assessment` module's job, because `discretionary` belongs to the scheme, not the rule. Every result says it isn't an official decision.
+The engine returns the values. Choosing the group is the `assessment` module's job, because `discretionary` belongs to the scheme, not the rule. So does turning a missing fact about the college into a question ("which college?") or, if GrantEd doesn't hold the fact, into a check. Every result says it isn't an official decision.
 
 ### Tried on the real rules
 
@@ -135,7 +135,7 @@ These are automated tests, in `test_real_rules.py`. The same file gives every re
 
 ## Explanations
 
-The engine evaluates **every** node, even once the result is settled, so a student sees every reason and not just the first. Each condition and manual check gives:
+The engine evaluates **every** node, even once the result is settled, so a student sees every reason and not just the first. Each condition and manual check gives the values below, plus its `kind`, whether it `could_matter` and the fields it's `missing`:
 
 ```json
 {

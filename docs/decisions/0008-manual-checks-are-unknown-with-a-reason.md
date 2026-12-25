@@ -37,4 +37,4 @@ The options were tried on the real Rent Tax Credit and SFNI loan rules.
 ## Follow-up
 
 - [x] `kind` on every manual node; validator requires it and rejects the two operators.
-- [ ] Week 2: rule models, operators and `evaluate`, with the nine examples in `docs/eligibility-engine.md` as tests.
+- [x] Week 2: rule models, operators and `evaluate`, with the nine examples in `docs/eligibility-engine.md` as tests.

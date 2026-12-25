@@ -7,6 +7,7 @@ import traceback
 from fastapi import Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from sqlalchemy.exc import OperationalError
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 logger = logging.getLogger("granted.requests")
@@ -62,5 +63,15 @@ def where(exc: Exception) -> str:
 
 async def explain_invalid_request(request: Request, exc: RequestValidationError) -> JSONResponse:
     """A 422 that says which field is wrong and why, without sending the answer back."""
-    errors = [{"field": list(e["loc"]), "problem": e["type"]} for e in exc.errors()]
+    errors = [
+        {"field": list(e["loc"]), "problem": e["type"], "message": e["msg"]} for e in exc.errors()
+    ]
     return JSONResponse({"detail": errors}, status_code=422)
+
+
+async def explain_no_database(request: Request, exc: OperationalError) -> JSONResponse:
+    logger.error("the database can't be reached")
+    return JSONResponse(
+        {"detail": "GrantEd's data isn't available right now. Please try again soon."},
+        status_code=503,
+    )

@@ -12,8 +12,8 @@ In development. Planned end of v1.0: 14 February 2027.
 | --- | --- |
 | Research records | 15 schemes recorded (16 yearly versions), checked by CI. 13 versions verified by Claude, none published yet |
 | Database | 12 tables, filled from the research records by a tested loader |
-| Eligibility engine | Implemented and tested against every recorded rule. No route uses it yet |
-| API | Started: a tested health check. The scheme and eligibility routes are designed |
+| Eligibility engine | Implemented and tested against every recorded rule |
+| API | Started: a health check, and an endpoint that takes answers and returns explained results. Both tested |
 | Website | Not started |
 | Deployment | Designed |
 
@@ -78,7 +78,13 @@ Fill them with the research. Run this again whenever `research/` changes:
 python -m scripts.load_research
 ```
 
-Start the API. It only has a health check so far, at http://127.0.0.1:8000/api/v1/health.
+No scheme is published yet, so the results would be empty. While developing, you can preview the verified ones:
+
+```bash
+export GRANTED_PREVIEW_VERIFIED=true
+```
+
+Start the API, then open http://127.0.0.1:8000/docs. Under `POST /api/v1/eligibility/evaluate`, choose "Try it out" and send some answers.
 
 ```bash
 uvicorn app.main:create_app --factory --reload
