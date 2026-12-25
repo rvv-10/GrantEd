@@ -81,6 +81,8 @@ See `docs/repository-structure.md`. Each backend module (`schemes/`, `sources/`,
 - Validate research (from the repo root, with the backend installed): `python backend/scripts/validate_research.py`. CI runs it on every PR.
 - Check that no published version file was edited (from the repo root): `python backend/scripts/check_published.py origin/main`. CI runs it on every PR.
 
+- Run everything in containers (from the repo root, with Docker running): `docker compose up --build`, then http://localhost:8080. `docker compose down` removes the containers and keeps the database
+
 Run these from `backend/`, in a virtual environment. CI (`backend`) runs them on every PR.
 
 - Install: `pip install -e ".[dev]"`
@@ -95,7 +97,7 @@ Run these from `frontend/`, after `npm ci`. CI (`frontend`) runs the checks on e
 
 - Run the website (needs the API on port 8000): `npm run dev`
 - Checks: `npm test`, `npm run lint`, `npm run format:check` and `npm run build`
-- End-to-end tests (needs the API on port 8000, with the preview on; once, `npx playwright install chromium`): `npm run e2e`. CI (`e2e`) runs them on every PR
+- End-to-end tests (needs the API on port 8000, with the preview on; once, `npx playwright install chromium`): `npm run e2e`. With `E2E_SITE=http://localhost:8080` they test the running containers instead, as CI (`e2e`) does on every PR
 
 Update this section whenever a command is added.
 

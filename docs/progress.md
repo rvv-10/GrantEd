@@ -68,6 +68,16 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 
 **Week 3 acceptance criteria (blueprint):** all met except background processing, which is v1.1. The assessment, results, scheme pages, search, filters, missing information and phone layout are each covered by an end-to-end test.
 
+## Week 4 (18 – 24 Jan, started early on 25 Dec): Docker, AWS and deployment
+
+- [x] Day 22 (25 Dec): the whole app in containers, started with one command
+- [ ] Day 23: AWS plan, costs, permissions and budget alerts. It needs the owner's AWS account and a decision on cost
+- [ ] Day 24: the API online
+- [ ] Day 25: the website online
+- [ ] Day 26: backups, and a tested restore
+- [ ] Day 27: production settings, monitoring and HTTPS
+- [ ] Day 28: end-to-end tests against the live site
+
 ## Status by component
 
 | Component | Status |
@@ -78,7 +88,7 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 | API | Implemented and tested: health check (Day 8), `POST /api/v1/eligibility/evaluate` (Day 12), `GET /api/v1/schemes` and `/schemes/{id}` (Day 13), and `POST /api/v1/eligibility/questions` (Day 16). Read-only, with no answer in any log or query |
 | Frontend | Home page and error pages (Day 15), the questionnaire (Day 16), the results, with reasons, deadlines, amounts and sources (Days 17–18), and the schemes, with search, filters and a page each (Day 19). Reviewed for phones, keyboard and screen readers (Day 20). Implemented and tested, also end to end in a real browser (Day 21) |
 | Source checker | Designed (ADR 0003) |
-| Deployment | Designed (Week 4) |
+| Deployment | Containers implemented and tested, and run by CI (Day 22). AWS designed, nothing created |
 
 ## Open research questions
 
@@ -110,7 +120,7 @@ _None yet._
 
 - GrantEd doesn't record that Queen's is outside the Student Assistance Fund, so a Queen's student is told to check. HEA lists the colleges that take part, so it can be recorded with a source (next research PR).
 
-- The API reads a request body of any size into memory before refusing it (60 MB took 0.2 seconds). Caddy should set a limit when it goes in front (Week 4).
+- Only the Python packages GrantEd names itself have a fixed version. The ones they bring in don't, so two builds of the image can differ. Add a lock file (Week 5, security).
 - Rent Tax Credit 2027 can't be verified yet: its application method is `not_researched`, because Revenue's claim page covers 2026 only. Re-check in January. The amounts are law, but Revenue's amount page hadn't been updated on 23 Dec.
 
 - The fee-only Tuition Fee Loan for Irish citizens living in the Republic is a manual exception in `SCH-NI-TFL`, so those students see "SFNI decides". SFNI's fee-only pages give clear conditions, so it could be a rule of its own. That needs a new question field, and two checks of those pages.
@@ -120,6 +130,16 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-25 (Day 22)
+- **Owner did:** tried the assessment, results and schemes on their own machine. All looked good
+- **Built:** Dockerfiles for the API and the website, a Caddy front door and `docker-compose.yml` (implemented, tested from an empty database). `docker compose up --build` starts everything
+- **Changed:** CI's end-to-end tests now run against the containers, so they test what will be deployed. Three new tests cover what only Caddy does
+- **Fixed on the way:** a 60 MB request is now refused at the door. It used to be read into memory first
+- **Decided:** no Redis container (ADR 0003). Images are built from a list of allowed files, not a list of forbidden ones. Database changes and the research load run as a separate step before the API starts, so a failed load stops a release
+- **Checked:** stopping the API or the database gives a clear error and recovers; no IP address or web address reaches a log; production refuses to start with the preview on
+- **Learned:** why packages are copied before code; why "started" isn't "ready"; why a build image and a running image are different things
+- **Next task:** the last second checks (26 Dec), then Day 23, AWS preparation
 
 ### 2026-12-25 (Day 21)
 - **Reviewed:** all of Week 3's code, and the results of nine made-up students sent through the real questionnaire, read one by one
