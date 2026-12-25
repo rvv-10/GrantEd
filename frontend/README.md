@@ -2,7 +2,7 @@
 
 The GrantEd website: React, TypeScript and Vite.
 
-**Status:** a home page, a list of schemes, pages for errors and unknown addresses (Day 15), and the questionnaire (Day 16). All tested. Showing results is Days 17 and 18. Not deployed.
+**Status:** a home page, a list of schemes, pages for errors and unknown addresses (Day 15), the questionnaire (Day 16), and grouped results (Day 17). All tested. The reasons, deadlines and sources behind each result are Day 18. Not deployed.
 
 ## Run it
 
@@ -36,7 +36,7 @@ src/
 ├── routes.tsx     # which page each address shows, and what it loads first
 ├── labels.ts      # the words students see for the API's codes
 ├── pages/         # one file per page
-├── features/      # bigger parts: assessment/ is the questionnaire
+├── features/      # bigger parts: assessment/ (the questionnaire) and results/
 ├── components/    # shared pieces: layout, headings, errors
 ├── testing.tsx    # shared by the tests
 ├── services/      # the only code that calls the API
@@ -44,13 +44,15 @@ src/
 └── types/         # generated from the API. Never edited by hand
 ```
 
-`features/results/` arrives with the results.
-
 ## How the questionnaire works
 
 1. `AssessmentPage` asks the API which questions are worth asking, and shows the first.
 2. After each answer it sends the answers so far. The API replies with the questions left, and names any answer that no longer applies.
 3. When none are left, `ReviewAnswers` lists every answer, each with a Change button.
+4. "See my results", or "See results so far" on any question after the first, sends the answers to `/evaluate`. `ResultsPage` shows the reply.
+5. Changing an answer clears the results, so old results never sit beside new answers.
+
+`useSend` does the sending for both: one request at a time, cancelled if the student leaves, and a failure keeps every answer.
 
 `steps.ts` holds the logic as plain functions. The browser never decides which question comes next.
 
@@ -68,4 +70,4 @@ src/
 | “Not sure” is a button, not an answer        | It's left out of the request, so it can't be mistaken for a no           | A choice with its own code in every question                    |
 | TypeScript 5.9                               | The type generator doesn't support 6 or 7 yet                            | The newest version                                              |
 
-Answers live only in the tab's memory (`AssessmentProvider`). Nothing goes in `localStorage`, the address bar or the page title (ADR 0001). The browser's history holds each question's position, never its answer.
+Answers and results live only in the tab's memory (`AssessmentProvider`). Nothing goes in `localStorage`, the address bar or the page title (ADR 0001). The browser's history holds each question's position, never its answer.

@@ -1,16 +1,19 @@
 import { createContext, useContext, useState, type ReactNode } from 'react'
-import type { Question } from '../../services/api'
+import type { Assessment, Question } from '../../services/api'
 import type { Step } from './steps'
 
-/** `questions` is null until the first answer. Before that, the page uses what its loader got. */
-type Progress = { steps: Step[]; questions: Question[] | null }
+type Progress = {
+  steps: Step[]
+  questions: Question[] | null // null until the first answer. The page uses what its loader got
+  results: Assessment | null // null until asked for, and again once an answer changes
+}
 
-export const NOTHING_YET: Progress = { steps: [], questions: null }
+export const NOTHING_YET: Progress = { steps: [], questions: null, results: null }
 
 const Context = createContext<[Progress, (progress: Progress) => void] | null>(null)
 
 /**
- * Keeps the answers while the student looks at other pages. They're only ever in this tab's memory:
+ * Keeps the answers and results while the student looks at other pages. They're only ever in this tab's memory:
  * never in the address, `localStorage` or `sessionStorage`. Closing or reloading the tab clears them.
  */
 export function AssessmentProvider({ children }: { children: ReactNode }) {

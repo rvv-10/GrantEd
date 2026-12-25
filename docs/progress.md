@@ -60,8 +60,8 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 
 - [x] Day 15 (25 Dec): React foundation: routing, layout, design tokens, and a page connected to the API
 - [x] Day 16 (25 Dec): the questionnaire, one question at a time, chosen by the engine
-- [ ] Day 17: send the finished answers to `/evaluate`, and let a student see results before the last question
-- [ ] Day 18: the results
+- [x] Day 17 (25 Dec): the answers go to `/evaluate`, and results can be seen before the last question
+- [ ] Day 18: the results in full: reasons, what's missing, next steps, deadlines, sources and check dates
 - [ ] Day 19: browse, filter and search schemes, and a page for each
 - [ ] Day 20: mobile, keyboard and screen-reader review (saved schemes need accounts, so they're v1.1)
 - [ ] Day 21: the Week 3 review (the plan's Redis day is v1.1, ADR 0003)
@@ -74,7 +74,7 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 | Data model | Implemented and tested (Days 9–10): 12 tables, two migrations that can be undone, and a loader that fills them from `research/` |
 | Eligibility engine | Implemented and tested (Day 11): rule models, operators, money bands and `evaluate`, checked against all 19 recorded rule trees |
 | API | Implemented and tested: health check (Day 8), `POST /api/v1/eligibility/evaluate` (Day 12), `GET /api/v1/schemes` and `/schemes/{id}` (Day 13), and `POST /api/v1/eligibility/questions` (Day 16). Read-only, with no answer in any log or query |
-| Frontend | Started: home page, a list of schemes and error pages (Day 15), and the questionnaire (Day 16). Implemented and tested. No results page yet |
+| Frontend | Started: home page, a list of schemes and error pages (Day 15), the questionnaire (Day 16) and grouped results (Day 17). Implemented and tested. The results don't show reasons, deadlines or sources yet |
 | Source checker | Designed (ADR 0003) |
 | Deployment | Designed (Week 4) |
 
@@ -114,6 +114,14 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-25 (Day 17)
+- **Built:** "See my results" and "See results so far", which send the answers to `/evaluate`, and a results page with the schemes in groups (implemented, tested, and run from start to finish in a real browser)
+- **Decided:** nothing is saved. The plan's "save assessment where appropriate" doesn't apply to a guest-only v1.0 (ADR 0001). Results stay in the tab's memory and are cleared when an answer changes
+- **Checked for privacy:** the tests for "no answer in a log, a query or the address" covered only `/evaluate`. `/questions` has received answers since Day 16, so they now cover both. It passed
+- **Learned:** why old results must be cleared when an answer changes; why a late reply has to be cancelled, or it pulls the student back to a page they left; why a failed request must change nothing, so trying again is safe
+- **For Day 18:** a Dublin student sees Northern Irish loans as "only if an exception applies". They need their own section, below the real matches
+- **Next task:** the last second checks (26 Dec), then Day 18, the results in full
 
 ### 2026-12-25 (Day 16)
 - **Built:** the questionnaire: one question at a time, "Not sure" on every question, "Prefer not to say" on sensitive ones, a progress bar, and a page to check and change answers. Behind it, `POST /api/v1/eligibility/questions` (implemented, tested, and run from start to finish in a real browser)

@@ -19,7 +19,7 @@ export function SchemesPage() {
         </p>
       )}
       {isPreview && (
-        <p className={styles.preview}>
+        <p className="preview">
           <strong>Preview:</strong> some of these schemes aren’t published yet.
         </p>
       )}
