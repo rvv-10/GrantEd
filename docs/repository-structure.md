@@ -121,7 +121,7 @@ Creating empty folders for features you aren't building makes the project look b
 | Folder | Why |
 | --- | --- |
 | `alembic/` | Alembic's default migration folder name. Every schema change is a reviewed, versioned migration, never a manual `ALTER TABLE`. Created on Day 9 with `alembic init`. Delete the `.gitkeep` first, because `alembic init` expects an empty or missing folder. |
-| `scripts/` | Command-line entry points that aren't part of the web app: `validate_research.py` (CI), `load_research.py` (seed the database from YAML), `check_sources.py` (scheduled checker). They are scripts, not API routes, because they run outside a request. They import from `app/` so validation uses the same Pydantic models as the API. |
+| `scripts/` | Command-line entry points that aren't part of the web app: `validate_research.py` and `check_published.py` (CI), `load_research.py` (seed the database from YAML), `check_sources.py` (scheduled checker). They are scripts, not API routes, because they run outside a request. They import from `app/` so validation uses the same Pydantic models as the API. |
 | `tests/unit/eligibility/` | Truth tables, operators and rule validation: the code that most needs exhaustive tests. It gets its own folder because these tests need no database and run in milliseconds. |
 | `tests/integration/` | API + real PostgreSQL. It checks that routes, services, repositories and the database work together. |
 | `tests/data_quality/` | Checks over `research/*.yaml`, as listed in Part 13.5 of the blueprint: every published version has a tier-1 source, ids are unique, no amount periods overlap. These are kept separate because they test the **data**, not the code, and they fail when research is wrong. |
@@ -131,7 +131,7 @@ Creating empty folders for features you aren't building makes the project look b
 ## `research/`: why one folder per scheme, one file per year
 
 - **A folder per scheme** keeps a scheme's identity (`scheme.yaml`) and all of its years together, so a PR that adds 2027 sits next to 2026.
-- **A file per year** follows the blueprint rule never to overwrite old rules (Section 6.6). Adding a year is a new file, and an old year's file never changes once published. CI will enforce that by rejecting edits to published version files (issue 13, needed before anything is published).
+- **A file per year** follows the blueprint rule never to overwrite old rules (Section 6.6). Adding a year is a new file, and an old year's file never changes once published. CI enforces that: `check_published.py` refuses any edit to a published file, except archiving it.
 - **The shared registers** (`sources.yaml`, `organisations.yaml`, `institutions.yaml`) sit at the top level because many schemes refer to them. Duplicating a SUSI source inside every scheme folder would let copies drift apart.
 - **Naming:** folder names are the scheme id in lowercase (`SCH-ROI-RTC` → `sch-roi-rtc`). File names use the year (`2026.yaml` for a tax year, `2026-27.yaml` for an academic year). Ids never change once used.
 - **`notes/`** is for working notes and questions. The loader never reads it, so nothing there can reach a student by accident.

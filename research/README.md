@@ -52,5 +52,5 @@ The shape of every file and its fixed lists (category, benefit type, amount type
    `published` still needs the owner's own words, with `published_by: owner` (ADR 0006). If no official source settles a point, the record stays `awaiting_verification` with an open question.
 
    `python backend/scripts/validate_research.py` enforces these rules, and CI runs it on every PR.
-5. A published version file is never edited, except to change `publication_status` to `archived`. A correction is a new version file.
+5. A published version file is never edited, except to change `publication_status` to `archived`. A correction is a new version file. CI refuses anything else (`backend/scripts/check_published.py`).
 6. Tier-3 sources (news, forums) can help you discover a scheme, but never verify one.
