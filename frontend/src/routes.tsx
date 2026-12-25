@@ -2,10 +2,11 @@ import type { RouteObject } from 'react-router'
 import { ErrorPage } from './components/ErrorPage'
 import { FirstLoad } from './components/FirstLoad'
 import { Layout } from './components/Layout'
+import { AssessmentPage } from './features/assessment/AssessmentPage'
 import { HomePage } from './pages/HomePage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { SchemesPage } from './pages/SchemesPage'
-import { listSchemes } from './services/api'
+import { listQuestions, listSchemes } from './services/api'
 
 /**
  * Which page each address shows. A `loader` runs before its page does, so a page never has to deal
@@ -26,6 +27,12 @@ export const routes: RouteObject[] = [
             path: '/schemes',
             loader: ({ request }) => listSchemes(request.signal),
             Component: SchemesPage,
+          },
+          {
+            path: '/assessment',
+            loader: ({ request }) => listQuestions({}, request.signal),
+            shouldRevalidate: () => false, // each answer brings the next questions with it
+            Component: AssessmentPage,
           },
           { path: '*', Component: NotFoundPage },
         ],

@@ -13,6 +13,8 @@
   --pen: #2b3fd6; /* links and buttons: 7:1 on paper */
   --pen-dark: #1d2ca3;
   --marker: #ffe45c; /* a background only, never text */
+  --alert: #b3261e; /* beside a mistake, always with words: 6:1 on paper */
+  --alert-wash: #fdeeed;
 
   --font-heading: 'Bricolage Grotesque Variable', system-ui, sans-serif;
   --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;

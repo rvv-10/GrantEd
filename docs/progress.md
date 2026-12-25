@@ -59,8 +59,8 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 ## Week 3 (11 – 17 Jan, started early on 25 Dec): the website
 
 - [x] Day 15 (25 Dec): React foundation: routing, layout, design tokens, and a page connected to the API
-- [ ] Day 16: the questionnaire
-- [ ] Day 17: send the answers to the API
+- [x] Day 16 (25 Dec): the questionnaire, one question at a time, chosen by the engine
+- [ ] Day 17: send the finished answers to `/evaluate`, and let a student see results before the last question
 - [ ] Day 18: the results
 - [ ] Day 19: browse, filter and search schemes, and a page for each
 - [ ] Day 20: mobile, keyboard and screen-reader review (saved schemes need accounts, so they're v1.1)
@@ -73,8 +73,8 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 | Research database | Implemented as Git registers and validated in CI: 121 sources, 16 version files (15 schemes), 20 schemes in the inventory. 13 version files are verified by Claude (ADR 0010). `SCH-ROI-RTC` 2026 and `SCH-ROI-TFR` 2026 are due their last second check on 26 Dec; `SCH-ROI-RTC` 2027 waits for Revenue's 2027 claim page. Nothing is published |
 | Data model | Implemented and tested (Days 9–10): 12 tables, two migrations that can be undone, and a loader that fills them from `research/` |
 | Eligibility engine | Implemented and tested (Day 11): rule models, operators, money bands and `evaluate`, checked against all 19 recorded rule trees |
-| API | Implemented and tested: health check (Day 8), `POST /api/v1/eligibility/evaluate` (Day 12), and `GET /api/v1/schemes` and `/schemes/{id}` (Day 13). Read-only, with no answer in any log or query |
-| Frontend | Started (Day 15): home page, a list of schemes, and error pages. Implemented and tested |
+| API | Implemented and tested: health check (Day 8), `POST /api/v1/eligibility/evaluate` (Day 12), `GET /api/v1/schemes` and `/schemes/{id}` (Day 13), and `POST /api/v1/eligibility/questions` (Day 16). Read-only, with no answer in any log or query |
+| Frontend | Started: home page, a list of schemes and error pages (Day 15), and the questionnaire (Day 16). Implemented and tested. No results page yet |
 | Source checker | Designed (ADR 0003) |
 | Deployment | Designed (Week 4) |
 
@@ -114,6 +114,15 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-25 (Day 16)
+- **Built:** the questionnaire: one question at a time, "Not sure" on every question, "Prefer not to say" on sensitive ones, a progress bar, and a page to check and change answers. Behind it, `POST /api/v1/eligibility/questions` (implemented, tested, and run from start to finish in a real browser)
+- **Decided:** the engine chooses the next question, so no condition is copied into the website. The order was picked by simulating 120 made-up students: asking the basics first cut the average from 25 questions to 22, of 44 possible
+- **Decided:** picking UCD or QUB fills in where the college is, instead of asking. If the two ever disagree, the college wins
+- **Found on the way:** two questions showed code names (`roi`, `free_fees`) in their help text. Fixed
+- **Learned:** why a skipped question must be left out and not sent as "no"; why changing an early answer has to drop later ones; why the browser's history may hold a position but not an answer
+- **For Day 17:** 22 questions is long, so a student should be able to see results early. The API already handles missing answers
+- **Next task:** the last second checks (26 Dec), then Day 17
 
 ### 2026-12-25 (Day 15)
 - **Built:** the website's foundation: React, TypeScript, routing, layout, design tokens, and a scheme list from the real API, with loading and error handling (implemented, tested, and checked in a real browser at desktop and phone sizes). A `frontend` CI check

@@ -1,11 +1,8 @@
-/** The whole site as a student uses it: real pages and router, with only the network replaced. */
-import { cleanup, render, screen, waitFor } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
-import { createMemoryRouter } from 'react-router'
-import { RouterProvider } from 'react-router/dom'
-import { afterEach, beforeEach, expect, test, vi } from 'vitest'
-import { routes } from './routes'
+/** The layout, the schemes list, and what happens when something fails. */
+import { screen, waitFor } from '@testing-library/react'
+import { expect, test, vi } from 'vitest'
 import type { SchemeSummary } from './services/api'
+import { heading, network, open } from './testing'
 
 const FUND: SchemeSummary = {
   id: 'SCH-ROI-TEST',
@@ -21,26 +18,9 @@ const FUND: SchemeSummary = {
   published: true,
 }
 
-const network = vi.fn<typeof fetch>()
-
-beforeEach(() => {
-  network.mockReset()
-  vi.stubGlobal('fetch', network)
-  vi.stubGlobal('scrollTo', () => {}) // jsdom has no scrolling
-})
-afterEach(cleanup)
-
-function open(address: string) {
-  const router = createMemoryRouter(routes, { initialEntries: [address] })
-  render(<RouterProvider router={router} />)
-  return userEvent.setup()
-}
-
-const heading = (name: string | RegExp) => screen.findByRole('heading', { level: 1, name })
-
 test('the home page needs no data and leads to the schemes', async () => {
   network.mockResolvedValue(Response.json([FUND]))
-  const user = open('/')
+  const { user } = open('/')
   await heading(/more than grants/i)
   expect(network).not.toHaveBeenCalled()
 
@@ -53,7 +33,7 @@ test('the home page needs no data and leads to the schemes', async () => {
 
 test('a page change moves focus to the new heading and changes the title', async () => {
   network.mockResolvedValue(Response.json([FUND]))
-  const user = open('/')
+  const { user } = open('/')
   await heading(/more than grants/i)
   expect(document.body).toBe(document.activeElement) // not on the first page
 
@@ -66,7 +46,7 @@ test('a page change moves focus to the new heading and changes the title', async
 test('loading is announced, and the old page stays until the new one is ready', async () => {
   let answer: (response: Response) => void = () => {}
   network.mockReturnValue(new Promise((resolve) => (answer = resolve)))
-  const user = open('/')
+  const { user } = open('/')
   await heading(/more than grants/i)
   expect(screen.getByRole('status').textContent).toBe('')
 
@@ -109,7 +89,7 @@ test('trying again works without reloading, and focus follows', async () => {
   vi.spyOn(console, 'error').mockImplementation(() => {})
   network.mockResolvedValueOnce(new Response('{}', { status: 503 }))
   network.mockResolvedValueOnce(Response.json([FUND]))
-  const user = open('/schemes')
+  const { user } = open('/schemes')
   await user.click(await screen.findByRole('button', { name: 'Try again' }))
   const title = await heading('Schemes')
   await waitFor(() => expect(document.activeElement).toBe(title))
