@@ -16,7 +16,7 @@ The API uses the same list in `backend/app/profile/fields.py`, and a test fails 
 | Field | Type | Allowed values | Question | Used by |
 | --- | --- | --- | --- | --- |
 | `study_jurisdiction` | enum | `ROI`, `NI`, `GB`, `other` | Where is your college or university? | SCL, SF, SM, TFR student, TFR parent, TFL, NM, DSA, FSD |
-| `study_level` | enum | `undergraduate`, `postgraduate` | What level is your course? | SCL, SF, SM, TFR student, TFR parent, DSA, 1916, FSD, CNF, TA, QB |
+| `study_level` | enum | `undergraduate`, `postgraduate` | What level is your course? | SCL, SF, SM, TFR student, TFR parent, DSA, SAF, 1916, FSD, CNF, TA, QB |
 | `study_mode` | enum | `full_time`, `part_time` | Do you study full-time or part-time? | SCL, SF, SM, TFR student, TFR parent, TFL, NM, DSA, FSD, CNF, QB |
 | `course_qualification` | enum | `first_degree`, `foundation_degree`, `cert_he`, `dip_he`, `hnc`, `hnd`, `pgce_or_ite`, `graduate_entry_medicine`, `other` | What will your course lead to? | SCL, TFL, NM, DSA, QB |
 | `institution_publicly_funded` | boolean | `true`, `false` | Not asked. Filled in from `institutions` when the student picks their college | SCL, SM, TFR student, TFR parent, NM, DSA, FSD |
@@ -40,7 +40,7 @@ The API uses the same list in `backend/app/profile/fields.py`, and a test fails 
 | `residence_last_5_years` | enum | `roi`, `uk_eu_eea_swiss`, `other` | In the 5 years before your course, where did you live for at least 3 of them? Pick the first one that's true | SF, SM, 1916, FSD, CNF, TA |
 | `course_on_susi_approved_list` | boolean | `true`, `false` | Are your course and college on SUSI's approved list? | SF, SM |
 | `course_above_highest_award` | boolean | `true`, `false` | Will your course give you a higher qualification than any you already have? | SF, SM, SAF |
-| `is_repeating` | boolean | `true`, `false` | Are you repeating any part of your course this year? | SF, SM |
+| `is_repeating` | boolean | `true`, `false` | Are you repeating any part of your course this year? | SF, SM, TA |
 | `uk_immigration_status` | enum | `settled`, `pre_settled`, `other`, `none` | Do you have settled or pre-settled status in the UK? | SCL, TFL, NM, DSA |
 | `highest_qualification` | enum | `none_from_college`, `below_degree`, `ordinary_degree`, `honours_degree`, `postgraduate` | What's the highest college or university qualification you already have? | SCL, TFR student, TFR parent, TFL, NM, TA |
 | `course_length_years` | integer | 0 to 10 | How many years does your course last? Round down, so 18 months is 1 | SM, TFR student, TFR parent, SAF, 1916, FSD |
@@ -51,14 +51,14 @@ The API uses the same list in `backend/app/profile/fields.py`, and a test fails 
 | `household_income_gbp` | money | `GBP` | What was your household's total income before tax in the tax year the scheme looks at (2024-25, for 2026/27)? | NM, QB |
 | `has_disability_affecting_study` | boolean | `true`, `false` | Do you have a disability, long-term health condition, mental-health condition or learning difficulty that affects your studies? You can skip this | DSA, FSD |
 | `college_in_saf` | boolean | `true`, `false` | Not asked. Filled in from `institutions` when the student picks their college | SAF |
-| `course_nfq_level` | integer | 1 to 10 | What level is your course on the National Framework of Qualifications (NFQ)? An honours degree is 8 | SAF, 1916, FSD |
+| `course_nfq_level` | integer | 1 to 10 | What level is your course on the National Framework of Qualifications (NFQ)? An honours degree is 8 | SF, SM, SAF, 1916, FSD |
 | `fee_status` | enum | `free_fees`, `eu`, `international` | What kind of tuition fees are you charged? | SAF, CNF |
 | `college_in_1916` | boolean | `true`, `false` | Not asked. Filled in from `institutions` when the student picks their college | 1916 |
-| `first_time_in_higher_education` | boolean | `true`, `false` | Is your current course your first time in higher education? | 1916, TA |
+| `first_time_in_higher_education` | boolean | `true`, `false` | Is your current course your first time in higher education? | SF, SM, 1916, TA |
 | `household_long_term_welfare_payment` | boolean | `true`, `false` | Did you or anyone in your household get a long-term social welfare payment in the year the scheme looks at (2025, for 2026/27)? | 1916 |
 | `college_in_fsd` | boolean | `true`, `false` | Not asked. Filled in from `institutions` when the student picks their college | FSD |
 | `college` | enum | `ucd`, `qub`, `other` | Which college or university are you at, or starting at? | CNF, TA, QB, UFAF |
-| `is_first_year` | boolean | `true`, `false` | Are you starting, or in, the first year of your course? | CNF |
+| `is_first_year` | boolean | `true`, `false` | Are you starting, or in, the first year of your course? | SF, SM, CNF, TA |
 | `is_woman` | boolean | `true`, `false` | Do you identify as female? You can skip this | TA |
 | `age_on_1_january_of_entry_year` | integer | 0 to 120 | How old were you on 1 January of the year you started this course? | TA |
 | `assessed_by_uk_funding_body` | boolean | `true`, `false` | Has a UK funding body, such as Student Finance NI, assessed you for student finance this year? | UFAF |
