@@ -78,7 +78,7 @@ MISTAKES = [
     ("overlap", RTC, "credit, jointly assessed couple", "credit, single claimant", "overlapping"),
     ("bad category", SCL_SCHEME, "category: government_loan", "category: Loan", "category must be"),
     ("unknown body", SCL_SCHEME, "organisation: ORG-SFNI", "organisation: ORG-X", "unknown org"),
-    # status rules (ADRs 0004 to 0006)
+    # status rules (ADRs 0004 to 0010)
     (
         "published but not verified",
         RTC,
@@ -117,10 +117,86 @@ def set_verification(path: Path, block: str) -> None:
     path.write_text(text, encoding="utf-8")
 
 
+CLAUDE_BLOCK = """verification_status: verified
+verification:
+  verified_by: claude
+  verified_on: 2026-12-25
+  judgements:
+    - about: [second_home_for_course, no_state_housing_support_child]
+      decision: Both follow Revenue's wording as closely as the question allows.
+"""
+
+
+def test_claude_can_verify_a_record_with_its_judgements_written(copy: Path) -> None:
+    set_verification(copy / RTC, CLAUDE_BLOCK)
+    assert validator.main() == 0, validator.errors
+
+
 @pytest.mark.parametrize(
-    ("by", "message"), [("claude", "verified_by must be owner"), ("owner", "copied exactly")]
+    ("old", "new", "message"),
+    [
+        ("second_home_for_course, ", "", "'second_home_for_course' needs a judgement"),
+        ("      decision: Both", "      reason: Both", "needs about and decision"),
+        ("2026-12-25", "today", "verified_on must be a date"),
+    ],
 )
-def test_verified_needs_the_owner_and_their_words(copy: Path, by: str, message: str) -> None:
+def test_claude_verification_must_be_complete(copy: Path, old: str, new: str, message: str) -> None:
+    set_verification(copy / RTC, CLAUDE_BLOCK.replace(old, new))
+    assert validator.main() == 1
+    assert any(message in error for error in validator.errors), validator.errors
+
+
+@pytest.mark.parametrize(
+    ("change", "message"),
+    [
+        ({"tier": 2}, "isn't tier 1"),
+        ({"checks": "under_review"}, "still under_review"),
+    ],
+)
+def test_claude_cannot_verify_on_weak_or_changed_sources(
+    copy: Path, change: dict, message: str
+) -> None:
+    path = copy / SOURCES
+    register = yaml.safe_load(path.read_text(encoding="utf-8"))
+    source = next(s for s in register["sources"] if s["id"] == "SRC-REV-RTC-PPR")
+    if "tier" in change:
+        source["tier"] = change["tier"]
+    else:
+        source["checks"][-1]["change"] = change["checks"]
+    path.write_text(yaml.safe_dump(register, allow_unicode=True), encoding="utf-8")
+    set_verification(copy / RTC, CLAUDE_BLOCK)
+    assert validator.main() == 1
+    assert any(message in error for error in validator.errors), validator.errors
+
+
+def test_verified_needs_blocking_questions_resolved(copy: Path) -> None:
+    set_verification(copy / RTC, CLAUDE_BLOCK)
+    replace_once(copy / RTC, "questions: []", "questions: [Q-001]")
+    path = copy / "research/questions.yaml"
+    register = yaml.safe_load(path.read_text(encoding="utf-8"))
+    question = next(q for q in register["questions"] if q["id"] == "Q-001")
+    question.update(status="open", blocking=True)
+    path.write_text(yaml.safe_dump(register, allow_unicode=True), encoding="utf-8")
+    assert validator.main() == 1
+    assert any("blocking question Q-001" in e for e in validator.errors), validator.errors
+
+
+def test_only_the_owner_can_publish(copy: Path) -> None:
+    set_verification(copy / RTC, CLAUDE_BLOCK)
+    published = (
+        "publication_status: published\npublication:\n  published_by: claude\n"
+        "  published_on: 2026-12-25\n  recorded_by: claude\n"
+    )
+    replace_once(copy / RTC, "publication_status: unpublished\n", published)
+    assert validator.main() == 1
+    assert any("published_by must be owner" in e for e in validator.errors), validator.errors
+
+
+@pytest.mark.parametrize(
+    ("by", "message"),
+    [("someone", "verified_by must be owner"), ("owner", "copied exactly")],
+)
+def test_owner_verification_needs_their_words(copy: Path, by: str, message: str) -> None:
     set_verification(copy / RTC, OWNER_BLOCK.format(by=by))
     assert validator.main() == 1
     assert any(message in error for error in validator.errors), validator.errors

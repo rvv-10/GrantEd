@@ -94,7 +94,7 @@ One spelling each, used in both the YAML and the database.
 | No fact or participation without a real source | foreign keys, plus a `CHECK` on `scheme_institutions` |
 | Dates in order | `CHECK` on `valid_*`, `opens_on`/`closes_on` and `effective_*` |
 
-Some rules span several rows, so the validator checks them before loading, and a data-quality test checks them again (Week 2): published needs a tier-1 source and no open blocking question; `verified` allows no `not_researched`; every rule field exists in `docs/fields.md`.
+Some rules span several rows, so the validator checks them before loading, and a data-quality test checks them again (Week 2): published needs a tier-1 source and no open blocking question; `verified` allows no `not_researched` and no open blocking question; every rule field exists in `docs/fields.md`.
 
 ## Indexes beyond the keys
 
@@ -126,7 +126,7 @@ The original diagram had `change_events`, `review_tasks` and `audit_logs`. Nothi
 | Source changed | two checks in a row, made the same way, with different hashes in `source_checks` |
 | Versions needing re-review | `evidence` rows that cite a source whose `change` is `under_review` |
 | Verification queue | versions at `researching` or `awaiting_verification` |
-| Who approved what, and when | `verified_on`, `verified_by`, `recorded_by` and `owner_confirmation`; Git history for everything else |
+| Who approved what, and when | `verified_on`, `verified_by` (`claude` or `owner`), `recorded_by` and `owner_confirmation`; the judgements stay in the YAML (ADR 0010), and Git history has everything else |
 
 So "review required" is never stored on a version. That matters because a published version file is frozen (ADR 0004).
 

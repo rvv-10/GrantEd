@@ -23,7 +23,7 @@ Designed ≠ implemented ≠ tested ≠ verified ≠ deployed. Day-to-day detail
 
 - **Rules are data, not code or AI.** Each scheme's rules are a checked tree of conditions. A plain Python function evaluates them, and no AI model decides eligibility.
 - **"Don't know" is a real answer.** A skipped question gives UNKNOWN, never a yes.
-- **Every fact has a source.** Each condition, amount and date carries a link and a quote from an official page, and a person signs off every record before students see it.
+- **Every fact has a source.** Each condition, amount and date carries a link and a quote from an official page, and every record is read against those pages twice, at least a day apart, before it counts as verified. An AI assistant (Claude) does that checking, so "verified" means "matches the official page", not "confirmed by the provider". Always check the linked source before you apply.
 - **Answers are never stored.** They exist only in the browser and in the request.
 
 Built with Python, FastAPI, PostgreSQL and React, as one deployable app.

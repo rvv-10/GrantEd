@@ -22,9 +22,9 @@ Read `research/README.md`, `docs/database.md` (shapes and fixed lists) and `docs
 Steps:
 
 1. List the sources you'll use, with tier and URL. Add any missing ones to `research/sources.yaml`.
-2. Read each source. If you can't fetch a page, say so and ask me to open it. Don't fill the gap from memory.
+2. Read each source. If you can't fetch a page, look for another official source with the same fact. If there is none, record it as an open question and carry on. Don't fill the gap from memory.
 3. Draft `research/schemes/<scheme-id-lowercase>/scheme.yaml` (if new) and the year file.
-4. Set `verification_status: researching`. Re-fetch every source at least 24 hours later, confirm each quote still matches, add a second check entry (with `change` if the hash differs, ADR 0007), then set `awaiting_verification`. Never decide `verified` or `published`. Record them only on my explicit chat confirmation naming the records, with my exact words in a `verification` / `publication` block (ADR 0006). Run `python backend/scripts/validate_research.py` before committing.
+4. Set `verification_status: researching`. Re-fetch every source at least 24 hours later, confirm each quote still matches, add a second check entry (with `change` if the hash differs, ADR 0007), then set `awaiting_verification`. Then set `verified` with a `verification` block that explains every interpretation (ADR 0010). If two sources disagree, never give a firm yes or no on the disputed part: use a `manual` node. Never set `published` without my own chat message (ADR 0006). Run `python backend/scripts/validate_research.py` before committing.
 5. Summarise the record in a table: condition → value → source → official/interpretation.
 6. List the unknowns and open questions you found.
 7. Suggest a branch name (`research/<scheme-id>`) and a PR description that fills in the research section of the PR template.

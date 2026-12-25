@@ -8,7 +8,8 @@
 **Business model:** Free for students  
 **Development target:** One complete, deployed MVP in 42 days  
 **Engineering approach:** AI-assisted development with strong emphasis on retaining independent engineering knowledge  
-**Status:** Initial product blueprint — scope and name may evolve as research progresses
+**Status:** Initial product blueprint — scope and name may evolve as research progresses  
+**Where this differs from an ADR in `docs/decisions/`, the ADR wins.** Main changes: no accounts, Redis/RQ or Terraform in v1.0 (0001, 0003), research in Git (0002), and Claude verifies research (0010)
 
 ---
 
