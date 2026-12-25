@@ -1,4 +1,4 @@
-import { useLocation, useNavigate, useRouteError } from 'react-router'
+import { Link, useLocation, useNavigate, useRouteError } from 'react-router'
 import { ApiError } from '../services/api'
 import { MESSAGES } from './messages'
 import { PageHeading } from './PageHeading'
@@ -8,7 +8,8 @@ export function ErrorPage() {
   const error = useRouteError()
   const navigate = useNavigate()
   const { pathname, search } = useLocation()
-  const { title, advice } = MESSAGES[error instanceof ApiError ? error.problem : 'unexpected']
+  const problem = error instanceof ApiError ? error.problem : 'unexpected'
+  const { title, advice } = MESSAGES[problem]
 
   function tryAgain() {
     // Going to the same address runs its loader again. The button disappears if that works, so ask
@@ -20,9 +21,15 @@ export function ErrorPage() {
     <>
       <PageHeading title={title} />
       <p>{advice}</p>
-      <button type="button" className="button" onClick={tryAgain}>
-        Try again
-      </button>
+      {problem === 'not_found' ? (
+        <Link to="/schemes" className="button">
+          See every scheme
+        </Link>
+      ) : (
+        <button type="button" className="button" onClick={tryAgain}>
+          Try again
+        </button>
+      )}
     </>
   )
 }

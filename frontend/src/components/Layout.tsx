@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation, useNavigation } from 'react-router'
 import { AssessmentProvider } from '../features/assessment/AssessmentProvider'
+import { FiltersProvider } from '../features/schemes/FiltersProvider'
 import styles from './Layout.module.css'
 
 /** The header, footer and loading message around every page. */
@@ -31,7 +32,9 @@ export function Layout() {
 
       <main id="main" ref={main} tabIndex={-1} className={styles.main}>
         <AssessmentProvider>
-          <Outlet />
+          <FiltersProvider>
+            <Outlet />
+          </FiltersProvider>
         </AssessmentProvider>
       </main>
 

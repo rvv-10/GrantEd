@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import type { Amount, Window } from '../../services/api'
+import type { Amount, Window } from './services/api'
 import { deadline, money, windowWords, worth } from './words'
 
 const WINDOW: Window = {

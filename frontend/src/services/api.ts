@@ -1,7 +1,12 @@
 import type { components } from '../types/api'
 
 /** The API's own shapes. `npm run types` writes them, so they can't be mistyped here. */
-export type SchemeSummary = components['schemas']['SchemeSummary']
+export type ListedScheme = components['schemas']['ListedScheme']
+export type SchemeDetail = components['schemas']['SchemeDetail']
+export type Version = components['schemas']['Version']
+export type RuleGroup = components['schemas']['RuleGroup']
+export type Requirement = components['schemas']['Requirement']
+export type Fact = components['schemas']['Fact']
 export type Answers = components['schemas']['Answers']
 export type Question = components['schemas']['Question']
 export type Choice = components['schemas']['Choice']
@@ -27,8 +32,12 @@ export class ApiError extends Error {
 
 const TIME_LIMIT = 15_000 // milliseconds
 
-export function listSchemes(signal: AbortSignal): Promise<SchemeSummary[]> {
+export function listSchemes(signal: AbortSignal): Promise<ListedScheme[]> {
   return request('/schemes', signal)
+}
+
+export function readScheme(id: string, signal: AbortSignal): Promise<SchemeDetail> {
+  return request(`/schemes/${encodeURIComponent(id)}`, signal)
 }
 
 /** The questions still worth asking after these answers. Send `{}` to start. */

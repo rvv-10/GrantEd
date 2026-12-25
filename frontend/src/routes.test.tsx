@@ -1,10 +1,10 @@
 /** The layout, the schemes list, and what happens when something fails. */
 import { screen, waitFor } from '@testing-library/react'
 import { expect, test, vi } from 'vitest'
-import type { SchemeSummary } from './services/api'
+import type { ListedScheme } from './services/api'
 import { heading, network, open } from './testing'
 
-const FUND: SchemeSummary = {
+const FUND: ListedScheme = {
   id: 'SCH-ROI-TEST',
   name: 'Example Fund',
   description: 'Help with everyday costs.',
@@ -16,6 +16,8 @@ const FUND: SchemeSummary = {
   repayable: null,
   years: ['2026-27'],
   published: true,
+  windows: [],
+  may_fit: { college: ['ucd', 'qub', 'other'], study_level: ['undergraduate', 'postgraduate'] },
 }
 
 test('the home page needs no data and leads to the schemes', async () => {
@@ -28,7 +30,7 @@ test('the home page needs no data and leads to the schemes', async () => {
   await heading('Schemes')
   expect(network.mock.calls[0][0]).toBe('/api/v1/schemes')
   screen.getByRole('heading', { level: 2, name: 'Example Fund' })
-  screen.getByText('Hardship fund, Republic of Ireland')
+  screen.getByText(/Hardship fund, Republic of Ireland/)
 })
 
 test('a page change moves focus to the new heading and changes the title', async () => {

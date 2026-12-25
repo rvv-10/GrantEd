@@ -1,4 +1,4 @@
-import type { Amount, Result, Window } from '../../services/api'
+import type { Amount, Window } from './services/api'
 
 /** Dates have no time, so they're read and written in UTC. Otherwise some would show a day early. */
 const DAY = new Intl.DateTimeFormat('en-IE', { dateStyle: 'long', timeZone: 'UTC' })
@@ -46,7 +46,7 @@ export function deadline(windows: Window[]): string {
   return 'Closed'
 }
 
-export function isClosed({ windows }: Result): boolean {
+export function isClosed({ windows }: { windows: Window[] }): boolean {
   return windows.length > 0 && windows.every(({ status }) => status === 'closed')
 }
 
