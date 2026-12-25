@@ -62,7 +62,8 @@ export function isSame(one: Value, other: Value): boolean {
 export function readNumber(typed: string, lowest: number, highest: number): number | string {
   const text = typed.trim()
   if (text === '') return 'Enter a number, or choose “Not sure”.'
-  if (!/^\d{1,9}$/.test(text)) return 'Enter a whole number in digits, such as 2.'
+  if (/^\d+[.,]\d+$/.test(text)) return 'Enter a whole number, without a decimal point.'
+  if (!/^\d{1,9}$/.test(text)) return 'Use digits only, with no words, spaces or symbols.'
   const number = Number(text)
   if (number < lowest || number > highest) return `Enter a number from ${lowest} to ${highest}.`
   return number

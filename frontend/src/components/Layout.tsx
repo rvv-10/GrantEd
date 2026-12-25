@@ -1,5 +1,13 @@
-import { useEffect, useRef } from 'react'
-import { Link, NavLink, Outlet, ScrollRestoration, useLocation, useNavigation } from 'react-router'
+import { useEffect, useRef, type MouseEvent } from 'react'
+import {
+  Link,
+  NavLink,
+  Outlet,
+  ScrollRestoration,
+  useLocation,
+  useNavigation,
+  useNavigationType,
+} from 'react-router'
 import { AssessmentProvider } from '../features/assessment/AssessmentProvider'
 import { FiltersProvider } from '../features/schemes/FiltersProvider'
 import styles from './Layout.module.css'
@@ -9,9 +17,16 @@ export function Layout() {
   const isLoading = useNavigation().state !== 'idle'
   const main = useFocusOnPageChange()
 
+  // Following "#main" would add an entry to the browser's history without the question's position,
+  // and the assessment would jump to another question. So only the focus moves.
+  function skipToMain(event: MouseEvent) {
+    event.preventDefault()
+    main.current?.focus()
+  }
+
   return (
     <div className={styles.page}>
-      <a href="#main" className={styles.skip}>
+      <a href="#main" className={styles.skip} onClick={skipToMain}>
         Skip to main content
       </a>
       <header className={styles.header}>
@@ -62,14 +77,16 @@ export function Layout() {
 function useFocusOnPageChange() {
   const main = useRef<HTMLElement>(null)
   const { pathname, key, state } = useLocation()
+  const isBackOrForward = useNavigationType() === 'POP'
   const last = useRef({ pathname, key })
 
   useEffect(() => {
     if (last.current.key === key) return // the first page: leave focus where the browser put it
-    const isNewPage = last.current.pathname !== pathname || state?.focusHeading === true
+    const isNewPage =
+      last.current.pathname !== pathname || isBackOrForward || state?.focusHeading === true
     last.current = { pathname, key }
     if (isNewPage) main.current?.querySelector('h1')?.focus({ preventScroll: true })
-  }, [pathname, key, state])
+  }, [pathname, key, state, isBackOrForward])
 
   return main
 }

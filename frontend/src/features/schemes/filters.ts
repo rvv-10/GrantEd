@@ -21,6 +21,11 @@ export const NO_FILTERS: Filters = {
   hideClosed: false,
 }
 
+/** How many are on, apart from the search box, which is always in view. */
+export function countOn(filters: Filters): number {
+  return Object.values({ ...filters, search: '' }).filter(Boolean).length
+}
+
 /** Small letters, no accents or apostrophes: “Féinne” is found by "feinne". */
 function words(text: string): string[] {
   const plain = text.normalize('NFD').replace(/[\u0300-\u036f'’]/g, '')

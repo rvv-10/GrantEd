@@ -22,6 +22,51 @@
   grid-column: 1 / -1;
 }
 
+/* The wrapper is only for folding: its filters still sit in the grid above. */
+.more {
+  display: contents;
+}
+
+.fold {
+  display: none;
+}
+
+@media (max-width: 48rem) {
+  .folded {
+    display: none;
+  }
+
+  .fold {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    grid-column: 1 / -1;
+    min-height: 3rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--pen);
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+  }
+
+  /* An arrow made from borders, so a screen reader has no symbol to read out. */
+  .fold::after {
+    width: 0.625rem;
+    height: 0.625rem;
+    margin-right: var(--space-1);
+    border: solid;
+    border-width: 0 3px 3px 0;
+    content: '';
+    transform: translateY(-25%) rotate(45deg);
+  }
+
+  .fold[aria-expanded='true']::after {
+    transform: translateY(25%) rotate(225deg);
+  }
+}
+
 .filters select,
 .filters input[type='search'] {
   display: block;
@@ -94,6 +139,13 @@
 
 .list h2 {
   font-size: 1.375rem;
+}
+
+.list h2 a,
+.back a,
+.links a:not(:global(.button)) {
+  display: inline-block;
+  padding-block: var(--space-2); /* easier to tap */
 }
 
 .description {

@@ -204,6 +204,22 @@ test('filters work without the network or the address, and survive a visit to a 
   expect(names()).toHaveLength(2)
 })
 
+test('on a narrow screen, the button says how many filters are on, even when they’re folded', async () => {
+  answerWith()
+  const { user } = open('/schemes')
+  const button = await screen.findByRole('button', { name: 'Filters' })
+  expect(button.getAttribute('aria-expanded')).toBe('false')
+  await user.click(button)
+  expect(button.getAttribute('aria-expanded')).toBe('true')
+
+  await user.selectOptions(screen.getByLabelText('Your college'), 'UCD (University College Dublin)')
+  await user.click(screen.getByLabelText('Hide schemes that have closed'))
+  await user.type(screen.getByLabelText('Search'), 'grant') // always in view, so it isn't counted
+  await user.click(button)
+  expect(button.textContent).toBe('Filters (2 on)')
+  expect(button.getAttribute('aria-expanded')).toBe('false')
+})
+
 test('only kinds of support that are listed can be chosen, and no match says what to do', async () => {
   answerWith()
   const { user } = open('/schemes')

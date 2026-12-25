@@ -16,7 +16,7 @@
   left: var(--gutter);
   top: -5rem;
   z-index: 1;
-  padding: var(--space-2) var(--space-3);
+  padding: var(--space-3);
   background: var(--paper);
   color: var(--ink);
 }
@@ -31,13 +31,15 @@
 
 .header .inner {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-4);
+  gap: 0 var(--space-4);
   min-height: 4.5rem;
 }
 
 .brand {
+  padding-block: var(--space-1);
   font-family: var(--font-heading);
   font-size: 1.625rem;
   font-weight: 750;
@@ -66,6 +68,13 @@
 
 .navLink[aria-current='page'] {
   border-color: var(--pen);
+}
+
+/* High-contrast mode draws see-through borders, which would mark every link as the current page. */
+@media (forced-colors: active) {
+  .navLink:not([aria-current='page']) {
+    border-color: Canvas;
+  }
 }
 
 .status {
@@ -97,7 +106,7 @@
   width: 100%;
   max-width: var(--page-width);
   margin-inline: auto;
-  padding: var(--space-6) var(--gutter) var(--space-7);
+  padding: clamp(var(--space-5), 6vw, var(--space-6)) var(--gutter) var(--space-7);
 }
 
 .footer {
