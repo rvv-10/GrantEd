@@ -7,6 +7,7 @@ touch the database named in the URL: they make their own beside it.
 import os
 import uuid
 from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 
 import pytest
@@ -25,8 +26,8 @@ def migrate(connection: Connection, target: str) -> None:
     move(config, target)
 
 
-@pytest.fixture(scope="session")
-def empty_database() -> Iterator[Engine]:
+@contextmanager
+def new_database() -> Iterator[Engine]:
     url = os.environ.get("GRANTED_TEST_DATABASE_URL")
     if not url:
         if os.environ.get("CI"):
@@ -44,6 +45,12 @@ def empty_database() -> Iterator[Engine]:
         with server.connect() as connection:
             connection.execute(text(f"DROP DATABASE {name}"))
         server.dispose()
+
+
+@pytest.fixture(scope="session")
+def empty_database() -> Iterator[Engine]:
+    with new_database() as engine:
+        yield engine
 
 
 @pytest.fixture(scope="session")

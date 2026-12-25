@@ -10,7 +10,7 @@ from pydantic import BaseModel
 from app.core.settings import Environment, Settings
 from app.main import create_app
 
-DATABASE = "postgresql+psycopg://nobody@localhost/none"  # never opened by these tests
+DATABASE = "postgresql+psycopg://nobody@127.0.0.1:1/none"  # nothing listens there
 SECRET = "987654"  # stands in for a student's answer
 
 
@@ -78,7 +78,16 @@ def test_an_unknown_path_is_not_logged(client: TestClient, logs: pytest.LogCaptu
 def test_an_invalid_answer_is_not_sent_back(client: TestClient) -> None:
     response = client.post("/echo/a", json={"income": f"about {SECRET}"})
     assert response.status_code == 422
-    assert response.json() == {"detail": [{"field": ["body", "income"], "problem": "int_parsing"}]}
+    (problem,) = response.json()["detail"]
+    assert (problem["field"], problem["problem"]) == (["body", "income"], "int_parsing")
+    assert "valid integer" in problem["message"]
+    assert SECRET not in response.text
+
+
+def test_an_unreachable_database_gives_a_clear_503(client: TestClient) -> None:
+    response = client.post("/api/v1/eligibility/evaluate", json={})
+    assert response.status_code == 503
+    assert "try again soon" in response.json()["detail"]
 
 
 def test_a_crash_gives_a_clean_500_and_a_safe_log(

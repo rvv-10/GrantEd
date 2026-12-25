@@ -63,6 +63,6 @@ Saved schemes, application tracking and stored assessments move to v1.1.
 
 ## Follow-up
 
-- [ ] Add a test that the evaluate endpoint performs no database writes.
-- [ ] Add a test that application logs contain no answer values.
+- [x] Add a test that the evaluate endpoint performs no database writes.
+- [x] Add a test that application logs contain no answer values.
 - [ ] Write `docs/privacy.md` for the stateless model before deployment.

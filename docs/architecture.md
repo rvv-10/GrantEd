@@ -12,7 +12,9 @@ Browser (React) → Caddy (HTTPS) → FastAPI → eligibility engine
                                   PostgreSQL (all merged versions; public routes return published only)
 ```
 
-Answers stay in the browser and in the request. The API never stores them (ADR 0001).
+Answers stay in the browser and in the request. The API never stores them (ADR 0001). Its database transactions are read-only, so PostgreSQL itself refuses a write, and no answer is ever part of a query.
+
+While developing, `GRANTED_PREVIEW_VERIFIED=true` also shows verified records that aren't published yet, marked `published: false`. In production, the app refuses to start with it on.
 
 **Research path (scheme data)**
 

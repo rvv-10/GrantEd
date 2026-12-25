@@ -61,6 +61,13 @@ def test_a_manual_check_alone_never_becomes_a_yes() -> None:
     assert [(check.id, check.kind) for check in found.manual_checks] == [("m", "check")]
 
 
+def test_it_says_when_only_an_exception_could_help() -> None:
+    rule = {"all": [{"any": [yes("a"), manual("way_in", "exception")]}, manual("m")]}
+    assert judge(rule, a=False).needs_exception is True
+    assert judge(rule, a=True).needs_exception is False
+    assert judge(rule).needs_exception is False
+
+
 def test_every_requirement_is_explained_even_after_a_no() -> None:
     found = judge({"all": [yes("a"), yes("b"), manual("m")]}, a=False, b=False)
     assert [(e.id, e.result) for e in found.explanations] == [("a", F), ("b", F), ("m", U)]

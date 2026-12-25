@@ -1,0 +1,237 @@
+"""Every answer a rule may use: its type, its allowed values and the question that asks for it.
+
+docs/fields.md explains the choices, and a test keeps the two the same.
+"""
+
+# ruff: noqa: E501  (each question stays on one line, so it can be searched for)
+
+from dataclasses import dataclass
+from typing import Literal
+
+
+@dataclass(frozen=True)
+class ProfileField:
+    name: str
+    kind: Literal["enum", "boolean", "integer", "money"]
+    question: str | None  # None: not asked, but looked up from the student's college
+    choices: tuple[str, ...] = ()
+    lowest: int = 0
+    highest: int = 0
+
+
+def choice(name: str, question: str, *choices: str) -> ProfileField:
+    return ProfileField(name, "enum", question, choices=choices)
+
+
+def yes_or_no(name: str, question: str) -> ProfileField:
+    return ProfileField(name, "boolean", question)
+
+
+def number(name: str, question: str, lowest: int, highest: int) -> ProfileField:
+    return ProfileField(name, "integer", question, lowest=lowest, highest=highest)
+
+
+def money(name: str, question: str) -> ProfileField:
+    return ProfileField(name, "money", question)
+
+
+def from_college(name: str) -> ProfileField:
+    return ProfileField(name, "boolean", None)
+
+
+_ALL = (
+    choice(
+        "study_jurisdiction", "Where is your college or university?", "ROI", "NI", "GB", "other"
+    ),
+    choice("study_level", "What level is your course?", "undergraduate", "postgraduate"),
+    choice("study_mode", "Do you study full-time or part-time?", "full_time", "part_time"),
+    choice(
+        "course_qualification",
+        "What will your course lead to?",
+        "first_degree",
+        "foundation_degree",
+        "cert_he",
+        "dip_he",
+        "hnc",
+        "hnd",
+        "pgce_or_ite",
+        "graduate_entry_medicine",
+        "other",
+    ),
+    from_college("institution_publicly_funded"),
+    choice(
+        "ordinary_residence",
+        "Where do you normally live, when you're not away studying?",
+        "ROI",
+        "NI",
+        "GB",
+        "other",
+    ),
+    yes_or_no(
+        "lived_in_uk_ci_iom_3_years_before_course",
+        "Did you live in the UK, the Channel Islands or the Isle of Man for the 3 years before your course started?",
+    ),
+    choice("rent_payer", "Who pays your rent?", "student", "parent", "other", "nobody"),
+    yes_or_no("rental_property_in_state", "Is the home you rent in the Republic of Ireland?"),
+    yes_or_no("rental_is_sole_residence", "Is it the only home available to you?"),
+    yes_or_no("rental_is_term_time_residence", "Is it where you live during term?"),
+    choice(
+        "landlord_relationship",
+        "Is your landlord related to you or your family?",
+        "none",
+        "parent",
+        "other_relative",
+    ),
+    yes_or_no(
+        "landlord_is_housing_body",
+        "Is your landlord a council, a housing association (Approved Housing Body) or another State body?",
+    ),
+    yes_or_no(
+        "receives_state_housing_support",
+        "Is your rent supported by HAP, Rent Supplement or the Rental Accommodation Scheme?",
+    ),
+    yes_or_no(
+        "course_on_revenue_approved_list",
+        "Is your course on Revenue's approved list for tuition fee relief?",
+    ),
+    number(
+        "age_at_start_of_first_course_tax_year",
+        "How old were you on 1 January of the year you first started an approved course?",
+        0,
+        120,
+    ),
+    yes_or_no(
+        "student_has_income_tax_liability",
+        "Will you pay any Income Tax in Ireland for this tax year?",
+    ),
+    yes_or_no(
+        "parent_has_income_tax_liability",
+        "Does the parent who pays your rent or fees pay Income Tax in Ireland?",
+    ),
+    number("dependent_children", "How many dependent children are in your household?", 0, 20),
+    number(
+        "other_household_students",
+        "How many other people in your household are in full-time college or further education (or an approved part-time course) this year?",
+        0,
+        20,
+    ),
+    money(
+        "household_income_eur",
+        "What was your household's total income before tax in the year the scheme looks at (2025, for 2026/27)?",
+    ),
+    choice(
+        "citizenship",
+        "What's your citizenship? If you have more than one, pick the first that applies",
+        "irish",
+        "uk",
+        "eu_eea_swiss",
+        "other",
+    ),
+    choice(
+        "residence_last_5_years",
+        "In the 5 years before your course, where did you live for at least 3 of them? roi means 3 years in the Republic of Ireland; uk_eu_eea_swiss means 3 years in total across those places, but not 3 in the Republic",
+        "roi",
+        "uk_eu_eea_swiss",
+        "other",
+    ),
+    yes_or_no(
+        "course_on_susi_approved_list", "Are your course and college on SUSI's approved list?"
+    ),
+    yes_or_no(
+        "course_above_highest_award",
+        "Will your course give you a higher qualification than any you already have?",
+    ),
+    yes_or_no("is_repeating", "Are you repeating any part of your course this year?"),
+    choice(
+        "uk_immigration_status",
+        "Do you have settled or pre-settled status in the UK?",
+        "settled",
+        "pre_settled",
+        "other",
+        "none",
+    ),
+    choice(
+        "highest_qualification",
+        "What's the highest college or university qualification you already have?",
+        "none_from_college",
+        "below_degree",
+        "ordinary_degree",
+        "honours_degree",
+        "postgraduate",
+    ),
+    number(
+        "course_length_years",
+        "How many years does your course last? Round down, so 18 months is 1",
+        0,
+        10,
+    ),
+    yes_or_no(
+        "receives_btea_or_vtos",
+        "Do you get the Back to Education Allowance (BTEA) or a VTOS payment?",
+    ),
+    money(
+        "student_tuition_fees_eur",
+        "How much do you pay yourself in tuition fees and student contribution this tax year? Leave out levies and anything a grant, scholarship or employer paid, and count at most €7,000 a course",
+    ),
+    money(
+        "parent_tuition_fees_eur",
+        "How much does your parent pay in tuition fees and student contributions this tax year, for you and any other students? Leave out levies and anything a grant, scholarship or employer paid, and count at most €7,000 a course",
+    ),
+    number(
+        "age_at_course_start",
+        "How old were you on the first day of your course's first academic year?",
+        0,
+        120,
+    ),
+    money(
+        "household_income_gbp",
+        "What was your household's total income before tax in the tax year the scheme looks at (2024-25, for 2026/27)?",
+    ),
+    yes_or_no(
+        "has_disability_affecting_study",
+        "Do you have a disability, long-term health condition, mental-health condition or learning difficulty that affects your studies? You can skip this",
+    ),
+    from_college("college_in_saf"),
+    number(
+        "course_nfq_level",
+        "What level is your course on the National Framework of Qualifications (NFQ)? An honours degree is 8",
+        1,
+        10,
+    ),
+    choice(
+        "fee_status",
+        "What kind of tuition fees are you charged? free_fees means the State pays them",
+        "free_fees",
+        "eu",
+        "international",
+    ),
+    from_college("college_in_1916"),
+    yes_or_no(
+        "first_time_in_higher_education",
+        "Is your current course your first time in higher education?",
+    ),
+    yes_or_no(
+        "household_long_term_welfare_payment",
+        "Did you or anyone in your household get a long-term social welfare payment in the year the scheme looks at (2025, for 2026/27)?",
+    ),
+    from_college("college_in_fsd"),
+    choice(
+        "college", "Which college or university are you at, or starting at?", "ucd", "qub", "other"
+    ),
+    yes_or_no("is_first_year", "Are you starting, or in, the first year of your course?"),
+    yes_or_no("is_woman", "Do you identify as female? You can skip this"),
+    number(
+        "age_on_1_january_of_entry_year",
+        "How old were you on 1 January of the year you started this course?",
+        0,
+        120,
+    ),
+    yes_or_no(
+        "assessed_by_uk_funding_body",
+        "Has a UK funding body, such as Student Finance NI, assessed you for student finance this year?",
+    ),
+    yes_or_no("studies_by_distance_learning", "Do you study by distance learning?"),
+)
+
+FIELDS = {field.name: field for field in _ALL}
+COLLEGE_FACTS = frozenset(name for name, field in FIELDS.items() if field.question is None)

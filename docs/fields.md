@@ -1,12 +1,13 @@
 # Profile field registry (v0)
 
-**Status: designed (Day 5, 22 Dec 2026).** Every question field a rule may use, its type and its allowed values. Rules can only use names and values from this table, so a typo fails CI instead of quietly giving every student UNKNOWN (R5).
+**Status: implemented and tested (Day 12, 25 Dec 2026).** Every question field a rule may use, its type and its allowed values. Rules can only use names and values from this table, so a typo fails CI instead of quietly giving every student UNKNOWN (R5).
 
-`validate_research.py` reads the table below. In Week 2 it becomes a Python module in `backend/app/profile/`, and this page describes it.
+The API uses the same list in `backend/app/profile/fields.py`, and a test fails if the two differ. `validate_research.py` still reads the table below, until Day 14.
 
 ## How answers work
 
 - **Every question can be skipped or answered "Not sure".** Both leave the field out of the profile, and a missing field gives UNKNOWN, never TRUE or FALSE.
+- **Facts about the college aren't asked for.** GrantEd looks them up from the college the student picks, and refuses them in a request. If it doesn't hold one, the result lists it as something to check.
 - **Answers are never stored or logged** (ADR 0001). They exist only in the browser and in the request.
 - **Ask only what a rule needs.** No date of birth, PPS or National Insurance number, bank details, income documents or diagnoses.
 
@@ -82,4 +83,5 @@ RTC = Rent Tax Credit. SCL = SFNI Student Contribution Loan. SF = SUSI fee grant
 
 1. Check that no existing field already covers it.
 2. Add a row here with a question a student can answer without help.
-3. Use it in a rule. CI fails if the name or value doesn't match.
+3. Add it to `backend/app/profile/fields.py`.
+4. Use it in a rule. CI fails if the name or value doesn't match.
