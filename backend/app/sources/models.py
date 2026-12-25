@@ -16,12 +16,14 @@ class Source(MissingValues, Base):
         CheckConstraint("tier BETWEEN 1 AND 3", name="tier_allowed"),
         one_of("jurisdiction", WiderJurisdiction),
         *reason_when_missing("publication_date"),
+        # Checked at commit, so the loader can give a page a new id in one transaction.
+        Unique("url", deferrable=True, initially="DEFERRED"),
     )
 
     id: Mapped[str] = mapped_column(primary_key=True)
     organisation_id: Mapped[str] = mapped_column(ForeignKey("organisations.id"))
     title: Mapped[str]
-    url: Mapped[str] = mapped_column(unique=True)
+    url: Mapped[str]
     tier: Mapped[int] = mapped_column(SmallInteger)
     jurisdiction: Mapped[str]
     source_type: Mapped[str]

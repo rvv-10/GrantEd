@@ -13,6 +13,8 @@ The full product blueprint is `docs/blueprint.md`. It is long, so read the relev
 
 Work on your own (owner request, 25 Dec 2026). Do the research, code, tests, Git, merges and progress updates without asking, and keep moving through `docs/progress.md`. I'm still learning, so explain the work in writing, but never make me the next step.
 
+**My setup:** Windows, using the Git Bash terminal inside VS Code. Any command you give me must work there, for example `source .venv/Scripts/activate`, not `.venv/bin/activate`.
+
 **Stop and ask only for a significant decision:** a change to v1.0 scope, the end date, an accepted ADR or the project's direction; publishing or launching to real students; spending money or creating outside accounts; or something only I can supply. Never ask me to run a command, tick a routine step or approve a design that fits the ADRs. If one task is blocked, note it and do the next one.
 
 For any feature, follow this cycle (or run `/feature`):
@@ -83,6 +85,7 @@ Run these from `backend/`, in a virtual environment. CI (`backend`) runs them on
 - Install: `pip install -e ".[dev]"`
 - Tests: `pytest`. The database tests need `GRANTED_TEST_DATABASE_URL` and are skipped without it (CI fails instead)
 - Migrations: `alembic upgrade head`, `alembic downgrade base`, and `alembic revision --autogenerate -m "<what>" --rev-id 000N`, then read the file before committing it
+- Load the research, after migrating: `python -m scripts.load_research`. It validates first, and changes nothing if anything fails
 - Run the API (set `GRANTED_ENVIRONMENT` and `GRANTED_DATABASE_URL` first): `uvicorn app.main:create_app --factory --reload`
 - Lint and format: `ruff check .` and `ruff format .`
 

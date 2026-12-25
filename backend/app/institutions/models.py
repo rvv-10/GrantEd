@@ -1,6 +1,6 @@
 """Tables: organisations, institutions, scheme_institutions (docs/database.md)."""
 
-from sqlalchemy import CheckConstraint, ForeignKey
+from sqlalchemy import CheckConstraint, ForeignKey, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.database import Base, MissingValues, one_of, reason_when_missing
@@ -11,10 +11,15 @@ class Organisation(Base):
     """Runs a scheme, publishes a source or is a college. A name is written once."""
 
     __tablename__ = "organisations"
-    __table_args__ = (one_of("org_type", OrgType), one_of("jurisdiction", WiderJurisdiction))
+    __table_args__ = (
+        one_of("org_type", OrgType),
+        one_of("jurisdiction", WiderJurisdiction),
+        # Checked at commit, so the loader can give an organisation a new id in one transaction.
+        UniqueConstraint("name", deferrable=True, initially="DEFERRED"),
+    )
 
     id: Mapped[str] = mapped_column(primary_key=True)
-    name: Mapped[str] = mapped_column(unique=True)
+    name: Mapped[str]
     org_type: Mapped[str]
     jurisdiction: Mapped[str]
 
@@ -24,10 +29,11 @@ class Institution(MissingValues, Base):
     __table_args__ = (
         one_of("jurisdiction", Jurisdiction),
         *reason_when_missing("publicly_funded", "official_website"),
+        UniqueConstraint("organisation_id", deferrable=True, initially="DEFERRED"),
     )
 
     id: Mapped[str] = mapped_column(primary_key=True)
-    organisation_id: Mapped[str] = mapped_column(ForeignKey("organisations.id"), unique=True)
+    organisation_id: Mapped[str] = mapped_column(ForeignKey("organisations.id"))
     jurisdiction: Mapped[str]
     provider_type: Mapped[str]
     publicly_funded: Mapped[bool | None]
