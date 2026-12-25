@@ -11,7 +11,22 @@ valid_source:
   source: SRC-SFNI-ACADYEAR
   locator: "How to work out your academic year, row: 1 August 2026 to 31 July 2027"
   quote: "The academic year which applies to you depends on your course start date."
-verification_status: awaiting_verification
+verification_status: verified
+verification:
+  verified_by: claude
+  verified_on: 2026-12-25
+  judgements:
+    - about: [from_ni_or_gb]
+      decision: >-
+        Queen's says "NI/GB" students without defining it. It's read as where the student
+        normally lives.
+    - about: [from_roi, roi_students_ask_queens]
+      decision: >-
+        Queen's doesn't mention students from the Republic of Ireland. They're told to ask
+        Queen's. The rule used to say no.
+    - about: [valid dates]
+      decision: >-
+        The provider doesn't give its academic year's dates, so these are SFNI's.
 publication_status: unpublished
 questions: []
 
@@ -116,20 +131,42 @@ rules:
                 source: SRC-QUB-BURSARIES
                 locator: University Bursaries
                 quote: "The entitlement of full-time NI/GB undergraduate and PGCE students to the Queen’s Bursary is assessed on the basis of household income and payment of the full NI or GB fee."
-        - condition:
-            id: from_ni_or_gb
-            plain_english: You normally live in Northern Ireland or Great Britain.
-            field: ordinary_residence
-            operator: in
-            value: [NI, GB]
-            basis: interpretation
-            source: SRC-QUB-BURSARIES
-            locator: University Bursaries
-            quote: "The entitlement of full-time NI/GB undergraduate and PGCE students to the Queen’s Bursary is assessed on the basis of household income and payment of the full NI or GB fee."
-            note: >-
-              FLAGGED: the page says "NI/GB" students without defining it. The record reads it as
-              where the student normally lives. Students from the Republic of Ireland aren't
-              mentioned.
+        - any:
+            - condition:
+                id: from_ni_or_gb
+                plain_english: You normally live in Northern Ireland or Great Britain.
+                field: ordinary_residence
+                operator: in
+                value: [NI, GB]
+                basis: interpretation
+                source: SRC-QUB-BURSARIES
+                locator: University Bursaries
+                quote: "The entitlement of full-time NI/GB undergraduate and PGCE students to the Queen’s Bursary is assessed on the basis of household income and payment of the full NI or GB fee."
+                note: >-
+                  The page says "NI/GB" students without defining it. The record reads it as
+                  where the student normally lives. Students from the Republic of Ireland aren't
+                  mentioned.
+            - all:
+                - condition:
+                    id: from_roi
+                    plain_english: You normally live in the Republic of Ireland.
+                    field: ordinary_residence
+                    operator: equals
+                    value: ROI
+                    basis: interpretation
+                    source: SRC-QUB-BURSARIES
+                    locator: University Bursaries
+                    quote: "The entitlement of full-time NI/GB undergraduate and PGCE students to the Queen’s Bursary is assessed on the basis of household income and payment of the full NI or GB fee."
+                - manual:
+                    id: roi_students_ask_queens
+                    kind: exception
+                    plain_english: >-
+                      Queen's only mentions NI and GB students. If you're from the Republic of Ireland, ask
+                      Queen's whether you count.
+                    basis: interpretation
+                    source: SRC-QUB-BURSARIES
+                    locator: University Bursaries
+                    quote: "The entitlement of full-time NI/GB undergraduate and PGCE students to the Queen’s Bursary is assessed on the basis of household income and payment of the full NI or GB fee."
         - condition:
             id: income_up_to_limit
             plain_english: Your household income is £19,203 or less.

@@ -11,7 +11,26 @@ valid_source:
   source: SRC-SUSI-LATE
   locator: Opening sentence
   quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
-verification_status: awaiting_verification
+verification_status: verified
+verification:
+  verified_by: claude
+  verified_on: 2026-12-25
+  judgements:
+    - about: [household_long_term_welfare, income_without_welfare_payment]
+      decision: >-
+        The student guidelines ask for a low income and a welfare payment. HEA's guidelines
+        for colleges say "and/or" (Q-010). A low income alone now means "ask your college".
+        It used to mean no.
+    - about: [income limits]
+      decision: >-
+        The limit grows with the household, as SUSI's tables show (Q-005, ADR 0009).
+    - about: [priority_group]
+      decision: >-
+        GrantEd doesn't ask about priority groups or international protection, because both
+        are sensitive. The student checks those privately.
+    - about: [valid dates]
+      decision: >-
+        The provider doesn't give its academic year's dates, so these are SUSI's.
 publication_status: unpublished
 questions: [Q-005, Q-010]
 
@@ -247,20 +266,32 @@ rules:
                     source: SRC-1916-GUIDELINES
                     locator: Financial Criteria
                     quote: "Reckonable income must be under €33,980 (8 or more dependent children)"
-        - condition:
-            id: household_long_term_welfare
-            plain_english: >-
-              You or someone in your household got a long-term social welfare payment in 2025.
-            field: household_long_term_welfare_payment
-            operator: equals
-            value: true
-            basis: official
-            source: SRC-1916-GUIDELINES
-            locator: Financial Criteria
-            quote: "Be in receipt of an eligible long-term Department of Social Protection payment."
-            note: >-
-              HEA's guidelines for colleges say "and/or" here (Q-010). The record follows the
-              applicant guidelines.
+        - any:
+            - condition:
+                id: household_long_term_welfare
+                plain_english: >-
+                  You or someone in your household got a long-term social welfare payment in 2025.
+                field: household_long_term_welfare_payment
+                operator: equals
+                value: true
+                basis: official
+                source: SRC-1916-GUIDELINES
+                locator: Financial Criteria
+                quote: "Be in receipt of an eligible long-term Department of Social Protection payment."
+                note: >-
+                  HEA's guidelines for colleges say "and/or" here (Q-010). The record follows the
+                  applicant guidelines.
+            - manual:
+                id: income_without_welfare_payment
+                kind: exception
+                plain_english: >-
+                  If your income is under the limit but nobody in your household gets a long-term payment, ask
+                  your college. The guidelines for students ask for both, but HEA's guidelines for colleges say
+                  "and/or".
+                basis: official
+                source: SRC-HEA-PATH2-2627
+                locator: "2.1.1"
+                quote: "All applicants must demonstrate that they would qualify for the special rate of maintenance grant under the Student Grant Scheme (SUSI) and/or are in receipt of a Department of Social Protection (DSP) long-term means-tested social welfare payment"
         - manual:
             id: priority_group
             kind: check

@@ -11,7 +11,18 @@ valid_source:
   source: SRC-SUSI-LATE
   locator: Opening sentence
   quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
-verification_status: awaiting_verification
+verification_status: verified
+verification:
+  verified_by: claude
+  verified_on: 2026-12-25
+  judgements:
+    - about: [income_under_limit]
+      decision: >-
+        UCD gives one figure, "less than €58,470", and no higher limit for bigger
+        households, so none is added.
+    - about: [valid dates]
+      decision: >-
+        The provider doesn't give its academic year's dates, so these are SUSI's.
 publication_status: unpublished
 questions: [Q-005]
 

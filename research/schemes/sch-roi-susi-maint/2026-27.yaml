@@ -12,7 +12,25 @@ valid_source:
   source: SRC-SUSI-LATE
   locator: Opening sentence
   quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
-verification_status: awaiting_verification
+verification_status: verified
+verification:
+  verified_by: claude
+  verified_on: 2026-12-25
+  judgements:
+    - about: [second_chance_student]
+      decision: >-
+        SUSI doesn't say whether this helps someone who already holds an award at the same
+        level, so SUSI decides.
+    - about: [course_at_least_2_years]
+      decision: >-
+        SUSI's glossary puts the two-year rule on the college, not the course. A shorter UK
+        course isn't refused: it falls to the "other approved course" exception.
+    - about: [income limits]
+      decision: >-
+        The limit grows with the household, as SUSI's tables show (Q-005, ADR 0009).
+    - about: [rate shown as €1,818.44]
+      decision: >-
+        SUSI rounds one rate to €1,819 in another table. The exact figure is used.
 publication_status: unpublished
 questions: [Q-002, Q-005]
 
@@ -314,7 +332,7 @@ rules:
                     locator: Approved Institution
                     quote: "an institution must be within another EU Member State or the UK, be publicly funded and offer courses of at least two years duration"
                     note: >-
-                      FLAGGED: the glossary says the college must offer courses of at least two
+                      The glossary says the college must offer courses of at least two
                       years. Reading that as "your course must last at least two years" is Claude's
                       interpretation.
             - manual:
@@ -394,7 +412,7 @@ rules:
                 locator: Second Chance Student
                 quote: "You may be considered eligible for funding as a second chance student where you are a mature student"
                 note: >-
-                  FLAGGED: SUSI describes second chance students as people who attended a course
+                  SUSI describes second chance students as people who attended a course
                   without completing it. Whether it also helps someone who already holds an award at
                   the same level is not stated, so this stays an exception SUSI decides.
         - any:

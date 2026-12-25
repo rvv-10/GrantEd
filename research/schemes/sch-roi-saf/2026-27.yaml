@@ -10,7 +10,15 @@ valid_source:
   source: SRC-HEA-SAF-GUIDE-2627
   locator: "4.1 Financial period for the Student Assistance Fund"
   quote: "The financial year for the 2026/27 SAF is 1 October 2026 – 30 September 2027."
-verification_status: awaiting_verification
+verification_status: verified
+verification:
+  verified_by: claude
+  verified_on: 2026-12-25
+  judgements:
+    - about: [course_is_a_step_up]
+      decision: >-
+        The guidelines only discuss awards at the same level, so a higher one is treated as
+        fine. The college always decides, so this never gives a firm yes.
 publication_status: unpublished
 questions: []
 
@@ -108,7 +116,7 @@ rules:
                 locator: "2.1 Student eligibility"
                 quote: "Students with a previous higher education qualification at the same NFQ level, or who, in the past, attended higher education without ultimately obtaining a qualification, may be considered for support on a case-by-case basis"
                 note: >-
-                  FLAGGED: the guidelines only say that students with an award at the same level are
+                  The guidelines only say that students with an award at the same level are
                   looked at case by case. The record reads that as: a higher award is fine, and
                   anything else is up to the college.
             - manual:
