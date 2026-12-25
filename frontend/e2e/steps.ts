@@ -1,0 +1,67 @@
+/** What a student does, shared by the tests. */
+import { AxeBuilder } from '@axe-core/playwright'
+import { expect, type Page } from '@playwright/test'
+
+/** Someone in the first year of their first degree at UCD, from Dublin, with a low income. */
+export const FRESHER: [question: RegExp, answer: string][] = [
+  [/^Which college/, 'University College Dublin (UCD)'],
+  [/^What level is your course\?/, 'Undergraduate'],
+  [/full-time or part-time/, 'Full-time'],
+  [/^Where do you normally live/, 'Republic of Ireland'],
+  [/citizenship/, 'Irish'],
+  [/^In the 5 years before/, 'The Republic of Ireland'],
+  [/lead to\?/, 'A degree, such as a BA or BSc'],
+  [/NFQ/, '8'],
+  [/^How many years/, '4'],
+  [/first year of your course/, 'Yes'],
+  [/^Are you repeating/, 'No'],
+  [/SUSI's approved list/, 'Yes'],
+  [/tuition fees are you charged/, 'None: the State pays my tuition fees'],
+  [/highest college or university qualification/, 'None'],
+  [/higher qualification than any/, 'Yes'],
+  [/first time in higher education/, 'Yes'],
+  [/^How old/, '18'],
+  [/identify as female/, 'No'],
+  [/disability/, 'No'],
+  [/dependent children/, '1'],
+  [/other people in your household/, '0'],
+  [/total income/, 'Less than'],
+  [/social welfare payment/, 'No'],
+  [/Back to Education/, 'No'],
+  [/UK funding body/, 'No'],
+  [/^Who pays your rent/, 'Nobody'],
+]
+
+/** Each page's main heading, which on the assessment is the question. */
+export const title = (page: Page) => page.getByRole('heading', { level: 1 })
+
+/** Leaves the question on the page. True once every question is done. */
+export async function isFinished(page: Page): Promise<boolean> {
+  return (await title(page).textContent()) === 'Check your answers'
+}
+
+/** Answers the question on the page and waits for the next one. */
+export async function answer(page: Page, answers: typeof FRESHER) {
+  const words = (await title(page).textContent()) ?? ''
+  const found = answers.find(([asked]) => asked.test(words))
+  if (!found) throw new Error(`No answer is ready for: ${words}`)
+  const box = page.getByRole('textbox')
+  if (await box.count()) await box.fill(found[1])
+  else await page.getByRole('radio', { name: found[1] }).first().check()
+  await page.getByRole('button', { name: 'Continue' }).click()
+  await expect(title(page)).not.toHaveText(words)
+}
+
+export async function start(page: Page) {
+  await page.goto('/')
+  await page.getByRole('link', { name: 'Start your assessment' }).click()
+  await expect(title(page)).toHaveText(/^Which college/)
+}
+
+/** axe finds what a rule can find. It isn't proof on its own (frontend/README.md). */
+export async function expectNoKnownProblems(page: Page) {
+  const { violations } = await new AxeBuilder({ page }).analyze()
+  expect(violations.map(({ id, nodes }) => [id, nodes.map(({ target }) => target)])).toEqual([])
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
+  expect(overflow, 'wider than the screen').toBeLessThanOrEqual(0)
+}

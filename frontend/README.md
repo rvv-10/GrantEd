@@ -21,12 +21,29 @@ Then open http://localhost:5173.
 | Command          | What it does                                        |
 | ---------------- | --------------------------------------------------- |
 | `npm test`       | Runs the tests. No API needed                       |
+| `npm run e2e`    | Runs the end-to-end tests (see below)               |
 | `npm run lint`   | Finds likely mistakes, including accessibility ones |
 | `npm run format` | Formats the code                                    |
 | `npm run build`  | Checks the types, then builds the site into `dist/` |
 | `npm run types`  | Rewrites `src/types/api.ts` from `openapi.json`     |
 
 When the API changes, first run `python -m scripts.export_openapi` in `backend/`, then `npm run types` here. CI fails if either file is out of date.
+
+### End-to-end tests
+
+They use the built site in a real browser, with the real API, database and research, at desktop and phone sizes. A made-up student does the whole assessment, skips everything, changes an answer, goes back, loses the connection and finds a scheme. They also check that no answer ends up in the address, a cookie or the browser's storage, and run axe on each page.
+
+Install the browser once:
+
+```bash
+npx playwright install chromium
+```
+
+Then, with the API running and `GRANTED_PREVIEW_VERIFIED=true`:
+
+```bash
+npm run e2e
+```
 
 ## Where things are
 
@@ -43,6 +60,7 @@ src/
 ├── services/      # the only code that calls the API
 ├── styles/        # design tokens, and defaults for plain HTML
 └── types/         # generated from the API. Never edited by hand
+e2e/               # the end-to-end tests
 ```
 
 ## How the questionnaire works
@@ -89,16 +107,17 @@ What the code relies on:
 
 ## Decisions
 
-| Decision                                     | Why                                                                      | Instead of                                                      |
-| -------------------------------------------- | ------------------------------------------------------------------------ | --------------------------------------------------------------- |
-| React Router loads the data                  | It gives loading, errors and cancelled requests in one place             | TanStack Query: its cache isn't needed for a few small requests |
-| Plain CSS with design tokens and CSS Modules | No dependency, and class names can't clash between files                 | Tailwind                                                        |
-| API types are generated                      | A changed API breaks the build, not the page                             | Types written by hand, which drift                              |
-| The site and API share one address           | No CORS settings. Vite forwards `/api` now, and Caddy will in production | Two addresses                                                   |
-| The heading font is part of the site         | A font from Google would send every visitor's IP address there           | Google Fonts                                                    |
-| The API chooses the next question            | One copy of the rules, so the website can't disagree with them           | Conditions copied into the website                              |
-| Each question is an entry in browser history | The browser's Back button goes to the question before                    | Back leaving the page, and losing the answers                   |
-| “Not sure” is a button, not an answer        | It's left out of the request, so it can't be mistaken for a no           | A choice with its own code in every question                    |
-| TypeScript 5.9                               | The type generator doesn't support 6 or 7 yet                            | The newest version                                              |
+| Decision                                     | Why                                                                                                                                           | Instead of                                                      |
+| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| React Router loads the data                  | It gives loading, errors and cancelled requests in one place                                                                                  | TanStack Query: its cache isn't needed for a few small requests |
+| Plain CSS with design tokens and CSS Modules | No dependency, and class names can't clash between files                                                                                      | Tailwind                                                        |
+| API types are generated                      | A changed API breaks the build, not the page                                                                                                  | Types written by hand, which drift                              |
+| The site and API share one address           | No CORS settings. Vite forwards `/api` now, and Caddy will in production                                                                      | Two addresses                                                   |
+| The heading font is part of the site         | A font from Google would send every visitor's IP address there                                                                                | Google Fonts                                                    |
+| The API chooses the next question            | One copy of the rules, so the website can't disagree with them                                                                                | Conditions copied into the website                              |
+| Each question is an entry in browser history | The browser's Back button goes to the question before                                                                                         | Back leaving the page, and losing the answers                   |
+| “Not sure” is a button, not an answer        | It's left out of the request, so it can't be mistaken for a no                                                                                | A choice with its own code in every question                    |
+| Playwright for the end-to-end tests          | One tool drives every browser, starts the site and waits for the page by itself. `playwright-core` is pinned too, or axe brings a second copy | Cypress: heavier, and slower at two screen sizes                |
+| TypeScript 5.9                               | The type generator doesn't support 6 or 7 yet                                                                                                 | The newest version                                              |
 
 Answers and results live only in the tab's memory (`AssessmentProvider`). Nothing goes in `localStorage`, the address bar or the page title (ADR 0001). The browser's history holds each question's position, never its answer.
