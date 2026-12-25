@@ -10,7 +10,7 @@ from sqlalchemy.orm import Session
 
 from app.assessment.schemas import Assessment, Group, Reason, Result
 from app.eligibility.evaluate import Evaluation, Explanation, Profile, evaluate
-from app.eligibility.rules import parse_rule
+from app.eligibility.rules import Node, parse_rule
 from app.eligibility.truth import Truth
 from app.institutions.service import college_facts
 from app.profile.fields import COLLEGE_FACTS
@@ -20,19 +20,30 @@ from app.schemes.service import link_to
 from app.sources import repository as sources
 from app.sources.models import Source
 
+# The scheme, its year, the claimant, the rule and how it came out.
+Judged = tuple[Scheme, SchemeVersion, str, Node, Evaluation]
+
+
+def judge(
+    session: Session, answers: Profile, as_of: date, *, preview: bool
+) -> tuple[Profile, list[Judged]]:
+    """Every visible rule, judged. Also the answers with what GrantEd knows about the college."""
+    profile = {**answers, **college_facts(session, answers.get("college"))}
+    judged = []
+    for scheme, version, rule in schemes.list_rules(session, include_verified=preview):
+        tree = parse_rule(rule.rule_definition)
+        judged.append((scheme, version, rule.claimant, tree, evaluate(profile, tree, as_of)))
+    return profile, judged
+
 
 def assess(session: Session, answers: Profile, as_of: date, *, preview: bool) -> Assessment:
     """Reads the database but never writes to it, and logs nothing."""
-    profile = {**answers, **college_facts(session, answers.get("college"))}
-    judged = [
-        (scheme, version, rule.claimant, evaluate(profile, parse_rule(rule.rule_definition), as_of))
-        for scheme, version, rule in schemes.list_rules(session, include_verified=preview)
-    ]
+    _, judged = judge(session, answers, as_of, preview=preview)
     cited = {reason.source for *_, found in judged for reason in found.explanations}
     links = sources.get_sources(session, cited)
     results = [
         describe(scheme, version, claimant, found, links, college_known="college" in answers)
-        for scheme, version, claimant, found in judged
+        for scheme, version, claimant, _, found in judged
     ]
     order = list(Group)
     # Within a group, a scheme that needs an exception comes last. Otherwise they stay by name.

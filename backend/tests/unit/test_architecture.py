@@ -21,6 +21,8 @@ FORBIDDEN = {
     "fields": (WEB | DATABASE, {"api", "main", "*.service", "*.models", "*.repository"}),
     "core": (set(), {"api", "main", "eligibility", *MODULES}),
 }
+FORBIDDEN["questions"] = FORBIDDEN["service"]  # part of the assessment service
+FORBIDDEN["questionnaire"] = FORBIDDEN["fields"]
 # A route and a service pass the database session along, so they may name its type. Not `select`.
 SESSION = "sqlalchemy.orm.Session"
 
@@ -47,7 +49,7 @@ def problems(kind: str, source: str) -> list[str]:
     found = []
     for name in sorted(imports(source)):
         top, *rest = name.split(".")
-        if top in packages and not (name == SESSION and kind in ("api", "service")):
+        if top in packages and not (name == SESSION and kind in ("api", "service", "questions")):
             found.append(name)
         if top in ("scripts", "tests"):
             found.append(name)

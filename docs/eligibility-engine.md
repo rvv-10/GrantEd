@@ -7,6 +7,7 @@
 | `truth.py` | TRUE, FALSE, UNKNOWN and how they combine |
 | `rules.py` | What a rule may look like, as Pydantic models |
 | `operators.py` | The fixed dictionaries of operators, and money bands |
+| `bands.py` | Which income bands to offer, split at the limits that still matter |
 | `evaluate.py` | `evaluate`, which judges the tree and explains the result |
 
 ## What it is

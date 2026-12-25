@@ -111,14 +111,14 @@ def _check(condition: Condition, profile: Profile) -> tuple[Truth, tuple[str, ..
         return Truth.UNKNOWN, (name, *raises_limit)
     if operator in MATCHING:
         return MATCHING[operator](profile[name], condition.value), ()
-    result = COMPARING[operator](profile[name], _limit(condition, profile))
+    result = COMPARING[operator](profile[name], limit_for(condition, profile))
     if result is not Truth.UNKNOWN:
         return result, ()
     # Either the limit isn't known yet, or the income band straddles it and a closer figure helps.
     return result, raises_limit or (name,)
 
 
-def _limit(condition: Condition, profile: Profile) -> Limit:
+def limit_for(condition: Condition, profile: Profile) -> Limit:
     """The number to compare with, raised for each other student in the household, say."""
     increase = condition.increase
     if increase is None:

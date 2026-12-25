@@ -184,6 +184,48 @@
           }
         }
       }
+    },
+    "/api/v1/eligibility/questions": {
+      "post": {
+        "tags": [
+          "eligibility"
+        ],
+        "summary": "List Questions",
+        "description": "The questions still worth asking. The list gets shorter as they're answered.\n\nSend the answers so far, or `{}` to start. Nothing is stored. A skipped question stays in the\nlist, because the answers don't say that it was skipped.",
+        "operationId": "list_questions_api_v1_eligibility_questions_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Answers"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NextQuestions"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -427,7 +469,7 @@
               "other"
             ],
             "title": "Residence Last 5 Years",
-            "description": "In the 5 years before your course, where did you live for at least 3 of them? roi means 3 years in the Republic of Ireland; uk_eu_eea_swiss means 3 years in total across those places, but not 3 in the Republic"
+            "description": "In the 5 years before your course, where did you live for at least 3 of them? Pick the first one that's true"
           },
           "course_on_susi_approved_list": {
             "type": "boolean",
@@ -518,7 +560,7 @@
               "international"
             ],
             "title": "Fee Status",
-            "description": "What kind of tuition fees are you charged? free_fees means the State pays them"
+            "description": "What kind of tuition fees are you charged?"
           },
           "first_time_in_higher_education": {
             "type": "boolean",
@@ -663,6 +705,35 @@
           "last_checked_on"
         ],
         "title": "CheckedSource"
+      },
+      "Choice": {
+        "properties": {
+          "value": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/MoneyBand"
+              }
+            ],
+            "title": "Value"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          }
+        },
+        "type": "object",
+        "required": [
+          "value",
+          "label"
+        ],
+        "title": "Choice",
+        "description": "One possible answer. Send `value` back exactly as it is."
       },
       "Claimant": {
         "type": "string",
@@ -811,6 +882,32 @@
         "title": "MoneyBand",
         "description": "Whole euro or pounds: at least `low` and less than `high`. An exact 100 is 100 to 101."
       },
+      "NextQuestions": {
+        "properties": {
+          "questions": {
+            "items": {
+              "$ref": "#/components/schemas/Question"
+            },
+            "type": "array",
+            "title": "Questions",
+            "description": "The questions still worth asking, in order. An answered one is only here if a closer figure would help"
+          },
+          "unneeded": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unneeded",
+            "description": "Answers that no longer apply, because of an earlier one. Leave them out"
+          }
+        },
+        "type": "object",
+        "required": [
+          "questions",
+          "unneeded"
+        ],
+        "title": "NextQuestions"
+      },
       "PaidTo": {
         "type": "string",
         "enum": [
@@ -819,6 +916,77 @@
           "institution"
         ],
         "title": "PaidTo"
+      },
+      "Question": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "The key to send the answer under"
+          },
+          "topic": {
+            "type": "string",
+            "title": "Topic"
+          },
+          "question": {
+            "type": "string",
+            "title": "Question"
+          },
+          "hint": {
+            "type": "string",
+            "title": "Hint",
+            "description": "Help with answering, or empty"
+          },
+          "choices": {
+            "items": {
+              "$ref": "#/components/schemas/Choice"
+            },
+            "type": "array",
+            "title": "Choices"
+          },
+          "lowest": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lowest",
+            "description": "The smallest number allowed"
+          },
+          "highest": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Highest",
+            "description": "The largest number allowed"
+          },
+          "sensitive": {
+            "type": "boolean",
+            "title": "Sensitive",
+            "description": "Some students would rather not say"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "topic",
+          "question",
+          "hint",
+          "choices",
+          "lowest",
+          "highest",
+          "sensitive"
+        ],
+        "title": "Question",
+        "description": "A question that could still change a result. With no `choices`, the answer is a number."
       },
       "Reason": {
         "properties": {

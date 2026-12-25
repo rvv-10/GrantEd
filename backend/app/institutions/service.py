@@ -14,7 +14,7 @@ TAKES_PART = {
 }
 
 
-def college_facts(session: Session, college: str | None) -> dict[str, bool]:
+def college_facts(session: Session, college: str | None) -> dict[str, bool | str]:
     """The facts we hold for this college. One we don't hold is left out, so it stays UNKNOWN.
 
     Every college is read and the right one picked here. That way the student's answer never
@@ -28,7 +28,8 @@ def college_facts(session: Session, college: str | None) -> dict[str, bool]:
     institution = institutions.get(COLLEGES.get(college or "", ""))
     if institution is None:
         return {}
-    facts = {}
+    # Where the college is. Nobody who picked a college is asked, and this wins if they said both.
+    facts: dict[str, bool | str] = {"study_jurisdiction": institution.jurisdiction}
     if institution.publicly_funded is not None:
         facts["institution_publicly_funded"] = institution.publicly_funded
     for field, scheme_id in TAKES_PART.items():

@@ -6,6 +6,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
+from app.profile.schemas import MoneyBand
 from app.schemes.schemas import Requirement
 
 NOTICE = (
@@ -46,6 +47,36 @@ class Result(BaseModel):
     application_url: str
     verified_on: date
     published: bool = Field(description="False only in a preview")
+
+
+class Choice(BaseModel):
+    """One possible answer. Send `value` back exactly as it is."""
+
+    value: bool | str | MoneyBand
+    label: str
+
+
+class Question(BaseModel):
+    """A question that could still change a result. With no `choices`, the answer is a number."""
+
+    name: str = Field(description="The key to send the answer under")
+    topic: str
+    question: str
+    hint: str = Field(description="Help with answering, or empty")
+    choices: list[Choice]
+    lowest: int | None = Field(description="The smallest number allowed")
+    highest: int | None = Field(description="The largest number allowed")
+    sensitive: bool = Field(description="Some students would rather not say")
+
+
+class NextQuestions(BaseModel):
+    questions: list[Question] = Field(
+        description="The questions still worth asking, in order. An answered one is only here if a "
+        "closer figure would help"
+    )
+    unneeded: list[str] = Field(
+        description="Answers that no longer apply, because of an earlier one. Leave them out"
+    )
 
 
 class Assessment(BaseModel):

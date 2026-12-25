@@ -9,6 +9,7 @@ from pydantic import ValidationError
 from app.eligibility.operators import Money
 from app.institutions.service import COLLEGES, TAKES_PART
 from app.profile.fields import COLLEGE_FACTS, FIELDS
+from app.profile.questionnaire import LABELS, ORDER, SENSITIVE, words
 from app.profile.schemas import Answers
 
 DOCUMENT = Path(__file__).resolve().parents[4] / "docs" / "fields.md"
@@ -36,6 +37,25 @@ def test_the_registry_matches_the_document() -> None:
             assert allowed == f"`{name[-3:].upper()}`", name
         if kind == "integer":
             assert f"{field.lowest} to {field.highest}" == allowed, name
+
+
+def test_the_questionnaire_asks_every_question_once_in_plain_words() -> None:
+    assert len(ORDER) == len(set(ORDER))
+    assert set(ORDER) == set(FIELDS) - COLLEGE_FACTS
+    assert set(ORDER) >= SENSITIVE
+    enums = {name: field.choices for name, field in FIELDS.items() if field.kind == "enum"}
+    assert {name: tuple(labels) for name, labels in LABELS.items()} == enums
+    for name in ORDER:
+        question, hint = words(name)
+        assert f"{question} {hint}".strip() == FIELDS[name].question
+        assert "_" not in question + hint + "".join(LABELS.get(name, {}).values())
+
+
+def test_children_and_other_students_come_before_income() -> None:
+    """They raise the limits, and the income bands are made from the limits (ADR 0009)."""
+    first_income = ORDER.index("household_income_eur")
+    assert ORDER.index("dependent_children") < first_income
+    assert ORDER.index("other_household_students") < first_income
 
 
 def test_every_college_and_college_fact_is_covered() -> None:
