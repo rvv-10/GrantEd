@@ -74,7 +74,8 @@ class Condition(Requirement):
     @model_validator(mode="after")
     def value_suits_the_operator(self) -> "Condition":
         if (self.operator in ("in", "not_in")) != isinstance(self.value, list):
-            raise ValueError("in and not_in need a list, and no other operator takes one")
+            takes_list = self.operator in ("in", "not_in")
+            raise ValueError(f"{self.operator} needs a {'list' if takes_list else 'single value'}")
         if self.operator in ORDER and type(self.value) is not int:
             raise ValueError(f"{self.operator} needs a whole number")
         if self.increase and self.operator not in ("less_than", "less_than_or_equal"):

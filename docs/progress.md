@@ -53,7 +53,7 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 - [x] Day 11 (25 Dec, issue 9): rule models, operators and `evaluate`
 - [x] Day 12 (25 Dec, issue 10): field registry and the evaluate endpoint
 - [x] Day 13 (25 Dec, issue 11): read-only scheme catalogue API
-- [ ] Day 14 (issue 12): one set of validation models, and the Week 2 review
+- [x] Day 14 (25 Dec, issue 12): one set of validation models, and the Week 2 review
 - [ ] CI rejects edits to a published version file (issue 13)
 
 ## Status by component
@@ -93,7 +93,7 @@ _None yet._
 
 ## Technical debt
 
-- `backend/scripts/validate_research.py` is hand-written, now with pytest tests. In Week 2, replace its checks with the Pydantic models, and `docs/fields.md` parsing with the `app/profile/` module.
+- The API reads a request body of any size into memory before refusing it (60 MB took 0.2 seconds). Caddy should set a limit when it goes in front (Week 4).
 - CI doesn't yet reject edits to a published version file, though ADR 0002 says it should. Needed before the first record is published (issue 13).
 - Rent Tax Credit 2027 can't be verified yet: its application method is `not_researched`, because Revenue's claim page covers 2026 only. Re-check in January. The amounts are law, but Revenue's amount page hadn't been updated on 23 Dec.
 
@@ -104,6 +104,13 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-25 (Day 14)
+- **Built:** the research validator now checks rules, question fields and fixed lists with the app's own models, instead of its own copies (implemented, tested). A new test reads every import and fails if a file breaks the dependency rule
+- **Checked it isn't weaker:** 40,000 randomly broken copies of the real rules went through the old and new validators. Everything the old one refused is still refused, and the new one also catches misspelt keys and wrong types
+- **Week 2 review, found and fixed:** `/schemes/%00` gave a 500 instead of a 404, because PostgreSQL refuses that character. Twelve malformed requests to the evaluate endpoint are now tests; all were already refused
+- **Learned:** why two copies of a rule drift apart; why comparing old and new behaviour is safer than trusting a rewrite; one request, end to end (now in `docs/architecture.md`)
+- **Next task:** the last second checks (26 Dec), then issue 13 (CI protects published files), then Day 15, the website
 
 ### 2026-12-25 (Day 13)
 - **Owner did:** ran the API, database and loader on their own Windows machine, and got a 200 from the evaluate endpoint

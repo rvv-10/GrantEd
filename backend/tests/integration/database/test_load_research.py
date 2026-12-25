@@ -126,8 +126,6 @@ def command(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> Path:
     monkeypatch.setattr(validate_research, "ROOT", tmp_path)
     monkeypatch.setattr(validate_research, "RESEARCH", tmp_path / "research")
     monkeypatch.setattr(validate_research, "errors", [])
-    (tmp_path / "docs").mkdir()
-    shutil.copy(REPO / "docs/fields.md", tmp_path / "docs")
     monkeypatch.setenv("GRANTED_ENVIRONMENT", "test")
     monkeypatch.setenv("GRANTED_DATABASE_URL", "postgresql+psycopg://nobody@127.0.0.1:1/none")
     return tmp_path / "research"

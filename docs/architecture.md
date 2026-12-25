@@ -38,6 +38,20 @@ api/v1  →  module services  →  eligibility (pure)
 - Routes contain no business logic. They validate input with Pydantic, call a service and return a schema.
 - Repositories contain queries only.
 
+A test (`tests/unit/test_architecture.py`) reads every import and fails if a file breaks these rules, or if two modules depend on each other.
+
+## One request, end to end
+
+`POST /api/v1/eligibility/evaluate`, from answers to results:
+
+1. **Middleware** starts a timer. It will log the method, the handler, the status and the time, and nothing the student sent.
+2. **Pydantic** checks the answers against the question list in `profile/fields.py`. A wrong type, an unknown question or a value that isn't allowed gets a 422, which never repeats the answer.
+3. **The route** asks for a read-only database session, the settings and today's date in Ireland, then calls the assessment service.
+4. **The service** gets the visible rules, the college facts and the sources from the repositories. No query contains an answer.
+5. **The engine** judges each rule tree: TRUE, FALSE or UNKNOWN, with a reason for every condition.
+6. **The service** turns that into a group, the questions still worth asking, and what's left to check with the provider.
+7. **The response** is sent and the answers are gone. Nothing was stored.
+
 ## Eligibility engine in one paragraph
 
 A rule is a validated tree of `Group` (all / any / not), `Condition` (field, operator, value, source) and `Manual` (a provider decision) nodes. Evaluation uses Kleene three-valued logic: a missing answer gives UNKNOWN, and UNKNOWN never becomes TRUE. `evaluate(profile, rule, as_of)` is a pure function. The same inputs always give the same result, with an explanation for every condition. A `Manual` node is always UNKNOWN, and the engine reports whether a missing answer or a provider's decision is what's left (ADR 0008).

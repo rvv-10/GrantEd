@@ -1,5 +1,6 @@
 """The scheme catalogue: what a student can browse without answering anything."""
 
+import re
 from collections.abc import Iterable
 from datetime import date
 from itertools import groupby
@@ -58,6 +59,8 @@ def get_scheme(
     session: Session, scheme_id: str, today: date, *, preview: bool
 ) -> SchemeDetail | None:
     """None if there's no such scheme, or none that may be shown. The caller can't tell which."""
+    if not re.fullmatch(r"SCH-[A-Z0-9-]+", scheme_id):
+        return None  # PostgreSQL gives an error, not "no rows", for some characters
     rows = repository.list_versions(session, include_verified=preview, scheme_id=scheme_id)
     if not rows:
         return None

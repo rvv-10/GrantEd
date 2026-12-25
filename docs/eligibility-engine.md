@@ -157,7 +157,7 @@ The plan had separate "pass" and "fail" wording. One `plain_english` line plus t
 | --- | --- |
 | Answer missing | UNKNOWN |
 | Answer of the wrong type, or not an allowed value | Rejected before the engine runs, with a clear message. Never turned into UNKNOWN, which would hide a bug |
-| Broken rule | Rejected in CI, and again on load. It never reaches a student |
+| Broken rule | Rejected in CI, and again on load, by the same models. It never reaches a student |
 
 ## Known limits
 

@@ -100,6 +100,30 @@ def test_a_wrong_answer_is_refused_with_the_reason(client: TestClient) -> None:
     assert "987654" not in response.text
 
 
+@pytest.mark.parametrize(
+    "body",
+    [
+        "",
+        "{",
+        "[]",
+        "null",
+        '{"college": null}',  # a skipped question is left out, not null
+        '{"college_in_saf": true}',  # GrantEd looks this up, so it doesn't take a student's word
+        '{"pps_number": "987654"}',  # nothing outside the list of questions gets in
+        '{"dependent_children": "987654"}',
+        '{"dependent_children": NaN}',
+        '{"dependent_children": ' + "9" * 5000 + "}",
+        '{"household_income_eur": {"low": 987654, "high": 987654}}',
+        '{"college": ' + "[" * 100_000 + "]" * 100_000 + "}",
+    ],
+    ids=range(12),
+)
+def test_a_malformed_request_is_refused_without_repeating_it(client: TestClient, body: str) -> None:
+    response = client.post(URL, content=body, headers={"Content-Type": "application/json"})
+    assert response.status_code in (400, 422)
+    assert "987654" not in response.text
+
+
 # --- Nothing is stored (ADR 0001) -----------------------------------------------------------------
 
 

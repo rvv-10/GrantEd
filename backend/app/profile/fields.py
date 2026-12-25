@@ -1,12 +1,16 @@
 """Every answer a rule may use: its type, its allowed values and the question that asks for it.
 
-docs/fields.md explains the choices, and a test keeps the two the same.
+docs/fields.md explains the choices, and a test keeps the two the same. `misuse` tells the research
+validator whether a rule's condition fits its field.
 """
 
 # ruff: noqa: E501  (each question stays on one line, so it can be searched for)
 
+from collections.abc import Iterator, Mapping
 from dataclasses import dataclass
-from typing import Literal
+from typing import Any, Literal
+
+from app.eligibility.rules import ORDER
 
 
 @dataclass(frozen=True)
@@ -235,3 +239,35 @@ _ALL = (
 
 FIELDS = {field.name: field for field in _ALL}
 COLLEGE_FACTS = frozenset(name for name, field in FIELDS.items() if field.question is None)
+
+
+def misuse(condition: Mapping[str, Any]) -> Iterator[str]:
+    """What a condition gets wrong about its field. The rule models check everything else.
+
+    A typo must fail in CI, not become UNKNOWN for every student (R5). This takes the condition as
+    written in the file, so one run can report these mistakes and the models' together.
+    """
+    name, operator, value = (condition.get(key) for key in ("field", "operator", "value"))
+    field = FIELDS.get(name) if isinstance(name, str) else None
+    if field is None:
+        yield f"field {name} isn't in docs/fields.md"
+        return
+    if operator in ORDER and field.kind not in ("integer", "money"):
+        yield f"operator {operator} only works on numbers, and {name} is {field.kind}"
+    if operator not in ORDER and field.kind == "money":
+        yield f"{name} is a band of money, so it can't use {operator} (ADR 0009)"
+    for item in value if isinstance(value, list) else [value]:
+        if field.kind == "enum" and item not in field.choices:
+            yield f"{item!r} isn't an allowed value of {name}"
+        if field.kind == "boolean" and not isinstance(item, bool):
+            yield f"{name} needs true or false, not {item!r}"
+        if field.kind in ("integer", "money") and type(item) is not int:
+            yield f"{name} needs a whole number, not {item!r}"
+    increase = condition.get("increase")
+    if increase is None:
+        return
+    if field.kind != "money":
+        yield "increase only works on an upper limit for a money field"
+    for_each = increase.get("for_each") if isinstance(increase, dict) else None
+    if isinstance(for_each, str) and (for_each not in FIELDS or FIELDS[for_each].kind != "integer"):
+        yield "increase for_each must be a whole-number field in docs/fields.md"

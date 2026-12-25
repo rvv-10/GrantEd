@@ -54,6 +54,15 @@ def test_a_hidden_scheme_looks_exactly_like_one_that_does_not_exist(client: Test
         assert (response.status_code, response.json()) == (404, missing.json())
 
 
+@pytest.mark.parametrize("bad", ["%00", "SCH-ROI-SAF%00", "sch-roi-saf", "%FF", "💸", "A" * 5000])
+def test_a_malformed_id_is_not_found(client: TestClient, bad: str) -> None:
+    response = client.get(f"{URL}/{bad}")
+    assert (response.status_code, response.json()) == (
+        404,
+        {"detail": "There's no scheme with that id."},
+    )
+
+
 def test_a_preview_never_shows_research_that_is_not_verified(preview: TestClient) -> None:
     assert read(preview, "SCH-ROI-1916")["published"] is False
     everything = {scheme["id"] for scheme in listed(preview)}

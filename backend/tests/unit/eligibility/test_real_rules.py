@@ -15,7 +15,7 @@ from app.eligibility.evaluate import Profile, evaluate
 from app.eligibility.operators import Answer, Money
 from app.eligibility.rules import Node, parse_rule
 from app.eligibility.truth import Truth
-from scripts import validate_research
+from app.profile.fields import FIELDS, ProfileField
 
 SCHEMES = Path(__file__).resolve().parents[4] / "research" / "schemes"
 AS_OF = date(2026, 12, 25)
@@ -133,14 +133,14 @@ def questions(rule: dict) -> dict[str, list]:
     return found
 
 
-def pick(chance: random.Random, kind: str, allowed: set[str], used: list) -> Answer:
+def pick(chance: random.Random, field: ProfileField, used: list) -> Answer:
     """Mostly a value the rule mentions. Evenly random students would nearly all get a no."""
-    if kind == "boolean":
+    if field.kind == "boolean":
         return chance.choice(used) if chance.random() < 0.85 else chance.random() < 0.5
-    if kind == "enum":
-        return chance.choice(used if chance.random() < 0.85 else sorted(allowed))
+    if field.kind == "enum":
+        return chance.choice(used if chance.random() < 0.85 else sorted(field.choices))
     near = chance.choice(used or [2]) + chance.choice([-1, 0, 1])
-    if kind == "integer":
+    if field.kind == "integer":
         return max(near, 0)
     return Money(max(near - chance.choice([0, 5000]), 0), near + chance.choice([1, 5000]))
 
@@ -149,10 +149,9 @@ def pick(chance: random.Random, kind: str, allowed: set[str], used: list) -> Ans
 def test_promises_hold_for_random_answers(name: str) -> None:
     chance = random.Random(name)  # the same "random" answers every run, so a failure repeats
     rule: Node = parse_rule(RULES[name])
-    fields = validate_research.load_fields()
     asked = questions(RULES[name])
     for _ in range(SAMPLES):
-        full = {field: pick(chance, *fields[field], used) for field, used in asked.items()}
+        full = {field: pick(chance, FIELDS[field], used) for field, used in asked.items()}
         part = {field: answer for field, answer in full.items() if chance.random() < 0.6}
         before, after = evaluate(part, rule, AS_OF), evaluate(full, rule, AS_OF)
         asked_again = set(before.unanswered) & set(part)  # only for a closer income figure

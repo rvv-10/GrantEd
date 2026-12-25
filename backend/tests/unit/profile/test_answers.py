@@ -19,7 +19,9 @@ def test_the_registry_matches_the_document() -> None:
     for line in DOCUMENT.read_text(encoding="utf-8").splitlines():
         cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
         if len(cells) == 5 and re.fullmatch(r"`\w+`", cells[0]):
-            documented[cells[0].strip("`")] = cells[1:4]
+            name = cells[0].strip("`")
+            assert name not in documented, f"{name} is in the table twice"
+            documented[name] = cells[1:4]
     assert list(FIELDS) == list(documented)
     for name, (kind, allowed, question) in documented.items():
         field = FIELDS[name]
@@ -30,6 +32,8 @@ def test_the_registry_matches_the_document() -> None:
             assert field.question == question.replace("`", ""), name
         if kind == "enum":
             assert list(field.choices) == re.findall(r"`(\w+)`", allowed), name
+        if kind == "money":
+            assert allowed == f"`{name[-3:].upper()}`", name
         if kind == "integer":
             assert f"{field.lowest} to {field.highest}" == allowed, name
 

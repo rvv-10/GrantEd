@@ -36,8 +36,6 @@ def point_validator_at(monkeypatch: pytest.MonkeyPatch, root: Path) -> None:
 def copy(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     """A private copy of the research files that a test can break."""
     shutil.copytree(REPO / "research", tmp_path / "research")
-    (tmp_path / "docs").mkdir()
-    shutil.copy(REPO / "docs" / "fields.md", tmp_path / "docs")
     point_validator_at(monkeypatch, tmp_path)
     return tmp_path
 
@@ -74,6 +72,13 @@ MISTAKES = [
     ("order on a word", SCL, "operator: equals", "operator: less_than", "only works on numbers"),
     ("in without a list", SCL, "operator: equals", "operator: in", "needs a list"),
     ("manual with no kind", RTC, "kind: check", "kind: maybe", "kind must be one of"),
+    (
+        "misspelt key",
+        RTC,
+        "        plain_english:",
+        "        plain_englsh:",
+        "missing plain_english",
+    ),
     ("two trees per claimant", RTC, "claimant: parent", "claimant: student", "one rule tree"),
     # versions, dates and amounts (docs/database.md)
     ("wrong year", RTC, "tax_year: 2026", "tax_year: 2025", "matches the file name"),
@@ -257,11 +262,10 @@ def test_rent_tax_credit_fixture_follows_the_rule_format(monkeypatch: pytest.Mon
     """The engine's worked example uses the same node shapes and fields as real records."""
     point_validator_at(monkeypatch, REPO)
     fixture = json.loads(FIXTURE.read_text(encoding="utf-8"))
-    fields = validator.load_fields()
     source_ids = set(validator.check_sources(validator.check_organisations()))
     ids: list[str] = []
     for entry in fixture["rules"]:
-        validator.check_rule_node(entry["claimant"], entry["rule"], source_ids, ids, fields)
+        ids += validator.check_rule(entry["claimant"], entry["rule"], source_ids)
     assert validator.errors == []
     assert [entry["claimant"] for entry in fixture["rules"]] == ["student", "parent"]
     assert len(ids) == len(set(ids)) == 26
@@ -290,7 +294,7 @@ INCOME_LIMIT = {
 def income_errors(monkeypatch: pytest.MonkeyPatch, **changes: object) -> list[str]:
     point_validator_at(monkeypatch, REPO)
     node = {"condition": {**INCOME_LIMIT, **changes}}
-    validator.check_rule_node("test", node, {"SRC-SUSI-THRESH"}, [], validator.load_fields())
+    validator.check_rule("test", node, {"SRC-SUSI-THRESH"})
     return validator.errors
 
 
