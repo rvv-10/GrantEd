@@ -19,6 +19,10 @@ from app.schemes.models import (
     SchemeVersion,
 )
 
+# Dictionary order, the same on every server. Without it PostgreSQL uses the server's own language
+# settings, and some put "SUSI" before "Student" because capitals come first.
+BY_NAME = Scheme.name.collate("und-x-icu")
+
 
 def _visible(*, include_verified: bool) -> ColumnElement[bool]:
     published = SchemeVersion.publication_status == PublicationStatus.PUBLISHED
@@ -43,7 +47,7 @@ def list_versions(
         select(Scheme, SchemeVersion)
         .join(SchemeVersion, SchemeVersion.scheme_id == Scheme.id)
         .where(_visible(include_verified=include_verified))
-        .order_by(Scheme.name, Scheme.id, SchemeVersion.year.desc())
+        .order_by(BY_NAME, Scheme.id, SchemeVersion.year.desc())
     )
     if scheme_id is not None:
         query = query.where(Scheme.id == scheme_id)
@@ -68,7 +72,7 @@ def list_rules(
         .join(SchemeVersion, SchemeVersion.scheme_id == Scheme.id)
         .join(EligibilityRule, EligibilityRule.scheme_version_id == SchemeVersion.id)
         .where(_visible(include_verified=include_verified))
-        .order_by(Scheme.name, SchemeVersion.year.desc(), EligibilityRule.claimant.desc())
+        .order_by(BY_NAME, Scheme.id, SchemeVersion.year.desc(), EligibilityRule.claimant.desc())
     ).all()
 
 
@@ -84,7 +88,10 @@ def list_windows(session: Session, version_ids: Iterable[int]) -> Sequence[Appli
     return session.scalars(
         select(ApplicationWindow)
         .where(ApplicationWindow.scheme_version_id.in_(sorted(version_ids)))
-        .order_by(ApplicationWindow.closes_on.nulls_last(), ApplicationWindow.applies_to)
+        .order_by(
+            ApplicationWindow.closes_on.nulls_last(),
+            ApplicationWindow.applies_to.collate("und-x-icu"),
+        )
     ).all()
 
 

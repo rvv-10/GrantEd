@@ -110,6 +110,7 @@ _None right now. The owner's 25 Dec decision to hand verification to Claude is A
 - **Built:** the scheme catalogue: a filtered list, and one scheme with its amounts, dates, rules in plain English and sources (implemented, tested, and tried on a running server)
 - **Decided:** a window says `open` only when the recorded dates show it. Otherwise it says `check`, because many windows have no stated opening date
 - **Found on the way:** the quote behind "plus €4,950 for each other student" wasn't shown anywhere, and a fact could name an unpublished scheme. Both fixed and tested
+- **Caught by CI:** the list order depended on the database server's language settings, so it differed between two computers. The query now names its own sort order, tested on both kinds of server
 - **Learned:** why a hidden scheme and a missing one must give the same 404; why "today" needs a time zone when a deadline depends on it
 - **For Week 3:** a result card needs the deadline next to it. The SUSI grant can match a student and still be closed
 - **Next task:** the last second checks (26 Dec), then Day 14 (issue 12), one set of validation models and the Week 2 review

@@ -23,8 +23,11 @@ def read(client: TestClient, scheme_id: str) -> dict:
 def test_only_published_schemes_are_listed_by_name(client: TestClient) -> None:
     schemes = listed(client)
     assert {scheme["id"] for scheme in schemes} == PUBLISHED
-    names = [scheme["name"] for scheme in schemes]
-    assert names == sorted(names)
+    assert [scheme["name"] for scheme in schemes] == [
+        "Student Assistance Fund",
+        "SUSI fee grant (undergraduate)",  # after "Student", whatever the server's language
+        "UCD Cothrom na Féinne Scholarship (undergraduate)",
+    ]
     fund = next(scheme for scheme in schemes if scheme["id"] == "SCH-ROI-SAF")
     assert (fund["provider"], fund["years"]) == ("Higher Education Authority", ["2026-27"])
 
