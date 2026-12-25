@@ -1,0 +1,3 @@
+# Keep LF line endings on every computer. Without this, Git on Windows writes CRLF, and the
+# formatting checks would fail there but pass in CI.
+* text=auto eol=lf

@@ -1,0 +1,69 @@
+import { useEffect, useRef } from 'react'
+import { Link, NavLink, Outlet, ScrollRestoration, useLocation, useNavigation } from 'react-router'
+import styles from './Layout.module.css'
+
+/** The header, footer and loading message around every page. */
+export function Layout() {
+  const isLoading = useNavigation().state !== 'idle'
+  const main = useFocusOnPageChange()
+
+  return (
+    <div className={styles.page}>
+      <a href="#main" className={styles.skip}>
+        Skip to main content
+      </a>
+      <header className={styles.header}>
+        <div className={styles.inner}>
+          <Link to="/" className={styles.brand}>
+            Grant<span className={styles.ed}>Ed</span>
+          </Link>
+          <nav aria-label="Main">
+            <NavLink to="/schemes" className={styles.navLink}>
+              Schemes
+            </NavLink>
+          </nav>
+        </div>
+      </header>
+
+      {/* A screen reader reads out changes in <output>. It has to be here before the words appear. */}
+      <output className={styles.status}>{isLoading && <span>Loading…</span>}</output>
+
+      <main id="main" ref={main} tabIndex={-1} className={styles.main}>
+        <Outlet />
+      </main>
+
+      <footer className={styles.footer}>
+        <div className={styles.inner}>
+          <p>
+            GrantEd gives guidance, not official decisions. Only the provider can decide, so check
+            their page before you apply.
+          </p>
+          <p>
+            An AI assistant (Claude) researches the schemes and checks them against official pages.
+            The providers haven’t confirmed them.
+          </p>
+        </div>
+      </footer>
+      <ScrollRestoration />
+    </div>
+  )
+}
+
+/**
+ * On an ordinary website, a new page starts a screen reader at the top. Here only part of the page
+ * is swapped, so nothing would be said. Moving focus to the new heading reads it out.
+ */
+function useFocusOnPageChange() {
+  const main = useRef<HTMLElement>(null)
+  const { pathname, key, state } = useLocation()
+  const last = useRef({ pathname, key })
+
+  useEffect(() => {
+    if (last.current.key === key) return // the first page: leave focus where the browser put it
+    const isNewPage = last.current.pathname !== pathname || state?.focusHeading === true
+    last.current = { pathname, key }
+    if (isNewPage) main.current?.querySelector('h1')?.focus({ preventScroll: true })
+  }, [pathname, key, state])
+
+  return main
+}

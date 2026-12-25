@@ -1,0 +1,35 @@
+import type { RouteObject } from 'react-router'
+import { ErrorPage } from './components/ErrorPage'
+import { FirstLoad } from './components/FirstLoad'
+import { Layout } from './components/Layout'
+import { HomePage } from './pages/HomePage'
+import { NotFoundPage } from './pages/NotFoundPage'
+import { SchemesPage } from './pages/SchemesPage'
+import { listSchemes } from './services/api'
+
+/**
+ * Which page each address shows. A `loader` runs before its page does, so a page never has to deal
+ * with "no data yet". If a loader or a page fails, the nearest `ErrorBoundary` is shown instead.
+ */
+export const routes: RouteObject[] = [
+  {
+    Component: Layout,
+    ErrorBoundary: ErrorPage, // only if the layout itself breaks
+    children: [
+      {
+        // No address of its own: this keeps the header and footer around loading and error pages.
+        ErrorBoundary: ErrorPage,
+        HydrateFallback: FirstLoad,
+        children: [
+          { path: '/', Component: HomePage },
+          {
+            path: '/schemes',
+            loader: ({ request }) => listSchemes(request.signal),
+            Component: SchemesPage,
+          },
+          { path: '*', Component: NotFoundPage },
+        ],
+      },
+    ],
+  },
+]
