@@ -657,6 +657,12 @@ export interface components {
             scheme_id: string;
             /** Name */
             name: string;
+            /** Description */
+            description: string;
+            /** Provider */
+            provider: string;
+            category: components["schemas"]["Category"];
+            jurisdiction: components["schemas"]["Jurisdiction"];
             /** Year */
             year: string;
             /**
@@ -686,10 +692,32 @@ export interface components {
              */
             checks: components["schemas"]["Reason"][];
             /**
-             * Reasons
-             * @description Every requirement, met or not
+             * Met
+             * @description Conditions that hold, and that the result rests on
              */
-            reasons: components["schemas"]["Reason"][];
+            met: components["schemas"]["Reason"][];
+            /**
+             * Unmet
+             * @description Conditions behind a no, or behind needing an exception. If there were several ways in, the closest
+             */
+            unmet: components["schemas"]["Reason"][];
+            /** Windows */
+            windows: components["schemas"]["Window"][];
+            /** Closes Rule */
+            closes_rule: string | null;
+            /** Late Applications */
+            late_applications: string | null;
+            /** Amounts */
+            amounts: components["schemas"]["Amount"][];
+            /**
+             * Amounts Note
+             * @description Why no amounts are listed
+             */
+            amounts_note: string | null;
+            /** Application Method */
+            application_method: string | null;
+            /** Required Documents */
+            required_documents: string | null;
             /** Official Url */
             official_url: string;
             /** Application Url */

@@ -6,8 +6,9 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
+from app.core.vocabulary import Category, Jurisdiction
 from app.profile.schemas import MoneyBand
-from app.schemes.schemas import Requirement
+from app.schemes.schemas import Amount, Requirement, Window
 
 NOTICE = (
     "This is guidance, not an official decision. Only the provider can decide. "
@@ -35,6 +36,10 @@ class Result(BaseModel):
 
     scheme_id: str
     name: str
+    description: str
+    provider: str
+    category: Category
+    jurisdiction: Jurisdiction
     year: str
     claimant: Literal["student", "parent"]
     group: Group
@@ -42,7 +47,18 @@ class Result(BaseModel):
     needs_exception: bool = Field(description="Only possible if one of the exceptions applies")
     questions: list[str] = Field(description="Unanswered questions that could change the result")
     checks: list[Reason] = Field(description="What's left for the student to check elsewhere")
-    reasons: list[Reason] = Field(description="Every requirement, met or not")
+    met: list[Reason] = Field(description="Conditions that hold, and that the result rests on")
+    unmet: list[Reason] = Field(
+        description="Conditions behind a no, or behind needing an exception. If there were several "
+        "ways in, the closest"
+    )
+    windows: list[Window]
+    closes_rule: str | None
+    late_applications: str | None
+    amounts: list[Amount]
+    amounts_note: str | None = Field(description="Why no amounts are listed")
+    application_method: str | None
+    required_documents: str | None
     official_url: str
     application_url: str
     verified_on: date

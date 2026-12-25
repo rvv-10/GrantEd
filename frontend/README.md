@@ -2,7 +2,7 @@
 
 The GrantEd website: React, TypeScript and Vite.
 
-**Status:** a home page, a list of schemes, pages for errors and unknown addresses (Day 15), the questionnaire (Day 16), and grouped results (Day 17). All tested. The reasons, deadlines and sources behind each result are Day 18. Not deployed.
+**Status:** a home page, a list of schemes, pages for errors and unknown addresses (Day 15), the questionnaire (Day 16), and the results (Days 17 and 18). All tested. A page for each scheme is Day 19. Not deployed.
 
 ## Run it
 
@@ -55,6 +55,14 @@ src/
 `useSend` does the sending for both: one request at a time, cancelled if the student leaves, and a failure keeps every answer.
 
 `steps.ts` holds the logic as plain functions. The browser never decides which question comes next.
+
+## How the results are shown
+
+- **Four sections:** likely, potentially, more information needed, and "only if an exception applies". The last one is separate because a Dublin student would otherwise see Northern Irish loans among the real matches.
+- **Each card starts with** whether applications are open and what the scheme is worth. Then what's still to check, and the reasons with the official words behind them.
+- **Amounts are the recorded range,** never an estimate for this student.
+- **"Open" appears only if the recorded dates show it.** `words.ts` turns dates and amounts into words.
+- **Schemes that didn't match** are named at the bottom, with what didn't fit.
 
 ## Decisions
 

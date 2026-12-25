@@ -45,6 +45,8 @@ class Evaluation:
     unanswered: tuple[str, ...]  # fields whose answer could still change the result
     manual_checks: tuple[Explanation, ...]  # checks by someone else that could still change it
     needs_exception: bool  # without an exception, the answer would be no
+    met: tuple[Explanation, ...]  # conditions that hold, and that the result rests on
+    unmet: tuple[Explanation, ...]  # conditions behind a no, or behind needing an exception
 
 
 @dataclass(frozen=True)
@@ -52,6 +54,7 @@ class _Judged:
     """A node with its result. The tree keeps its shape, so we can walk down it again."""
 
     result: Truth
+    kind: Literal["all", "any", "not", "leaf"] = "leaf"
     children: tuple["_Judged", ...] = ()
     requirement: Requirement | None = None
     missing: tuple[str, ...] = ()
@@ -67,13 +70,18 @@ def evaluate(profile: Profile, rule: Node, as_of: date) -> Evaluation:
     explanations = tuple(_explain(judged))
     still_open = [explanation for explanation in explanations if explanation.could_matter]
     unanswered = [name for explanation in still_open for name in explanation.missing]
-    no_exceptions = _judge(rule, profile, exceptions=Truth.FALSE).result
+    no_exceptions = _judge(rule, profile, exceptions=Truth.FALSE)
+    needs_exception = judged.result is Truth.UNKNOWN and no_exceptions.result is Truth.FALSE
+    behind = _conditions_behind(judged)
+    behind_no = _conditions_behind(no_exceptions) if needs_exception else behind
     return Evaluation(
         result=judged.result,
         explanations=explanations,
         unanswered=tuple(dict.fromkeys(unanswered)),  # each field once, in the rule's order
         manual_checks=tuple(e for e in still_open if e.kind != "condition"),
-        needs_exception=judged.result is Truth.UNKNOWN and no_exceptions is Truth.FALSE,
+        needs_exception=needs_exception,
+        met=tuple(e for e in explanations if e.id in behind and e.result is Truth.TRUE),
+        unmet=tuple(e for e in explanations if e.id in behind_no and e.result is Truth.FALSE),
     )
 
 
@@ -85,13 +93,13 @@ def _judge(node: Node, profile: Profile, exceptions: Truth = Truth.UNKNOWN) -> _
     match node:
         case AllNode():
             children = tuple(_judge(child, profile, exceptions) for child in node.all)
-            return _Judged(and3(*(child.result for child in children)), children)
+            return _Judged(and3(*(child.result for child in children)), "all", children)
         case AnyNode():
             children = tuple(_judge(child, profile, exceptions) for child in node.any)
-            return _Judged(or3(*(child.result for child in children)), children)
+            return _Judged(or3(*(child.result for child in children)), "any", children)
         case NotNode():
             child = _judge(node.child, profile, exceptions)
-            return _Judged(not3(child.result), (child,))
+            return _Judged(not3(child.result), "not", (child,))
         case ManualNode():
             result = exceptions if node.manual.kind == "exception" else Truth.UNKNOWN
             return _Judged(result, requirement=node.manual)
@@ -129,6 +137,32 @@ def limit_for(condition: Condition, profile: Profile) -> Limit:
     if type(count) is not int or count < 0:
         raise TypeError("a limit can only grow with a whole number of 0 or more")
     return Limit(condition.value + increase.amount * count)
+
+
+def _conditions_behind(judged: _Judged) -> set[str]:
+    """The ids of the conditions that explain this result, and none that don't.
+
+    With no children, "4 or more children and an income under €131,520" is false, but that isn't
+    why anything happened if the income is under the basic limit. When every way in fails, the
+    closest one is the most useful to name: the one with the fewest conditions unmet.
+    """
+    if judged.requirement:
+        return set() if isinstance(judged.requirement, Manual) else {judged.requirement.id}
+    if judged.kind == "any" and judged.result is Truth.FALSE:
+        ways_in = [way for way in map(_conditions_behind, judged.children) if way]
+        fewest = min(map(len, ways_in), default=0)
+        return set().union(*(way for way in ways_in if len(way) == fewest))
+    match judged.kind, judged.result:
+        case "all", Truth.FALSE:
+            matters = {Truth.FALSE}
+        case "any", Truth.TRUE:
+            matters = {Truth.TRUE}
+        case "not", _:
+            matters = set(Truth)
+        case _:
+            matters = {Truth.TRUE, Truth.UNKNOWN}
+    children = [child for child in judged.children if child.result in matters]
+    return set().union(*map(_conditions_behind, children))
 
 
 def _explain(judged: _Judged, *, could_matter: bool = True) -> Iterator[Explanation]:

@@ -61,7 +61,7 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 - [x] Day 15 (25 Dec): React foundation: routing, layout, design tokens, and a page connected to the API
 - [x] Day 16 (25 Dec): the questionnaire, one question at a time, chosen by the engine
 - [x] Day 17 (25 Dec): the answers go to `/evaluate`, and results can be seen before the last question
-- [ ] Day 18: the results in full: reasons, what's missing, next steps, deadlines, sources and check dates
+- [x] Day 18 (25 Dec): the results in full: reasons, what's missing, next steps, deadlines, amounts, sources and check dates
 - [ ] Day 19: browse, filter and search schemes, and a page for each
 - [ ] Day 20: mobile, keyboard and screen-reader review (saved schemes need accounts, so they're v1.1)
 - [ ] Day 21: the Week 3 review (the plan's Redis day is v1.1, ADR 0003)
@@ -74,7 +74,7 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 | Data model | Implemented and tested (Days 9–10): 12 tables, two migrations that can be undone, and a loader that fills them from `research/` |
 | Eligibility engine | Implemented and tested (Day 11): rule models, operators, money bands and `evaluate`, checked against all 19 recorded rule trees |
 | API | Implemented and tested: health check (Day 8), `POST /api/v1/eligibility/evaluate` (Day 12), `GET /api/v1/schemes` and `/schemes/{id}` (Day 13), and `POST /api/v1/eligibility/questions` (Day 16). Read-only, with no answer in any log or query |
-| Frontend | Started: home page, a list of schemes and error pages (Day 15), the questionnaire (Day 16) and grouped results (Day 17). Implemented and tested. The results don't show reasons, deadlines or sources yet |
+| Frontend | Started: home page, a list of schemes and error pages (Day 15), the questionnaire (Day 16) and the results, with reasons, deadlines, amounts and sources (Days 17–18). Implemented and tested |
 | Source checker | Designed (ADR 0003) |
 | Deployment | Designed (Week 4) |
 
@@ -104,6 +104,8 @@ _None yet._
 
 ## Technical debt
 
+- GrantEd doesn't record that Queen's is outside the Student Assistance Fund, so a Queen's student is told to check. HEA lists the colleges that take part, so it can be recorded with a source (next research PR).
+
 - The API reads a request body of any size into memory before refusing it (60 MB took 0.2 seconds). Caddy should set a limit when it goes in front (Week 4).
 - Rent Tax Credit 2027 can't be verified yet: its application method is `not_researched`, because Revenue's claim page covers 2026 only. Re-check in January. The amounts are law, but Revenue's amount page hadn't been updated on 23 Dec.
 
@@ -114,6 +116,15 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-25 (Day 18)
+- **Built:** result cards: whether applications are open, what the scheme is worth, what's still to check, the reasons with their official quotes, how to apply, and when it was checked (implemented, tested, and run from start to finish in a real browser)
+- **Changed in the engine:** it now picks out the conditions that explain a result (`met` and `unmet`). A flat list told a student without children that they "failed" the limit for large families
+- **Decided:** a scheme that didn't match is named at the bottom with what didn't fit, instead of only on its own page, because the answers are only known here
+- **Decided:** schemes that need an exception get their own section, and closed ones come last in theirs
+- **Caught by a test on the real rules:** I had claimed that removing the conditions behind a "no" always leaves no need for an exception. That's false, so the test now checks the narrower, true claim
+- **Learned:** why "every condition" and "the reasons" are different lists; why a range of recorded amounts is honest and an estimate isn't
+- **Next task:** the last second checks (26 Dec), then Day 19, a page for each scheme, with search and filters
 
 ### 2026-12-25 (Day 17)
 - **Built:** "See my results" and "See results so far", which send the answers to `/evaluate`, and a results page with the schemes in groups (implemented, tested, and run from start to finish in a real browser)

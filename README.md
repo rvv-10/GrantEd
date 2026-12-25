@@ -14,7 +14,7 @@ In development. Planned end of v1.0: 14 February 2027.
 | Database | 12 tables, filled from the research records by a tested loader |
 | Eligibility engine | Implemented and tested against every recorded rule |
 | API | Implemented and tested: browse the schemes, get the next question, or send answers and get explained results |
-| Website | Started: a home page, the questionnaire, grouped results and a list of schemes. Tested. The results don't show reasons or deadlines yet |
+| Website | Started: a home page, the questionnaire, explained results with deadlines and sources, and a list of schemes. Tested |
 | Deployment | Designed |
 
 Designed ≠ implemented ≠ tested ≠ verified ≠ deployed. Day-to-day detail is in [docs/progress.md](docs/progress.md).

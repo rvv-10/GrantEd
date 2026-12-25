@@ -1,0 +1,68 @@
+import { expect, test } from 'vitest'
+import type { Amount, Window } from '../../services/api'
+import { deadline, money, windowWords, worth } from './words'
+
+const WINDOW: Window = {
+  applies_to: 'Everyone',
+  status: 'open',
+  opens_on: '2026-04-01',
+  closes_on: '2026-11-05',
+  missing: {},
+}
+const closed: Window = { ...WINDOW, status: 'closed' }
+const unknown: Window = { ...WINDOW, status: 'check', opens_on: null, closes_on: null }
+
+test.each<[string, Window]>([
+  ['Open until 5 November 2026', WINDOW],
+  ['Open', { ...WINDOW, closes_on: null }],
+  ['Closed on 5 November 2026', closed],
+  ['Opens on 1 April 2026', { ...WINDOW, status: 'not_open_yet' }],
+  ['No deadline', { ...unknown, status: 'no_dates' }],
+  ['Closes on 5 November 2026', { ...WINDOW, status: 'check', opens_on: null }],
+  ['No closing date', { ...unknown, missing: { closes_on: 'not_applicable' } }],
+  ['Dates not given: check with the provider', unknown],
+])('a window reads “%s”', (words, window) => {
+  expect(windowWords(window)).toBe(words)
+})
+
+test('several windows are summed up without picking one for the student', () => {
+  const later: Window = { ...WINDOW, closes_on: '2027-01-01' }
+  expect(deadline([WINDOW, WINDOW])).toBe('Open until 5 November 2026')
+  expect(deadline([WINDOW, later])).toBe('Open, with more than one closing date')
+  expect(deadline([closed, unknown])).toBe('The dates depend on your situation')
+  expect(deadline([closed, { ...closed, closes_on: '2026-10-01' }])).toBe('Closed')
+  expect(deadline([])).toBe('Dates not given: check with the provider')
+})
+
+const AMOUNT: Amount = {
+  component: 'grant',
+  amount: '5000.00',
+  amount_type: 'exact',
+  currency: 'EUR',
+  benefit_type: 'grant',
+  paid_to: 'student',
+  frequency: 'per_academic_year',
+  calculation_note: null,
+  effective_from: '2026-08-01',
+  effective_to: '2027-07-31',
+}
+const loan: Amount = { ...AMOUNT, amount: '11750.00', amount_type: 'up_to', benefit_type: 'loan' }
+
+test.each<[string | null, Amount[]]>([
+  [null, []],
+  ['€5,000 a year', [AMOUNT]],
+  ['Up to €11,750 a year, as a loan', [loan]],
+  [
+    '€627.55 to €5,000 a year, depending on your situation',
+    [AMOUNT, { ...AMOUNT, amount: '627.55' }],
+  ],
+  ['Up to €11,750 a year, some of it a loan, depending on your situation', [AMOUNT, loan]],
+  ['€1,000 a tax year', [{ ...AMOUNT, amount: '1000.00', frequency: 'per_tax_year' }]],
+])('amounts read “%s”', (words, amounts) => {
+  expect(worth(amounts)).toBe(words)
+})
+
+test('money keeps its cents and its currency', () => {
+  expect(money('8134.32', 'EUR')).toBe('€8,134.32')
+  expect(money('490.00', 'GBP')).toBe('£490')
+})
