@@ -24,6 +24,7 @@ from sqlalchemy.exc import DBAPIError
 from app.core.database import make_engine
 from app.core.settings import ConfigurationError, load_settings
 from app.core.vocabulary import MissingReason
+from app.eligibility.rules import parse_rule
 from app.tables import metadata
 from scripts import validate_research
 
@@ -224,6 +225,7 @@ def read_version(research: Research, record: Row, scheme: Row) -> None:
             calculation_note=amount.get("calculation_note"),
         )
     for rule in record["rules"]:
+        parse_rule(rule["rule"])  # the engine's own check, so no rule it can't read is stored
         research.add(
             "eligibility_rules",
             version=version,

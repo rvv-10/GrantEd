@@ -1,0 +1,145 @@
+"""The engine on small made-up rules. The real rules are in test_real_rules.py."""
+
+from datetime import date
+from typing import Any
+
+import pytest
+
+from app.eligibility.evaluate import Evaluation, evaluate
+from app.eligibility.operators import Answer, Money
+from app.eligibility.rules import Condition, parse_rule
+from app.eligibility.truth import Truth
+
+T, F, U = Truth.TRUE, Truth.FALSE, Truth.UNKNOWN
+ABOUT = {
+    "plain_english": "Words for the student.",
+    "basis": "official",
+    "source": "SRC-A",
+    "locator": "Top",
+    "quote": "Exactly this.",
+}
+
+
+def yes(name: str) -> dict:
+    """A condition that's TRUE when the field called `name` is answered yes."""
+    return {"condition": {"id": name, "field": name, "operator": "equals", "value": True, **ABOUT}}
+
+
+def manual(name: str, kind: str = "check") -> dict:
+    return {"manual": {"id": name, "kind": kind, **ABOUT}}
+
+
+def judge(rule: dict, **profile: Answer) -> Evaluation:
+    return evaluate(profile, parse_rule(rule), date(2026, 12, 25))
+
+
+@pytest.mark.parametrize("operator", Condition.model_fields["operator"].annotation.__args__)
+def test_a_missing_answer_is_unknown_for_every_operator(operator: str) -> None:
+    value: Any = ["x"] if operator in ("in", "not_in") else 1
+    condition = {"id": "a", "field": "a", "operator": operator, "value": value, **ABOUT}
+    found = judge({"condition": condition})
+    assert found.result is U
+    assert found.unanswered == ("a",)
+
+
+def test_groups_combine_their_children() -> None:
+    both = {"all": [yes("a"), yes("b")]}
+    either = {"any": [yes("a"), yes("b")]}
+    assert judge(both, a=True, b=True).result is T
+    assert judge(both, a=True, b=False).result is F
+    assert judge(both, a=True).result is U
+    assert judge(either, a=False, b=False).result is F
+    assert judge(either, a=True).result is T
+    assert judge({"not": yes("a")}, a=True).result is F
+    assert judge({"not": yes("a")}).result is U
+
+
+def test_a_manual_check_alone_never_becomes_a_yes() -> None:
+    found = judge({"all": [yes("a"), manual("m")]}, a=True)
+    assert found.result is U
+    assert found.unanswered == ()
+    assert [(check.id, check.kind) for check in found.manual_checks] == [("m", "check")]
+
+
+def test_every_requirement_is_explained_even_after_a_no() -> None:
+    found = judge({"all": [yes("a"), yes("b"), manual("m")]}, a=False, b=False)
+    assert [(e.id, e.result) for e in found.explanations] == [("a", F), ("b", F), ("m", U)]
+    assert found.explanations[0].quote == "Exactly this."
+
+
+def test_nothing_is_asked_in_a_branch_that_is_settled() -> None:
+    settled = {"any": [yes("a"), yes("b"), manual("way_in", "exception")]}
+    rule = {"all": [settled, yes("c"), manual("m")]}
+    found = judge(rule, a=True)
+    assert found.unanswered == ("c",)
+    assert [check.id for check in found.manual_checks] == ["m"]
+    nothing = judge(rule, c=False)
+    assert (nothing.result, nothing.unanswered, nothing.manual_checks) == (F, (), ())
+
+
+def test_a_field_used_twice_is_asked_once() -> None:
+    assert judge({"all": [yes("a"), {"any": [yes("a"), yes("b")]}]}).unanswered == ("a", "b")
+
+
+def test_an_explanation_never_holds_the_answer() -> None:
+    income = {
+        "condition": {
+            "id": "income", "field": "income", "operator": "less_than", "value": 100, **ABOUT
+        }
+    }  # fmt: skip
+    assert "987654" not in repr(judge(income, income=Money.exactly(987654)))
+
+
+def test_an_answer_of_the_wrong_type_is_an_error_and_not_unknown() -> None:
+    with pytest.raises(TypeError):
+        judge(yes("a"), a=None)
+
+
+def test_a_rule_must_be_parsed_first() -> None:
+    with pytest.raises(TypeError, match="parse_rule"):
+        evaluate({}, yes("a"), date(2026, 12, 25))
+
+
+# --- An income limit that grows with the household (ADR 0009) -------------------------------------
+
+GROWING = {
+    "condition": {
+        **{"id": "income", "field": "income", "operator": "less_than", "value": 58470, **ABOUT},
+        "increase": {
+            **{"amount": 4785, "for_each": "students"},
+            **{key: ABOUT[key] for key in ("source", "locator", "quote")},
+        },
+    }
+}
+
+
+@pytest.mark.parametrize(
+    ("students", "income", "expected"),
+    [(0, 58469, T), (0, 58470, F), (2, 68039, T), (2, 68040, F)],
+)
+def test_the_limit_grows(students: int, income: int, expected: Truth) -> None:
+    assert judge(GROWING, students=students, income=Money.exactly(income)).result is expected
+
+
+@pytest.mark.parametrize(
+    ("profile", "expected", "asks_for"),
+    [
+        ({"income": Money(0, 58470)}, T, ()),
+        ({"income": Money(70000, 80000)}, U, ("students",)),
+        ({"income": Money(55000, 60000)}, U, ("students",)),
+        ({"income": Money(55000, 60000), "students": 0}, U, ("income",)),
+        ({"students": 1}, U, ("income",)),
+        ({}, U, ("income", "students")),
+    ],
+)
+def test_the_question_that_would_settle_it_is_named(
+    profile: dict, expected: Truth, asks_for: tuple
+) -> None:
+    found = judge(GROWING, **profile)
+    assert (found.result, found.unanswered) == (expected, asks_for)
+
+
+@pytest.mark.parametrize("students", [True, -1, "2"])
+def test_a_limit_grows_only_with_a_whole_number(students: object) -> None:
+    with pytest.raises(TypeError, match="whole number"):
+        judge(GROWING, income=Money.exactly(1), students=students)

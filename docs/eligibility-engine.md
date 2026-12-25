@@ -1,6 +1,13 @@
 # Eligibility engine
 
-**Status: designed (Day 6, 22 Dec 2026).** Only the three logic functions in `backend/app/eligibility/truth.py` are implemented and tested. The rule models, operators and `evaluate` come in Week 2. The behaviour below was tried on the real Rent Tax Credit and SFNI loan rules with made-up students.
+**Status: implemented and tested (Day 11, 25 Dec 2026).** No API route uses it yet (Day 12), and choosing what the student sees is still to come. The code is in `backend/app/eligibility/`:
+
+| File | What it holds |
+| --- | --- |
+| `truth.py` | TRUE, FALSE, UNKNOWN and how they combine |
+| `rules.py` | What a rule may look like, as Pydantic models |
+| `operators.py` | The fixed dictionaries of operators, and money bands |
+| `evaluate.py` | `evaluate`, which judges the tree and explains the result |
 
 ## What it is
 
@@ -52,7 +59,7 @@ A rule is a tree. Each node is an object with **exactly one key**, the same in Y
 
 Evidence is `basis`, `source`, `locator` and `quote`. Ids are unique within a version. `rule_schema_version` is 1.
 
-Rules are data. In Week 2, Pydantic models validate them before loading. Nothing is ever run with `eval` or `exec`.
+Rules are data. `parse_rule` checks one with Pydantic models, and the loader runs it before storing a rule. A node with no key, two keys, an unknown key or an unknown operator is rejected. Nothing is ever run with `eval` or `exec`.
 
 A full example is `backend/tests/fixtures/rent_tax_credit_2026.json`.
 
@@ -82,7 +89,7 @@ A `money` answer is a band `[low, high)`: at least `low`, less than `high`. An e
 
 A limit may have an `increase`, for example €4,785 `for_each` other student in the household. With two, €58,470 becomes €68,040. If that question is unanswered, the limit is *at least* €58,470: an income under it is TRUE, and anything else is UNKNOWN.
 
-If the income is known but the limit isn't, the engine reports the `for_each` field as `unanswered`. If the band straddles the limit, it reports the income field, and the form can ask for a closer figure.
+If the income is known but the limit isn't, the engine reports the `for_each` field as `unanswered`. If the band straddles the limit, it reports the income field, and the form can ask for a closer figure. If neither is answered, it reports both.
 
 ## Manual checks: unknown, and why
 
@@ -124,7 +131,7 @@ The engine returns the values. Choosing the group is the `assessment` module's j
 | SFNI loan: skipped where they normally live | More information: where they live |
 | SFNI loan: studies in NI, nothing else answered | Not matched |
 
-These become automated tests in Week 2.
+These are automated tests, in `test_real_rules.py`. The same file gives every recorded rule 150 random part-filled forms and checks two promises: a decided result stays the same whatever the skipped answers turn out to be, and answering a question the engine didn't ask for never changes anything.
 
 ## Explanations
 
@@ -154,5 +161,6 @@ The plan had separate "pass" and "fail" wording. One `plain_english` line plus t
 
 ## Known limits
 
+- **A condition inside `not` shows its own result.** Inside `not`, TRUE counts against the student, which would read oddly on the page. No recorded rule uses `not` (they use `not_equals` or `not_in`), so this can wait until one does.
 - **It can ask one question too many.** For the Rent Tax Credit, "it's your only home" or "it's a second home for an approved course" covers every student on an approved course. The logic treats the two parts separately, so it still asks about the first. That's safe, only slightly longer.
 - **One scheme can't look at another's result.** "Not if SUSI covers the same cost" is a note on the card in v1.0 (R7). The SFNI loan has a manual check that always applies, so it can never show as "Likely eligible" to a SUSI student.
