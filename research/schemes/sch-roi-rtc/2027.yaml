@@ -1,8 +1,8 @@
 # Rent Tax Credit, tax year 2027. Drafted by Claude on 2026-12-22 (ADR 0005).
 # Rules copied from 2026: Revenue's condition pages cover tax years 2022 to 2028.
-# Amounts come from the Budget 2027 announcement (Q-008). They conflict with Revenue's amount page, which
-# still gave €1,000 / €2,000 "For 2024 to 2028" at the second check on 2026-12-23. So this version stays
-# `researching` until Revenue updates that page and its claim page covers 2027.
+# Amounts are law: section 4 of the Finance (No. 2) Act 2026 (Q-008). Revenue's amount page still gave €1,000 / €2,000
+# "For 2024 to 2028" on 2026-12-23, the figures before the Act. This version stays `researching` until
+# Revenue's claim page covers 2027.
 # Shape: docs/database.md. Rule nodes follow the planned engine format: each node
 # is exactly one of `all`, `any`, `not`, `condition` or `manual`.
 # Field names and values are defined in docs/fields.md.
@@ -25,7 +25,8 @@ sources:
   - SRC-REV-RTC-CHILD
   - SRC-REV-RTC-AMOUNT
   - SRC-REV-RTC-CLAIM
-  - SRC-GOV-BUDGET27-GUIDE
+  - SRC-OIR-FINANCE2-2026
+  - SRC-ISB-ACTS-2026
 
 application:
   windows:
@@ -53,10 +54,8 @@ amounts:
     effective_from: 2027-01-01
     effective_to: 2027-12-31
     calculation_note: >-
-      FLAGGED: a Budget 2027 figure, subject to the Finance Act. On 23 Dec 2026 Revenue's page still
-      gave €1,000 "For 2024 to 2028". The Budget quote doesn't say whether the 20% rate and the
-      Income Tax cap change; confirm with Revenue before verifying. In digs, only the part paid for
-      the room counts, not the part for food and board.
+      FLAGGED: on 23 Dec 2026 Revenue's page still gave €1,000 "For 2024 to 2028", the figure before
+      the Act. In digs, only the part paid for the room counts, not the part for food and board.
     calculation_note_source:
       source: SRC-REV-RTC-ALL
       locator: "Tenancy: example of student digs"
@@ -65,9 +64,9 @@ amounts:
       source: SRC-REV-RTC-AMOUNT
       locator: "How much can you claim?"
       quote: "For 2024 to 2028, the maximum amount you can claim is:"
-    source: SRC-GOV-BUDGET27-GUIDE
-    locator: "Search: Rent Tax Credit"
-    quote: "Rent Tax credit is being increased by €150 to €1,150 for single claimant and by €300 to €2,300 for a couple"
+    source: SRC-OIR-FINANCE2-2026
+    locator: Section 4
+    quote: "by the substitution of “€1,150” for “€1,000”, and (ii) by the substitution of “€2,300” for “€2,000”. (2) Subsection (1) shall apply for the years of assessment 2027 and 2028."
   - component: maximum credit, jointly assessed couple
     amount: 2300
     amount_type: up_to
@@ -78,9 +77,8 @@ amounts:
     effective_from: 2027-01-01
     effective_to: 2027-12-31
     calculation_note: >-
-      FLAGGED: a Budget 2027 figure, subject to the Finance Act. On 23 Dec 2026 Revenue's page still
-      gave €2,000 "For 2024 to 2028". In digs, only the part paid for the room counts, not the part
-      for food and board.
+      FLAGGED: on 23 Dec 2026 Revenue's page still gave €2,000 "For 2024 to 2028", the figure before
+      the Act. In digs, only the part paid for the room counts, not the part for food and board.
     calculation_note_source:
       source: SRC-REV-RTC-ALL
       locator: "Tenancy: example of student digs"
@@ -89,9 +87,9 @@ amounts:
       source: SRC-REV-RTC-AMOUNT
       locator: "How much can you claim?"
       quote: "For 2024 to 2028, the maximum amount you can claim is:"
-    source: SRC-GOV-BUDGET27-GUIDE
-    locator: "Search: Rent Tax Credit"
-    quote: "Rent Tax credit is being increased by €150 to €1,150 for single claimant and by €300 to €2,300 for a couple"
+    source: SRC-OIR-FINANCE2-2026
+    locator: Section 4
+    quote: "by the substitution of “€1,150” for “€1,000”, and (ii) by the substitution of “€2,300” for “€2,000”. (2) Subsection (1) shall apply for the years of assessment 2027 and 2028."
 
 rules:
   # ---------------------------------------------------------------- the student pays their own rent

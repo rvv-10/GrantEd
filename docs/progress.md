@@ -40,7 +40,7 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
     - [x] Part 3 (25 Dec, planned for 23 Dec): the last 54 pages, four of them fresh copies saved by the owner. 40 unchanged; 14 SUSI pages gained only a Christmas opening-hours notice. Every quote citing them is still there. `SCH-NI-SCL` 2026-27 is now `awaiting_verification`
   - [ ] Owner reviews the flagged items and decides `verified` (ADR 0006)
 - [x] The other 13 v1.0 schemes (issue 14), brought forward on 22 Dec at the owner's request, one PR each (PRs 17–29). Income limits were designed first (ADR 0009, PR 16). All 13 are drafted and `researching`; none is verified
-- [x] Claude's second check of those 13 (25 Dec): 12 are `awaiting_verification`. `SCH-ROI-TFR` stays `researching` until the Finance Bill's enactment is confirmed from an official page (Q-004)
+- [x] Claude's second check of those 13 (25 Dec): 12 are `awaiting_verification`. `SCH-ROI-TFR` stays `researching` until 26 Dec, when its two new sources are due their second check
 - [ ] Owner reviews the flagged items for those 13 and decides `verified`
 
 **Week 1 is done when:** ADRs are committed, both records are verified or have logged blockers, `database.md` and `eligibility-engine.md` exist, and `pytest` passes.
@@ -49,7 +49,7 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 
 | Component | Status |
 | --- | --- |
-| Research database | Implemented as Git registers and validated in CI: 118 sources, 16 version files (15 schemes), 20 schemes in the inventory. Nothing verified yet. 14 version files are awaiting the owner's verification; `SCH-ROI-TFR` 2026 and `SCH-ROI-RTC` 2027 are still `researching` |
+| Research database | Implemented as Git registers and validated in CI: 120 sources, 16 version files (15 schemes), 20 schemes in the inventory. Nothing verified yet. 14 version files are awaiting the owner's verification; `SCH-ROI-TFR` 2026 is due its last second check on 26 Dec; `SCH-ROI-RTC` 2027 waits for Revenue's 2027 claim page |
 | Data model | Designed (`docs/database.md`, ADR 0007); constraints tried in a throwaway PostgreSQL. No models or migrations yet (Week 2) |
 | Eligibility engine | Designed (`docs/eligibility-engine.md`, ADR 0008); the three logic functions are implemented and tested. No rule models, operators or `evaluate` yet (Week 2) |
 | API | Designed |
@@ -63,12 +63,16 @@ The only copy is `research/questions.yaml` (ADR 0005). Open: Q-010 (is a low inc
 
 ## Owner review queue (ADR 0005: quick checks only Claude can't do)
 
-- **Q-004:** the tuition fee disregard for 2026 is €2,350 / €1,175 once the Finance Act is enacted. On 25 Dec [Revenue's calculation page](https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/education/tuition-fees-paid-for-third-level-education/how-do-you-calculate-the-relief.aspx) still said "when the Finance Act 2026 is enacted". A web search shows a President's office notice, dated 22 Dec, that the Finance (No. 2) Bill 2026 was signed. Claude couldn't open that page, so it isn't recorded as confirmed. `SCH-ROI-TFR` can't be verified until it is.
+- **Q-004:** agree with the answer. The tuition fee disregard is €2,350 / €1,175 for 2026 and every later year. It's law: section 6 of the Finance (No. 2) Act 2026. Claude read the Bill as passed by both Houses, and the Irish Statute Book lists it as Act 46 of 2026.
+- **`SCH-ROI-TFR` 2026** will be ready after the second check on 26 Dec. Flagged items:
+  1. *Worked out by Claude:* the most you can get back (€930 full-time, €1,165 part-time, €1,400 for each further course). Revenue gives the rule, not these totals.
+  2. *Interpretation:* the claimant must pay Income Tax. Revenue implies it for this relief.
+  3. *Interpretation:* every course at a publicly funded college in Ireland or the UK counts as approved.
 - **`SCH-ROI-RTC` 2026 is ready to verify.** Five flagged items:
   1. *Interpretation:* Revenue allows a second home for work or for an approved course. GrantEd models only the course.
   2. *Interpretation:* in the parent's claim, the "no HAP, Rent Supplement or RAS" rule is applied to the student's tenancy. Revenue only says "you".
   3. *From an example:* "in digs, only the room part counts" comes from Revenue's example of John in student digs, not from a stated rule.
-  4. *Relies on the owner's summary:* 2026 keeps €1,000 / €2,000 because the Budget 2027 increase starts on 1 January 2027 (Q-008). Revenue's page agrees for 2026.
+  4. *Now confirmed:* 2026 keeps €1,000 / €2,000. The Finance (No. 2) Act 2026 applies the increase to 2027 and 2028 only (Q-008).
   5. *Old wording:* Revenue's conditions page still describes claiming for 2025, so the claim steps come from its "How to claim for 2026" section. It gives no opening or closing date (`not_stated`).
 - **`SCH-NI-SCL` 2026-27 is ready to verify.** Four flagged items:
   1. *Interpretation, owner decision (Q-007):* public colleges only. SFNI's loan page says "private or public"; its 2026/27 guide says publicly funded.
@@ -92,7 +96,6 @@ The only copy is `research/questions.yaml` (ADR 0005). Open: Q-010 (is a low inc
   - `SCH-NI-QUB-BURSARY` and `SCH-NI-QUB-UFAF`: "NI/GB" and "ROI, EU and International" students are read as where the student normally lives.
 - **Q-005, Q-009 and Q-010:** agree with the answers, or with following the stricter applicant guidelines for the 1916 Bursary (Q-010).
 - **Scope:** do `SCH-NI-SUPPORTFUNDS`, `SCH-ROI-SAA`, `SCH-ROI-UVERSITY`, `SCH-ROI-SUSI-PG` and `SCH-ROI-SUSI-PT` join v1.0? They were found on the way and are only `discovered`.
-- **Optional:** the exact gov.ie sentence that gives the Rent Tax Credit increase's start date (Q-008 relies on the owner's summary).
 
 ## Review findings still open (22 Dec cross-review)
 
@@ -110,7 +113,7 @@ _None yet._
 
 - `backend/scripts/validate_research.py` is hand-written, now with pytest tests. In Week 2, replace its checks with the Pydantic models, and `docs/fields.md` parsing with the `app/profile/` module.
 - CI doesn't yet reject edits to a published version file, though ADR 0002 says it should. Needed before the first record is published (issue 13).
-- Rent Tax Credit 2027 can't be verified yet: on 23 Dec Revenue's amount page still gave €1,000 / €2,000 "For 2024 to 2028", and the 2027 application method is `not_researched`.
+- Rent Tax Credit 2027 can't be verified yet: its application method is `not_researched`, because Revenue's claim page covers 2026 only. Re-check in January. The amounts are law, but Revenue's amount page hadn't been updated on 23 Dec.
 
 - The fee-only Tuition Fee Loan for Irish citizens living in the Republic is a manual exception in `SCH-NI-TFL`, so those students see "SFNI decides". SFNI's fee-only pages give clear conditions, so it could be a rule of its own. That needs a new question field, and two checks of those pages.
 
@@ -124,7 +127,8 @@ _None right now. R4–R9 and the Day 3 approvals are in ADR 0007._
 - **Built:** second check of the last 54 pages; 13 records moved to `awaiting_verification`; gaps found by rereading each page against its record were fixed in `SCH-ROI-SUSI-FEE`, `SCH-ROI-SUSI-MAINT`, `SCH-NI-TFL`, `SCH-ROI-1916`, `SCH-ROI-SAF`, `SCH-ROI-FSD` and `SCH-ROI-UCD-THINKAGAIN`
 - **Found on the way:** Irish citizens from the Republic who study in Northern Ireland may get a fee-only Tuition Fee Loan
 - **Learned:** why a cap needs the case it applies to: €6,270 was recorded as SUSI's highest fee grant, but it's the cap for one case only
-- **Next task:** the owner's review; confirm the Finance Bill's enactment (Q-004); then Day 8 (issue 6)
+- **Also built:** the tuition fee relief and the 2027 Rent Tax Credit now cite the law instead of a Budget announcement. The Budget 2027 tax changes are in the Finance (No. 2) Act 2026, not the Finance Act 2026, which is an earlier Act
+- **Next task:** the second check of the two new sources (26 Dec), then the owner's review, then Day 8 (issue 6)
 
 ### 2026-12-23 (second check, part 2)
 - **Built:** second check of 18 pages; small corrections to `SCH-NI-SCL`, `SCH-NI-TFL`, `SCH-NI-MAINT` and `SCH-NI-DSA` (wording and quotes only; no amount, date or rule changed)

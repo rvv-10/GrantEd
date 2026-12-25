@@ -88,10 +88,9 @@ questions:
     status: answered
     answer: >-
       For tax year 2026, €2,350 (full-time) and €1,175 (part-time), down from €3,000 and €1,500.
-      It takes effect when the Finance Act 2026 is enacted, and then applies retrospectively to
-      2026. The €3,000 / €1,500 figures elsewhere on Revenue's pages are the amounts before this
-      change, not a conflict. Tax year 2027 is not_stated: the page describes the change for 2026
-      only, so a 2027 record needs its own source.
+      This is law: section 6 of the Finance (No. 2) Act 2026 (Act 46 of 2026), for 2026 and every
+      later tax year. The €3,000 / €1,500 figures elsewhere on Revenue's pages are the amounts
+      before this change, not a conflict.
     answer_source: SRC-REV-TFR-CALC
     locator: "Changes to the disregard amount 2026"
     quote: "The disregard is reduced from €3,000 to €2,350 for full-time and €1,500 to €1,175 for part-time courses."
@@ -102,8 +101,15 @@ questions:
         locator: "Changes to the disregard amount 2026"
         quote: "These changes to tuition fees will take effect when the Finance Act 2026 is enacted."
         note: >-
-          Not checked: whether the Finance Act 2026 has been enacted yet. Confirm it when the
-          tuition fee relief record is written.
+          Revenue's page still said this on 25 Dec. The Budget 2027 changes are in the Finance (No. 2)
+          Bill 2026; the Finance Act 2026 itself is an earlier Act (Act 24, July 2026).
+      - source: SRC-OIR-FINANCE2-2026
+        locator: Section 6
+        quote: "for the year of assessment 2026 and each subsequent year of assessment there shall be disregarded the first €2,350 or the full amount of those fees, whichever is the lesser"
+      - source: SRC-ISB-ACTS-2026
+        locator: Act 46
+        quote: "Finance (No. 2) Act 2026"
+        note: Listed as an Act, so the Bill is law. Its text wasn't on the site yet on 25 Dec.
       - source: SRC-REV-TFR
         locator: "Overview, Note"
         quote: "Budget 2027 increases tuition fees tax relief for 2026 by reducing the disregard amount to €2,350 for full-time and €1,175 for part-time students."
@@ -227,6 +233,10 @@ questions:
           increase starts. If it were 2026, the 2026 maximums (€1,000 / €2,000) would be wrong, so
           this blocks verifying the 2026 amounts as well as the 2027 version. Next step: check
           whether the same gov.ie page names the tax year, or wait for Revenue to update its page.
+      - source: SRC-OIR-FINANCE2-2026
+        locator: Section 4
+        quote: "Subsection (1) shall apply for the years of assessment 2027 and 2028."
+        note: Found by Claude on 25 Dec. Confirms the start year the owner reported; 2026 keeps €1,000 / €2,000.
 
   - id: Q-009
     relates_to: SCH-ROI-SUSI-FEE
