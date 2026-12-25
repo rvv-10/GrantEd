@@ -38,7 +38,7 @@ target-version = "py312"
 [tool.ruff.lint]
 # E/F: errors, I: import order, UP: modern syntax, B: likely bugs, SIM: simpler code, ANN: type hints
 select = ["E", "F", "I", "UP", "B", "SIM", "ANN"]
-# Any is right for unvalidated YAML; Pydantic replaces it in Week 2.
+# Any is right for YAML and JSON that hasn't been checked yet.
 ignore = ["ANN401"]
 
 [tool.ruff.lint.isort]

@@ -67,8 +67,8 @@ def test_a_broken_node_is_rejected(rule: dict) -> None:
     [
         (condition(operator="missing"), "Input should be 'equals'"),
         (condition(operator="__import__('os')"), "Input should be 'equals'"),
-        (condition(operator="in"), "need a list"),
-        (condition(value=["full_time"]), "need a list"),
+        (condition(operator="in"), "in needs a list"),
+        (condition(value=["full_time"]), "equals needs a single value"),
         (condition(operator="in", value=[]), "at least 1 item"),
         (condition(operator="less_than"), "needs a whole number"),
         (condition(operator="less_than", value=True), "needs a whole number"),

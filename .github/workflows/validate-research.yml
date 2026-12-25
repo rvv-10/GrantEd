@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install PyYAML (the validator's only dependency)
-        run: pip install "pyyaml==6.0.2"
+      - name: Install the backend (the validator uses the app's own rule models)
+        run: pip install -e ./backend
       - name: Validate research/
         run: python backend/scripts/validate_research.py

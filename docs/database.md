@@ -105,7 +105,7 @@ One spelling each, used in both the YAML and the database.
 | No fact or participation without a real source | foreign keys, plus a `CHECK` on `scheme_institutions` |
 | Dates in order | `CHECK` on `valid_*`, `opens_on`/`closes_on` and `effective_*` |
 
-Some rules span several rows, so the validator checks them before loading, and a data-quality test checks them again (Week 2): published needs a tier-1 source and no open blocking question; `verified` allows no `not_researched` and no open blocking question; every rule field exists in `docs/fields.md`.
+Some rules span several rows, so the validator checks them, in CI and again before every load: published needs a tier-1 source and no open blocking question; `verified` allows no `not_researched` and no open blocking question; every rule field exists in `docs/fields.md`.
 
 Four optional notes (`closes_rule`, `late_applications`, `apply_early_note`, `other_funding_note`) and `schemes.repayable` were added on Day 9. Records already used them, but the design had no column for them, so loading would have lost them. NULL means there's nothing to say, so they need no reason.
 

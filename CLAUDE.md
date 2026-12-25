@@ -78,7 +78,7 @@ See `docs/repository-structure.md`. Each backend module (`schemes/`, `sources/`,
 
 ## Commands
 
-- Validate research (from the repo root): `python backend/scripts/validate_research.py`. CI runs it on every PR.
+- Validate research (from the repo root, with the backend installed): `python backend/scripts/validate_research.py`. CI runs it on every PR.
 
 Run these from `backend/`, in a virtual environment. CI (`backend`) runs them on every PR.
 

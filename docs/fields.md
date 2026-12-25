@@ -2,7 +2,7 @@
 
 **Status: implemented and tested (Day 12, 25 Dec 2026).** Every question field a rule may use, its type and its allowed values. Rules can only use names and values from this table, so a typo fails CI instead of quietly giving every student UNKNOWN (R5).
 
-The API uses the same list in `backend/app/profile/fields.py`, and a test fails if the two differ. `validate_research.py` still reads the table below, until Day 14.
+The API uses the same list in `backend/app/profile/fields.py`, and a test fails if the two differ. `validate_research.py` checks every rule against that file.
 
 ## How answers work
 
