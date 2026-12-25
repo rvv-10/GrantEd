@@ -63,7 +63,7 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 - [x] Day 17 (25 Dec): the answers go to `/evaluate`, and results can be seen before the last question
 - [x] Day 18 (25 Dec): the results in full: reasons, what's missing, next steps, deadlines, amounts, sources and check dates
 - [x] Day 19 (25 Dec): browse, filter and search schemes, and a page for each
-- [ ] Day 20: mobile, keyboard and screen-reader review. On a phone, the scheme filters fill the first screen, so they need to fold away (saved schemes need accounts, so they're v1.1)
+- [x] Day 20 (25 Dec): mobile, keyboard and screen-reader review, and clearer messages for mistakes (saved schemes need accounts, so they're v1.1)
 - [ ] Day 21: the Week 3 review (the plan's Redis day is v1.1, ADR 0003)
 
 ## Status by component
@@ -74,7 +74,7 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 | Data model | Implemented and tested (Days 9–10): 12 tables, two migrations that can be undone, and a loader that fills them from `research/` |
 | Eligibility engine | Implemented and tested (Day 11): rule models, operators, money bands and `evaluate`, checked against all 19 recorded rule trees |
 | API | Implemented and tested: health check (Day 8), `POST /api/v1/eligibility/evaluate` (Day 12), `GET /api/v1/schemes` and `/schemes/{id}` (Day 13), and `POST /api/v1/eligibility/questions` (Day 16). Read-only, with no answer in any log or query |
-| Frontend | Started: home page and error pages (Day 15), the questionnaire (Day 16), the results, with reasons, deadlines, amounts and sources (Days 17–18), and the schemes, with search, filters and a page each (Day 19). Implemented and tested |
+| Frontend | Started: home page and error pages (Day 15), the questionnaire (Day 16), the results, with reasons, deadlines, amounts and sources (Days 17–18), and the schemes, with search, filters and a page each (Day 19). Reviewed for phones, keyboard and screen readers (Day 20). Implemented and tested |
 | Source checker | Designed (ADR 0003) |
 | Deployment | Designed (Week 4) |
 
@@ -104,6 +104,8 @@ _None yet._
 
 ## Technical debt
 
+- The website has been tested with one screen reader, Orca on Linux. NVDA, VoiceOver, TalkBack and a real phone are still to do before launch (Week 6).
+
 - GrantEd doesn't record that Queen's is outside the Student Assistance Fund, so a Queen's student is told to check. HEA lists the colleges that take part, so it can be recorded with a source (next research PR).
 
 - The API reads a request body of any size into memory before refusing it (60 MB took 0.2 seconds). Caddy should set a limit when it goes in front (Week 4).
@@ -116,6 +118,14 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-25 (Day 20)
+- **Built:** an accessibility review and its fixes: scheme filters that fold away on a phone, mistakes that are read out, clearer messages for mistakes, bigger tap targets, and very large text that no longer runs off the screen (implemented, tested)
+- **Found by using it, not by the automated check:** a screen reader never read out a mistake on a multiple-choice question; "Skip to main content" on an earlier question jumped to the newest one; going back to question 1 lost the keyboard's place; high-contrast mode marked "Schemes" as the current page everywhere. All fixed. The first three now have a test
+- **How:** the real Orca screen reader drove a real Chromium, before and after the fixes, and its speech was compared. The whole assessment was also done with only the keyboard
+- **Limits:** not tested with NVDA, VoiceOver, TalkBack or a real phone
+- **Learned:** why a clean automated check isn't proof that a site is accessible; why an alert has to be a new element to be read out twice; why a link to `#main` isn't harmless in a single-page app
+- **Next task:** the last second checks (26 Dec), then Day 21, the Week 3 review
 
 ### 2026-12-25 (Day 19)
 - **Built:** search and filters for the scheme list (kind of support, provider's jurisdiction, college, level, and hiding closed schemes), and a page for each scheme with its full rule, amounts, dates and sources (implemented, tested, and every page opened in a real browser: all 364 quotes from the API are shown)
