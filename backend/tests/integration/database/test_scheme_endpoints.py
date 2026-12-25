@@ -1,8 +1,12 @@
 """GET /api/v1/schemes and /api/v1/schemes/{id}, against the real research. Today is 25 Dec 2026."""
 
+from typing import get_args
+
 import pytest
 from fastapi.testclient import TestClient
 
+from app.profile.fields import FIELDS
+from app.schemes.schemas import MayFit
 from tests.integration.database.conftest import ARCHIVED, PUBLISHED
 
 URL = "/api/v1/schemes"
@@ -39,6 +43,32 @@ def test_the_list_can_be_filtered(preview: TestClient) -> None:
     both = listed(preview, jurisdiction="ROI", category="hardship")
     assert [scheme["id"] for scheme in both] == ["SCH-ROI-SAF"]
     assert listed(preview, jurisdiction="NI", category="tax_relief") == []
+
+
+def test_a_scheme_is_ruled_out_for_a_college_only_by_its_own_rules(preview: TestClient) -> None:
+    schemes = {scheme["id"]: scheme["may_fit"] for scheme in listed(preview)}
+    college = {scheme_id: may_fit["college"] for scheme_id, may_fit in schemes.items()}
+    assert college["SCH-ROI-UCD-CNF"] == ["ucd"]
+    assert college["SCH-NI-QUB-BURSARY"] == ["qub"]
+    assert college["SCH-ROI-SUSI-FEE"] == ["ucd", "other"]  # needs a college in the Republic
+    assert college["SCH-ROI-SAF"] == ["ucd", "qub", "other"]  # nothing recorded rules Queen's out
+    level = {scheme_id: may_fit["study_level"] for scheme_id, may_fit in schemes.items()}
+    assert level["SCH-ROI-SUSI-FEE"] == ["undergraduate"]
+    assert level["SCH-ROI-SAF"] == ["undergraduate", "postgraduate"]
+
+
+def test_the_list_offers_every_college_and_level_the_questions_do() -> None:
+    offered = {
+        name: set(get_args(get_args(field.annotation)[0]))
+        for name, field in MayFit.model_fields.items()
+    }
+    assert offered == {name: set(FIELDS[name].choices) for name in offered}
+
+
+def test_the_list_says_if_applications_are_open(preview: TestClient) -> None:
+    windows = {scheme["id"]: scheme["windows"] for scheme in listed(preview)}
+    assert [window["status"] for window in windows["SCH-ROI-SUSI-FEE"]] == ["closed"]
+    assert {window["status"] for window in windows["SCH-NI-TFL"]} == {"open"}
 
 
 @pytest.mark.parametrize("filters", [{"jurisdiction": "FR"}, {"category": "free money"}])
@@ -120,8 +150,9 @@ def test_a_link_to_an_unpublished_scheme_keeps_the_note_but_not_the_id(
     client: TestClient, preview: TestClient
 ) -> None:
     (hidden,) = read(client, "SCH-ROI-SUSI-FEE")["relationships"]
-    assert hidden["related_scheme_id"] is None
+    assert (hidden["related_scheme_id"], hidden["related_scheme_name"]) == (None, None)
     assert hidden["note"] and hidden["quote"]
     assert "SCH-ROI-SUSI-MAINT" not in client.get(f"{URL}/SCH-ROI-SUSI-FEE").text
     (shown,) = read(preview, "SCH-ROI-SUSI-FEE")["relationships"]
     assert shown["related_scheme_id"] == "SCH-ROI-SUSI-MAINT"
+    assert shown["related_scheme_name"] == "SUSI maintenance grant (undergraduate)"

@@ -5,7 +5,7 @@ import { remaining } from '../assessment/steps'
 import { inSections, notMatched } from './groups'
 import { ResultCard, type OpenQuestion } from './ResultCard'
 import styles from './Results.module.css'
-import { date } from './words'
+import { date } from '../../words'
 
 /** What the API made of the answers. Like the answers, it's only in this tab's memory. */
 export function ResultsPage() {
@@ -88,9 +88,9 @@ export function ResultsPage() {
             <ul className={styles.reasons}>
               {others.map(({ scheme_id, year, claimant, name, unmet }) => (
                 <li key={`${scheme_id} ${year} ${claimant}`}>
-                  <strong>{name}</strong>
+                  <Link to={`/schemes/${scheme_id}`}>{name}</Link>
                   {claimant === 'parent' && ', claimed by your parent'}
-                  <span className={styles.source}>
+                  <span className={styles.note}>
                     What doesn’t fit: {unmet.map((reason) => reason.plain_english).join(' ')}
                   </span>
                 </li>

@@ -4,10 +4,11 @@ import { FirstLoad } from './components/FirstLoad'
 import { Layout } from './components/Layout'
 import { AssessmentPage } from './features/assessment/AssessmentPage'
 import { ResultsPage } from './features/results/ResultsPage'
+import { SchemePage } from './features/schemes/SchemePage'
+import { SchemesPage } from './features/schemes/SchemesPage'
 import { HomePage } from './pages/HomePage'
 import { NotFoundPage } from './pages/NotFoundPage'
-import { SchemesPage } from './pages/SchemesPage'
-import { listQuestions, listSchemes } from './services/api'
+import { listQuestions, listSchemes, readScheme } from './services/api'
 
 /**
  * Which page each address shows. A `loader` runs before its page does, so a page never has to deal
@@ -28,6 +29,11 @@ export const routes: RouteObject[] = [
             path: '/schemes',
             loader: ({ request }) => listSchemes(request.signal),
             Component: SchemesPage,
+          },
+          {
+            path: '/schemes/:id',
+            loader: ({ params, request }) => readScheme(params.id ?? '', request.signal),
+            Component: SchemePage,
           },
           {
             path: '/assessment',

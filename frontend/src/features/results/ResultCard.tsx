@@ -4,7 +4,7 @@ import { CATEGORIES } from '../../labels'
 import type { Result } from '../../services/api'
 import { Reasons } from './Reasons'
 import styles from './Results.module.css'
-import { amountWords, date, deadline, isClosed, windowWords, worth } from './words'
+import { amountWords, date, deadline, isClosed, windowWords, worth } from '../../words'
 
 export type OpenQuestion = { name: string; words: string; position: number }
 
@@ -122,7 +122,7 @@ export function ResultCard({ result, open }: { result: Result; open: OpenQuestio
                   {amount.component}: <strong>{amountWords(amount)}</strong>
                   {amount.benefit_type === 'loan' && ', to pay back'}
                   {amount.calculation_note && (
-                    <span className={styles.source}>{amount.calculation_note}</span>
+                    <span className={styles.note}>{amount.calculation_note}</span>
                   )}
                 </li>
               ))}
@@ -132,6 +132,9 @@ export function ResultCard({ result, open }: { result: Result; open: OpenQuestio
       </details>
 
       <p className={styles.links}>
+        <Link to={`/schemes/${result.scheme_id}`}>
+          Full details <span className="visually-hidden">of {name}</span>
+        </Link>
         <a href={result.application_url}>
           Where to apply <span className="visually-hidden">for {name}</span>
         </a>

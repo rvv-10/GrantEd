@@ -1,0 +1,15 @@
+.quote,
+.source {
+  display: block;
+  font-size: 0.9375rem;
+}
+
+.quote {
+  margin-block: var(--space-1);
+  padding-left: var(--space-3);
+  border-left: 3px solid var(--marker);
+}
+
+.source {
+  color: var(--ink-soft);
+}

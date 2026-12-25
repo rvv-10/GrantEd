@@ -1,0 +1,56 @@
+import { CATEGORIES, JURISDICTIONS } from '../../labels'
+import type { ListedScheme } from '../../services/api'
+import { isClosed } from '../../words'
+
+/** '' means "any". */
+export type Filters = {
+  search: string
+  category: ListedScheme['category'] | ''
+  jurisdiction: ListedScheme['jurisdiction'] | ''
+  college: ListedScheme['may_fit']['college'][number] | ''
+  level: ListedScheme['may_fit']['study_level'][number] | ''
+  hideClosed: boolean
+}
+
+export const NO_FILTERS: Filters = {
+  search: '',
+  category: '',
+  jurisdiction: '',
+  college: '',
+  level: '',
+  hideClosed: false,
+}
+
+/** Small letters, no accents or apostrophes: “Féinne” is found by "feinne". */
+function words(text: string): string[] {
+  const plain = text.normalize('NFD').replace(/[\u0300-\u036f'’]/g, '')
+  return plain.toLowerCase().match(/[a-z0-9]+/g) ?? []
+}
+
+/** "bursaries" should find a bursary, and "grants" a grant. */
+function singular(word: string): string {
+  return word.length < 4 ? word : word.replace(/ies$/, 'y').replace(/s$/, '')
+}
+
+/** Every word has to start a word of the scheme, so "rent" doesn't find "parent". */
+export function matchesSearch(scheme: ListedScheme, search: string): boolean {
+  const { name, description, provider, category, jurisdiction } = scheme
+  const text = [name, description, provider, CATEGORIES[category], JURISDICTIONS[jurisdiction]]
+  const found = words(text.join(' '))
+  return words(search)
+    .map(singular)
+    .every((term) => found.some((word) => word.startsWith(term)))
+}
+
+export function applyFilters(schemes: ListedScheme[], filters: Filters): ListedScheme[] {
+  const { search, category, jurisdiction, college, level, hideClosed } = filters
+  return schemes.filter(
+    (scheme) =>
+      matchesSearch(scheme, search) &&
+      (!category || scheme.category === category) &&
+      (!jurisdiction || scheme.jurisdiction === jurisdiction) &&
+      (!college || scheme.may_fit.college.includes(college)) &&
+      (!level || scheme.may_fit.study_level.includes(level)) &&
+      !(hideClosed && isClosed(scheme)),
+  )
+}

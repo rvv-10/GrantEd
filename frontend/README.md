@@ -2,7 +2,7 @@
 
 The GrantEd website: React, TypeScript and Vite.
 
-**Status:** a home page, a list of schemes, pages for errors and unknown addresses (Day 15), the questionnaire (Day 16), and the results (Days 17 and 18). All tested. A page for each scheme is Day 19. Not deployed.
+**Status:** a home page and pages for errors and unknown addresses (Day 15), the questionnaire (Day 16), the results (Days 17 and 18), and the schemes with search, filters and a page each (Day 19). All tested. Not deployed.
 
 ## Run it
 
@@ -35,8 +35,9 @@ src/
 ├── main.tsx       # starts the app
 ├── routes.tsx     # which page each address shows, and what it loads first
 ├── labels.ts      # the words students see for the API's codes
+├── words.ts       # dates and amounts in words
 ├── pages/         # one file per page
-├── features/      # bigger parts: assessment/ (the questionnaire) and results/
+├── features/      # bigger parts: assessment/ (the questionnaire), results/ and schemes/
 ├── components/    # shared pieces: layout, headings, errors
 ├── testing.tsx    # shared by the tests
 ├── services/      # the only code that calls the API
@@ -63,6 +64,14 @@ src/
 - **Amounts are the recorded range,** never an estimate for this student.
 - **"Open" appears only if the recorded dates show it.** `words.ts` turns dates and amounts into words.
 - **Schemes that didn't match** are named at the bottom, with what didn't fit.
+
+## How the schemes are browsed
+
+- **Search and filters work in the browser.** The whole list is small, so it's fetched once and nothing a student types is sent anywhere.
+- **They aren't in the address.** A search for "disability" would end up in the server's log and the browser's history. `FiltersProvider` keeps them in the tab's memory, so they survive a visit to a scheme and back. The cost is that a filtered list can't be shared as a link.
+- **"Your college" and "Your level" come from the rules.** The API judges every rule with only that one answer, and the filter hides a scheme only if the answer alone rules it out.
+- **Search looks at the start of words,** so "rent" doesn't find "parent". It ignores accents, apostrophes and plurals.
+- **A scheme's page shows every recorded quote** when asked. One of a kind the page doesn't know still shows, under "What it is".
 
 ## Decisions
 

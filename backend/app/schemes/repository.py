@@ -58,9 +58,12 @@ def list_versions(
     return session.execute(query).all()
 
 
-def list_visible_scheme_ids(session: Session, *, include_verified: bool) -> set[str]:
-    visible = _visible(include_verified=include_verified)
-    return set(session.scalars(select(SchemeVersion.scheme_id).where(visible)))
+def get_visible_names(session: Session, *, include_verified: bool) -> dict[str, str]:
+    """The name of every scheme that may be shown, by id."""
+    return {
+        scheme.id: scheme.name
+        for scheme, _ in list_versions(session, include_verified=include_verified)
+    }
 
 
 def list_rules(
