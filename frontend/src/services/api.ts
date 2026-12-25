@@ -8,6 +8,9 @@ export type Choice = components['schemas']['Choice']
 export type NextQuestions = components['schemas']['NextQuestions']
 export type Assessment = components['schemas']['Assessment']
 export type Result = components['schemas']['Result']
+export type Reason = components['schemas']['Reason']
+export type Window = components['schemas']['Window']
+export type Amount = components['schemas']['Amount']
 
 /** Why a request failed, as far as a student needs to know. */
 export type Problem = 'unreachable' | 'unavailable' | 'not_found' | 'unexpected'

@@ -1,7 +1,14 @@
 /** The questionnaire, against a small stand-in for the API with five questions. */
 import { screen, waitFor, within } from '@testing-library/react'
 import { beforeEach, expect, test } from 'vitest'
-import type { Answers, Assessment, NextQuestions, Question, Result } from '../../services/api'
+import type {
+  Answers,
+  Assessment,
+  NextQuestions,
+  Question,
+  Reason,
+  Result,
+} from '../../services/api'
 import { heading, network, open } from '../../testing'
 
 const plain = { hint: '', choices: [], lowest: null, highest: null, sensitive: false }
@@ -57,6 +64,16 @@ function nextQuestions(answers: Answers): NextQuestions {
   }
 }
 
+const REASON: Reason = {
+  id: 'r',
+  kind: 'condition',
+  result: 'TRUE',
+  plain_english: 'You study full-time.',
+  basis: 'official',
+  source: { id: 'SRC-A', title: 'Provider A: who can apply', url: 'https://example.org/who' },
+  locator: 'Who can apply',
+  quote: 'Full-time students can apply.',
+}
 const RESULT: Result = {
   scheme_id: 'SCH-A',
   name: 'Fund A',
@@ -67,7 +84,19 @@ const RESULT: Result = {
   needs_exception: false,
   questions: [],
   checks: [],
-  reasons: [],
+  met: [],
+  unmet: [],
+  description: 'Help with everyday costs.',
+  provider: 'Provider A',
+  category: 'hardship',
+  jurisdiction: 'ROI',
+  windows: [],
+  closes_rule: null,
+  late_applications: null,
+  amounts: [],
+  amounts_note: 'Your college decides how much.',
+  application_method: 'Ask your college.',
+  required_documents: null,
   official_url: 'https://example.org/a',
   application_url: 'https://example.org/a/apply',
   verified_on: '2026-12-25',
@@ -79,16 +108,48 @@ const RESULTS: Assessment = {
   as_of: '2026-12-25',
   results: [
     RESULT,
-    { ...CREDIT, claimant: 'parent', group: 'potentially_eligible', needs_exception: true },
+    {
+      ...CREDIT,
+      claimant: 'parent',
+      group: 'potentially_eligible',
+      needs_exception: true,
+      unmet: [{ ...REASON, plain_english: 'You live in Northern Ireland.', result: 'FALSE' }],
+      checks: [{ ...REASON, kind: 'exception', plain_english: 'Refugees can apply too.' }],
+    },
+    {
+      ...RESULT,
+      scheme_id: 'SCH-E',
+      name: 'Grant E',
+      group: 'potentially_eligible',
+      met: [REASON],
+      checks: [
+        {
+          ...REASON,
+          kind: 'check',
+          plain_english: 'The college decides.',
+          basis: 'interpretation',
+        },
+      ],
+      windows: [
+        {
+          applies_to: 'New applicants',
+          status: 'closed',
+          opens_on: null,
+          closes_on: '2026-11-05',
+          missing: {},
+        },
+      ],
+      late_applications: 'You can still apply late if your circumstances change.',
+    },
     {
       ...RESULT,
       scheme_id: 'SCH-C',
       name: 'Loan C',
       group: 'more_information_needed',
-      questions: ['a'],
+      questions: ['landlord_is_housing_body'],
     },
     { ...CREDIT, group: 'not_matched' }, // the student's own claim. The parent's is listed
-    { ...RESULT, scheme_id: 'SCH-D', name: 'Bursary D', group: 'not_matched' },
+    { ...RESULT, scheme_id: 'SCH-D', name: 'Bursary D', group: 'not_matched', unmet: [REASON] },
   ],
 }
 
@@ -297,25 +358,69 @@ test('the finished answers are sent once, and the results are grouped', async ()
   expect(sent().at(-1)).toEqual(answers)
 
   screen.getByText(RESULTS.notice)
-  const groups = screen.getAllByRole('heading', { level: 2 }).map((item) => item.textContent)
-  expect(groups).toEqual([
+  const sections = screen.getAllByRole('heading', { level: 2 }).map((item) => item.textContent)
+  expect(sections).toEqual([
     'Likely eligible (1)',
     'Potentially eligible (1)',
     'More information needed (1)',
+    'Only if an exception applies (1)',
+    'Didn’t match',
   ])
-  const credit = within(screen.getByRole('region', { name: /potentially/i }))
-  credit.getByText('2026, claimed by your parent')
-  credit.getByText(/only possible if .* exceptions applies/i)
-  screen.getByText(/1 question you haven’t answered/i)
-  screen.getByText(/1 other scheme doesn’t match/i)
-  expect(screen.queryByText('Bursary D')).toBeNull()
-  const link = screen.getByRole('link', { name: 'Official page for Fund A' })
-  expect(link.getAttribute('href')).toBe('https://example.org/a')
 
   // Still nothing outside this tab's memory.
   expect(router.state.location).toMatchObject({ pathname: '/results', search: '', state: null })
   expect(localStorage).toHaveLength(0)
   expect(sessionStorage).toHaveLength(0)
+})
+
+test('a card says if it’s still open, why it’s there and what’s left to check', async () => {
+  const { user } = await finish()
+  await user.click(click('See my results'))
+  await heading('Your results')
+
+  const grant = within(screen.getByRole('article', { name: 'Grant E' }))
+  grant.getByText('Provider A. Hardship fund, 2026-27')
+  grant.getByText('Closed on 5 November 2026', { selector: 'dd strong' })
+  grant.getByText(/still apply late/)
+  grant.getByText('Your college decides how much.')
+  grant.getByRole('heading', { name: 'Still to check' })
+  grant.getByText(/The college decides/)
+  grant.getByText(/how GrantEd reads the page/)
+  grant.getByText('Full-time students can apply.')
+  expect(grant.getAllByRole('link', { name: 'Provider A: who can apply' })).toHaveLength(2)
+  grant.getByText('Checked against the official pages on 25 December 2026.')
+  const apply = grant.getByRole('link', { name: 'Where to apply for Grant E' })
+  expect(apply.getAttribute('href')).toBe('https://example.org/a/apply')
+
+  const credit = within(screen.getByRole('article', { name: 'Credit B' }))
+  credit.getByText(/claimed by your parent/)
+  credit.getByRole('heading', { name: 'What doesn’t fit' })
+  credit.getByText('You live in Northern Ireland.')
+  credit.getByRole('heading', { name: 'Exceptions that might apply' })
+})
+
+test('a scheme that didn’t match says why, unless a parent can claim it', async () => {
+  const { user } = await finish()
+  await user.click(click('See my results'))
+  await screen.findByText('See why this one didn’t match')
+  screen.getByText('Bursary D')
+  screen.getByText('What doesn’t fit: You study full-time.')
+  expect(screen.getAllByText('Credit B')).toHaveLength(1)
+})
+
+test('a skipped question can be answered from the result it would settle', async () => {
+  const { user } = open('/assessment')
+  await heading('Who pays your rent?')
+  await user.click(screen.getByLabelText('I do'))
+  await user.click(click('Continue'))
+  await heading('Is your landlord a council?')
+  await user.click(click('Not sure'))
+  await heading('How many children?')
+  await user.click(click('See results so far'))
+  await user.click(await screen.findByRole('link', { name: 'Is your landlord a council?' }))
+  await waitFor(async () =>
+    expect(document.activeElement).toBe(await heading('Is your landlord a council?')),
+  )
 })
 
 test('results can be seen early, and the questions carry on from there', async () => {
@@ -362,11 +467,15 @@ test('the results address on its own leads to the questions', async () => {
 
 test('when nothing matches, it says so', async () => {
   const { user } = await finish()
-  const none = RESULTS.results.map((result): Result => ({ ...result, group: 'not_matched' }))
+  const none = RESULTS.results.map((result): Result => ({
+    ...result,
+    group: 'not_matched',
+    needs_exception: false,
+  }))
   network.mockResolvedValueOnce(Response.json({ ...RESULTS, results: none }))
   await user.click(click('See my results'))
   await screen.findByText(/none of the schemes GrantEd checks match/i)
-  expect(screen.queryByRole('heading', { level: 2 })).toBeNull()
+  expect(screen.queryByRole('article')).toBeNull()
 })
 
 test('if the results can’t be fetched, the answers stay and trying again works', async () => {
