@@ -23,6 +23,9 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 RESEARCH = ROOT / "research"
 
+# The safe loader, written in C where PyYAML was built with it: the same rules, much faster.
+SAFE_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+
 MARKERS = {"not_researched", "unknown", "not_stated", "not_applicable"}  # ADR 0004
 TRIAGE = {"discovered", "researching", "recorded", "dropped"}
 VERIFICATION = {"researching", "awaiting_verification", "verified"}
@@ -88,7 +91,7 @@ def err(where: str, message: str) -> None:
 
 def load(path: Path) -> Any:
     try:
-        return yaml.safe_load(path.read_text(encoding="utf-8"))
+        return yaml.load(path.read_text(encoding="utf-8"), Loader=SAFE_LOADER)  # noqa: S506
     except (OSError, yaml.YAMLError) as exc:
         err(str(path.relative_to(ROOT)), f"cannot be read as YAML ({exc.__class__.__name__})")
         return None

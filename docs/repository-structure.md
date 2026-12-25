@@ -99,7 +99,7 @@ With layer folders, one feature is spread across four directories. Then nothing 
 | `schemes/` | Schemes, versions, amount schedule, scheme relationships | The core catalogue. Versions and amounts live here, not in their own modules, because they never exist without a scheme. |
 | `sources/` | Source register, check history and evidence | Sources are shared across schemes (one SUSI page can support many), and the change checker works on sources, not schemes. |
 | `institutions/` | Organisations, the ones that are colleges, and which schemes each college takes part in | Institutions have their own lifecycle and research checklist. Participation is checked per institution, never assumed. |
-| `assessment/` | Takes a profile, loads published versions, runs the engine, groups and explains results | The use case that ties the others together. It is the only module that calls `eligibility/` with real data. It is stateless in v1.0 (ADR 0001). |
+| `assessment/` | Takes a profile, loads published versions, runs the engine, groups and explains results | The use case that ties the others together. It is the only module that runs the engine. It is stateless in v1.0 (ADR 0001). |
 | `review/` | Read-only admin views: verification queue, changed sources, version history. All worked out from existing tables (ADR 0007) | Kept apart from `schemes/` because admin concerns (who changed what, what needs re-checking) differ from the public catalogue. Keeping them apart also makes it obvious that no public route exposes unpublished data. |
 
 ### Deliberately absent from `app/`

@@ -8,7 +8,7 @@ from datetime import date
 
 from sqlalchemy.orm import Session
 
-from app.assessment.schemas import Assessment, Group, Reason, Result, SourceLink
+from app.assessment.schemas import Assessment, Group, Reason, Result
 from app.eligibility.evaluate import Evaluation, Explanation, Profile, evaluate
 from app.eligibility.rules import parse_rule
 from app.eligibility.truth import Truth
@@ -16,6 +16,7 @@ from app.institutions.service import college_facts
 from app.profile.fields import COLLEGE_FACTS
 from app.schemes import repository as schemes
 from app.schemes.models import Scheme, SchemeVersion
+from app.schemes.service import link_to
 from app.sources import repository as sources
 from app.sources.models import Source
 
@@ -97,14 +98,13 @@ def describe(
 
 
 def write_reason(reason: Explanation, links: dict[str, Source]) -> Reason:
-    source = links[reason.source]
     return Reason(
         id=reason.id,
         kind=reason.kind,
         result=reason.result.value,
         plain_english=reason.plain_english,
         basis=reason.basis,
-        source=SourceLink(id=source.id, title=source.title, url=source.url),
+        source=link_to(links[reason.source]),
         locator=reason.locator,
         quote=reason.quote,
     )

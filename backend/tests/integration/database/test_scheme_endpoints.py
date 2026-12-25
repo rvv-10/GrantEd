@@ -1,0 +1,118 @@
+"""GET /api/v1/schemes and /api/v1/schemes/{id}, against the real research. Today is 25 Dec 2026."""
+
+import pytest
+from fastapi.testclient import TestClient
+
+from tests.integration.database.conftest import ARCHIVED, PUBLISHED
+
+URL = "/api/v1/schemes"
+
+
+def listed(client: TestClient, **filters: str) -> list[dict]:
+    response = client.get(URL, params=filters)
+    assert response.status_code == 200, response.text
+    return response.json()
+
+
+def read(client: TestClient, scheme_id: str) -> dict:
+    response = client.get(f"{URL}/{scheme_id}")
+    assert response.status_code == 200, response.text
+    return response.json()
+
+
+def test_only_published_schemes_are_listed_by_name(client: TestClient) -> None:
+    schemes = listed(client)
+    assert {scheme["id"] for scheme in schemes} == PUBLISHED
+    assert [scheme["name"] for scheme in schemes] == [
+        "Student Assistance Fund",
+        "SUSI fee grant (undergraduate)",  # after "Student", whatever the server's language
+        "UCD Cothrom na Féinne Scholarship (undergraduate)",
+    ]
+    fund = next(scheme for scheme in schemes if scheme["id"] == "SCH-ROI-SAF")
+    assert (fund["provider"], fund["years"]) == ("Higher Education Authority", ["2026-27"])
+
+
+def test_the_list_can_be_filtered(preview: TestClient) -> None:
+    everything = listed(preview)
+    northern = listed(preview, jurisdiction="NI")
+    assert northern == [scheme for scheme in everything if scheme["jurisdiction"] == "NI"] != []
+    both = listed(preview, jurisdiction="ROI", category="hardship")
+    assert [scheme["id"] for scheme in both] == ["SCH-ROI-SAF"]
+    assert listed(preview, jurisdiction="NI", category="tax_relief") == []
+
+
+@pytest.mark.parametrize("filters", [{"jurisdiction": "FR"}, {"category": "free money"}])
+def test_an_unknown_filter_is_refused(client: TestClient, filters: dict) -> None:
+    assert client.get(URL, params=filters).status_code == 422
+
+
+def test_a_hidden_scheme_looks_exactly_like_one_that_does_not_exist(client: TestClient) -> None:
+    missing = client.get(f"{URL}/SCH-NOPE")
+    assert missing.status_code == 404
+    for hidden in ("SCH-ROI-1916", ARCHIVED, "SCH-ROI-RTC"):
+        response = client.get(f"{URL}/{hidden}")
+        assert (response.status_code, response.json()) == (404, missing.json())
+
+
+def test_a_preview_never_shows_research_that_is_not_verified(preview: TestClient) -> None:
+    assert read(preview, "SCH-ROI-1916")["published"] is False
+    everything = {scheme["id"] for scheme in listed(preview)}
+    assert "SCH-ROI-RTC" not in everything or read(preview, "SCH-ROI-RTC")["years"] == ["2026"]
+    assert ARCHIVED not in everything
+
+
+def test_a_scheme_shows_its_dates_amounts_rules_and_sources(preview: TestClient) -> None:
+    grant = read(preview, "SCH-ROI-SUSI-MAINT")
+    (version,) = grant["versions"]
+    assert version["year"] == "2026-27"
+    (window,) = version["windows"]
+    assert (window["status"], window["closes_on"]) == ("closed", "2026-11-05")
+    amounts = {amount["component"]: amount["amount"] for amount in version["amounts"]}
+    assert amounts["Band 1, home under 30 km from college"] == "1818.44"
+    (rule,) = version["rules"]
+    assert (rule["claimant"], rule["rule"]["kind"]) == ("student", "all")
+    assert "operator" not in str(rule)
+    facts = {fact["fact"]: fact for fact in version["facts"]}
+    assert facts["application.method"]["source"]["url"].startswith("https://www.susi.ie/")
+    assert any(fact.startswith("rule.") and fact.endswith(".increase") for fact in facts)
+    assert all(source["last_checked_on"] >= "2026-12-22" for source in grant["sources"])
+
+
+def test_every_scheme_can_be_read_and_every_source_it_quotes_is_listed(
+    preview: TestClient,
+) -> None:
+    for scheme in listed(preview):
+        detail = read(preview, scheme["id"])
+        assert detail["versions"], scheme["id"]
+        cited = set()
+
+        def collect(value: object, cited: set = cited) -> None:
+            if isinstance(value, dict):
+                if "quote" in value:
+                    cited.add(value["source"]["id"])
+                value = list(value.values())
+            if isinstance(value, list):
+                for item in value:
+                    collect(item)
+
+        collect(detail)
+        assert cited == {source["id"] for source in detail["sources"]}, scheme["id"]
+
+
+def test_no_amounts_comes_with_the_reason(client: TestClient) -> None:
+    (version,) = read(client, "SCH-ROI-SAF")["versions"]
+    assert version["amounts"] == []
+    assert version["missing"]["amounts"] == "not_stated"
+    assert "Each college decides" in version["amounts_note"]
+    assert version["windows"][0]["status"] == "check"
+
+
+def test_a_link_to_an_unpublished_scheme_keeps_the_note_but_not_the_id(
+    client: TestClient, preview: TestClient
+) -> None:
+    (hidden,) = read(client, "SCH-ROI-SUSI-FEE")["relationships"]
+    assert hidden["related_scheme_id"] is None
+    assert hidden["note"] and hidden["quote"]
+    assert "SCH-ROI-SUSI-MAINT" not in client.get(f"{URL}/SCH-ROI-SUSI-FEE").text
+    (shown,) = read(preview, "SCH-ROI-SUSI-FEE")["relationships"]
+    assert shown["related_scheme_id"] == "SCH-ROI-SUSI-MAINT"

@@ -1,0 +1,254 @@
+"""The scheme catalogue: what a student can browse without answering anything."""
+
+from collections.abc import Iterable
+from datetime import date
+from itertools import groupby
+
+from sqlalchemy.orm import Session
+
+from app.core.vocabulary import Category, Jurisdiction, MissingReason, PublicationStatus
+from app.eligibility.rules import (
+    AllNode,
+    AnyNode,
+    ConditionNode,
+    Manual,
+    Node,
+    NotNode,
+    parse_rule,
+)
+from app.eligibility.rules import Requirement as RuleRequirement
+from app.institutions import repository as institutions
+from app.schemes import repository
+from app.schemes.models import ApplicationWindow, Scheme, SchemeRelationship, SchemeVersion
+from app.schemes.schemas import (
+    Amount,
+    Relationship,
+    Requirement,
+    Rule,
+    RuleGroup,
+    SchemeDetail,
+    SchemeSummary,
+    Version,
+    Window,
+    WindowStatus,
+)
+from app.sources import repository as sources
+from app.sources.models import Evidence, Source
+from app.sources.schemas import CheckedSource, Fact, SourceLink
+
+
+def list_schemes(
+    session: Session,
+    *,
+    preview: bool,
+    jurisdiction: Jurisdiction | None = None,
+    category: Category | None = None,
+) -> list[SchemeSummary]:
+    rows = repository.list_versions(
+        session, include_verified=preview, jurisdiction=jurisdiction, category=category
+    )
+    providers = institutions.get_organisation_names(session)
+    return [
+        SchemeSummary(**_summary(scheme, [version for _, version in group], providers))
+        for scheme, group in groupby(rows, key=lambda row: row[0])
+    ]
+
+
+def get_scheme(
+    session: Session, scheme_id: str, today: date, *, preview: bool
+) -> SchemeDetail | None:
+    """None if there's no such scheme, or none that may be shown. The caller can't tell which."""
+    rows = repository.list_versions(session, include_verified=preview, scheme_id=scheme_id)
+    if not rows:
+        return None
+    scheme = rows[0][0]
+    versions = [version for _, version in rows]
+    ids = [version.id for version in versions]
+
+    evidence = sources.list_evidence(session, scheme_id, ids)
+    cited = {item.source_id for item in evidence}  # the rules' sources are in here too
+    links = sources.get_sources(session, cited)
+    checked = sources.get_last_checks(session, cited)
+    windows = repository.list_windows(session, ids)
+    amounts = repository.list_amounts(session, ids)
+    rules = repository.list_rules_of(session, ids)
+    shown = repository.list_visible_scheme_ids(session, include_verified=preview)
+    return SchemeDetail(
+        **_summary(scheme, versions, institutions.get_organisation_names(session)),
+        year_basis=scheme.year_basis,
+        official_url=scheme.official_url,
+        relationships=[
+            _relationship(link, evidence, links, is_shown=link.related_scheme_id in shown)
+            for link in repository.list_relationships(session, scheme_id)
+        ],
+        versions=[
+            _version(
+                version,
+                [_window(window, today) for window in windows if _belongs(window, version)],
+                [
+                    Amount.model_validate(amount, from_attributes=True)
+                    for amount in amounts
+                    if _belongs(amount, version)
+                ],
+                [
+                    Rule(
+                        claimant=rule.claimant,
+                        rule=describe_rule(parse_rule(rule.rule_definition), links),
+                    )
+                    for rule in rules
+                    if _belongs(rule, version)
+                ],
+                _facts(evidence, version, links),
+            )
+            for version in versions
+        ],
+        sources=[
+            CheckedSource(**link_to(source).model_dump(), last_checked_on=checked.get(source.id))
+            for source in sorted(links.values(), key=lambda source: source.title)
+        ],
+    )
+
+
+def window_status(
+    opens_on: date | None, closes_on: date | None, missing: dict[str, str], today: date
+) -> WindowStatus:
+    """Never says "open" unless the recorded dates show it. `closes_on` is the last day to apply."""
+    no_start = missing.get("opens_on") == MissingReason.NOT_APPLICABLE
+    no_end = missing.get("closes_on") == MissingReason.NOT_APPLICABLE
+    if no_start and no_end:
+        return WindowStatus.NO_DATES
+    if closes_on is not None and closes_on < today:
+        return WindowStatus.CLOSED
+    if opens_on is not None and opens_on > today:
+        return WindowStatus.NOT_OPEN_YET
+    has_started = opens_on is not None or no_start
+    has_not_ended = closes_on is not None or no_end
+    return WindowStatus.OPEN if has_started and has_not_ended else WindowStatus.CHECK
+
+
+def describe_rule(node: Node, links: dict[str, Source]) -> RuleGroup | Requirement:
+    """The rule tree with the student's wording, and without the fields and operators."""
+    match node:
+        case AllNode():
+            return RuleGroup(kind="all", items=[describe_rule(n, links) for n in node.all])
+        case AnyNode():
+            return RuleGroup(kind="any", items=[describe_rule(n, links) for n in node.any])
+        case NotNode():
+            return RuleGroup(kind="not", items=[describe_rule(node.child, links)])
+        case ConditionNode():
+            return _requirement(node.condition, links)
+        case _:
+            return _requirement(node.manual, links)
+
+
+def link_to(source: Source) -> SourceLink:
+    return SourceLink(id=source.id, title=source.title, url=source.url)
+
+
+def _requirement(asked: RuleRequirement, links: dict[str, Source]) -> Requirement:
+    return Requirement(
+        id=asked.id,
+        kind=asked.kind if isinstance(asked, Manual) else "condition",
+        plain_english=asked.plain_english,
+        basis=asked.basis,
+        source=link_to(links[asked.source]),
+        locator=asked.locator,
+        quote=asked.quote,
+    )
+
+
+def _summary(scheme: Scheme, versions: list[SchemeVersion], providers: dict[str, str]) -> dict:
+    same_name = (
+        *("id", "name", "description", "jurisdiction", "category", "benefit_type"),
+        *("discretionary", "repayable"),
+    )
+    return {
+        **{name: getattr(scheme, name) for name in same_name},
+        "provider": providers[scheme.organisation_id],
+        "years": [version.year for version in versions],
+        "published": all(_is_published(version) for version in versions),
+    }
+
+
+def _is_published(version: SchemeVersion) -> bool:
+    return version.publication_status == PublicationStatus.PUBLISHED
+
+
+def _belongs(row: object, version: SchemeVersion) -> bool:
+    return row.scheme_version_id == version.id
+
+
+def _relationship(
+    link: SchemeRelationship,
+    evidence: Iterable[Evidence],
+    links: dict[str, Source],
+    *,
+    is_shown: bool,
+) -> Relationship:
+    fact_key = f"relationship.{link.related_scheme_id}"
+    proof = next(item for item in evidence if item.fact_key == fact_key)
+    return Relationship(
+        relation_type=link.relation_type,
+        note=link.note,
+        related_scheme_id=link.related_scheme_id if is_shown else None,
+        basis=proof.basis,
+        source=link_to(links[proof.source_id]),
+        locator=proof.locator,
+        quote=proof.quote,
+    )
+
+
+def _window(window: ApplicationWindow, today: date) -> Window:
+    return Window(
+        applies_to=window.applies_to,
+        status=window_status(window.opens_on, window.closes_on, window.missing_values, today),
+        opens_on=window.opens_on,
+        closes_on=window.closes_on,
+        missing=window.missing_values,
+    )
+
+
+def _facts(
+    evidence: Iterable[Evidence], version: SchemeVersion, links: dict[str, Source]
+) -> list[Fact]:
+    return [
+        Fact(
+            fact=item.fact_key,
+            basis=item.basis,
+            source=link_to(links[item.source_id]),
+            locator=item.locator,
+            quote=item.quote,
+        )
+        for item in evidence
+        if item.scheme_version_id in (None, version.id) and not _is_shown_elsewhere(item.fact_key)
+    ]
+
+
+def _is_shown_elsewhere(fact_key: str) -> bool:
+    """A relationship and a rule carry their own quote. Part of a rule, such as
+    `rule.income_under_limit.increase`, doesn't, so it stays with the facts."""
+    kind, *rest = fact_key.split(".")
+    return kind == "relationship" or (kind == "rule" and len(rest) == 1)
+
+
+def _version(
+    version: SchemeVersion,
+    windows: list[Window],
+    amounts: list[Amount],
+    rules: list[Rule],
+    facts: list[Fact],
+) -> Version:
+    same_name = (
+        *("year", "valid_from", "valid_to", "application_method", "application_url"),
+        *("required_documents", "closes_rule", "late_applications", "apply_early_note"),
+        *("other_funding_note", "amounts_note", "verified_on"),
+    )
+    return Version(
+        **{name: getattr(version, name) for name in same_name},
+        windows=windows,
+        amounts=amounts,
+        missing=version.missing_values,
+        rules=rules,
+        facts=facts,
+        published=_is_published(version),
+    )

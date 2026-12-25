@@ -69,6 +69,16 @@ One spelling each, used in both the YAML and the database.
 
 **Why there's no stored "open" or "closed".** It's worked out from the dates when someone asks. A stored status is wrong the moment a deadline passes, unless a job updates it (R8).
 
+`GET /api/v1/schemes/{id}` gives each window one of five statuses, for the date in Ireland. The last day to apply counts as open:
+
+| Status | When |
+| --- | --- |
+| `closed` | The closing date has passed |
+| `not_open_yet` | The opening date is still to come |
+| `open` | It has started and hasn't ended. A date that's `not_applicable` counts as settled |
+| `no_dates` | Neither date applies, for example because nobody has to apply |
+| `check` | The official pages don't give enough to say. GrantEd never guesses "open" |
+
 **Why one `year` column.** `2026` or `2026-27`, with `schemes.year_basis` saying which kind. One plain unique constraint replaces two partial indexes on two nullable columns.
 
 **Why text ids for some tables and generated ids for others.** Registers have a stable public id, so that's the key. A version's natural key is scheme plus year. It has a generated `id` only so that child tables need one column to point at it. The loader always matches on the natural key, and the generated id never leaves the database.
@@ -119,7 +129,7 @@ With about 20 schemes, no index is needed for speed. These two evidence indexes 
 
 Running it twice changes nothing, because the YAML decides the final state. A version keeps its generated `id`, because it's updated and not replaced.
 
-**What a reader sees.** Each query sees the old data or the new data, never half. An API request that runs several queries must still read them from one snapshot (`REPEATABLE READ`), or a load could land between two of them. Day 13 sets that up.
+**What a reader sees.** Each query sees the old data or the new data, never half. An API request runs several queries, so it reads them all from one snapshot (`REPEATABLE READ`). Otherwise a load could land between two of them.
 
 **Uniqueness checked at commit.** An organisation's name, a source's URL and a college's organisation are unique, but checked at the end of the transaction. Otherwise, an entry that changes its id and keeps its URL would clash with its own old row.
 
