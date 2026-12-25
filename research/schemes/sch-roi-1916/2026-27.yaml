@@ -11,7 +11,7 @@ valid_source:
   source: SRC-SUSI-LATE
   locator: Opening sentence
   quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
-verification_status: researching
+verification_status: awaiting_verification
 publication_status: unpublished
 questions: [Q-005, Q-010]
 
@@ -275,6 +275,18 @@ rules:
             note: >-
               GrantEd doesn't ask which group a student is in. Most are sensitive (disability,
               ethnicity, Traveller or Roma background), and the answer wouldn't change the result.
+        - manual:
+            id: not_in_protection_process
+            kind: check
+            plain_english: >-
+              You can't apply while you're in the international protection process, or living in
+              direct provision, unless you've been granted refugee status, subsidiary protection or
+              leave to remain.
+            basis: official
+            source: SRC-1916-FAQ
+            locator: Who cannot apply?
+            quote: "Persons who are in the protection system or the leave to remain or at deportation order stage are not eligible to apply for a 1916 Bursary. … Students who are currently living in direct provision are not eligible for the 1916 Bursary; the only exception is in respect of those residents who have been granted either refugee status, subsidiary protection status or leave to remain"
+            note: GrantEd doesn't ask about this, because it's sensitive.
         - manual:
             id: no_other_bursary
             kind: check

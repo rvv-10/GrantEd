@@ -34,13 +34,13 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 - [x] Day 6 (22 Dec): `docs/eligibility-engine.md` and ADR 0008 written; `backend/pyproject.toml`, pytest and ruff set up, with a `backend` CI workflow; `and3`/`or3`/`not3` implemented and tested; Rent Tax Credit rule saved as a JSON fixture; the validator now has pytest tests
 - [ ] Day 7, in three parts:
   - [x] Repository review, Q-004, README, Week 2 issues and handover (22 Dec)
-  - [ ] Claude's second check, at least 24 hours after the first: Rent Tax Credit on 23 Dec at 01:20 UTC, SFNI loan on 23 Dec at 13:25 UTC. A trial run on 22 Dec found 39 of 40 pages unchanged, no fact changed, and every quote it could check still there. It also found three gaps in the Rent Tax Credit record, to be fixed with the check
+  - [x] Claude's second check, at least 24 hours after the first, in three parts (23 and 25 Dec). A trial run on 22 Dec had already found three gaps in the Rent Tax Credit record
     - [x] Part 1 (23 Dec, 01:20 UTC): all 22 pages read again. 21 unchanged; the DfE NI homepage changed only in its news and publications lists. Every quote citing them is still there. The three gaps are fixed, and an unsupported "no documents are uploaded" was removed. `SCH-ROI-RTC` 2026 is `awaiting_verification`; 2027 stays `researching`
     - [x] Part 2 (23 Dec, 13:25 UTC): the other 18 pages first read by 13:19 UTC on 22 Dec, read again. All 18 unchanged, and every quote citing them is still there. The `SCH-NI-SCL` record now cites HEA for the €2,350 contribution (it was only in Q-009), quotes the exchange rate and the 30 June date, and words the 3-year residence rule as SFNI does
-    - [ ] `SCH-NI-SCL` 2026-27 stays `researching` until `SRC-HEA-FREEFEES` has its second check in part 3 (17:10 UTC); then set it to `awaiting_verification`. `SRC-REV-TFR-CALC` is also left for part 3
+    - [x] Part 3 (25 Dec, planned for 23 Dec): the last 54 pages, four of them fresh copies saved by the owner. 40 unchanged; 14 SUSI pages gained only a Christmas opening-hours notice. Every quote citing them is still there. `SCH-NI-SCL` 2026-27 is now `awaiting_verification`
   - [ ] Owner reviews the flagged items and decides `verified` (ADR 0006)
 - [x] The other 13 v1.0 schemes (issue 14), brought forward on 22 Dec at the owner's request, one PR each (PRs 17–29). Income limits were designed first (ADR 0009, PR 16). All 13 are drafted and `researching`; none is verified
-- [ ] Claude's second check of those 13: scheduled for 23 Dec at 17:10 UTC. The four UCD and QUB records need fresh copies of 4 pages from the owner first
+- [x] Claude's second check of those 13 (25 Dec): 12 are `awaiting_verification`. `SCH-ROI-TFR` stays `researching` until the Finance Bill's enactment is confirmed from an official page (Q-004)
 - [ ] Owner reviews the flagged items for those 13 and decides `verified`
 
 **Week 1 is done when:** ADRs are committed, both records are verified or have logged blockers, `database.md` and `eligibility-engine.md` exist, and `pytest` passes.
@@ -49,7 +49,7 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 
 | Component | Status |
 | --- | --- |
-| Research database | Implemented as Git registers and validated in CI: 118 sources, 16 version files (15 schemes), 20 schemes in the inventory. Nothing verified yet. `SCH-ROI-RTC` 2026 is awaiting the owner's verification; the last second checks are on 23 Dec at 17:10 UTC |
+| Research database | Implemented as Git registers and validated in CI: 118 sources, 16 version files (15 schemes), 20 schemes in the inventory. Nothing verified yet. 14 version files are awaiting the owner's verification; `SCH-ROI-TFR` 2026 and `SCH-ROI-RTC` 2027 are still `researching` |
 | Data model | Designed (`docs/database.md`, ADR 0007); constraints tried in a throwaway PostgreSQL. No models or migrations yet (Week 2) |
 | Eligibility engine | Designed (`docs/eligibility-engine.md`, ADR 0008); the three logic functions are implemented and tested. No rule models, operators or `evaluate` yet (Week 2) |
 | API | Designed |
@@ -63,23 +63,34 @@ The only copy is `research/questions.yaml` (ADR 0005). Open: Q-010 (is a low inc
 
 ## Owner review queue (ADR 0005: quick checks only Claude can't do)
 
-- **Q-004:** the tuition fee disregard for 2026 is €2,350 / €1,175 once the Finance Act 2026 is enacted. Check the quote on [Revenue's calculation page](https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/education/tuition-fees-paid-for-third-level-education/how-do-you-calculate-the-relief.aspx). No confirmation of enactment was found on 22 Dec. `SCH-ROI-TFR` can't be verified until it is.
+- **Q-004:** the tuition fee disregard for 2026 is €2,350 / €1,175 once the Finance Act is enacted. On 25 Dec [Revenue's calculation page](https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/education/tuition-fees-paid-for-third-level-education/how-do-you-calculate-the-relief.aspx) still said "when the Finance Act 2026 is enacted". A web search shows a President's office notice, dated 22 Dec, that the Finance (No. 2) Bill 2026 was signed. Claude couldn't open that page, so it isn't recorded as confirmed. `SCH-ROI-TFR` can't be verified until it is.
 - **`SCH-ROI-RTC` 2026 is ready to verify.** Five flagged items:
   1. *Interpretation:* Revenue allows a second home for work or for an approved course. GrantEd models only the course.
   2. *Interpretation:* in the parent's claim, the "no HAP, Rent Supplement or RAS" rule is applied to the student's tenancy. Revenue only says "you".
   3. *From an example:* "in digs, only the room part counts" comes from Revenue's example of John in student digs, not from a stated rule.
   4. *Relies on the owner's summary:* 2026 keeps €1,000 / €2,000 because the Budget 2027 increase starts on 1 January 2027 (Q-008). Revenue's page agrees for 2026.
   5. *Old wording:* Revenue's conditions page still describes claiming for 2025, so the claim steps come from its "How to claim for 2026" section. It gives no opening or closing date (`not_stated`).
-- **`SCH-NI-SCL` 2026-27** will be ready after part 3. Four flagged items:
+- **`SCH-NI-SCL` 2026-27 is ready to verify.** Four flagged items:
   1. *Interpretation, owner decision (Q-007):* public colleges only. SFNI's loan page says "private or public"; its 2026/27 guide says publicly funded.
   2. *Interpretation:* SFNI "usually" funds a first honours degree. Someone who already has one isn't ruled out, but sent to SFNI for a decision.
   3. *Worked out by Claude:* SFNI gives closing dates without a year. The years (31 May 2027 to 31 March 2028) come from its 9-month rule.
   4. *Two official figures (Q-009):* SFNI lends up to €2,500, but HEA gives the 2026/27 contribution as €2,350.
 
   It can't be published until `SCH-ROI-SUSI-FEE` is published too.
-- **Flagged items** for the other 13 schemes: Claude lists them after each second check on 23 Dec. Until then, each PR (17–29) lists its own.
+- **Ready to verify, with these flagged items** (all 2026-27):
+  - Shared by several: SFNI's closing-date years are worked out from its 9-month rule (`SCH-NI-TFL`, `SCH-NI-MAINT`). SFNI says "EU National", but GrantEd's question groups EU, EEA and Swiss citizens (those two and `SCH-NI-DSA`). A previous degree means "SFNI decides", not a no (`SCH-NI-TFL`, `SCH-NI-MAINT`). SUSI's or SFNI's year dates are used where the provider gives none (`SCH-ROI-1916`, both UCD awards, both QUB awards). Income limits follow Q-005 / ADR 0009.
+  - `SCH-ROI-SUSI-FEE`: second-chance students who already hold an award at the same level are an interpretation. €6,270 is the cap only when free fees cover the student but not the course.
+  - `SCH-ROI-SUSI-MAINT`: the same second-chance interpretation. "At least 2 years" for a UK course is read from a rule about the college. One rate is €1,818.44 in one SUSI table and €1,819 in another; the exact figure is used.
+  - `SCH-NI-TFL`: an Irish citizen from the Republic studying in NI may get a fee-only loan. The record says SFNI decides.
+  - `SCH-NI-MAINT`: SFNI's web page says income "below £41,065", but its guides pay a grant at exactly £41,065, so that's included. One guide heading has £11,669 for London; three other places have £11,699.
+  - `SCH-NI-DSA`: the postgraduate page gives £27,500 without naming the year.
+  - `SCH-ROI-SAF`: a higher award is read as fine, because the guidelines only mention awards at the same level. No amount is published.
+  - `SCH-ROI-1916`: Q-010. GrantEd doesn't ask about priority groups or international protection, because both are sensitive; it tells the student to check.
+  - `SCH-ROI-FSD`: no amount, because the money goes to the college.
+  - `SCH-ROI-UCD-CNF`: UCD lists the €58,470 income figure under how it assesses; the record treats it as a rule.
+  - `SCH-ROI-UCD-THINKAGAIN`: UCD says "less than €50,840" once and "€50,840 or less" three times; the record uses the second.
+  - `SCH-NI-QUB-BURSARY` and `SCH-NI-QUB-UFAF`: "NI/GB" and "ROI, EU and International" students are read as where the student normally lives.
 - **Q-005, Q-009 and Q-010:** agree with the answers, or with following the stricter applicant guidelines for the 1916 Bursary (Q-010).
-- **Fresh page copies** for the second check, saved after 13:15 on 23 Dec (24 hours after the first copies were read): UCD Cothrom na Féinne, UCD Think Again, QUB University Bursaries, QUB Student Financial Support.
 - **Scope:** do `SCH-NI-SUPPORTFUNDS`, `SCH-ROI-SAA`, `SCH-ROI-UVERSITY`, `SCH-ROI-SUSI-PG` and `SCH-ROI-SUSI-PT` join v1.0? They were found on the way and are only `discovered`.
 - **Optional:** the exact gov.ie sentence that gives the Rent Tax Credit increase's start date (Q-008 relies on the owner's summary).
 
@@ -101,11 +112,19 @@ _None yet._
 - CI doesn't yet reject edits to a published version file, though ADR 0002 says it should. Needed before the first record is published (issue 13).
 - Rent Tax Credit 2027 can't be verified yet: on 23 Dec Revenue's amount page still gave €1,000 / €2,000 "For 2024 to 2028", and the 2027 application method is `not_researched`.
 
+- The fee-only Tuition Fee Loan for Irish citizens living in the Republic is a manual exception in `SCH-NI-TFL`, so those students see "SFNI decides". SFNI's fee-only pages give clear conditions, so it could be a rule of its own. That needs a new question field, and two checks of those pages.
+
 ## Decisions needing an ADR
 
 _None right now. R4–R9 and the Day 3 approvals are in ADR 0007._
 
 ## Session log
+
+### 2026-12-25 (second check, part 3)
+- **Built:** second check of the last 54 pages; 13 records moved to `awaiting_verification`; gaps found by rereading each page against its record were fixed in `SCH-ROI-SUSI-FEE`, `SCH-ROI-SUSI-MAINT`, `SCH-NI-TFL`, `SCH-ROI-1916`, `SCH-ROI-SAF`, `SCH-ROI-FSD` and `SCH-ROI-UCD-THINKAGAIN`
+- **Found on the way:** Irish citizens from the Republic who study in Northern Ireland may get a fee-only Tuition Fee Loan
+- **Learned:** why a cap needs the case it applies to: €6,270 was recorded as SUSI's highest fee grant, but it's the cap for one case only
+- **Next task:** the owner's review; confirm the Finance Bill's enactment (Q-004); then Day 8 (issue 6)
 
 ### 2026-12-23 (second check, part 2)
 - **Built:** second check of 18 pages; small corrections to `SCH-NI-SCL`, `SCH-NI-TFL`, `SCH-NI-MAINT` and `SCH-NI-DSA` (wording and quotes only; no amount, date or rule changed)
