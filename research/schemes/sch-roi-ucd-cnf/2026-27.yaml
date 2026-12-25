@@ -8,6 +8,7 @@ tax_year: not_applicable
 valid_from: 2026-09-01
 valid_to: 2027-05-31
 valid_source:
+  basis: interpretation
   source: SRC-SUSI-LATE
   locator: Opening sentence
   quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"

@@ -8,6 +8,7 @@ tax_year: not_applicable
 valid_from: 2026-08-01
 valid_to: 2027-07-31
 valid_source:
+  basis: interpretation
   source: SRC-SFNI-ACADYEAR
   locator: "How to work out your academic year, row: 1 August 2026 to 31 July 2027"
   quote: "The academic year which applies to you depends on your course start date."

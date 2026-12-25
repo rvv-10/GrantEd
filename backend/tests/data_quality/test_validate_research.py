@@ -16,6 +16,7 @@ REPO = Path(__file__).resolve().parents[3]
 RTC = "research/schemes/sch-roi-rtc/2026.yaml"
 SCL = "research/schemes/sch-ni-scl/2026-27.yaml"
 SCL_SCHEME = "research/schemes/sch-ni-scl/scheme.yaml"
+CNF = "research/schemes/sch-roi-ucd-cnf/2026-27.yaml"
 SOURCES = "research/sources.yaml"
 QUESTIONS = "research/questions.yaml"
 INSTITUTIONS = "research/institutions.yaml"
@@ -326,3 +327,17 @@ def test_a_version_without_amounts_must_say_why(copy: Path) -> None:
     path.write_text(text[:start] + "amounts: not_stated\n\n" + text[end:], encoding="utf-8")
     assert validator.main() == 1
     assert any("needs an amounts_note" in error for error in validator.errors), validator.errors
+
+
+@pytest.mark.parametrize(
+    ("old", "new", "message"),
+    [
+        ("about: [valid dates]", "about: [something else]", "'valid dates' needs a judgement"),
+        ("about: [valid dates]", "about: [valid dates, 1,818.44]", "about entry must be text"),
+        ("claimant: student", "claimant: parent", "claimants in scheme.yaml"),
+    ],
+)
+def test_a_mislabelled_fact_is_caught(copy: Path, old: str, new: str, message: str) -> None:
+    replace_once(copy / CNF, old, new)
+    assert validator.main() == 1
+    assert any(message in error for error in validator.errors), validator.errors
