@@ -120,7 +120,7 @@ questions:
     why_it_matters: Avoids bands that always straddle a threshold (R6).
     blocking: true
     raised: 2026-11-14
-    status: answered
+    status: resolved
     answer: >-
       No fixed list can fit. SUSI's limits depend on the number of dependent children and rise again
       for each other person in college, so the edges are worked out for each household from the limits
@@ -132,6 +132,8 @@ questions:
     quote: "Income thresholds may increase based on Dependent Children and/or Relevant Persons in further and higher education."
     answered: 2026-12-22
     answered_by: claude
+    resolved: 2026-12-25
+    reviewed_by: claude
 
   - id: Q-006
     relates_to: institutions
@@ -248,7 +250,7 @@ questions:
       A cut to €2,350 after SFNI wrote its guide would explain it, but no page read so far says so.
     blocking: false
     raised: 2026-12-22
-    status: answered
+    status: resolved
     answer: >-
       €2,350. HEA states it for the 2026/27 academic year. Budget 2027 (October 2026) cut it from
       €2,500, so SFNI's guide and SUSI's example give the figure from before the Budget.
@@ -257,6 +259,8 @@ questions:
     quote: "students who are eligible for the Free Fees Initiative are required to pay a student contribution charge of €2,350 per year (2026/27 academic year)"
     answered: 2026-12-22
     answered_by: claude
+    resolved: 2026-12-25
+    reviewed_by: claude
     answer_note: >-
       Search results for Citizens Information, UCD and Mary Immaculate College also describe the cut as
       applying to 2026/27, with €150 refunds. Claude hasn't read those pages, so they aren't sources here.
@@ -279,11 +283,21 @@ questions:
       welfare payment, or is one enough? The applicant guidelines list both. HEA's guidelines for
       colleges say "and/or".
     why_it_matters: >-
-      A student with a low income but no long-term welfare payment would get a different answer. The
-      record follows the applicant guidelines, which are written for students and are stricter.
+      A student with a low income but no long-term welfare payment would get a different answer.
     blocking: false
     raised: 2026-12-22
-    status: open
+    status: resolved
+    answer: >-
+      The official documents disagree, and nothing read so far settles it. So the record gives no firm
+      answer: a household that meets both tests passes, and a low income without a welfare payment
+      means "ask your college". Reopen if HEA clarifies, or when the 2027/28 guidelines are published.
+    answer_source: SRC-HEA-PATH2-2627
+    locator: "2.1.1"
+    quote: "All applicants must demonstrate that they would qualify for the special rate of maintenance grant under the Student Grant Scheme (SUSI) and/or are in receipt of a Department of Social Protection (DSP) long-term means-tested social welfare payment"
+    answered: 2026-12-25
+    answered_by: claude
+    resolved: 2026-12-25
+    reviewed_by: claude
     findings:
       - source: SRC-1916-GUIDELINES
         locator: Financial Criteria

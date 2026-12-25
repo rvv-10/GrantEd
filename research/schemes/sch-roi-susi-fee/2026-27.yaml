@@ -11,7 +11,22 @@ valid_source:
   source: SRC-SUSI-LATE
   locator: Opening sentence
   quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
-verification_status: awaiting_verification
+verification_status: verified
+verification:
+  verified_by: claude
+  verified_on: 2026-12-25
+  judgements:
+    - about: [second_chance_student]
+      decision: >-
+        SUSI doesn't say whether this helps someone who already holds an award at the same
+        level, so SUSI decides.
+    - about: [income limits]
+      decision: >-
+        The limit grows with the household, as SUSI's tables show (Q-005, ADR 0009).
+    - about: [tuition fee cap]
+      decision: >-
+        €6,270 is the cap only when free fees cover the student but not the course. It's
+        labelled that way, not as the highest grant.
 publication_status: unpublished
 questions: [Q-005, Q-009]
 
@@ -232,7 +247,7 @@ rules:
                 locator: Second Chance Student
                 quote: "You may be considered eligible for funding as a second chance student where you are a mature student"
                 note: >-
-                  FLAGGED: SUSI describes second chance students as people who attended a course
+                  SUSI describes second chance students as people who attended a course
                   without completing it. Whether it also helps someone who already holds an award at
                   the same level is not stated, so this stays an exception SUSI decides.
         - any:

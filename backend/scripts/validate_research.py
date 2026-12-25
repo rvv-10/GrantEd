@@ -292,6 +292,8 @@ def check_questions(source_ids: set[str]) -> dict[str, dict]:
         status = q.get("status")
         if status not in QUESTION_STATUS:
             err(w, f"status must be one of {sorted(QUESTION_STATUS)}")
+        if not isinstance(q.get("blocking"), bool):
+            err(w, "blocking must be true or false")
         if status in ("answered", "resolved"):
             for key in ("answer", "answer_source", "answered"):
                 if key not in q:

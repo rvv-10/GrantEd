@@ -13,7 +13,31 @@ valid_source:
   source: SRC-SFNI-ACADYEAR
   locator: "How to work out your academic year, row: 1 August 2026 to 31 July 2027"
   quote: "The academic year which applies to you depends on your course start date."
-verification_status: awaiting_verification
+verification_status: verified
+verification:
+  verified_by: claude
+  verified_on: 2026-12-25
+  judgements:
+    - about: [eu_national]
+      decision: >-
+        SFNI says "EU National", but the question groups EU, EEA and Swiss citizens. It only
+        counts together with pre-settled status, and SFNI must still accept the course, so
+        nobody gets a firm yes from it.
+    - about: [first_higher_education_degree]
+      decision: >-
+        SFNI "usually" funds a first degree and lists exceptions. Someone with a degree is
+        told SFNI decides, not that they can't get it.
+    - about: [closing dates]
+      decision: >-
+        SFNI gives the day and month. The year comes from its rule that applications close 9
+        months after the academic year starts.
+    - about: [income_up_to_grant_limit]
+      decision: >-
+        SFNI's web page says income "below £41,065", but its guides pay a grant at exactly
+        £41,065. The guides are more detailed, so £41,065 counts.
+    - about: [London loan amount]
+      decision: >-
+        One guide heading says £11,669. Three other places say £11,699, so that's used.
 publication_status: unpublished
 questions: []
 
@@ -302,7 +326,7 @@ rules:
                             locator: Nationality and residency
                             quote: "An EU National"
                             note: >-
-                              FLAGGED: SFNI says "EU National". The question groups EU, EEA and
+                              SFNI says "EU National". The question groups EU, EEA and
                               Swiss citizens, so an EEA or Swiss citizen with pre-settled status
                               should check with Student Finance NI.
                         - condition:
@@ -363,7 +387,7 @@ rules:
                 locator: Previous study
                 quote: "You'll usually get student finance for your first higher education degree but exceptions can apply."
                 note: >-
-                  FLAGGED: "usually" plus listed exceptions. This is modelled as "first degree, or
+                  "Usually" plus listed exceptions. This is modelled as "first degree, or
                   an exception Student Finance NI decides", rather than as a hard exclusion.
             - manual:
                 id: previous_study_exception

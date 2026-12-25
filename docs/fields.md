@@ -26,7 +26,7 @@
 | `rental_is_sole_residence` | boolean | `true`, `false` | Is it the only home available to you? | RTC student |
 | `rental_is_term_time_residence` | boolean | `true`, `false` | Is it where you live during term? | RTC parent |
 | `landlord_relationship` | enum | `none`, `parent`, `other_relative` | Is your landlord related to you or your family? | RTC student, RTC parent |
-| `landlord_is_housing_body` | boolean | `true`, `false` | Is your landlord a Housing Association or Approved Housing Body? | RTC student, RTC parent |
+| `landlord_is_housing_body` | boolean | `true`, `false` | Is your landlord a council, a housing association (Approved Housing Body) or another State body? | RTC student, RTC parent |
 | `receives_state_housing_support` | boolean | `true`, `false` | Is your rent supported by HAP, Rent Supplement or the Rental Accommodation Scheme? | RTC student, RTC parent |
 | `course_on_revenue_approved_list` | boolean | `true`, `false` | Is your course on Revenue's approved list for tuition fee relief? | RTC student, RTC parent, TFR student, TFR parent |
 | `age_at_start_of_first_course_tax_year` | integer | 0 to 120 | How old were you on 1 January of the year you first started an approved course? | RTC parent |

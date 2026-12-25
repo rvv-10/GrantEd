@@ -11,7 +11,18 @@ valid_source:
   source: SRC-SUSI-LATE
   locator: Opening sentence
   quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
-verification_status: awaiting_verification
+verification_status: verified
+verification:
+  verified_by: claude
+  verified_on: 2026-12-25
+  judgements:
+    - about: [income_basic]
+      decision: >-
+        UCD says "less than €50,840" once and "€50,840 or less" three times, so exactly
+        €50,840 counts. UCD still chooses who gets one.
+    - about: [valid dates]
+      decision: >-
+        The provider doesn't give its academic year's dates, so these are SUSI's.
 publication_status: unpublished
 questions: [Q-005]
 

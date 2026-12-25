@@ -1976,3 +1976,17 @@ sources:
         by: claude
         content_hash: sha256:697f415f81b4614599ee1db02620cecd3569e40e84a1b8ebfba892261ff467ac
     notes: "Added 25 Dec (Q-004). Lists the Finance (No. 2) Act 2026 as Act 46 of 2026, so the Bill is law. A list that grows, so its hash will change."
+
+  - id: SRC-ISB-RTC-2022
+    title: "Finance Act 2022, section 13: Rent tax credit (section 473B, Taxes Consolidation Act 1997)"
+    organisation: ORG-ISB
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.irishstatutebook.ie/2022/en/act/pub/0044/sec0013.html
+    source_type: legislation
+    publication_date: 2022-12-15
+    checks:
+      - date: 2026-12-25
+        by: claude
+        content_hash: sha256:4aac677f8f5fe98579fa86feabcb07ac7ccadf9ca435cfed2b665045307f730c
+    notes: "Added 25 Dec during verification. The text as enacted. Claude also read the later changes to section 473B (Finance (No.2) Act 2023 s.11, Finance Act 2024 s.5, Finance Act 2025 s.3, Finance (No. 2) Act 2026 s.4): none changes who counts as a supported tenant or a specified landlord."

@@ -11,7 +11,28 @@ valid_source:
   source: SRC-SFNI-ACADYEAR
   locator: "How to work out your academic year, row: 1 August 2026 to 31 July 2027"
   quote: "The academic year which applies to you depends on your course start date."
-verification_status: awaiting_verification
+verification_status: verified
+verification:
+  verified_by: claude
+  verified_on: 2026-12-25
+  judgements:
+    - about: [roi_college_publicly_funded, private_roi_college]
+      decision: >-
+        Two SFNI pages disagree about private colleges. The owner chose the stricter one
+        (Q-007), with "check with SFNI" for a private college rather than a yes. The rule
+        used to say no; it now says check.
+    - about: [no_previous_honours_degree]
+      decision: >-
+        SFNI "usually" funds a first degree and lists exceptions. Someone with a degree is
+        told SFNI decides, not that they can't get it.
+    - about: [closing dates]
+      decision: >-
+        SFNI gives the day and month. The year comes from its rule that applications close 9
+        months after the academic year starts.
+    - about: [maximum loan]
+      decision: >-
+        SFNI lends up to €2,500, but the 2026/27 student contribution is €2,350 (Q-009). The
+        loan can't be more than the contribution.
 publication_status: unpublished
 questions: [Q-007, Q-009]    # Q-007 resolved by the owner: public ROI colleges only. Q-009: the contribution was cut to €2,350.
 
@@ -156,22 +177,33 @@ rules:
             source: SRC-SFNI-SCL-WHO
             locator: Course
             quote: "Your eligible course must result in one of the following qualifications:"
-        - condition:
-            id: roi_college_publicly_funded
-            plain_english: Your college in the Republic of Ireland is publicly funded.
-            field: institution_publicly_funded
-            operator: equals
-            value: true
-            basis: interpretation
-            source: SRC-SFNI-ENTITLE-2627
-            locator: "3. Your University or College, PDF page 8"
-            quote: "publicly funded (paid for by Government) and in the UK or Republic of Ireland"
-            note: >-
-              FLAGGED: SFNI's loan page says the ROI place of study "can be private or public"; the
-              2026/27 Entitlement guide says publicly funded. Owner decision 22 Dec (Q-007): use the
-              stricter guide. A private-college student must not be told they're eligible; the
-              results page should say "check with Student Finance NI". How the engine shows this
-              (FALSE vs UNKNOWN) is part of review C5, Day 6.
+        - any:
+            - condition:
+                id: roi_college_publicly_funded
+                plain_english: Your college in the Republic of Ireland is publicly funded.
+                field: institution_publicly_funded
+                operator: equals
+                value: true
+                basis: interpretation
+                source: SRC-SFNI-ENTITLE-2627
+                locator: "3. Your University or College, PDF page 8"
+                quote: "publicly funded (paid for by Government) and in the UK or Republic of Ireland"
+                note: >-
+                  SFNI's loan page says the ROI place of study "can be private or public"; the
+                  2026/27 Entitlement guide says publicly funded. Owner decision 22 Dec (Q-007): use the
+                  stricter guide. A private-college student must not be told they're eligible; the
+                  results page should say "check with Student Finance NI". That's why there's a
+                  separate exception for private colleges.
+            - manual:
+                id: private_roi_college
+                kind: exception
+                plain_english: >-
+                  If your college is private, check with Student Finance NI. One of its pages says private
+                  colleges count, and its 2026/27 guide says only publicly funded ones do.
+                basis: interpretation
+                source: SRC-SFNI-SCL-WHO
+                locator: Course
+                quote: "Your place of study can be private or public, however it must be in the Republic of Ireland and be eligible for funding from us."
         - manual:
             id: course_and_college_eligible
             kind: check
@@ -252,7 +284,7 @@ rules:
                 locator: Previous study
                 quote: "You'll usually get student finance for your first higher education degree (honours) but exceptions can apply."
                 note: >-
-                  FLAGGED: "usually" plus listed exceptions. This is modelled as "first degree, or an
+                  "Usually" plus listed exceptions. This is modelled as "first degree, or an
                   exception Student Finance NI decides", rather than as a hard exclusion.
             - manual:
                 id: previous_study_exception

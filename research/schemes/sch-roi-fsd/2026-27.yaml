@@ -11,7 +11,15 @@ valid_source:
   source: SRC-HEA-FSD-UK-2627
   locator: B6 - Financial requirements
   quote: "The financial year for the 2026/27 FSD is 1 October 2026 – 30 September 2027."
-verification_status: awaiting_verification
+verification_status: verified
+verification:
+  verified_by: claude
+  verified_on: 2026-12-25
+  judgements:
+    - about: [amounts]
+      decision: >-
+        No amount is shown, because the fund pays the college and the college decides what
+        support to give.
 publication_status: unpublished
 questions: []
 

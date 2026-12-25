@@ -4,6 +4,7 @@ import json
 import re
 import shutil
 from collections.abc import Callable
+from datetime import date
 from pathlib import Path
 
 import pytest
@@ -16,6 +17,7 @@ RTC = "research/schemes/sch-roi-rtc/2026.yaml"
 SCL = "research/schemes/sch-ni-scl/2026-27.yaml"
 SCL_SCHEME = "research/schemes/sch-ni-scl/scheme.yaml"
 SOURCES = "research/sources.yaml"
+QUESTIONS = "research/questions.yaml"
 INSTITUTIONS = "research/institutions.yaml"
 AWARDS = "research/award_screening.yaml"
 FIXTURE = REPO / "backend" / "tests" / "fixtures" / "rent_tax_credit_2026.json"
@@ -87,6 +89,7 @@ MISTAKES = [
         "published requires verified",
     ),
     # registers
+    ("question not marked", QUESTIONS, "    blocking: true\n", "", "blocking must be true or"),
     ("bad institution id", INSTITUTIONS, "id: INST-NI-QUB", "id: QUB", "id must look like"),
     ("checklist typo", INSTITUTIONS, "access_office:", "acces_office:", "exactly the items"),
     (
@@ -127,7 +130,20 @@ verification:
 """
 
 
+def check_every_source_twice(root: Path) -> None:
+    """Real sources gain checks over time, so give each one two matching checks."""
+    path = root / SOURCES
+    register = yaml.safe_load(path.read_text(encoding="utf-8"))
+    for source in register["sources"]:
+        source["checks"] = [
+            {"date": date(2026, 12, day), "by": "claude", "content_hash": "sha256:same"}
+            for day in (1, 2)
+        ]
+    path.write_text(yaml.safe_dump(register, allow_unicode=True), encoding="utf-8")
+
+
 def test_claude_can_verify_a_record_with_its_judgements_written(copy: Path) -> None:
+    check_every_source_twice(copy)
     set_verification(copy / RTC, CLAUDE_BLOCK)
     assert validator.main() == 0, validator.errors
 
@@ -172,7 +188,7 @@ def test_claude_cannot_verify_on_weak_or_changed_sources(
 def test_verified_needs_blocking_questions_resolved(copy: Path) -> None:
     set_verification(copy / RTC, CLAUDE_BLOCK)
     replace_once(copy / RTC, "questions: []", "questions: [Q-001]")
-    path = copy / "research/questions.yaml"
+    path = copy / QUESTIONS
     register = yaml.safe_load(path.read_text(encoding="utf-8"))
     question = next(q for q in register["questions"] if q["id"] == "Q-001")
     question.update(status="open", blocking=True)

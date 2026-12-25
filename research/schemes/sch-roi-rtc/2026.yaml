@@ -9,7 +9,7 @@ tax_year: 2026
 academic_year: not_applicable
 valid_from: 2026-01-01
 valid_to: 2026-12-31
-verification_status: awaiting_verification
+verification_status: researching
 publication_status: unpublished
 questions: []        # Q-008 resolved: the Budget 2027 increase starts in tax year 2027, so 2026 keeps these amounts
 
@@ -21,6 +21,7 @@ sources:
   - SRC-REV-RTC-CHILD
   - SRC-REV-RTC-AMOUNT
   - SRC-REV-RTC-CLAIM
+  - SRC-ISB-RTC-2022
 
 application:
   windows:
@@ -122,7 +123,7 @@ rules:
             quote: "You cannot claim the Rent Tax Credit if you are a ‘supported tenant’."
         - condition:
             id: landlord_not_ahb
-            plain_english: Your landlord isn't a Housing Association or Approved Housing Body.
+            plain_english: Your landlord isn't a council, a housing association or another State body.
             field: landlord_is_housing_body
             operator: equals
             value: false
@@ -130,6 +131,13 @@ rules:
             source: SRC-REV-RTC-ALL
             locator: Landlord
             quote: "You cannot claim the Rent Tax Credit if your landlord is a Housing Association or Approved Housing Body."
+            note: >-
+              The law also rules out councils (housing authorities), Ministers and the Commissioners of
+              Public Works.
+            note_source:
+              source: SRC-ISB-RTC-2022
+              locator: "Section 473B(1), definition of specified landlord"
+              quote: "(c) a housing authority within the meaning of the Housing (Miscellaneous Provisions) Act 1992"
         - manual:
             id: tenancy_with_landlord_consent
             kind: check
@@ -302,22 +310,33 @@ rules:
             source: SRC-REV-RTC-CHILD
             locator: Age of child
             quote: "The child must have been under 23 at the start of the tax year in which he or she first commenced an approved course for the Rent Tax Credit to apply."
-        - condition:
-            id: no_state_housing_support_child
-            plain_english: Your rent isn't supported by HAP, Rent Supplement or the Rental Accommodation Scheme.
-            field: receives_state_housing_support
-            operator: equals
-            value: false
-            basis: interpretation
-            source: SRC-REV-RTC-ALL
-            locator: Supported tenant
-            quote: "You cannot claim the Rent Tax Credit if you are a ‘supported tenant’."
-            note: >-
-              FLAGGED: Revenue says "you" (the claimant), but in the parent path the tenant is the
-              child. Applying it to the child's tenancy is Claude's reading.
+        - any:
+            - condition:
+                id: no_state_housing_support_child
+                plain_english: Your rent isn't supported by HAP, Rent Supplement or the Rental Accommodation Scheme.
+                field: receives_state_housing_support
+                operator: equals
+                value: false
+                basis: interpretation
+                source: SRC-REV-RTC-ALL
+                locator: Supported tenant
+                quote: "You cannot claim the Rent Tax Credit if you are a ‘supported tenant’."
+                note: >-
+                  Revenue says "you" (the claimant), but in the parent path the tenant is the child, so
+                  support for the child's tenancy is an exception for Revenue to decide, not a "no".
+            - manual:
+                id: child_tenancy_supported
+                kind: exception
+                plain_english: >-
+                  If the support is paid for your child's tenancy and you don't get any yourself, ask Revenue.
+                  The law stops a claim when the person claiming is the supported tenant.
+                basis: official
+                source: SRC-ISB-RTC-2022
+                locator: "Section 473B(6)(a)"
+                quote: "(ii) the claimant is a supported tenant"
         - condition:
             id: landlord_not_ahb_child
-            plain_english: The landlord isn't a Housing Association or Approved Housing Body.
+            plain_english: The landlord isn't a council, a housing association or another State body.
             field: landlord_is_housing_body
             operator: equals
             value: false
@@ -325,6 +344,13 @@ rules:
             source: SRC-REV-RTC-ALL
             locator: Landlord
             quote: "You cannot claim the Rent Tax Credit if your landlord is a Housing Association or Approved Housing Body."
+            note: >-
+              The law also rules out councils (housing authorities), Ministers and the Commissioners of
+              Public Works.
+            note_source:
+              source: SRC-ISB-RTC-2022
+              locator: "Section 473B(1), definition of specified landlord"
+              quote: "(c) a housing authority within the meaning of the Housing (Miscellaneous Provisions) Act 1992"
         - manual:
             id: tenancy_with_landlord_consent_child
             kind: check
