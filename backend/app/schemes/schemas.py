@@ -55,6 +55,18 @@ class Window(BaseModel):
     missing: dict[str, MissingReason] = Field(description="Why a date is null")
 
 
+class MayFit(BaseModel):
+    """Who the rules don't rule out, going by this one answer. It isn't a yes."""
+
+    college: list[Literal["ucd", "qub", "other"]]
+    study_level: list[Literal["undergraduate", "postgraduate"]]
+
+
+class ListedScheme(SchemeSummary):
+    windows: list[Window] = Field(description="Of every year listed")
+    may_fit: MayFit
+
+
 class Amount(BaseModel):
     component: str
     amount: Decimal = Field(description="Sent as text, so no cent is lost")
@@ -119,6 +131,7 @@ class Relationship(Quoted):
     relation_type: RelationType
     note: str
     related_scheme_id: str | None = Field(description="null if that scheme isn't published")
+    related_scheme_name: str | None
 
 
 class SchemeDetail(SchemeSummary):

@@ -77,7 +77,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/SchemeSummary"
+                    "$ref": "#/components/schemas/ListedScheme"
                   },
                   "title": "Response List Schemes Api V1 Schemes Get"
                 }
@@ -842,6 +842,127 @@
         "title": "Jurisdiction",
         "description": "Where a scheme or college is. Organisations and sources may also be UK-wide."
       },
+      "ListedScheme": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "provider": {
+            "type": "string",
+            "title": "Provider"
+          },
+          "jurisdiction": {
+            "$ref": "#/components/schemas/Jurisdiction",
+            "description": "Where the provider is. The rules say who can apply, and it can be wider"
+          },
+          "category": {
+            "$ref": "#/components/schemas/Category"
+          },
+          "benefit_type": {
+            "$ref": "#/components/schemas/BenefitType"
+          },
+          "discretionary": {
+            "type": "boolean",
+            "title": "Discretionary",
+            "description": "Places or funds are limited, so the provider decides"
+          },
+          "repayable": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Repayable"
+          },
+          "years": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Years",
+            "description": "Newest first"
+          },
+          "published": {
+            "type": "boolean",
+            "title": "Published",
+            "description": "False only in a preview"
+          },
+          "windows": {
+            "items": {
+              "$ref": "#/components/schemas/Window"
+            },
+            "type": "array",
+            "title": "Windows",
+            "description": "Of every year listed"
+          },
+          "may_fit": {
+            "$ref": "#/components/schemas/MayFit"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "description",
+          "provider",
+          "jurisdiction",
+          "category",
+          "benefit_type",
+          "discretionary",
+          "repayable",
+          "years",
+          "published",
+          "windows",
+          "may_fit"
+        ],
+        "title": "ListedScheme"
+      },
+      "MayFit": {
+        "properties": {
+          "college": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "ucd",
+                "qub",
+                "other"
+              ]
+            },
+            "type": "array",
+            "title": "College"
+          },
+          "study_level": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "undergraduate",
+                "postgraduate"
+              ]
+            },
+            "type": "array",
+            "title": "Study Level"
+          }
+        },
+        "type": "object",
+        "required": [
+          "college",
+          "study_level"
+        ],
+        "title": "MayFit",
+        "description": "Who the rules don't rule out, going by this one answer. It isn't a yes."
+      },
       "MissingReason": {
         "type": "string",
         "enum": [
@@ -1100,6 +1221,17 @@
             ],
             "title": "Related Scheme Id",
             "description": "null if that scheme isn't published"
+          },
+          "related_scheme_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Related Scheme Name"
           }
         },
         "type": "object",
@@ -1110,7 +1242,8 @@
           "quote",
           "relation_type",
           "note",
-          "related_scheme_id"
+          "related_scheme_id",
+          "related_scheme_name"
         ],
         "title": "Relationship",
         "description": "Whether two schemes can be combined. Shown as a note: the rules don't use it."
@@ -1535,80 +1668,6 @@
           "sources"
         ],
         "title": "SchemeDetail"
-      },
-      "SchemeSummary": {
-        "properties": {
-          "id": {
-            "type": "string",
-            "title": "Id"
-          },
-          "name": {
-            "type": "string",
-            "title": "Name"
-          },
-          "description": {
-            "type": "string",
-            "title": "Description"
-          },
-          "provider": {
-            "type": "string",
-            "title": "Provider"
-          },
-          "jurisdiction": {
-            "$ref": "#/components/schemas/Jurisdiction",
-            "description": "Where the provider is. The rules say who can apply, and it can be wider"
-          },
-          "category": {
-            "$ref": "#/components/schemas/Category"
-          },
-          "benefit_type": {
-            "$ref": "#/components/schemas/BenefitType"
-          },
-          "discretionary": {
-            "type": "boolean",
-            "title": "Discretionary",
-            "description": "Places or funds are limited, so the provider decides"
-          },
-          "repayable": {
-            "anyOf": [
-              {
-                "type": "boolean"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Repayable"
-          },
-          "years": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array",
-            "title": "Years",
-            "description": "Newest first"
-          },
-          "published": {
-            "type": "boolean",
-            "title": "Published",
-            "description": "False only in a preview"
-          }
-        },
-        "type": "object",
-        "required": [
-          "id",
-          "name",
-          "description",
-          "provider",
-          "jurisdiction",
-          "category",
-          "benefit_type",
-          "discretionary",
-          "repayable",
-          "years",
-          "published"
-        ],
-        "title": "SchemeSummary"
       },
       "SourceLink": {
         "properties": {

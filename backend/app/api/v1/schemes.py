@@ -5,7 +5,7 @@ from fastapi import APIRouter, HTTPException
 from app.api.dependencies import CurrentSettings, ReadOnlySession, Today
 from app.core.vocabulary import Category, Jurisdiction
 from app.schemes import service
-from app.schemes.schemas import SchemeDetail, SchemeSummary
+from app.schemes.schemas import ListedScheme, SchemeDetail
 
 router = APIRouter(prefix="/schemes", tags=["schemes"])
 
@@ -14,12 +14,17 @@ router = APIRouter(prefix="/schemes", tags=["schemes"])
 def list_schemes(
     session: ReadOnlySession,
     settings: CurrentSettings,
+    today: Today,
     jurisdiction: Jurisdiction | None = None,
     category: Category | None = None,
-) -> list[SchemeSummary]:
+) -> list[ListedScheme]:
     """Every published scheme, by name."""
     return service.list_schemes(
-        session, preview=settings.preview_verified, jurisdiction=jurisdiction, category=category
+        session,
+        today,
+        preview=settings.preview_verified,
+        jurisdiction=jurisdiction,
+        category=category,
     )
 
 

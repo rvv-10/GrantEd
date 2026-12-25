@@ -8,6 +8,7 @@ from itertools import groupby
 from sqlalchemy.orm import Session
 
 from app.core.vocabulary import Category, Jurisdiction, MissingReason, PublicationStatus
+from app.eligibility.evaluate import Profile, evaluate
 from app.eligibility.rules import (
     AllNode,
     AnyNode,
@@ -18,7 +19,10 @@ from app.eligibility.rules import (
     parse_rule,
 )
 from app.eligibility.rules import Requirement as RuleRequirement
+from app.eligibility.truth import Truth
 from app.institutions import repository as institutions
+from app.institutions.service import college_facts
+from app.profile.fields import FIELDS
 from app.schemes import repository
 from app.schemes.models import (
     AmountSchedule,
@@ -29,12 +33,13 @@ from app.schemes.models import (
 )
 from app.schemes.schemas import (
     Amount,
+    ListedScheme,
+    MayFit,
     Relationship,
     Requirement,
     Rule,
     RuleGroup,
     SchemeDetail,
-    SchemeSummary,
     Version,
     Window,
     WindowStatus,
@@ -46,19 +51,63 @@ from app.sources.schemas import CheckedSource, Fact, SourceLink
 
 def list_schemes(
     session: Session,
+    today: date,
     *,
     preview: bool,
     jurisdiction: Jurisdiction | None = None,
     category: Category | None = None,
-) -> list[SchemeSummary]:
+) -> list[ListedScheme]:
     rows = repository.list_versions(
         session, include_verified=preview, jurisdiction=jurisdiction, category=category
     )
     providers = institutions.get_organisation_names(session)
-    return [
-        SchemeSummary(**_summary(scheme, [version for _, version in group], providers))
-        for scheme, group in groupby(rows, key=lambda row: row[0])
+    ids = [version.id for _, version in rows]
+    windows = repository.list_windows(session, ids)
+    rules = [
+        (rule.scheme_version_id, parse_rule(rule.rule_definition))
+        for rule in repository.list_rules_of(session, ids)
     ]
+    # What each choice says about a student, once for the whole list.
+    choices = {
+        "college": {
+            college: {"college": college, **college_facts(session, college)}
+            for college in FIELDS["college"].choices
+        },
+        "study_level": {level: {"study_level": level} for level in FIELDS["study_level"].choices},
+    }
+    listed = []
+    for scheme, group in groupby(rows, key=lambda row: row[0]):
+        versions = [version for _, version in group]
+        own = {version.id for version in versions}
+        trees = [tree for version_id, tree in rules if version_id in own]
+        listed.append(
+            ListedScheme(
+                **_summary(scheme, versions, providers),
+                windows=[
+                    describe_window(window, today)
+                    for window in windows
+                    if window.scheme_version_id in own
+                ],
+                may_fit=MayFit(
+                    **{
+                        field: [
+                            choice
+                            for choice, profile in profiles.items()
+                            if any(is_possible(tree, profile, today) for tree in trees)
+                        ]
+                        for field, profiles in choices.items()
+                    }
+                ),
+            )
+        )
+    return listed
+
+
+def is_possible(rule: Node, profile: Profile, today: date) -> bool:
+    """False only if these answers alone rule it out. The engine judges, so there's no second copy
+    of who a scheme is for."""
+    found = evaluate(profile, rule, today)
+    return found.result is not Truth.FALSE and not found.needs_exception
 
 
 def get_scheme(
@@ -81,13 +130,13 @@ def get_scheme(
     windows = repository.list_windows(session, ids)
     amounts = repository.list_amounts(session, ids)
     rules = repository.list_rules_of(session, ids)
-    shown = repository.list_visible_scheme_ids(session, include_verified=preview)
+    shown = repository.get_visible_names(session, include_verified=preview)
     return SchemeDetail(
         **_summary(scheme, versions, institutions.get_organisation_names(session)),
         year_basis=scheme.year_basis,
         official_url=scheme.official_url,
         relationships=[
-            _relationship(link, evidence, links, is_shown=link.related_scheme_id in shown)
+            _relationship(link, evidence, links, shown)
             for link in repository.list_relationships(session, scheme_id)
         ],
         versions=[
@@ -187,15 +236,15 @@ def _relationship(
     link: SchemeRelationship,
     evidence: Iterable[Evidence],
     links: dict[str, Source],
-    *,
-    is_shown: bool,
+    shown: dict[str, str],
 ) -> Relationship:
     fact_key = f"relationship.{link.related_scheme_id}"
     proof = next(item for item in evidence if item.fact_key == fact_key)
     return Relationship(
         relation_type=link.relation_type,
         note=link.note,
-        related_scheme_id=link.related_scheme_id if is_shown else None,
+        related_scheme_id=link.related_scheme_id if link.related_scheme_id in shown else None,
+        related_scheme_name=shown.get(link.related_scheme_id),
         basis=proof.basis,
         source=link_to(links[proof.source_id]),
         locator=proof.locator,

@@ -481,6 +481,54 @@ export interface components {
          * @enum {string}
          */
         Jurisdiction: "ROI" | "NI";
+        /** ListedScheme */
+        ListedScheme: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Description */
+            description: string;
+            /** Provider */
+            provider: string;
+            /** @description Where the provider is. The rules say who can apply, and it can be wider */
+            jurisdiction: components["schemas"]["Jurisdiction"];
+            category: components["schemas"]["Category"];
+            benefit_type: components["schemas"]["BenefitType"];
+            /**
+             * Discretionary
+             * @description Places or funds are limited, so the provider decides
+             */
+            discretionary: boolean;
+            /** Repayable */
+            repayable: boolean | null;
+            /**
+             * Years
+             * @description Newest first
+             */
+            years: string[];
+            /**
+             * Published
+             * @description False only in a preview
+             */
+            published: boolean;
+            /**
+             * Windows
+             * @description Of every year listed
+             */
+            windows: components["schemas"]["Window"][];
+            may_fit: components["schemas"]["MayFit"];
+        };
+        /**
+         * MayFit
+         * @description Who the rules don't rule out, going by this one answer. It isn't a yes.
+         */
+        MayFit: {
+            /** College */
+            college: ("ucd" | "qub" | "other")[];
+            /** Study Level */
+            study_level: ("undergraduate" | "postgraduate")[];
+        };
         /**
          * MissingReason
          * @description Why a value is NULL (ADR 0004).
@@ -619,6 +667,8 @@ export interface components {
              * @description null if that scheme isn't published
              */
             related_scheme_id: string | null;
+            /** Related Scheme Name */
+            related_scheme_name: string | null;
         };
         /**
          * Requirement
@@ -796,38 +846,6 @@ export interface components {
             /** Sources */
             sources: components["schemas"]["CheckedSource"][];
         };
-        /** SchemeSummary */
-        SchemeSummary: {
-            /** Id */
-            id: string;
-            /** Name */
-            name: string;
-            /** Description */
-            description: string;
-            /** Provider */
-            provider: string;
-            /** @description Where the provider is. The rules say who can apply, and it can be wider */
-            jurisdiction: components["schemas"]["Jurisdiction"];
-            category: components["schemas"]["Category"];
-            benefit_type: components["schemas"]["BenefitType"];
-            /**
-             * Discretionary
-             * @description Places or funds are limited, so the provider decides
-             */
-            discretionary: boolean;
-            /** Repayable */
-            repayable: boolean | null;
-            /**
-             * Years
-             * @description Newest first
-             */
-            years: string[];
-            /**
-             * Published
-             * @description False only in a preview
-             */
-            published: boolean;
-        };
         /** SourceLink */
         SourceLink: {
             /** Id */
@@ -987,7 +1005,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["SchemeSummary"][];
+                    "application/json": components["schemas"]["ListedScheme"][];
                 };
             };
             /** @description Validation Error */
