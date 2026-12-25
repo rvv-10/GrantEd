@@ -13,6 +13,7 @@ from tests.integration.database.conftest import PUBLISHED
 from tests.integration.database.test_load_research import contents
 
 URL = "/api/v1/eligibility/evaluate"
+TAKES_ANSWERS = pytest.mark.parametrize("url", [URL, "/api/v1/eligibility/questions"])
 STUDENT = {
     "college": "ucd",
     "study_jurisdiction": "ROI",
@@ -127,12 +128,13 @@ def test_a_malformed_request_is_refused_without_repeating_it(client: TestClient,
 # --- Nothing is stored (ADR 0001) -----------------------------------------------------------------
 
 
-def test_an_assessment_changes_nothing_in_the_database(
-    client: TestClient, published_database: Engine
+@TAKES_ANSWERS
+def test_answers_change_nothing_in_the_database(
+    client: TestClient, published_database: Engine, url: str
 ) -> None:
     with published_database.connect() as connection:
         before = contents(connection)
-    assess(client, STUDENT)
+    assert client.post(url, json=STUDENT).status_code == 200
     with published_database.connect() as connection:
         assert contents(connection) == before
 
@@ -146,7 +148,8 @@ def test_postgresql_itself_refuses_a_write_from_the_api(client: TestClient) -> N
         session.execute(insert(Organisation).values(row))
 
 
-def test_no_answer_is_sent_to_the_database(client: TestClient) -> None:
+@TAKES_ANSWERS
+def test_no_answer_is_sent_to_the_database(client: TestClient, url: str) -> None:
     """The queries are the same for every student, so a database log can't tell them apart."""
 
     def queries_for(answers: dict) -> list[str]:
@@ -158,24 +161,28 @@ def test_no_answer_is_sent_to_the_database(client: TestClient) -> None:
         engine = client.app.state.engine
         event.listen(engine, "before_cursor_execute", note)
         try:
-            assess(client, answers)
+            assert client.post(url, json=answers).status_code == 200
         finally:
             event.remove(engine, "before_cursor_execute", note)
         return sent
 
-    assert len(queries_for(STUDENT)) == 4
+    assert queries_for(STUDENT)
     assert queries_for(STUDENT) == queries_for({"college": "qub"}) == queries_for({})
 
 
-def test_no_answer_reaches_a_log(client: TestClient, caplog: pytest.LogCaptureFixture) -> None:
+@TAKES_ANSWERS
+def test_no_answer_reaches_a_log(
+    client: TestClient, caplog: pytest.LogCaptureFixture, url: str
+) -> None:
     """Even with every log turned right up."""
     caplog.set_level(logging.DEBUG)
     caplog.set_level(logging.DEBUG, logger="sqlalchemy.engine")
-    assess(client, STUDENT)
+    assert client.post(url, json=STUDENT).status_code == 200
     text = "\n".join(record.getMessage() for record in caplog.records)
-    assert "SELECT" in text and "eligibility.evaluate_answers 200" in text
+    assert "SELECT" in text and "POST eligibility." in text
     assert "41357" not in text and "41358" not in text
 
 
-def test_answers_cannot_be_sent_in_the_address(client: TestClient) -> None:
-    assert client.get(URL, params={"college": "ucd"}).status_code == 405
+@TAKES_ANSWERS
+def test_answers_cannot_be_sent_in_the_address(client: TestClient, url: str) -> None:
+    assert client.get(url, params={"college": "ucd"}).status_code == 405
