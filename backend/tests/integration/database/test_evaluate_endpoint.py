@@ -1,9 +1,6 @@
 """POST /api/v1/eligibility/evaluate, against the real research in a real database."""
 
 import logging
-from collections.abc import Iterator
-from datetime import date
-from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
@@ -11,17 +8,11 @@ from sqlalchemy import Engine, event, insert
 from sqlalchemy.exc import DBAPIError
 from sqlalchemy.orm import Session
 
-from app.core.settings import Environment, Settings
 from app.institutions.models import Organisation
-from app.main import create_app
-from scripts.load_research import load, read_research
-from tests.integration.database.conftest import migrate, new_database
+from tests.integration.database.conftest import PUBLISHED
 from tests.integration.database.test_load_research import contents
 
-RESEARCH = Path(__file__).resolve().parents[4] / "research"
 URL = "/api/v1/eligibility/evaluate"
-# The real records aren't published. These tests publish a few in their own database.
-PUBLISHED = {"SCH-ROI-SAF", "SCH-ROI-SUSI-FEE", "SCH-ROI-UCD-CNF", "SCH-NI-SCL"}
 STUDENT = {
     "college": "ucd",
     "study_jurisdiction": "ROI",
@@ -39,40 +30,6 @@ STUDENT = {
 }
 
 
-@pytest.fixture(scope="module")
-def database() -> Iterator[Engine]:
-    research = read_research(RESEARCH)
-    for version in research.rows["scheme_versions"]:
-        chosen = version["scheme_id"] in PUBLISHED
-        version["publication_status"] = "published" if chosen else "unpublished"
-        version["published_on"] = date(2027, 1, 20) if chosen else None
-        if version["scheme_id"] == "SCH-NI-SCL":
-            version["publication_status"] = "archived"
-    with new_database() as engine:
-        with engine.begin() as connection:
-            migrate(connection, "head")
-        with engine.begin() as connection:
-            load(connection, research)
-        yield engine
-
-
-def client_for(database: Engine, *, preview: bool = False) -> Iterator[TestClient]:
-    url = database.url.render_as_string(hide_password=False)
-    settings = Settings(environment=Environment.TEST, database_url=url, preview_verified=preview)
-    with TestClient(create_app(settings)) as client:  # `with` closes the connections at the end
-        yield client
-
-
-@pytest.fixture(scope="module")
-def client(database: Engine) -> Iterator[TestClient]:
-    yield from client_for(database)
-
-
-@pytest.fixture(scope="module")
-def preview(database: Engine) -> Iterator[TestClient]:
-    yield from client_for(database, preview=True)
-
-
 def assess(client: TestClient, answers: dict) -> dict[str, dict]:
     response = client.post(URL, json=answers)
     assert response.status_code == 200, response.text
@@ -81,7 +38,7 @@ def assess(client: TestClient, answers: dict) -> dict[str, dict]:
 
 def test_only_published_versions_are_used(client: TestClient) -> None:
     results = assess(client, STUDENT)
-    assert set(results) == PUBLISHED - {"SCH-NI-SCL"}  # that one is archived
+    assert set(results) == PUBLISHED
     assert all(result["published"] for result in results.values())
 
 
@@ -147,12 +104,12 @@ def test_a_wrong_answer_is_refused_with_the_reason(client: TestClient) -> None:
 
 
 def test_an_assessment_changes_nothing_in_the_database(
-    client: TestClient, database: Engine
+    client: TestClient, published_database: Engine
 ) -> None:
-    with database.connect() as connection:
+    with published_database.connect() as connection:
         before = contents(connection)
     assess(client, STUDENT)
-    with database.connect() as connection:
+    with published_database.connect() as connection:
         assert contents(connection) == before
 
 

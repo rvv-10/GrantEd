@@ -6,6 +6,8 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
+from app.schemes.schemas import Requirement
+
 NOTICE = (
     "This is guidance, not an official decision. Only the provider can decide. "
     "Check the linked official page before you apply."
@@ -21,23 +23,10 @@ class Group(StrEnum):
     NOT_MATCHED = "not_matched"
 
 
-class SourceLink(BaseModel):
-    id: str
-    title: str
-    url: str
-
-
-class Reason(BaseModel):
+class Reason(Requirement):
     """One requirement, how it came out, and the official words behind it."""
 
-    id: str
-    kind: Literal["condition", "check", "exception"]
     result: Literal["TRUE", "FALSE", "UNKNOWN"]
-    plain_english: str
-    basis: Literal["official", "interpretation"]
-    source: SourceLink
-    locator: str
-    quote: str
 
 
 class Result(BaseModel):

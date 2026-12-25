@@ -52,7 +52,7 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 - [x] Day 10 (25 Dec, issue 8): load research into PostgreSQL
 - [x] Day 11 (25 Dec, issue 9): rule models, operators and `evaluate`
 - [x] Day 12 (25 Dec, issue 10): field registry and the evaluate endpoint
-- [ ] Day 13 (issue 11): read-only scheme catalogue API
+- [x] Day 13 (25 Dec, issue 11): read-only scheme catalogue API
 - [ ] Day 14 (issue 12): one set of validation models, and the Week 2 review
 - [ ] CI rejects edits to a published version file (issue 13)
 
@@ -63,7 +63,7 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 | Research database | Implemented as Git registers and validated in CI: 121 sources, 16 version files (15 schemes), 20 schemes in the inventory. 13 version files are verified by Claude (ADR 0010). `SCH-ROI-RTC` 2026 and `SCH-ROI-TFR` 2026 are due their last second check on 26 Dec; `SCH-ROI-RTC` 2027 waits for Revenue's 2027 claim page. Nothing is published |
 | Data model | Implemented and tested (Days 9–10): 12 tables, two migrations that can be undone, and a loader that fills them from `research/` |
 | Eligibility engine | Implemented and tested (Day 11): rule models, operators, money bands and `evaluate`, checked against all 19 recorded rule trees |
-| API | Implemented and tested: health check (Day 8) and `POST /api/v1/eligibility/evaluate` (Day 12), read-only and with no answer in any log or query. The scheme catalogue is designed (Day 13) |
+| API | Implemented and tested: health check (Day 8), `POST /api/v1/eligibility/evaluate` (Day 12), and `GET /api/v1/schemes` and `/schemes/{id}` (Day 13). Read-only, with no answer in any log or query |
 | Frontend | Not started (Week 3) |
 | Source checker | Designed (ADR 0003) |
 | Deployment | Designed (Week 4) |
@@ -104,6 +104,15 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-25 (Day 13)
+- **Owner did:** ran the API, database and loader on their own Windows machine, and got a 200 from the evaluate endpoint
+- **Built:** the scheme catalogue: a filtered list, and one scheme with its amounts, dates, rules in plain English and sources (implemented, tested, and tried on a running server)
+- **Decided:** a window says `open` only when the recorded dates show it. Otherwise it says `check`, because many windows have no stated opening date
+- **Found on the way:** the quote behind "plus €4,950 for each other student" wasn't shown anywhere, and a fact could name an unpublished scheme. Both fixed and tested
+- **Learned:** why a hidden scheme and a missing one must give the same 404; why "today" needs a time zone when a deadline depends on it
+- **For Week 3:** a result card needs the deadline next to it. The SUSI grant can match a student and still be closed
+- **Next task:** the last second checks (26 Dec), then Day 14 (issue 12), one set of validation models and the Week 2 review
 
 ### 2026-12-25 (Day 12)
 - **Built:** the question registry, `POST /api/v1/eligibility/evaluate`, and the grouping of results (implemented, tested, and tried on a running server: 13 explained results in about 12 ms)
