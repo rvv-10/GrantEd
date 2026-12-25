@@ -1,9 +1,9 @@
 # Research questions (ADR 0005). This is the only copy; docs/progress.md points here.
 # A record field set to `unknown` must list the question that tracks it (ADR 0004).
 #
-# status: open → answered (Claude found an answer with a quote; owner has not reviewed it)
-#              → resolved (owner found the quote on the page and accepted the answer;
-#                          records `resolved` date and `reviewed_by: owner`)
+# status: open → answered (Claude found an answer with a quote; its second check isn't done)
+#              → resolved (the answer was checked again and accepted;
+#                          records `resolved` date and `reviewed_by: claude` or `owner`, ADR 0010)
 # `answer`, `answer_source`, `locator`, `quote`, `answered` and `answered_by` are required once
 # status is `answered` or `resolved`. `findings` holds leads for questions that are still open.
 # blocking: true stops the linked version from reaching `verified`.

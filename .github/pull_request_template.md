@@ -26,11 +26,12 @@
 - [ ] Every fact has a locator and a short verbatim quote
 - [ ] **Claude's two checks:** first on ____, second on ____ (at least 24 hours later); quotes still match (ADR 0005)
 
-Flagged for owner review (unreachable sources, `interpretation` facts, tier-2/3-only facts, changed or conflicting figures, `unknown`s):
+Judgements made (unreachable sources, `interpretation` facts, tier-2/3-only facts, changed or conflicting figures, `unknown`s):
 
-- <!-- SRC-ID / fact — why it is flagged -->
+- <!-- SRC-ID / fact — what was decided and why -->
 
-- [ ] **Owner verification** (ADR 0006): confirmed in the owner's own chat message on ____, naming the records; the exact words are in each version's `verification` block. Leave unticked if not yet verified; the PR can still merge as unverified research
+- [ ] **Verification** (ADR 0010): each version set to `verified` has a `verification` block with its judgements. Leave unticked if nothing was verified; the PR can still merge as unverified research
+- [ ] `published` was set only on the owner's own chat message, copied into the `publication` block (ADR 0006)
 - [ ] `python backend/scripts/validate_research.py` passes (CI: `validate-research`)
 
 ## Status after merge

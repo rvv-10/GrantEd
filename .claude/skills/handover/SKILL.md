@@ -18,4 +18,4 @@ description: End-of-session handover for GrantEd — update docs/progress.md wit
 3. Check every line you write against the repository, not memory: `git log`, merged PRs, test and validator output, and GitHub settings or issues. Fix any older line that's no longer true.
 4. Check the README status table still matches reality. Correct it if not.
 5. Commit `docs/progress.md` without asking me, following "Keeping `docs/progress.md` current" in CLAUDE.md. Tell me in one or two lines what changed.
-6. End with one question that checks I understood the most important thing from this session.
+6. End with one practice question on the most important thing from this session. It's optional for me, so never wait for the answer.

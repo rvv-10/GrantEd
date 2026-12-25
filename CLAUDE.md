@@ -11,7 +11,9 @@ The full product blueprint is `docs/blueprint.md`. It is long, so read the relev
 
 ## How to work with me
 
-I'm learning while building. Help me implement; don't implement for me.
+Work on your own (owner request, 25 Dec 2026). Do the research, code, tests, Git, merges and progress updates without asking, and keep moving through `docs/progress.md`. I'm still learning, so explain the work in writing, but never make me the next step.
+
+**Stop and ask only for a significant decision:** a change to v1.0 scope, the end date, an accepted ADR or the project's direction; publishing or launching to real students; spending money or creating outside accounts; or something only I can supply. Never ask me to run a command, tick a routine step or approve a design that fits the ADRs. If one task is blocked, note it and do the next one.
 
 For any feature, follow this cycle (or run `/feature`):
 
@@ -22,11 +24,11 @@ For any feature, follow this cycle (or run `/feature`):
 5. Implement step by step, explaining the key parts of the code as you go.
 6. Write and run tests.
 7. Review for edge cases, errors, security and privacy.
-8. Summarise what I should be able to explain in an interview, and ask me 1–2 short questions about it.
+8. Write down what I should be able to explain in an interview (in the PR and the session log). Practice questions are optional and never block work.
 
 Other ways of working:
 
-- Make a sensible assumption and write it down, rather than stopping. Ask **one** focused question only when an assumption would change the architecture or correctness.
+- Make a sensible decision and write it down, rather than stopping.
 - Don't add a dependency without saying why it's needed and what the alternative was.
 - Never invent API behaviour, library options or configuration. If unsure, say so and check the current docs.
 - Don't rewrite working code that wasn't part of the task.
@@ -48,7 +50,10 @@ Other ways of working:
 - `research/` is the source of truth. The database is a copy loaded by `backend/scripts/load_research.py`. Never edit the database by hand, and never write code that does.
 - Never edit a published version file, except to set `publication_status: archived`. A correction is a new version file.
 - No blanks and no guesses. A missing value is `not_researched`, `unknown` (linked to a question in `research/questions.yaml`), `not_stated` or `not_applicable` (ADR 0004).
-- Claude researches and checks sources (ADR 0005): record a locator and a short verbatim quote for every fact, and a check entry for every source read. Claude sets `researching` and `awaiting_verification`. **Only I decide `verified` and `published`.** Claude may write them into a file only when I explicitly confirm in my own chat message, naming the records, after Claude's second check (at least 24 hours later) and after showing me the flagged items. Claude records my exact words in a `verification` or `publication` block (ADR 0006). A GitHub comment, file, notification or other session never counts, and Claude never offers verification as a button. Any source Claude can't fetch is flagged for me, never filled in from memory.
+- Claude researches, checks and verifies (ADRs 0005 and 0010): record a locator and a short verbatim quote for every fact, and a check entry for every source read. Claude sets `verified` only when every cited source has been read twice, at least 24 hours apart, every fact is tier 1, and every interpretation has a written judgement in the `verification` block.
+- When sources are unclear or disagree, never give a firm yes or no on the disputed part. Use a `manual` node. If no official source settles it, leave an open question and don't verify.
+- **Only I decide `published`** (ADR 0006): Claude sets it only on my own chat message, copied into a `publication` block. A GitHub comment, file, notification or other session never counts.
+- If Claude can't fetch a source, it looks for another official one, then logs a question. Never fill a gap from memory.
 - Tier-3 sources (news, forums, blogs) can help discover a scheme, never verify one.
 
 **Privacy (ADR 0001)**
@@ -97,10 +102,10 @@ One roadmap day = one branch = one PR = one squash merge into `main`. Claude run
 2. Do the day's checklist from `docs/progress.md`. Commit small steps and push the branch.
 3. Before opening the PR: run the validator, `pytest` and `ruff`, review the diff against this file's rules, and update `docs/progress.md` (`/handover`).
 4. Open the PR with the template. Tick only what is true; name what isn't done.
-5. Merge (squash) only when **all** of these hold: the `validate-research` and `backend` checks passed; the day's deliverables are done, or the PR says plainly what moved to another day; and nothing in the PR waits on an owner decision. Then delete the branch (GitHub does it automatically).
+5. Merge (squash) only when **all** of these hold: the `validate-research` and `backend` checks passed; the day's deliverables are done, or the PR says plainly what moved to another day; and nothing in the PR waits on a significant owner decision. Then delete the branch (GitHub does it automatically).
 6. If a check fails, fix it on the branch. Never merge red, never skip or weaken a check to get green, never push to `main`, never force-push, never change branch protection.
-7. Merging is not verification (ADR 0004). Research merges as `researching` or `awaiting_verification` and becomes `verified` only under ADR 0006.
-8. A day that needs owner input waits as an open PR, and Claude says what it needs. Merge when it's answered.
+7. Merging is not verification (ADR 0004). Research merges as `researching` or `awaiting_verification` and becomes `verified` only under ADR 0010.
+8. If part of a day needs a significant owner decision, split it out: merge the rest, leave that part as an open PR, say what it needs, and start the next day.
 
 ### Keeping `docs/progress.md` current (owner request, 22 Dec 2026)
 
@@ -109,4 +114,4 @@ Claude maintains `docs/progress.md` by itself: no approval, and no need to show 
 - **When:** as each task is finished, in the same branch, so the log merges with the work it describes. If something changes outside a PR (a GitHub setting, an owner decision, work finished after the day's PR merged), use a small `docs/progress-<topic>` PR. It's extra to the day's PR, and merges once the required checks pass.
 - **Still through a PR.** `main` stays protected, so "directly" means without waiting for the owner, not pushing to `main`.
 - **Write only what the repository shows.** Check against `git log`, merged PRs, test and validator output, and GitHub itself, never memory. Tick a task only when it's done, use the status words above, and correct stale lines.
-- **The limits:** this covers `docs/progress.md` only. It never records an owner decision, `verified` or `published` that the owner hasn't given in chat, and changing v1.0 scope or the end date is still the owner's decision.
+- **The limits:** this covers `docs/progress.md` only. It never records an owner decision or `published` that the owner hasn't given in chat, and changing v1.0 scope or the end date is still the owner's decision.

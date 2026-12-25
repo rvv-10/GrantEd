@@ -19,11 +19,11 @@ Answers stay in the browser and in the request. The API never stores them (ADR 0
 ```
 Source checker (scheduled GitHub Action) → opens issue
   → Claude edits research/*.yaml, checks sources twice (≥ 24 h apart)
-  → pull request + CI validation → owner reviews flagged items, sets `verified`
+  → pull request + CI validation → Claude sets `verified` with written judgements (ADR 0010)
   → merge → load_research.py seeds PostgreSQL
 ```
 
-Nothing reaches the database without a merged PR (ADR 0002). Merging is not verification: only the owner's `verified` status is, and only `published` versions reach students (ADRs 0004, 0005).
+Nothing reaches the database without a merged PR (ADR 0002). Merging is not verification (ADR 0004). Claude verifies, and only `published` versions reach students, which needs the owner's go-ahead (ADRs 0006, 0010).
 
 ## Dependency rule inside the backend
 

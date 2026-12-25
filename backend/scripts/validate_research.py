@@ -2,7 +2,7 @@
 
 An early, interim version of the Week 2 validator (brought forward on 22 Dec 2026 for CI).
 It checks the shapes in docs/database.md, the fields in docs/fields.md and the rules in ADRs
-0004 to 0009. It does NOT fetch sources, so it can't confirm that a quote is still on its page:
+0004 to 0010. It does NOT fetch sources, so it can't confirm that a quote is still on its page:
 that's Claude's source check.
 
 Usage (from the repository root):  python backend/scripts/validate_research.py
@@ -296,9 +296,9 @@ def check_questions(source_ids: set[str]) -> dict[str, dict]:
             for key in ("answer", "answer_source", "answered"):
                 if key not in q:
                     err(w, f"{status} question needs {key}")
-        by_owner = q.get("reviewed_by") == "owner" and is_date(q.get("resolved"))
-        if status == "resolved" and not by_owner:
-            err(w, "a resolved question needs reviewed_by: owner and a resolved date")
+        reviewed = q.get("reviewed_by") in CHECKERS and is_date(q.get("resolved"))
+        if status == "resolved" and not reviewed:
+            err(w, "a resolved question needs reviewed_by: claude or owner, and a resolved date")
         if q.get("answer_source") and q["answer_source"] not in source_ids:
             err(w, f"unknown answer_source {q['answer_source']}")
         for f in q.get("findings", []) or []:
@@ -472,13 +472,46 @@ def check_rule_node(
         err(where, f"unknown rule node '{kind}'")
 
 
+def interpretations(v: dict) -> set[str]:
+    """Every fact Claude had to interpret: a rule node's id, or 'closing dates' for a window."""
+    found = {p["id"] for _, key, _, p in walk(v.get("rules")) if key == "id" and is_reading(p)}
+    windows = (v.get("application") or {}).get("windows") or []
+    return found | ({"closing dates"} if any(is_reading(w) for w in windows) else set())
+
+
+def is_reading(fact: dict) -> bool:
+    return fact.get("basis") == "interpretation"
+
+
+def check_claude_verification(where: str, v: dict, sources: dict[str, dict]) -> None:
+    """ADR 0010: Claude may verify, but only on tier-1 evidence and with each judgement written."""
+    block = v["verification"]
+    if not is_date(block.get("verified_on")):
+        err(where, "verified_on must be a date")
+    explained: set[str] = set()
+    for judgement in block.get("judgements") or []:
+        if not judgement.get("about") or not judgement.get("decision"):
+            err(where, "each judgement needs about and decision")
+        explained.update(judgement.get("about") or [])
+    for fact in sorted(interpretations(v) - explained):
+        err(where, f"interpretation '{fact}' needs a judgement (ADR 0010)")
+    cited = {value for _, key, value, _ in walk(v) if key == "source"}
+    for sid in sorted(cited | set(v.get("sources", []))):
+        source = sources.get(sid, {})
+        if source.get("tier") != 1:
+            err(where, f"{sid} isn't tier 1, so it can't support a verified fact")
+        checks = source.get("checks") or []
+        if checks and checks[-1].get("change") == "under_review":
+            err(where, f"{sid} has a change still under_review")
+
+
 def check_owner_block(where: str, block: Any, by_key: str, on_key: str) -> None:
     """ADR 0006: the owner decides; the block records who, when and their exact words."""
     if not isinstance(block, dict):
         err(where, "needs a block recording the owner's decision (ADR 0006)")
         return
     if block.get(by_key) != "owner":
-        err(where, f"{by_key} must be owner")
+        err(where, f"{by_key} must be owner" + (" or claude" if by_key == "verified_by" else ""))
     if not is_date(block.get(on_key)):
         err(where, f"{on_key} must be a date")
     recorded_by = block.get("recorded_by")
@@ -597,9 +630,17 @@ def check_version(
             if len(claude_dates) < 2 and not any(c.get("by") == "owner" for c in checks):
                 err(w, f"{vstatus} needs Claude's second check (or an owner check) of {sid}")
 
-    # ADR 0004 + 0006
+    # ADR 0004, 0006 and 0010
     if vstatus == "verified":
-        check_owner_block(f"{w} verification", v.get("verification"), "verified_by", "verified_on")
+        block = v.get("verification")
+        if isinstance(block, dict) and block.get("verified_by") == "claude":
+            check_claude_verification(f"{w} verification", v, sources)
+        else:
+            check_owner_block(f"{w} verification", block, "verified_by", "verified_on")
+        for qid in v.get("questions", []):
+            q = questions.get(qid, {})
+            if q.get("blocking") and q.get("status") != "resolved":
+                err(w, f"verified with unresolved blocking question {qid}")
         if any(value == "not_researched" for _, _, value, _ in walk(v)):
             err(w, "a verified version may not contain not_researched (ADR 0004)")
     if pstatus in ("published", "archived"):
@@ -611,10 +652,6 @@ def check_version(
         for rel in scheme.get("relationships", []):
             if rel.get("related_scheme") not in recorded:
                 err(w, f"published, but related scheme {rel.get('related_scheme')} has no record")
-        for qid in v.get("questions", []):
-            q = questions.get(qid, {})
-            if q.get("blocking") and q.get("status") != "resolved":
-                err(w, f"published with unresolved blocking question {qid}")
 
 
 def check_schemes(

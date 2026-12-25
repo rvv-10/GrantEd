@@ -101,9 +101,7 @@ The only copy is `research/questions.yaml` (ADR 0005). Open: Q-010 (is a low inc
 
 Each is raised again on the day it's needed. A1 was settled on Day 7: no fuller README was ever committed, so one was written. A2 (code uses `granted`), C5 and C6 were settled on Day 6 (ADR 0008). A6, B4, B5, C1, C2, C3, C8 and C10–C13 were settled on Day 5 (`docs/database.md`, ADR 0007). C4 was half settled: the `discretionary` column stays, because it means something different from a `Manual` node. A4, A7, B1, B2, B3, B6 and D3 were settled on 22 Dec (ADRs 0004/0005, new schedule). D4 was settled on Day 2: the "what is it" page was added, and DPC and ICO stay tier 1 as regulators for privacy facts. On Day 3 the owner approved: C7 (rule trees exist only in YAML), C9 (natural keys: scheme id; scheme + year; per-version condition ids; amount component + start date) and C14 (one rule tree per claimant per version). D2 was settled too: standing rates pages over announcements. D1 was settled with the SUSI maintenance record: SUSI publishes one total per rate for the year, so there's no mid-year row.
 
-| Id | When | Question |
-| --- | --- | --- |
-| A5 | Any time | Should the blueprint be marked where ADRs override it? |
+A5 was settled on 25 Dec: the blueprint now says that ADRs override it. Nothing is left open.
 
 ## Known bugs
 
@@ -119,9 +117,15 @@ _None yet._
 
 ## Decisions needing an ADR
 
-_None right now. R4–R9 and the Day 3 approvals are in ADR 0007._
+_None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-25 (verification handed to Claude)
+- **Owner decided:** Claude verifies research, and works without stopping for routine steps. The owner is asked only about significant decisions, and still approves the launch
+- **Built:** ADR 0010; validator rules for Claude's verification (implemented, tested); CLAUDE.md, README, PR template and skills updated
+- **Learned:** why handing over a check should make the automatic checks stricter; why "verified by an AI" has to be said openly on the site
+- **Next task:** verify the 14 waiting records, then Day 8 (issue 6)
 
 ### 2026-12-25 (second check, part 3)
 - **Built:** second check of the last 54 pages; 13 records moved to `awaiting_verification`; gaps found by rereading each page against its record were fixed in `SCH-ROI-SUSI-FEE`, `SCH-ROI-SUSI-MAINT`, `SCH-NI-TFL`, `SCH-ROI-1916`, `SCH-ROI-SAF`, `SCH-ROI-FSD` and `SCH-ROI-UCD-THINKAGAIN`

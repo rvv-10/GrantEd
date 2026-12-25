@@ -13,8 +13,9 @@ An ADR records one significant decision: the context, what was decided, the alte
 | [0007](0007-database-design.md) | Database design: history from source checks, one evidence row per fact, and the plan's R4–R9 | Accepted | 2026-12-22 |
 | [0008](0008-manual-checks-are-unknown-with-a-reason.md) | Manual checks are UNKNOWN, and the engine says why | Accepted | 2026-12-22 |
 | [0009](0009-income-as-bands-with-household-limits.md) | Income is a band, and a limit can grow with the household | Accepted | 2026-12-22 |
+| [0010](0010-claude-verifies-research.md) | Claude verifies research; the owner approves the launch | Accepted | 2026-12-25 |
 
-ADR 0002 is partly superseded: by 0004 (merging is not verification), by 0005 (spreadsheet frozen; who does the re-check) and by 0007 (no stored change events or review tasks). ADRs 0004 and 0005 are partly superseded by 0006: the owner still decides `verified` and `published`, but Claude may record that decision.
+ADR 0002 is partly superseded: by 0004 (merging is not verification), by 0005 (spreadsheet frozen; who does the re-check) and by 0007 (no stored change events or review tasks). ADRs 0004 and 0005 are partly superseded by 0006: the owner still decides `verified` and `published`, but Claude may record that decision. ADR 0010 then hands `verified` to Claude, so ADR 0006 now covers only `published`.
 
 ## Template
 
