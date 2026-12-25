@@ -11,7 +11,7 @@ valid_source:
   source: SRC-SFNI-ACADYEAR
   locator: "How to work out your academic year, row: 1 August 2026 to 31 July 2027"
   quote: "The academic year which applies to you depends on your course start date."
-verification_status: researching
+verification_status: awaiting_verification
 publication_status: unpublished
 questions: []
 
@@ -23,6 +23,7 @@ sources:
   - SRC-SFNI-TFL-HOWMUCH
   - SRC-SFNI-TFL-WHAT
   - SRC-SFNI-TFL-WHO
+  - SRC-SFNI-GUIDE-2627
 
 application:
   windows:
@@ -286,6 +287,18 @@ rules:
                 source: SRC-SFNI-TFL-WHO
                 locator: An eligible exception residency type
                 quote: "Our eligible exception residency types can include refugees, those under humanitarian protection or their immediate family members."
+            - manual:
+                id: tuition_fee_only_route
+                kind: exception
+                plain_english: >-
+                  If you're an Irish citizen who lived in Ireland, the UK, the EEA or Switzerland for
+                  the 3 years before your course, you may get this loan for a course in Northern
+                  Ireland, even if you don't normally live there. Some EU citizens with pre-settled
+                  status can too.
+                basis: official
+                source: SRC-SFNI-GUIDE-2627
+                locator: Tuition fee only students
+                quote: "ROI nationals who have been ordinarily resident in the UK and Islands or the area comprising the UK, Gibraltar, EEA and Switzerland for the three years prior to the start of the course may be eligible for fee and maintenance support or fee support respectively"
         - any:
             - condition:
                 id: first_higher_education_degree

@@ -1,6 +1,6 @@
 # Fund for Students with Disabilities, academic year 2026/27. Drafted by Claude on 2026-12-22 (ADR 0005).
-# Two routes: colleges in ROI, and publicly funded colleges in the UK (including NI). The dates follow the 1 October to
-# 30 September year HEA gives for 2025/26, moved on by one year. That is an interpretation.
+# Two routes: colleges in ROI, and publicly funded colleges in the UK (including NI). The dates are the 1 October to
+# 30 September year HEA gives for 2026/27.
 
 scheme: SCH-ROI-FSD
 academic_year: 2026-27
@@ -8,10 +8,10 @@ tax_year: not_applicable
 valid_from: 2026-10-01
 valid_to: 2027-09-30
 valid_source:
-  source: SRC-HEA-FSD-GUIDE-2627
-  locator: B1
-  quote: "the 2025/26 academic year (i.e., from 1/10/2025 to 30/09/2026)"
-verification_status: researching
+  source: SRC-HEA-FSD-UK-2627
+  locator: B6 - Financial requirements
+  quote: "The financial year for the 2026/27 FSD is 1 October 2026 – 30 September 2027."
+verification_status: awaiting_verification
 publication_status: unpublished
 questions: []
 
@@ -47,12 +47,12 @@ application:
     quote: "Students are advised to register with the disability or access office in their college as soon as possible so that supports available through the FSD can be accessed."
   url: https://hea.ie/funding-governance-performance/funding/student-finance/fund-for-students-with-disabilities/
   required_documents: >-
-    Your college will ask for evidence of the disability. For a college outside the Republic of
-    Ireland, a GP's letter isn't accepted. GrantEd never asks for it.
+    Your college will ask for evidence of the disability from a suitable specialist. A GP's own
+    diagnosis isn't accepted. GrantEd never asks for it.
   required_documents_source:
-    source: SRC-HEA-FSD-UK-2627
-    locator: A3 - FSD vs. UK's Disabled Students' Allowances
-    quote: "A letter from a GP is not accepted as a medical diagnosis evidence of disability."
+    source: SRC-HEA-FSD-GUIDE-2627
+    locator: Part D - Eligibility criteria for support
+    quote: "A GP’s own diagnosis of a disability/condition is not acceptable as evidence of disability for the purposes of the FSD."
 
 amounts: not_applicable
 amounts_note: >-
@@ -222,6 +222,16 @@ rules:
                     source: SRC-HEA-FSD-UK-2627
                     locator: Appendix 2, Approved courses
                     quote: "which is maintained or assisted by recurrent grants from public funds"
+                - manual:
+                    id: uk_further_education_college
+                    kind: check
+                    plain_english: >-
+                      At a college of further and higher education, only courses at Higher National
+                      Diploma (HND) level or higher count.
+                    basis: official
+                    source: SRC-HEA-FSD
+                    locator: Eligible courses, exceptions for colleges in the UK and EU
+                    quote: "Courses in colleges of further and higher education (other than courses which are at Higher National Diploma level or higher)"
                 - condition:
                     id: uk_full_time
                     plain_english: You study full-time.

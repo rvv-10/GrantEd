@@ -135,6 +135,10 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:d9701910f744ce0b016ab5416e3f21188f7663febc15648ef89dfe5e1df2135e
+      - date: 2026-12-25
+        by: claude
+        content_hash: sha256:9bcd8cc18a317d60da94fb5437e5af7efcbc8cc86fefd44fb262ce72d3fb048c
+        change: none_to_facts     # only a Christmas opening-hours notice
 
   - id: SRC-SUSI-RESIDENCY
     title: "SUSI: Residency criteria"
@@ -148,6 +152,10 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:91fe5758b5d8127717eb02b569807bca8ae5dfd2bbdf4c222be639bdb6ee22f6
+      - date: 2026-12-25
+        by: claude
+        content_hash: sha256:38b6b6c00ff09b626aa81cf00d1ee9c57f7ae9b40912a4f4c966df11335e8659
+        change: none_to_facts     # only a Christmas opening-hours notice
 
   - id: SRC-SUSI-PROGRESSION
     title: "SUSI: Previous education and progression"
@@ -161,6 +169,10 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:d1465135162b6925800442ac08bd0087cc65b5865b7061917806f5c4e950e07e
+      - date: 2026-12-25
+        by: claude
+        content_hash: sha256:f09ff8545255fffe171e94fe702dcce91c9d786041bbfc2fcdb7a63aaa1a83d5
+        change: none_to_facts     # only a Christmas opening-hours notice
 
   - id: SRC-SUSI-LATE
     title: "SUSI: Late applications process 2026/27"
@@ -174,6 +186,10 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:29e336c4d67b09f8342206e6b7577158b47bafa6b650b700662afd0d0bb8da08
+      - date: 2026-12-25
+        by: claude
+        content_hash: sha256:5772bfb149ed65c2f631b27c16278258b52e1144383da5a732ed727dff23d857
+        change: none_to_facts     # only a Christmas opening-hours notice
 
   - id: SRC-SUSI-OPEN2627
     title: "SUSI: Applications open for academic year 2026/27"
@@ -187,6 +203,10 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:5975c6bef51fa5772884658b3859e93fc41a41d1ea7aaeb4477e08abc4d9106c
+      - date: 2026-12-25
+        by: claude
+        content_hash: sha256:919ad9900bf0f95f94d9794a3233e7345d2414f8069f8ee5662630cbebf2c28c
+        change: none_to_facts     # only a Christmas opening-hours notice
 
   - id: SRC-SUSI-HOWAPPLY
     title: "SUSI: How to apply"
@@ -200,6 +220,10 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:02729b9654cc378c48898664fd64f7d9dcbdcdd4b21b45578e7b0727482f1573
+      - date: 2026-12-25
+        by: claude
+        content_hash: sha256:5736b4a166372da569d2dfeb1b2e50f5b3a2258cd673421855b0148daaef541c
+        change: none_to_facts     # only a Christmas opening-hours notice
 
   - id: SRC-SUSI-GRANTS
     title: "SUSI: What grants are available?"
@@ -213,6 +237,10 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:d7b4607e122a30d845260b3c1c26936df74ec61cc6466bc54298bcf27c165c5a
+      - date: 2026-12-25
+        by: claude
+        content_hash: sha256:58aa9316242c57f1adf215e9c957417cf4ff0c18778e12a6f9f29a4a81f0c68c
+        change: none_to_facts     # only a Christmas opening-hours notice
 
   - id: SRC-SUSI-PAYMENTS
     title: "SUSI: Receiving your grant payment 2026/27"
@@ -226,6 +254,10 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:7fa613c903372bf8257e2331ed1bbea3cd0b66375dad2ec181578cdad483e723
+      - date: 2026-12-25
+        by: claude
+        content_hash: sha256:f675faf0d93536d12e3b5c77a0613a77639180d6be6a1aedb238af727c1da5cc
+        change: none_to_facts     # only a Christmas opening-hours notice
 
   - id: SRC-SUSI-RELEVANT-PERSON
     title: "SUSI: Relevant person in further and higher education"
@@ -239,6 +271,10 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:28773004b7f8ff9e8386af1d1426bd71ee8aa653b89022431ce1bd7226a3d1e2
+      - date: 2026-12-25
+        by: claude
+        content_hash: sha256:877394fd9ce696c250c18630fa8f1da05fcfb5f5696053fdc8967809a114a786
+        change: none_to_facts     # only a Christmas opening-hours notice
 
   - id: SRC-SUSI-FIELDTRIP
     title: "SUSI: Compulsory field trips"
@@ -252,6 +288,10 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:e040d5bcd04bcaff501ff71e092ac4a41145dd17873c3a775f33f27869a23886
+      - date: 2026-12-25
+        by: claude
+        content_hash: sha256:010d3c6ede27d67dcd6b9cf61de092d8fb85a8dd6b6b7a7ea85f668ae7742e3d
+        change: none_to_facts     # only a Christmas opening-hours notice
 
   - id: SRC-SUSI-OUTSIDE
     title: "SUSI: Income thresholds and rates for study outside the State 2026/27"
@@ -265,6 +305,10 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:4c5643f2583a3eacfa3a6c0c98f32dff03127db018e9efc6882f9424ef968466
+      - date: 2026-12-25
+        by: claude
+        content_hash: sha256:655c9ebbcc655f8ad26b1ccb8e4e292b4763fb4146db933d4330f1af25da77bc
+        change: none_to_facts     # only a Christmas opening-hours notice
 
   - id: SRC-SUSI-NOTES
     title: "SUSI: Important notes for grant applicants"
@@ -278,6 +322,10 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:48032ff7f98018e93425a9be673f908e5b7f9433874fba6ce889456b6e423e2c
+      - date: 2026-12-25
+        by: claude
+        content_hash: sha256:a2a5d54a3e48f782d6670c0b28f647871b33189b0895fcce3fcee165549b2655
+        change: none_to_facts     # only a Christmas opening-hours notice
 
   - id: SRC-SUSI-GLOSSARY
     title: "SUSI: Glossary"
@@ -291,6 +339,10 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:31cba1a89de4311ba1887fca62b64651cbe75cd933e70843094701eb1c6d1872
+      - date: 2026-12-25
+        by: claude
+        content_hash: sha256:e9d7eaa17806026629efaba44dc3254eab4f6e39ad846c08bde6223641944ae3
+        change: none_to_facts     # only a Christmas opening-hours notice
 
   - id: SRC-SUSI-SPECIAL
     title: "SUSI: Special rate of grant"
@@ -304,6 +356,10 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:d7f073d8a98b528f2cd3d25bd6cfeae174c710931a89e454e835477bd4deda44
+      - date: 2026-12-25
+        by: claude
+        content_hash: sha256:eb3eafc5b8f0147d27742dc160bce96287167564a2f9589f1dfc2d30c7c7e49b
+        change: none_to_facts     # only a Christmas opening-hours notice
 
   - id: SRC-DFHERIS
     title: "Department of Further and Higher Education, Research, Innovation and Science"
@@ -413,6 +469,9 @@ sources:
     publication_date: 2026-11-19
     checks:
       - date: 2026-12-22
+        by: claude
+        content_hash: sha256:7a9adbcda313e0d7509232ac09a7c51612e341525249e97ad07901a9e0b2850f
+      - date: 2026-12-25
         by: claude
         content_hash: sha256:7a9adbcda313e0d7509232ac09a7c51612e341525249e97ad07901a9e0b2850f
     notes: "Added on Day 7 (Q-004). States the lower 2026 disregard and that it depends on the Finance Act 2026."
@@ -548,6 +607,9 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:943ab7db2eb5ff92c6aabdbbd2ec2d865fd86b9ece62da359d91a70024ecd6d2
+      - date: 2026-12-25
+        by: claude
+        content_hash: sha256:943ab7db2eb5ff92c6aabdbbd2ec2d865fd86b9ece62da359d91a70024ecd6d2
 
   - id: SRC-REV-TFR-COURSES
     title: "Revenue: Tuition fees, approved colleges and courses"
@@ -559,6 +621,9 @@ sources:
     publication_date: 2026-08-06
     checks:
       - date: 2026-12-22
+        by: claude
+        content_hash: sha256:1862f49dcf18948ecb1829a386a55a54b43de4d2d63af30d5033fad1584b13ae
+      - date: 2026-12-25
         by: claude
         content_hash: sha256:1862f49dcf18948ecb1829a386a55a54b43de4d2d63af30d5033fad1584b13ae
 
@@ -574,6 +639,9 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:b62749db4f387ffb2106e2f65887cf3aaaafbc51e665b395c8189a096d2cc266
+      - date: 2026-12-25
+        by: claude
+        content_hash: sha256:b62749db4f387ffb2106e2f65887cf3aaaafbc51e665b395c8189a096d2cc266
 
   - id: SRC-REV-TFR-CLAIM
     title: "Revenue: Tuition fees, how to claim"
@@ -585,6 +653,9 @@ sources:
     publication_date: 2026-11-19
     checks:
       - date: 2026-12-22
+        by: claude
+        content_hash: sha256:48f6f0f6003654993285651d7d612dd9309eb219e6f560a069d2e75487ee0ab1
+      - date: 2026-12-25
         by: claude
         content_hash: sha256:48f6f0f6003654993285651d7d612dd9309eb219e6f560a069d2e75487ee0ab1
 
@@ -648,6 +719,9 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:c2c2a6a975213dd472d7086d0619d40125c3f60be4afc4e560545091eef5e3d5
+      - date: 2026-12-25
+        by: claude
+        content_hash: sha256:c2c2a6a975213dd472d7086d0619d40125c3f60be4afc4e560545091eef5e3d5
     notes: "Gives the 2026/27 student contribution as €2,350, the figure after the Budget 2027 cut (Q-009)."
 
   - id: SRC-HEA-SAF-GUIDE-2627
@@ -660,6 +734,9 @@ sources:
     publication_date: not_stated
     checks:
       - date: 2026-12-22
+        by: claude
+        content_hash: sha256:a03ab60c1cb988f86a36eda707d893594b66e7de73434faf4cc96254cefd2f45
+      - date: 2026-12-25
         by: claude
         content_hash: sha256:a03ab60c1cb988f86a36eda707d893594b66e7de73434faf4cc96254cefd2f45
     notes: "Written for colleges, not students. The same file is also under /2017/08/ on the HEA site."
@@ -676,6 +753,9 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:b5799f6860a6340e592838f46b2a46008986bb10f262c4e3b7877d01a683c0aa
+      - date: 2026-12-25
+        by: claude
+        content_hash: sha256:b5799f6860a6340e592838f46b2a46008986bb10f262c4e3b7877d01a683c0aa
     notes: "Written for colleges, not students."
 
   - id: SRC-HEA-FSD-UK-2627
@@ -688,6 +768,9 @@ sources:
     publication_date: not_stated
     checks:
       - date: 2026-12-22
+        by: claude
+        content_hash: sha256:a372b58a888505dd4b461da6a94085559a3cdcad2952f2dfea37612a995b2e01
+      - date: 2026-12-25
         by: claude
         content_hash: sha256:a372b58a888505dd4b461da6a94085559a3cdcad2952f2dfea37612a995b2e01
     notes: "Written for colleges. Covers ROI students who study in Northern Ireland or Great Britain."
@@ -721,6 +804,9 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:a66b4f64833df3869501888faaffbf8165f581a600f35bdea108c9f9e9b72e90
+      - date: 2026-12-25
+        by: claude
+        content_hash: sha256:a66b4f64833df3869501888faaffbf8165f581a600f35bdea108c9f9e9b72e90
 
   - id: SRC-1916-GUIDELINES
     title: "1916 Bursary: applicant guidelines"
@@ -732,6 +818,9 @@ sources:
     publication_date: not_stated
     checks:
       - date: 2026-12-22
+        by: claude
+        content_hash: sha256:e25eb25fd40ef935b7bae37487054d199b29312a705edd9813cbc18825fc39d3
+      - date: 2026-12-25
         by: claude
         content_hash: sha256:e25eb25fd40ef935b7bae37487054d199b29312a705edd9813cbc18825fc39d3
 
@@ -747,6 +836,9 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:b3c6a0494fc70c25f84334fc3f7d02d3af2d083e1b7f6960822563d43a705044
+      - date: 2026-12-25
+        by: claude
+        content_hash: sha256:b3c6a0494fc70c25f84334fc3f7d02d3af2d083e1b7f6960822563d43a705044
 
   - id: SRC-1916-WORTH
     title: "1916 Bursary: how much is it worth?"
@@ -760,6 +852,9 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:04ef7554194ebe4e7cb457beaa8df14a39a579a56462cd53e6fbbe0b83d5d4de
+      - date: 2026-12-25
+        by: claude
+        content_hash: sha256:04ef7554194ebe4e7cb457beaa8df14a39a579a56462cd53e6fbbe0b83d5d4de
 
   - id: SRC-1916-HOWAPPLY
     title: "1916 Bursary: how do I apply?"
@@ -771,6 +866,9 @@ sources:
     publication_date: not_stated
     checks:
       - date: 2026-12-22
+        by: claude
+        content_hash: sha256:b2971779fcd42a7faf746c944a5487fb2607904903f71c75b00d4a85cf8a04ae
+      - date: 2026-12-25
         by: claude
         content_hash: sha256:b2971779fcd42a7faf746c944a5487fb2607904903f71c75b00d4a85cf8a04ae
 
@@ -855,6 +953,10 @@ sources:
         by: claude
         via: owner_copy
         content_hash: sha256:1943fe2181faeee14680c57c650fa3abdc46950d94207e83ca26e0c56de90259
+      - date: 2026-12-25
+        by: claude
+        via: owner_copy
+        content_hash: sha256:1943fe2181faeee14680c57c650fa3abdc46950d94207e83ca26e0c56de90259
     notes: "Added 22 Dec (Day 4). UCD access scholarships for first-year undergraduates, with a list of subject-specific and donor awards."
 
   - id: SRC-UCD-1916
@@ -912,6 +1014,10 @@ sources:
     publication_date: not_stated
     checks:
       - date: 2026-12-22
+        by: claude
+        via: owner_copy
+        content_hash: sha256:80076a5382a0dd12a1b2f55c2a74ff565d11c7daaeaa35372b6cf6b1853388e2
+      - date: 2026-12-25
         by: claude
         via: owner_copy
         content_hash: sha256:80076a5382a0dd12a1b2f55c2a74ff565d11c7daaeaa35372b6cf6b1853388e2
@@ -1032,6 +1138,10 @@ sources:
     publication_date: not_stated
     checks:
       - date: 2026-12-22
+        by: claude
+        via: owner_copy
+        content_hash: sha256:ebadcdbb872ba07e5101a15c4b83147bd68a7bf0fddd6bd592324c2192f7c44b
+      - date: 2026-12-25
         by: claude
         via: owner_copy
         content_hash: sha256:ebadcdbb872ba07e5101a15c4b83147bd68a7bf0fddd6bd592324c2192f7c44b
@@ -1167,6 +1277,10 @@ sources:
     publication_date: not_stated
     checks:
       - date: 2026-12-22
+        by: claude
+        via: owner_copy
+        content_hash: sha256:e36560c9c4b0ea3462449485f1fa23f7cffd40e73e9f71053d258722c62e13df
+      - date: 2026-12-25
         by: claude
         via: owner_copy
         content_hash: sha256:e36560c9c4b0ea3462449485f1fa23f7cffd40e73e9f71053d258722c62e13df
@@ -1418,6 +1532,9 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:568d6a4c3a6d3c91e4b1ecad934aece1ec6f82b996df23da79c64ec21e5ab5be
+      - date: 2026-12-25
+        by: claude
+        content_hash: sha256:568d6a4c3a6d3c91e4b1ecad934aece1ec6f82b996df23da79c64ec21e5ab5be
 
   - id: SRC-SFNI-TFL-WHO
     title: "Student Finance NI: Tuition Fee Loan, who can get it?"
@@ -1429,6 +1546,9 @@ sources:
     publication_date: not_stated
     checks:
       - date: 2026-12-22
+        by: claude
+        content_hash: sha256:685596cdbca8c27ca54e1a6eaa5dc75870eec99fe21b0c9b14531d89755381bb
+      - date: 2026-12-25
         by: claude
         content_hash: sha256:685596cdbca8c27ca54e1a6eaa5dc75870eec99fe21b0c9b14531d89755381bb
 
@@ -1444,6 +1564,9 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:b4bf952eb289adbb9072200ca159660af86e9a5156380407c1e94be2ada86a4e
+      - date: 2026-12-25
+        by: claude
+        content_hash: sha256:b4bf952eb289adbb9072200ca159660af86e9a5156380407c1e94be2ada86a4e
 
   - id: SRC-SFNI-TFL-APPLY
     title: "Student Finance NI: Tuition Fee Loan, applying"
@@ -1455,6 +1578,9 @@ sources:
     publication_date: not_stated
     checks:
       - date: 2026-12-22
+        by: claude
+        content_hash: sha256:89b57791727264d242a35797df69f444f0bb9f2f9c67a43be38d89bae4b4803c
+      - date: 2026-12-25
         by: claude
         content_hash: sha256:89b57791727264d242a35797df69f444f0bb9f2f9c67a43be38d89bae4b4803c
 
@@ -1470,6 +1596,9 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:5ea39a49ada338b7796b8355abfb7e0788253b284b2bf9a12843dfd380f16193
+      - date: 2026-12-25
+        by: claude
+        content_hash: sha256:5ea39a49ada338b7796b8355abfb7e0788253b284b2bf9a12843dfd380f16193
 
   - id: SRC-SFNI-ML-WHO
     title: "Student Finance NI: Maintenance Loan, who can get it?"
@@ -1481,6 +1610,9 @@ sources:
     publication_date: not_stated
     checks:
       - date: 2026-12-22
+        by: claude
+        content_hash: sha256:c9794c6cb993adff9306d88c3c120bd09be0a0338b2ee679b807e288586fc6b2
+      - date: 2026-12-25
         by: claude
         content_hash: sha256:c9794c6cb993adff9306d88c3c120bd09be0a0338b2ee679b807e288586fc6b2
 
@@ -1496,6 +1628,9 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:8f275cfab3b491776374c189145310b9a86a6c9ea53cb8e0ddf2f2e7400d714c
+      - date: 2026-12-25
+        by: claude
+        content_hash: sha256:8f275cfab3b491776374c189145310b9a86a6c9ea53cb8e0ddf2f2e7400d714c
 
   - id: SRC-SFNI-MG-WHAT
     title: "Student Finance NI: Maintenance Grant, what is it?"
@@ -1507,6 +1642,9 @@ sources:
     publication_date: not_stated
     checks:
       - date: 2026-12-22
+        by: claude
+        content_hash: sha256:972ffc112274be8a09d0faabb46cba4ba28ff328c02756f50451d6c6f08b8c42
+      - date: 2026-12-25
         by: claude
         content_hash: sha256:972ffc112274be8a09d0faabb46cba4ba28ff328c02756f50451d6c6f08b8c42
 
@@ -1522,6 +1660,9 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:d25feb2663d2cc168c220e4edaec335ac63e2002bdddb1526c7208fa584a52cc
+      - date: 2026-12-25
+        by: claude
+        content_hash: sha256:d25feb2663d2cc168c220e4edaec335ac63e2002bdddb1526c7208fa584a52cc
 
   - id: SRC-SFNI-MG-HOWMUCH
     title: "Student Finance NI: Maintenance Grant, how much can I get?"
@@ -1533,6 +1674,9 @@ sources:
     publication_date: not_stated
     checks:
       - date: 2026-12-22
+        by: claude
+        content_hash: sha256:756d7b79da44cb4356a820c67f29a43c92c804b7e077a8cdb4ca456e7806a395
+      - date: 2026-12-25
         by: claude
         content_hash: sha256:756d7b79da44cb4356a820c67f29a43c92c804b7e077a8cdb4ca456e7806a395
 
@@ -1548,6 +1692,9 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:67ab5b5085c09f5272cf030ffed8a02a00609857fb3b50581aa06a84b8d93b84
+      - date: 2026-12-25
+        by: claude
+        content_hash: sha256:67ab5b5085c09f5272cf030ffed8a02a00609857fb3b50581aa06a84b8d93b84
 
   - id: SRC-SFNI-SSG-WHO
     title: "Student Finance NI: Special Support Grant, who can get it?"
@@ -1559,6 +1706,9 @@ sources:
     publication_date: not_stated
     checks:
       - date: 2026-12-22
+        by: claude
+        content_hash: sha256:450f48a649c1c6076f8056a6ec67aa0f16dac1c697f527965fc2902939442e6c
+      - date: 2026-12-25
         by: claude
         content_hash: sha256:450f48a649c1c6076f8056a6ec67aa0f16dac1c697f527965fc2902939442e6c
 
@@ -1574,6 +1724,9 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:8f4435e955ed48b46eb6ec0fbdb490e2438cd0828f4ebaeb61d14274e1aa9b94
+      - date: 2026-12-25
+        by: claude
+        content_hash: sha256:8f4435e955ed48b46eb6ec0fbdb490e2438cd0828f4ebaeb61d14274e1aa9b94
 
   - id: SRC-SFNI-ML-APPLY
     title: "Student Finance NI: Maintenance Loan, applying"
@@ -1585,6 +1738,9 @@ sources:
     publication_date: not_stated
     checks:
       - date: 2026-12-22
+        by: claude
+        content_hash: sha256:5ff2536c80b394b7b0731b9aa11248a2252fdca154dc94677bdaca26a86aefed
+      - date: 2026-12-25
         by: claude
         content_hash: sha256:5ff2536c80b394b7b0731b9aa11248a2252fdca154dc94677bdaca26a86aefed
 
@@ -1600,6 +1756,9 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:79bf604e15918134805241407ced779ff5ea469a0a928d23a06f310e0314085d
+      - date: 2026-12-25
+        by: claude
+        content_hash: sha256:79bf604e15918134805241407ced779ff5ea469a0a928d23a06f310e0314085d
 
   - id: SRC-SFNI-DSA-WHO
     title: "Student Finance NI: Disabled Students' Allowance, full-time undergraduate, who can get it?"
@@ -1611,6 +1770,9 @@ sources:
     publication_date: not_stated
     checks:
       - date: 2026-12-22
+        by: claude
+        content_hash: sha256:2f58e7fd901cb9e70c348aa8cc3767133078f1443ffd15314d4c33cb7dadf439
+      - date: 2026-12-25
         by: claude
         content_hash: sha256:2f58e7fd901cb9e70c348aa8cc3767133078f1443ffd15314d4c33cb7dadf439
 
@@ -1626,6 +1788,9 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:0958735c6fce4f0c766abf8175a3dcc318b83c21577f55de71d251fa32f5fa4d
+      - date: 2026-12-25
+        by: claude
+        content_hash: sha256:0958735c6fce4f0c766abf8175a3dcc318b83c21577f55de71d251fa32f5fa4d
 
   - id: SRC-SFNI-DSA-APPLY
     title: "Student Finance NI: Disabled Students' Allowance, full-time undergraduate, applying"
@@ -1637,6 +1802,9 @@ sources:
     publication_date: not_stated
     checks:
       - date: 2026-12-22
+        by: claude
+        content_hash: sha256:40d84740ec4598387818a15af156b61ab570df5e06acc3d465c0e068d23c41ff
+      - date: 2026-12-25
         by: claude
         content_hash: sha256:40d84740ec4598387818a15af156b61ab570df5e06acc3d465c0e068d23c41ff
 
@@ -1652,6 +1820,9 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:46f3baeb757469a124f561e5d663f9ecbc3197903e519dd7b1c8358cf78ed177
+      - date: 2026-12-25
+        by: claude
+        content_hash: sha256:46f3baeb757469a124f561e5d663f9ecbc3197903e519dd7b1c8358cf78ed177
 
   - id: SRC-SFNI-DSA-PG-HOWMUCH
     title: "Student Finance NI: Disabled Students' Allowance, postgraduate, how much can I get?"
@@ -1663,6 +1834,9 @@ sources:
     publication_date: not_stated
     checks:
       - date: 2026-12-22
+        by: claude
+        content_hash: sha256:2fe15ecf3a4534485bdb96263e7255676dd9dc699f67a150bce26ebe4dc65296
+      - date: 2026-12-25
         by: claude
         content_hash: sha256:2fe15ecf3a4534485bdb96263e7255676dd9dc699f67a150bce26ebe4dc65296
 
@@ -1678,6 +1852,9 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:e728e503623749e973e1288f996ced2aeebe6571a46cd79f4a75e03429ca9898
+      - date: 2026-12-25
+        by: claude
+        content_hash: sha256:e728e503623749e973e1288f996ced2aeebe6571a46cd79f4a75e03429ca9898
 
   - id: SRC-SFNI-DSA-PT-HOWMUCH
     title: "Student Finance NI: Disabled Students' Allowance, part-time undergraduate, how much can I get?"
@@ -1689,6 +1866,9 @@ sources:
     publication_date: not_stated
     checks:
       - date: 2026-12-22
+        by: claude
+        content_hash: sha256:03be09ee91b234fb4d3c6972524af1e02fb639f706871481a63cb91842be1cd1
+      - date: 2026-12-25
         by: claude
         content_hash: sha256:03be09ee91b234fb4d3c6972524af1e02fb639f706871481a63cb91842be1cd1
 

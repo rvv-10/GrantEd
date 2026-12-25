@@ -11,7 +11,7 @@ valid_source:
   source: SRC-SUSI-LATE
   locator: Opening sentence
   quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
-verification_status: researching
+verification_status: awaiting_verification
 publication_status: unpublished
 questions: [Q-005, Q-009]
 
@@ -27,6 +27,8 @@ sources:
   - SRC-SUSI-RESIDENCY
   - SRC-SUSI-INCOME
   - SRC-SUSI-RELEVANT-PERSON
+  - SRC-SUSI-NOTES
+  - SRC-HEA-FREEFEES
 
 application:
   windows:
@@ -63,9 +65,15 @@ application:
     source: SRC-SUSI-HOWAPPLY
     locator: Return Requested Documents
     quote: "You may be asked to send us documents to complete your application."
+  other_funding_note: >-
+    Tell SUSI about any other grant, bursary or scholarship you get towards living costs or fees.
+  other_funding_note_source:
+    source: SRC-SUSI-NOTES
+    locator: Paragraph on repaying a grant overpayment
+    quote: "You must also inform SUSI of any other financial assistance that you receive towards the cost of your maintenance as a student or towards your college fees."
 
 amounts:
-  - component: fee grant, highest amount
+  - component: tuition fees, when free fees cover you but not your course
     amount: 6270
     amount_type: up_to
     currency: EUR
@@ -78,11 +86,16 @@ amounts:
       What you get depends on income. With fewer than 4 dependent children and no other student in
       the household: under €64,315, the full student contribution (or half the tuition fees, or all
       of them under €58,470); under €71,300, half the student contribution; under €120,000, €500. If
-      free fees cover your course, SUSI pays the contribution and not the full €6,270. The full
-      contribution for 2026/27 is €2,350 (Q-009).
+      free fees cover both you and your course, SUSI pays the contribution (€2,350 in full for
+      2026/27, Q-009), not tuition fees. If free fees cover your course but not you, it can pay up
+      to 100% of the EU fee for the course.
+    calculation_note_source:
+      source: SRC-HEA-FREEFEES
+      locator: Opening section
+      quote: "students who are eligible for the Free Fees Initiative are required to pay a student contribution charge of €2,350 per year (2026/27 academic year)"
     source: SRC-SUSI-THRESH
     locator: What is a fee grant?
-    quote: "If the student is covered under the FFI but the course is not, SUSI will pay the college Tuition Fees to maximum of €6,270."
+    quote: "If the student is covered under the FFI but the course is not, SUSI will pay the college Tuition Fees to maximum of €6,270. If the student is not covered under the FFI but their course is, SUSI will pay the college up to the full amount of 100% of the EU rate of fee for the course."
     paid_to_source:
       source: SRC-SUSI-PAYMENTS
       locator: Opening paragraph

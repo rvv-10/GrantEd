@@ -10,7 +10,7 @@ valid_source:
   source: SRC-HEA-SAF-GUIDE-2627
   locator: "4.1 Financial period for the Student Assistance Fund"
   quote: "The financial year for the 2026/27 SAF is 1 October 2026 – 30 September 2027."
-verification_status: researching
+verification_status: awaiting_verification
 publication_status: unpublished
 questions: []
 
@@ -115,12 +115,22 @@ rules:
                 id: same_level_case_by_case
                 kind: exception
                 plain_english: >-
-                  If you already have a qualification at the same level, your college can still
-                  consider you.
+                  If you already have a qualification at the same level, or went to college before
+                  without finishing, your college can still consider you.
                 basis: official
                 source: SRC-HEA-SAF-GUIDE-2627
                 locator: "2.1 Student eligibility"
                 quote: "Students with a previous higher education qualification at the same NFQ level, or who, in the past, attended higher education without ultimately obtaining a qualification, may be considered for support on a case-by-case basis"
+        - manual:
+            id: phd_first_four_years
+            kind: check
+            plain_english: >-
+              PhD students can apply in their first 4 years. After that, the college decides case by
+              case.
+            basis: official
+            source: SRC-HEA-SAF-GUIDE-2627
+            locator: "2.1 Student eligibility"
+            quote: "PhD students are eligible to apply for the SAF during the first four years of their studies."
         - manual:
             id: college_decides
             kind: check

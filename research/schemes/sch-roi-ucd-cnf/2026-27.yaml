@@ -11,7 +11,7 @@ valid_source:
   source: SRC-SUSI-LATE
   locator: Opening sentence
   quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
-verification_status: researching
+verification_status: awaiting_verification
 publication_status: unpublished
 questions: [Q-005]
 

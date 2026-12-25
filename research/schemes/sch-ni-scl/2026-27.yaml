@@ -11,7 +11,7 @@ valid_source:
   source: SRC-SFNI-ACADYEAR
   locator: "How to work out your academic year, row: 1 August 2026 to 31 July 2027"
   quote: "The academic year which applies to you depends on your course start date."
-verification_status: researching
+verification_status: awaiting_verification
 publication_status: unpublished
 questions: [Q-007, Q-009]    # Q-007 resolved by the owner: public ROI colleges only. Q-009: the contribution was cut to €2,350.
 

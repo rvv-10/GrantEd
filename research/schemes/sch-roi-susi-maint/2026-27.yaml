@@ -12,7 +12,7 @@ valid_source:
   source: SRC-SUSI-LATE
   locator: Opening sentence
   quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
-verification_status: researching
+verification_status: awaiting_verification
 publication_status: unpublished
 questions: [Q-002, Q-005]
 
@@ -69,6 +69,12 @@ application:
     source: SRC-SUSI-HOWAPPLY
     locator: Return Requested Documents
     quote: "You may be asked to send us documents to complete your application."
+  other_funding_note: >-
+    Tell SUSI about any other grant, bursary or scholarship you get towards living costs or fees.
+  other_funding_note_source:
+    source: SRC-SUSI-NOTES
+    locator: Paragraph on repaying a grant overpayment
+    quote: "You must also inform SUSI of any other financial assistance that you receive towards the cost of your maintenance as a student or towards your college fees."
 
 amounts:
   - component: Special rate, home 30 km or more from college
