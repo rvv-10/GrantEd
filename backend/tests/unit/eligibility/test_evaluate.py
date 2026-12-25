@@ -88,6 +88,43 @@ def test_a_field_used_twice_is_asked_once() -> None:
     assert judge({"all": [yes("a"), {"any": [yes("a"), yes("b")]}]}).unanswered == ("a", "b")
 
 
+def ids(explanations: tuple) -> list[str]:
+    return [explanation.id for explanation in explanations]
+
+
+def test_only_the_conditions_behind_a_result_are_its_reasons() -> None:
+    """Like an income limit with a higher one for large families, which most students never need."""
+    large_family = {"all": [yes("four_children"), yes("under_higher_limit")]}
+    rule = {"all": [yes("a"), {"any": [yes("under_limit"), large_family]}, manual("m")]}
+    found = judge(rule, a=True, under_limit=True, four_children=False, under_higher_limit=True)
+    assert (ids(found.met), ids(found.unmet)) == (["a", "under_limit"], [])
+    over = judge(rule, a=True, under_limit=False, four_children=True, under_higher_limit=True)
+    assert (ids(over.met), ids(over.unmet)) == (["a", "four_children", "under_higher_limit"], [])
+
+
+def test_a_no_names_what_stood_in_the_way() -> None:
+    found = judge({"all": [yes("a"), yes("b"), yes("c"), yes("d")]}, a=True, b=False, c=False)
+    assert (found.result, ids(found.met), ids(found.unmet)) == (F, [], ["b", "c"])
+
+
+def test_when_every_way_in_fails_the_closest_is_named() -> None:
+    far = {"all": [yes("eu"), yes("settled"), yes("lives_here")]}
+    near = {"all": [yes("citizen"), yes("lives_here_too")]}
+    rule = {"any": [far, near, manual("way_in", "exception")]}
+    found = judge(
+        rule, eu=False, settled=False, lives_here=False, citizen=True, lives_here_too=False
+    )
+    assert found.needs_exception
+    assert ids(found.unmet) == ["lives_here_too"]  # not the exception itself
+    tied = judge({"any": [yes("a"), yes("b")]}, a=False, b=False)
+    assert ids(tied.unmet) == ["a", "b"]
+
+
+def test_nothing_stands_in_the_way_while_an_answer_is_missing() -> None:
+    found = judge({"all": [{"any": [yes("a"), yes("b")]}, yes("c")]}, a=False, c=True)
+    assert (found.result, ids(found.met), ids(found.unmet)) == (U, ["c"], [])
+
+
 def test_an_explanation_never_holds_the_answer() -> None:
     income = {
         "condition": {

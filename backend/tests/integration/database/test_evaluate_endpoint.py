@@ -1,6 +1,7 @@
 """POST /api/v1/eligibility/evaluate, against the real research in a real database."""
 
 import logging
+from datetime import date
 
 import pytest
 from fastapi.testclient import TestClient
@@ -8,6 +9,7 @@ from sqlalchemy import Engine, event, insert
 from sqlalchemy.exc import DBAPIError
 from sqlalchemy.orm import Session
 
+from app.api.dependencies import today
 from app.institutions.models import Organisation
 from tests.integration.database.conftest import PUBLISHED
 from tests.integration.database.test_load_research import contents
@@ -63,10 +65,37 @@ def test_a_student_gets_grouped_and_explained_results(client: TestClient) -> Non
     fund = next(r for r in body["results"] if r["scheme_id"] == "SCH-ROI-SAF")
     assert (fund["year"], fund["claimant"], fund["questions"]) == ("2026-27", "student", [])
     assert "college_decides" in [check["id"] for check in fund["checks"]]
-    reason = next(r for r in fund["reasons"] if r["id"] == "college_takes_part")
+    reason = next(r for r in fund["met"] if r["id"] == "college_takes_part")
     assert reason["result"] == "TRUE"
     assert reason["source"]["url"].startswith("https://hea.ie/")
     assert reason["quote"]
+
+
+def test_a_result_has_what_a_student_needs_to_act_on_it(client: TestClient) -> None:
+    client.app.dependency_overrides[today] = lambda: date(2026, 11, 5)
+    grant = assess(client, STUDENT)["SCH-ROI-SUSI-FEE"]
+    assert [(w["status"], w["closes_on"]) for w in grant["windows"]] == [("open", "2026-11-05")]
+    client.app.dependency_overrides[today] = lambda: date(2026, 11, 6)
+    grant = assess(client, STUDENT)["SCH-ROI-SUSI-FEE"]
+    assert [window["status"] for window in grant["windows"]] == ["closed"]
+    assert grant["late_applications"]
+    assert "SUSI" in grant["provider"] and grant["category"] == "government_grant"
+    assert "6270.00" in [amount["amount"] for amount in grant["amounts"]]
+    assert grant["application_method"] and grant["required_documents"]
+    fund = assess(client, STUDENT)["SCH-ROI-SAF"]
+    assert fund["amounts"] == [] and fund["amounts_note"]
+
+
+def test_a_closed_scheme_comes_after_the_others_in_its_group(preview: TestClient) -> None:
+    results = preview.post(URL, json=STUDENT).json()["results"]
+    waiting = [
+        (r["scheme_id"], {window["status"] for window in r["windows"]} == {"closed"})
+        for r in results
+        if r["group"] == "more_information_needed" and not r["needs_exception"]
+    ]
+    assert ("SCH-ROI-1916", True) in waiting  # by name alone, it would be first
+    is_closed = [closed for _, closed in waiting]
+    assert is_closed == sorted(is_closed) and False in is_closed
 
 
 def test_a_missing_answer_is_asked_for_by_name(client: TestClient) -> None:
@@ -89,7 +118,8 @@ def test_one_no_is_not_matched_and_asks_nothing_more(client: TestClient) -> None
     result = assess(client, {"college": "qub"})["SCH-ROI-UCD-CNF"]
     assert result["group"] == "not_matched"
     assert (result["questions"], result["checks"]) == ([], [])
-    assert "FALSE" in [reason["result"] for reason in result["reasons"]]
+    assert [reason["id"] for reason in result["unmet"]] == ["at_ucd"]
+    assert result["met"] == []
 
 
 def test_a_wrong_answer_is_refused_with_the_reason(client: TestClient) -> None:

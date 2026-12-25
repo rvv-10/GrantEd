@@ -1178,6 +1178,20 @@
             "type": "string",
             "title": "Name"
           },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "provider": {
+            "type": "string",
+            "title": "Provider"
+          },
+          "category": {
+            "$ref": "#/components/schemas/Category"
+          },
+          "jurisdiction": {
+            "$ref": "#/components/schemas/Jurisdiction"
+          },
           "year": {
             "type": "string",
             "title": "Year"
@@ -1219,13 +1233,91 @@
             "title": "Checks",
             "description": "What's left for the student to check elsewhere"
           },
-          "reasons": {
+          "met": {
             "items": {
               "$ref": "#/components/schemas/Reason"
             },
             "type": "array",
-            "title": "Reasons",
-            "description": "Every requirement, met or not"
+            "title": "Met",
+            "description": "Conditions that hold, and that the result rests on"
+          },
+          "unmet": {
+            "items": {
+              "$ref": "#/components/schemas/Reason"
+            },
+            "type": "array",
+            "title": "Unmet",
+            "description": "Conditions behind a no, or behind needing an exception. If there were several ways in, the closest"
+          },
+          "windows": {
+            "items": {
+              "$ref": "#/components/schemas/Window"
+            },
+            "type": "array",
+            "title": "Windows"
+          },
+          "closes_rule": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Closes Rule"
+          },
+          "late_applications": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Late Applications"
+          },
+          "amounts": {
+            "items": {
+              "$ref": "#/components/schemas/Amount"
+            },
+            "type": "array",
+            "title": "Amounts"
+          },
+          "amounts_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Amounts Note",
+            "description": "Why no amounts are listed"
+          },
+          "application_method": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Application Method"
+          },
+          "required_documents": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Required Documents"
           },
           "official_url": {
             "type": "string",
@@ -1250,6 +1342,10 @@
         "required": [
           "scheme_id",
           "name",
+          "description",
+          "provider",
+          "category",
+          "jurisdiction",
           "year",
           "claimant",
           "group",
@@ -1257,7 +1353,15 @@
           "needs_exception",
           "questions",
           "checks",
-          "reasons",
+          "met",
+          "unmet",
+          "windows",
+          "closes_rule",
+          "late_applications",
+          "amounts",
+          "amounts_note",
+          "application_method",
+          "required_documents",
           "official_url",
           "application_url",
           "verified_on",

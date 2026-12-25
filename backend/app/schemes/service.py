@@ -20,7 +20,13 @@ from app.eligibility.rules import (
 from app.eligibility.rules import Requirement as RuleRequirement
 from app.institutions import repository as institutions
 from app.schemes import repository
-from app.schemes.models import ApplicationWindow, Scheme, SchemeRelationship, SchemeVersion
+from app.schemes.models import (
+    AmountSchedule,
+    ApplicationWindow,
+    Scheme,
+    SchemeRelationship,
+    SchemeVersion,
+)
 from app.schemes.schemas import (
     Amount,
     Relationship,
@@ -87,12 +93,8 @@ def get_scheme(
         versions=[
             _version(
                 version,
-                [_window(window, today) for window in windows if _belongs(window, version)],
-                [
-                    Amount.model_validate(amount, from_attributes=True)
-                    for amount in amounts
-                    if _belongs(amount, version)
-                ],
+                [describe_window(window, today) for window in windows if _belongs(window, version)],
+                [describe_amount(amount) for amount in amounts if _belongs(amount, version)],
                 [
                     Rule(
                         claimant=rule.claimant,
@@ -201,7 +203,7 @@ def _relationship(
     )
 
 
-def _window(window: ApplicationWindow, today: date) -> Window:
+def describe_window(window: ApplicationWindow, today: date) -> Window:
     return Window(
         applies_to=window.applies_to,
         status=window_status(window.opens_on, window.closes_on, window.missing_values, today),
@@ -209,6 +211,10 @@ def _window(window: ApplicationWindow, today: date) -> Window:
         closes_on=window.closes_on,
         missing=window.missing_values,
     )
+
+
+def describe_amount(amount: AmountSchedule) -> Amount:
+    return Amount.model_validate(amount, from_attributes=True)
 
 
 def _facts(

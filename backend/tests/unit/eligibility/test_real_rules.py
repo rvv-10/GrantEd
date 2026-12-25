@@ -133,6 +133,31 @@ def questions(rule: dict) -> dict[str, list]:
     return found
 
 
+def without(rule: dict, settled: set[str]) -> dict:
+    """The same rule, with these conditions made into checks, so they no longer say no."""
+    ((kind, body),) = rule.items()
+    if kind == "manual":
+        return rule
+    if kind == "condition":
+        about = ("id", "plain_english", "basis", "source", "locator", "quote")
+        check = {"kind": "check", **{name: body[name] for name in about}}
+        return {"manual": check} if body["id"] in settled else rule
+    children = [without(child, settled) for child in (body if isinstance(body, list) else [body])]
+    return {kind: children if isinstance(body, list) else children[0]}
+
+
+def check_reasons(rule: dict, profile: Profile) -> None:
+    found = evaluate(profile, parse_rule(rule), AS_OF)
+    is_blocked = found.result is Truth.FALSE or found.needs_exception
+    assert bool(found.unmet) is is_blocked
+    if is_blocked:
+        # What it names really is what stood in the way: without it, the no is gone.
+        opened = without(rule, {reason.id for reason in found.unmet})
+        again = evaluate(profile, parse_rule(opened), AS_OF)
+        assert again.result is not Truth.FALSE
+        assert not (found.needs_exception and again.needs_exception)
+
+
 def pick(chance: random.Random, field: ProfileField, used: list) -> Answer:
     """Mostly a value the rule mentions. Evenly random students would nearly all get a no."""
     if field.kind == "boolean":
@@ -153,6 +178,8 @@ def test_promises_hold_for_random_answers(name: str) -> None:
     for _ in range(SAMPLES):
         full = {field: pick(chance, FIELDS[field], used) for field, used in asked.items()}
         part = {field: answer for field, answer in full.items() if chance.random() < 0.6}
+        check_reasons(RULES[name], part)
+        check_reasons(RULES[name], full)
         before, after = evaluate(part, rule, AS_OF), evaluate(full, rule, AS_OF)
         asked_again = set(before.unanswered) & set(part)  # only for a closer income figure
         assert all(isinstance(part[field], Money) for field in asked_again)

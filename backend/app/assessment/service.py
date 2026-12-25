@@ -4,6 +4,7 @@ Grouping is here and not in the engine because it needs facts about the scheme, 
 funds, and about GrantEd, such as which questions it asks. The engine only knows the rule.
 """
 
+from dataclasses import dataclass
 from datetime import date
 
 from sqlalchemy.orm import Session
@@ -12,16 +13,29 @@ from app.assessment.schemas import Assessment, Group, Reason, Result
 from app.eligibility.evaluate import Evaluation, Explanation, Profile, evaluate
 from app.eligibility.rules import Node, parse_rule
 from app.eligibility.truth import Truth
+from app.institutions import repository as institutions
 from app.institutions.service import college_facts
 from app.profile.fields import COLLEGE_FACTS
 from app.schemes import repository as schemes
 from app.schemes.models import Scheme, SchemeVersion
-from app.schemes.service import link_to
+from app.schemes.schemas import Amount, Window, WindowStatus
+from app.schemes.service import describe_amount, describe_window, link_to
 from app.sources import repository as sources
 from app.sources.models import Source
 
 # The scheme, its year, the claimant, the rule and how it came out.
 Judged = tuple[Scheme, SchemeVersion, str, Node, Evaluation]
+
+
+@dataclass(frozen=True)
+class Known:
+    """What the results need besides the rules. Read in one go, the same for every student."""
+
+    links: dict[str, Source]
+    providers: dict[str, str]
+    windows: list[tuple[int, Window]]  # each with the id of its version
+    amounts: list[tuple[int, Amount]]
+    college: bool  # did the student say which college?
 
 
 def judge(
@@ -39,16 +53,36 @@ def judge(
 def assess(session: Session, answers: Profile, as_of: date, *, preview: bool) -> Assessment:
     """Reads the database but never writes to it, and logs nothing."""
     _, judged = judge(session, answers, as_of, preview=preview)
-    cited = {reason.source for *_, found in judged for reason in found.explanations}
-    links = sources.get_sources(session, cited)
+    versions = {version.id for _, version, *_ in judged}
+    known = Known(
+        links=sources.get_sources(
+            session, {reason.source for *_, found in judged for reason in found.explanations}
+        ),
+        providers=institutions.get_organisation_names(session),
+        windows=[
+            (window.scheme_version_id, describe_window(window, as_of))
+            for window in schemes.list_windows(session, versions)
+        ],
+        amounts=[
+            (amount.scheme_version_id, describe_amount(amount))
+            for amount in schemes.list_amounts(session, versions)
+        ],
+        college="college" in answers,
+    )
     results = [
-        describe(scheme, version, claimant, found, links, college_known="college" in answers)
+        describe(scheme, version, claimant, found, known)
         for scheme, version, claimant, _, found in judged
     ]
-    order = list(Group)
-    # Within a group, a scheme that needs an exception comes last. Otherwise they stay by name.
-    results.sort(key=lambda result: (order.index(result.group), result.needs_exception))
+    results.sort(key=usefulness)
     return Assessment(as_of=as_of, results=results)
+
+
+def usefulness(result: Result) -> tuple[int, bool, bool]:
+    """The order to show results in: by group, with the harder ones last. Ties stay by name."""
+    is_closed = bool(result.windows) and all(
+        window.status is WindowStatus.CLOSED for window in result.windows
+    )
+    return list(Group).index(result.group), result.needs_exception, is_closed
 
 
 def choose_group(result: Truth, *, discretionary: bool, has_questions: bool) -> Group:
@@ -79,14 +113,16 @@ def describe(
     version: SchemeVersion,
     claimant: str,
     found: Evaluation,
-    links: dict[str, Source],
-    *,
-    college_known: bool,
+    known: Known,
 ) -> Result:
-    questions = questions_to_ask(found.unanswered, college_known=college_known)
+    questions = questions_to_ask(found.unanswered, college_known=known.college)
     return Result(
         scheme_id=scheme.id,
         name=scheme.name,
+        description=scheme.description,
+        provider=known.providers[scheme.organisation_id],
+        category=scheme.category,
+        jurisdiction=scheme.jurisdiction,
         year=version.year,
         claimant=claimant,
         group=choose_group(
@@ -96,11 +132,19 @@ def describe(
         needs_exception=found.needs_exception,
         questions=questions,
         checks=[
-            write_reason(reason, links)
+            write_reason(reason, known.links)
             for reason in found.explanations
-            if is_for_the_student_to_check(reason, college_known=college_known)
+            if is_for_the_student_to_check(reason, college_known=known.college)
         ],
-        reasons=[write_reason(reason, links) for reason in found.explanations],
+        met=[write_reason(reason, known.links) for reason in found.met],
+        unmet=[write_reason(reason, known.links) for reason in found.unmet],
+        windows=[window for version_id, window in known.windows if version_id == version.id],
+        closes_rule=version.closes_rule,
+        late_applications=version.late_applications,
+        amounts=[amount for version_id, amount in known.amounts if version_id == version.id],
+        amounts_note=version.amounts_note,
+        application_method=version.application_method,
+        required_documents=version.required_documents,
         official_url=scheme.official_url,
         application_url=version.application_url,
         verified_on=version.verified_on,

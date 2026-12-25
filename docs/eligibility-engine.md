@@ -98,6 +98,8 @@ Some requirements can't be checked by asking the student. The engine never guess
 
 - `unanswered`: fields whose answer could still matter
 - `manual_checks`: manual nodes that could still matter
+- `met`: conditions that hold, and that the result rests on
+- `unmet`: conditions behind a no, or behind needing an exception
 
 "Could still matter" means the node is UNKNOWN and so is every node above it. In a branch already settled as TRUE or FALSE, nothing is reported, so the student is never asked a pointless question.
 
@@ -114,7 +116,7 @@ Each manual node has a `kind`:
 | TRUE, but the scheme is `discretionary` | **Potentially eligible**: places or funds are limited, so the provider decides |
 | UNKNOWN with something `unanswered` | **More information needed**, naming the questions |
 | UNKNOWN with only `manual_checks` | **Potentially eligible**: the provider decides. If the answer would be no without an `exception`, "only if an exception applies" |
-| FALSE | Not listed. The scheme's page offers "Why didn't this match?" |
+| FALSE | **Didn't match**: named at the bottom of the results, with what didn't fit |
 
 The engine returns the values. Choosing the group is the `assessment` module's job, because `discretionary` belongs to the scheme, not the rule. So does turning a missing fact about the college into a question ("which college?") or, if GrantEd doesn't hold the fact, into a check. Every result says it isn't an official decision.
 
@@ -136,7 +138,7 @@ These are automated tests, in `test_real_rules.py`. The same file gives every re
 
 ## Explanations
 
-The engine evaluates **every** node, even once the result is settled, so a student sees every reason and not just the first. Each condition and manual check gives the values below, plus its `kind`, whether it `could_matter` and the fields it's `missing`:
+The engine evaluates **every** node, even once the result is settled, so a student can see every reason and not just the first. Each condition and manual check gives the values below, plus its `kind`, whether it `could_matter` and the fields it's `missing`:
 
 ```json
 {
@@ -151,6 +153,19 @@ The engine evaluates **every** node, even once the result is settled, so a stude
 ```
 
 The plan had separate "pass" and "fail" wording. One `plain_english` line plus the result says the same thing with less text to research and keep correct. An explanation never includes the student's answer, so it can't leak into a log.
+
+### Which explanations are reasons
+
+Every condition is judged, but not every one explains the result. SUSI's rule has a higher income limit for larger families. A student with no children fails "4 or more children", and that has nothing to do with their grant if they're under the basic limit. So the engine picks out two shorter lists, `met` and `unmet`:
+
+| Group | Result | What explains it |
+| --- | --- | --- |
+| `all` | FALSE | The parts that are FALSE |
+| `any` | TRUE | The parts that are TRUE |
+| `any` | FALSE | The closest way in: the one with the fewest conditions unmet. Ties are all named |
+| either | anything else | Every part that isn't FALSE |
+
+If a student needs an exception, `unmet` is worked out as if no exception applied, so it names what they need the exception for. A test on every real rule removes the `unmet` conditions and checks that the "no" is gone.
 
 ## Errors
 
