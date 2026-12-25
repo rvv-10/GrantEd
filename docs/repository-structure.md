@@ -8,7 +8,7 @@ This file explains every folder in the repo, when it gets content, and the reaso
 GrantEd/
 ├── .github/
 │   ├── pull_request_template.md   # Definition of Done + research re-check (now)
-│   └── workflows/                 # validate-research.yml, backend.yml (now); source-check.yml (Week 5)
+│   └── workflows/                 # validate-research.yml, backend.yml, frontend.yml (now); source-check.yml (Week 5)
 ├── docs/
 │   ├── architecture.md            # system overview (now)
 │   ├── repository-structure.md    # this file (now)
@@ -41,7 +41,7 @@ GrantEd/
 │       ├── unit/eligibility/
 │       ├── integration/
 │       └── data_quality/
-├── frontend/                      # generated in Week 3
+├── frontend/                      # the website (Day 15); layout in its README
 ├── infrastructure/
 │   ├── caddy/
 │   └── scripts/
@@ -121,7 +121,7 @@ Creating empty folders for features you aren't building makes the project look b
 | Folder | Why |
 | --- | --- |
 | `alembic/` | Alembic's default migration folder name. Every schema change is a reviewed, versioned migration, never a manual `ALTER TABLE`. Created on Day 9 with `alembic init`. Delete the `.gitkeep` first, because `alembic init` expects an empty or missing folder. |
-| `scripts/` | Command-line entry points that aren't part of the web app: `validate_research.py` and `check_published.py` (CI), `load_research.py` (seed the database from YAML), `check_sources.py` (scheduled checker). They are scripts, not API routes, because they run outside a request. They import from `app/` so validation uses the same Pydantic models as the API. |
+| `scripts/` | Command-line entry points that aren't part of the web app: `validate_research.py` and `check_published.py` (CI), `load_research.py` (seed the database from YAML), `export_openapi.py` (describe the API for the website's types), `check_sources.py` (scheduled checker). They are scripts, not API routes, because they run outside a request. They import from `app/` so validation uses the same Pydantic models as the API. |
 | `tests/unit/eligibility/` | Truth tables, operators and rule validation: the code that most needs exhaustive tests. It gets its own folder because these tests need no database and run in milliseconds. |
 | `tests/integration/` | API + real PostgreSQL. It checks that routes, services, repositories and the database work together. |
 | `tests/data_quality/` | Checks over `research/*.yaml`, as listed in Part 13.5 of the blueprint: every published version has a tier-1 source, ids are unique, no amount periods overlap. These are kept separate because they test the **data**, not the code, and they fail when research is wrong. |

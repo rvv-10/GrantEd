@@ -29,6 +29,8 @@ def problem(before: str, after: str | None) -> str | None:
         return None
     if after is None:
         return "was published, so it can't be deleted or renamed"
+    # On Windows, Git may write CRLF line endings into the working copy. That isn't an edit.
+    before, after = before.replace("\r\n", "\n"), after.replace("\r\n", "\n")
     archived = STATUS.sub("publication_status: archived", before, count=1)
     if after in (before, archived):
         return None

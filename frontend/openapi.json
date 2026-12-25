@@ -1,0 +1,1663 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "GrantEd API",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Read Health",
+        "description": "200 means the process is up. It doesn't check the database.",
+        "operationId": "read_health_api_v1_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/schemes": {
+      "get": {
+        "tags": [
+          "schemes"
+        ],
+        "summary": "List Schemes",
+        "description": "Every published scheme, by name.",
+        "operationId": "list_schemes_api_v1_schemes_get",
+        "parameters": [
+          {
+            "name": "jurisdiction",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/Jurisdiction"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Jurisdiction"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/Category"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Category"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SchemeSummary"
+                  },
+                  "title": "Response List Schemes Api V1 Schemes Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/schemes/{scheme_id}": {
+      "get": {
+        "tags": [
+          "schemes"
+        ],
+        "summary": "Read Scheme",
+        "description": "One scheme: its amounts, dates, rules in plain English, and the official sources.",
+        "operationId": "read_scheme_api_v1_schemes__scheme_id__get",
+        "parameters": [
+          {
+            "name": "scheme_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Scheme Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SchemeDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No published scheme has this id"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/eligibility/evaluate": {
+      "post": {
+        "tags": [
+          "eligibility"
+        ],
+        "summary": "Evaluate Answers",
+        "description": "Check a student's answers against every published scheme. Nothing is stored.\n\nIt's a POST although it changes nothing, because a GET would put the answers in the address,\nwhere browsers and servers keep them.",
+        "operationId": "evaluate_answers_api_v1_eligibility_evaluate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Answers"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Assessment"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Amount": {
+        "properties": {
+          "component": {
+            "type": "string",
+            "title": "Component"
+          },
+          "amount": {
+            "type": "string",
+            "title": "Amount",
+            "description": "Sent as text, so no cent is lost"
+          },
+          "amount_type": {
+            "$ref": "#/components/schemas/AmountType"
+          },
+          "currency": {
+            "$ref": "#/components/schemas/Currency"
+          },
+          "benefit_type": {
+            "$ref": "#/components/schemas/BenefitType"
+          },
+          "paid_to": {
+            "$ref": "#/components/schemas/PaidTo"
+          },
+          "frequency": {
+            "$ref": "#/components/schemas/Frequency"
+          },
+          "calculation_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Calculation Note"
+          },
+          "effective_from": {
+            "type": "string",
+            "format": "date",
+            "title": "Effective From"
+          },
+          "effective_to": {
+            "type": "string",
+            "format": "date",
+            "title": "Effective To"
+          }
+        },
+        "type": "object",
+        "required": [
+          "component",
+          "amount",
+          "amount_type",
+          "currency",
+          "benefit_type",
+          "paid_to",
+          "frequency",
+          "calculation_note",
+          "effective_from",
+          "effective_to"
+        ],
+        "title": "Amount"
+      },
+      "AmountType": {
+        "type": "string",
+        "enum": [
+          "exact",
+          "up_to"
+        ],
+        "title": "AmountType"
+      },
+      "Answers": {
+        "properties": {
+          "study_jurisdiction": {
+            "type": "string",
+            "enum": [
+              "ROI",
+              "NI",
+              "GB",
+              "other"
+            ],
+            "title": "Study Jurisdiction",
+            "description": "Where is your college or university?"
+          },
+          "study_level": {
+            "type": "string",
+            "enum": [
+              "undergraduate",
+              "postgraduate"
+            ],
+            "title": "Study Level",
+            "description": "What level is your course?"
+          },
+          "study_mode": {
+            "type": "string",
+            "enum": [
+              "full_time",
+              "part_time"
+            ],
+            "title": "Study Mode",
+            "description": "Do you study full-time or part-time?"
+          },
+          "course_qualification": {
+            "type": "string",
+            "enum": [
+              "first_degree",
+              "foundation_degree",
+              "cert_he",
+              "dip_he",
+              "hnc",
+              "hnd",
+              "pgce_or_ite",
+              "graduate_entry_medicine",
+              "other"
+            ],
+            "title": "Course Qualification",
+            "description": "What will your course lead to?"
+          },
+          "ordinary_residence": {
+            "type": "string",
+            "enum": [
+              "ROI",
+              "NI",
+              "GB",
+              "other"
+            ],
+            "title": "Ordinary Residence",
+            "description": "Where do you normally live, when you're not away studying?"
+          },
+          "lived_in_uk_ci_iom_3_years_before_course": {
+            "type": "boolean",
+            "title": "Lived In Uk Ci Iom 3 Years Before Course",
+            "description": "Did you live in the UK, the Channel Islands or the Isle of Man for the 3 years before your course started?"
+          },
+          "rent_payer": {
+            "type": "string",
+            "enum": [
+              "student",
+              "parent",
+              "other",
+              "nobody"
+            ],
+            "title": "Rent Payer",
+            "description": "Who pays your rent?"
+          },
+          "rental_property_in_state": {
+            "type": "boolean",
+            "title": "Rental Property In State",
+            "description": "Is the home you rent in the Republic of Ireland?"
+          },
+          "rental_is_sole_residence": {
+            "type": "boolean",
+            "title": "Rental Is Sole Residence",
+            "description": "Is it the only home available to you?"
+          },
+          "rental_is_term_time_residence": {
+            "type": "boolean",
+            "title": "Rental Is Term Time Residence",
+            "description": "Is it where you live during term?"
+          },
+          "landlord_relationship": {
+            "type": "string",
+            "enum": [
+              "none",
+              "parent",
+              "other_relative"
+            ],
+            "title": "Landlord Relationship",
+            "description": "Is your landlord related to you or your family?"
+          },
+          "landlord_is_housing_body": {
+            "type": "boolean",
+            "title": "Landlord Is Housing Body",
+            "description": "Is your landlord a council, a housing association (Approved Housing Body) or another State body?"
+          },
+          "receives_state_housing_support": {
+            "type": "boolean",
+            "title": "Receives State Housing Support",
+            "description": "Is your rent supported by HAP, Rent Supplement or the Rental Accommodation Scheme?"
+          },
+          "course_on_revenue_approved_list": {
+            "type": "boolean",
+            "title": "Course On Revenue Approved List",
+            "description": "Is your course on Revenue's approved list for tuition fee relief?"
+          },
+          "age_at_start_of_first_course_tax_year": {
+            "type": "integer",
+            "maximum": 120.0,
+            "minimum": 0.0,
+            "title": "Age At Start Of First Course Tax Year",
+            "description": "How old were you on 1 January of the year you first started an approved course?"
+          },
+          "student_has_income_tax_liability": {
+            "type": "boolean",
+            "title": "Student Has Income Tax Liability",
+            "description": "Will you pay any Income Tax in Ireland for this tax year?"
+          },
+          "parent_has_income_tax_liability": {
+            "type": "boolean",
+            "title": "Parent Has Income Tax Liability",
+            "description": "Does the parent who pays your rent or fees pay Income Tax in Ireland?"
+          },
+          "dependent_children": {
+            "type": "integer",
+            "maximum": 20.0,
+            "minimum": 0.0,
+            "title": "Dependent Children",
+            "description": "How many dependent children are in your household?"
+          },
+          "other_household_students": {
+            "type": "integer",
+            "maximum": 20.0,
+            "minimum": 0.0,
+            "title": "Other Household Students",
+            "description": "How many other people in your household are in full-time college or further education (or an approved part-time course) this year?"
+          },
+          "household_income_eur": {
+            "$ref": "#/components/schemas/MoneyBand",
+            "description": "What was your household's total income before tax in the year the scheme looks at (2025, for 2026/27)?"
+          },
+          "citizenship": {
+            "type": "string",
+            "enum": [
+              "irish",
+              "uk",
+              "eu_eea_swiss",
+              "other"
+            ],
+            "title": "Citizenship",
+            "description": "What's your citizenship? If you have more than one, pick the first that applies"
+          },
+          "residence_last_5_years": {
+            "type": "string",
+            "enum": [
+              "roi",
+              "uk_eu_eea_swiss",
+              "other"
+            ],
+            "title": "Residence Last 5 Years",
+            "description": "In the 5 years before your course, where did you live for at least 3 of them? roi means 3 years in the Republic of Ireland; uk_eu_eea_swiss means 3 years in total across those places, but not 3 in the Republic"
+          },
+          "course_on_susi_approved_list": {
+            "type": "boolean",
+            "title": "Course On Susi Approved List",
+            "description": "Are your course and college on SUSI's approved list?"
+          },
+          "course_above_highest_award": {
+            "type": "boolean",
+            "title": "Course Above Highest Award",
+            "description": "Will your course give you a higher qualification than any you already have?"
+          },
+          "is_repeating": {
+            "type": "boolean",
+            "title": "Is Repeating",
+            "description": "Are you repeating any part of your course this year?"
+          },
+          "uk_immigration_status": {
+            "type": "string",
+            "enum": [
+              "settled",
+              "pre_settled",
+              "other",
+              "none"
+            ],
+            "title": "Uk Immigration Status",
+            "description": "Do you have settled or pre-settled status in the UK?"
+          },
+          "highest_qualification": {
+            "type": "string",
+            "enum": [
+              "none_from_college",
+              "below_degree",
+              "ordinary_degree",
+              "honours_degree",
+              "postgraduate"
+            ],
+            "title": "Highest Qualification",
+            "description": "What's the highest college or university qualification you already have?"
+          },
+          "course_length_years": {
+            "type": "integer",
+            "maximum": 10.0,
+            "minimum": 0.0,
+            "title": "Course Length Years",
+            "description": "How many years does your course last? Round down, so 18 months is 1"
+          },
+          "receives_btea_or_vtos": {
+            "type": "boolean",
+            "title": "Receives Btea Or Vtos",
+            "description": "Do you get the Back to Education Allowance (BTEA) or a VTOS payment?"
+          },
+          "student_tuition_fees_eur": {
+            "$ref": "#/components/schemas/MoneyBand",
+            "description": "How much do you pay yourself in tuition fees and student contribution this tax year? Leave out levies and anything a grant, scholarship or employer paid, and count at most €7,000 a course"
+          },
+          "parent_tuition_fees_eur": {
+            "$ref": "#/components/schemas/MoneyBand",
+            "description": "How much does your parent pay in tuition fees and student contributions this tax year, for you and any other students? Leave out levies and anything a grant, scholarship or employer paid, and count at most €7,000 a course"
+          },
+          "age_at_course_start": {
+            "type": "integer",
+            "maximum": 120.0,
+            "minimum": 0.0,
+            "title": "Age At Course Start",
+            "description": "How old were you on the first day of your course's first academic year?"
+          },
+          "household_income_gbp": {
+            "$ref": "#/components/schemas/MoneyBand",
+            "description": "What was your household's total income before tax in the tax year the scheme looks at (2024-25, for 2026/27)?"
+          },
+          "has_disability_affecting_study": {
+            "type": "boolean",
+            "title": "Has Disability Affecting Study",
+            "description": "Do you have a disability, long-term health condition, mental-health condition or learning difficulty that affects your studies? You can skip this"
+          },
+          "course_nfq_level": {
+            "type": "integer",
+            "maximum": 10.0,
+            "minimum": 1.0,
+            "title": "Course Nfq Level",
+            "description": "What level is your course on the National Framework of Qualifications (NFQ)? An honours degree is 8"
+          },
+          "fee_status": {
+            "type": "string",
+            "enum": [
+              "free_fees",
+              "eu",
+              "international"
+            ],
+            "title": "Fee Status",
+            "description": "What kind of tuition fees are you charged? free_fees means the State pays them"
+          },
+          "first_time_in_higher_education": {
+            "type": "boolean",
+            "title": "First Time In Higher Education",
+            "description": "Is your current course your first time in higher education?"
+          },
+          "household_long_term_welfare_payment": {
+            "type": "boolean",
+            "title": "Household Long Term Welfare Payment",
+            "description": "Did you or anyone in your household get a long-term social welfare payment in the year the scheme looks at (2025, for 2026/27)?"
+          },
+          "college": {
+            "type": "string",
+            "enum": [
+              "ucd",
+              "qub",
+              "other"
+            ],
+            "title": "College",
+            "description": "Which college or university are you at, or starting at?"
+          },
+          "is_first_year": {
+            "type": "boolean",
+            "title": "Is First Year",
+            "description": "Are you starting, or in, the first year of your course?"
+          },
+          "is_woman": {
+            "type": "boolean",
+            "title": "Is Woman",
+            "description": "Do you identify as female? You can skip this"
+          },
+          "age_on_1_january_of_entry_year": {
+            "type": "integer",
+            "maximum": 120.0,
+            "minimum": 0.0,
+            "title": "Age On 1 January Of Entry Year",
+            "description": "How old were you on 1 January of the year you started this course?"
+          },
+          "assessed_by_uk_funding_body": {
+            "type": "boolean",
+            "title": "Assessed By Uk Funding Body",
+            "description": "Has a UK funding body, such as Student Finance NI, assessed you for student finance this year?"
+          },
+          "studies_by_distance_learning": {
+            "type": "boolean",
+            "title": "Studies By Distance Learning",
+            "description": "Do you study by distance learning?"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "Answers"
+      },
+      "Assessment": {
+        "properties": {
+          "notice": {
+            "type": "string",
+            "title": "Notice",
+            "default": "This is guidance, not an official decision. Only the provider can decide. Check the linked official page before you apply."
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/Result"
+            },
+            "type": "array",
+            "title": "Results"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of",
+          "results"
+        ],
+        "title": "Assessment"
+      },
+      "BenefitType": {
+        "type": "string",
+        "enum": [
+          "grant",
+          "loan",
+          "scholarship",
+          "tax_credit",
+          "tax_relief",
+          "fee_payment",
+          "service"
+        ],
+        "title": "BenefitType"
+      },
+      "Category": {
+        "type": "string",
+        "enum": [
+          "government_grant",
+          "government_loan",
+          "tax_relief",
+          "hardship",
+          "bursary",
+          "scholarship",
+          "disability",
+          "accommodation",
+          "charitable"
+        ],
+        "title": "Category"
+      },
+      "CheckedSource": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "last_checked_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Checked On",
+            "description": "When GrantEd last read the page"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "url",
+          "last_checked_on"
+        ],
+        "title": "CheckedSource"
+      },
+      "Claimant": {
+        "type": "string",
+        "enum": [
+          "student",
+          "parent"
+        ],
+        "title": "Claimant"
+      },
+      "Currency": {
+        "type": "string",
+        "enum": [
+          "EUR",
+          "GBP"
+        ],
+        "title": "Currency"
+      },
+      "Fact": {
+        "properties": {
+          "basis": {
+            "type": "string",
+            "enum": [
+              "official",
+              "interpretation"
+            ],
+            "title": "Basis"
+          },
+          "source": {
+            "$ref": "#/components/schemas/SourceLink"
+          },
+          "locator": {
+            "type": "string",
+            "title": "Locator",
+            "description": "Where on the page to look"
+          },
+          "quote": {
+            "type": "string",
+            "title": "Quote"
+          },
+          "fact": {
+            "type": "string",
+            "title": "Fact",
+            "description": "What the quote supports, such as `application.method`"
+          }
+        },
+        "type": "object",
+        "required": [
+          "basis",
+          "source",
+          "locator",
+          "quote",
+          "fact"
+        ],
+        "title": "Fact"
+      },
+      "Frequency": {
+        "type": "string",
+        "enum": [
+          "per_tax_year",
+          "per_academic_year"
+        ],
+        "title": "Frequency"
+      },
+      "Group": {
+        "type": "string",
+        "enum": [
+          "likely_eligible",
+          "potentially_eligible",
+          "more_information_needed",
+          "not_matched"
+        ],
+        "title": "Group",
+        "description": "In the order a student sees them."
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Health": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "ok",
+            "title": "Status",
+            "default": "ok"
+          }
+        },
+        "type": "object",
+        "title": "Health"
+      },
+      "Jurisdiction": {
+        "type": "string",
+        "enum": [
+          "ROI",
+          "NI"
+        ],
+        "title": "Jurisdiction",
+        "description": "Where a scheme or college is. Organisations and sources may also be UK-wide."
+      },
+      "MissingReason": {
+        "type": "string",
+        "enum": [
+          "not_researched",
+          "unknown",
+          "not_stated",
+          "not_applicable"
+        ],
+        "title": "MissingReason",
+        "description": "Why a value is NULL (ADR 0004)."
+      },
+      "MoneyBand": {
+        "properties": {
+          "low": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Low"
+          },
+          "high": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "High",
+            "description": "null means there's no upper end"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "low",
+          "high"
+        ],
+        "title": "MoneyBand",
+        "description": "Whole euro or pounds: at least `low` and less than `high`. An exact 100 is 100 to 101."
+      },
+      "PaidTo": {
+        "type": "string",
+        "enum": [
+          "student",
+          "claimant",
+          "institution"
+        ],
+        "title": "PaidTo"
+      },
+      "Reason": {
+        "properties": {
+          "basis": {
+            "type": "string",
+            "enum": [
+              "official",
+              "interpretation"
+            ],
+            "title": "Basis"
+          },
+          "source": {
+            "$ref": "#/components/schemas/SourceLink"
+          },
+          "locator": {
+            "type": "string",
+            "title": "Locator",
+            "description": "Where on the page to look"
+          },
+          "quote": {
+            "type": "string",
+            "title": "Quote"
+          },
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "condition",
+              "check",
+              "exception"
+            ],
+            "title": "Kind"
+          },
+          "plain_english": {
+            "type": "string",
+            "title": "Plain English"
+          },
+          "result": {
+            "type": "string",
+            "enum": [
+              "TRUE",
+              "FALSE",
+              "UNKNOWN"
+            ],
+            "title": "Result"
+          }
+        },
+        "type": "object",
+        "required": [
+          "basis",
+          "source",
+          "locator",
+          "quote",
+          "id",
+          "kind",
+          "plain_english",
+          "result"
+        ],
+        "title": "Reason",
+        "description": "One requirement, how it came out, and the official words behind it."
+      },
+      "RelationType": {
+        "type": "string",
+        "enum": [
+          "excludes_if_eligible",
+          "stacks_with",
+          "counts_as_income_for"
+        ],
+        "title": "RelationType"
+      },
+      "Relationship": {
+        "properties": {
+          "basis": {
+            "type": "string",
+            "enum": [
+              "official",
+              "interpretation"
+            ],
+            "title": "Basis"
+          },
+          "source": {
+            "$ref": "#/components/schemas/SourceLink"
+          },
+          "locator": {
+            "type": "string",
+            "title": "Locator",
+            "description": "Where on the page to look"
+          },
+          "quote": {
+            "type": "string",
+            "title": "Quote"
+          },
+          "relation_type": {
+            "$ref": "#/components/schemas/RelationType"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          },
+          "related_scheme_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Related Scheme Id",
+            "description": "null if that scheme isn't published"
+          }
+        },
+        "type": "object",
+        "required": [
+          "basis",
+          "source",
+          "locator",
+          "quote",
+          "relation_type",
+          "note",
+          "related_scheme_id"
+        ],
+        "title": "Relationship",
+        "description": "Whether two schemes can be combined. Shown as a note: the rules don't use it."
+      },
+      "Requirement": {
+        "properties": {
+          "basis": {
+            "type": "string",
+            "enum": [
+              "official",
+              "interpretation"
+            ],
+            "title": "Basis"
+          },
+          "source": {
+            "$ref": "#/components/schemas/SourceLink"
+          },
+          "locator": {
+            "type": "string",
+            "title": "Locator",
+            "description": "Where on the page to look"
+          },
+          "quote": {
+            "type": "string",
+            "title": "Quote"
+          },
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "condition",
+              "check",
+              "exception"
+            ],
+            "title": "Kind"
+          },
+          "plain_english": {
+            "type": "string",
+            "title": "Plain English"
+          }
+        },
+        "type": "object",
+        "required": [
+          "basis",
+          "source",
+          "locator",
+          "quote",
+          "id",
+          "kind",
+          "plain_english"
+        ],
+        "title": "Requirement",
+        "description": "One thing the rules ask for. A `check` or `exception` is for someone else to decide."
+      },
+      "Result": {
+        "properties": {
+          "scheme_id": {
+            "type": "string",
+            "title": "Scheme Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "year": {
+            "type": "string",
+            "title": "Year"
+          },
+          "claimant": {
+            "type": "string",
+            "enum": [
+              "student",
+              "parent"
+            ],
+            "title": "Claimant"
+          },
+          "group": {
+            "$ref": "#/components/schemas/Group"
+          },
+          "discretionary": {
+            "type": "boolean",
+            "title": "Discretionary",
+            "description": "Places or funds are limited, so the provider decides"
+          },
+          "needs_exception": {
+            "type": "boolean",
+            "title": "Needs Exception",
+            "description": "Only possible if one of the exceptions applies"
+          },
+          "questions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Questions",
+            "description": "Unanswered questions that could change the result"
+          },
+          "checks": {
+            "items": {
+              "$ref": "#/components/schemas/Reason"
+            },
+            "type": "array",
+            "title": "Checks",
+            "description": "What's left for the student to check elsewhere"
+          },
+          "reasons": {
+            "items": {
+              "$ref": "#/components/schemas/Reason"
+            },
+            "type": "array",
+            "title": "Reasons",
+            "description": "Every requirement, met or not"
+          },
+          "official_url": {
+            "type": "string",
+            "title": "Official Url"
+          },
+          "application_url": {
+            "type": "string",
+            "title": "Application Url"
+          },
+          "verified_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Verified On"
+          },
+          "published": {
+            "type": "boolean",
+            "title": "Published",
+            "description": "False only in a preview"
+          }
+        },
+        "type": "object",
+        "required": [
+          "scheme_id",
+          "name",
+          "year",
+          "claimant",
+          "group",
+          "discretionary",
+          "needs_exception",
+          "questions",
+          "checks",
+          "reasons",
+          "official_url",
+          "application_url",
+          "verified_on",
+          "published"
+        ],
+        "title": "Result",
+        "description": "One scheme, in one year, for one kind of claimant."
+      },
+      "Rule": {
+        "properties": {
+          "claimant": {
+            "$ref": "#/components/schemas/Claimant"
+          },
+          "rule": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RuleGroup"
+              },
+              {
+                "$ref": "#/components/schemas/Requirement"
+              }
+            ],
+            "title": "Rule"
+          }
+        },
+        "type": "object",
+        "required": [
+          "claimant",
+          "rule"
+        ],
+        "title": "Rule"
+      },
+      "RuleGroup": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "all",
+              "any",
+              "not"
+            ],
+            "title": "Kind"
+          },
+          "items": {
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/RuleGroup"
+                },
+                {
+                  "$ref": "#/components/schemas/Requirement"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "items"
+        ],
+        "title": "RuleGroup",
+        "description": "`all`: every item. `any`: at least one. `not`: the one item must not hold."
+      },
+      "SchemeDetail": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "provider": {
+            "type": "string",
+            "title": "Provider"
+          },
+          "jurisdiction": {
+            "$ref": "#/components/schemas/Jurisdiction",
+            "description": "Where the provider is. The rules say who can apply, and it can be wider"
+          },
+          "category": {
+            "$ref": "#/components/schemas/Category"
+          },
+          "benefit_type": {
+            "$ref": "#/components/schemas/BenefitType"
+          },
+          "discretionary": {
+            "type": "boolean",
+            "title": "Discretionary",
+            "description": "Places or funds are limited, so the provider decides"
+          },
+          "repayable": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Repayable"
+          },
+          "years": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Years",
+            "description": "Newest first"
+          },
+          "published": {
+            "type": "boolean",
+            "title": "Published",
+            "description": "False only in a preview"
+          },
+          "year_basis": {
+            "$ref": "#/components/schemas/YearBasis"
+          },
+          "official_url": {
+            "type": "string",
+            "title": "Official Url"
+          },
+          "relationships": {
+            "items": {
+              "$ref": "#/components/schemas/Relationship"
+            },
+            "type": "array",
+            "title": "Relationships"
+          },
+          "versions": {
+            "items": {
+              "$ref": "#/components/schemas/Version"
+            },
+            "type": "array",
+            "title": "Versions",
+            "description": "Newest first"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/CheckedSource"
+            },
+            "type": "array",
+            "title": "Sources"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "description",
+          "provider",
+          "jurisdiction",
+          "category",
+          "benefit_type",
+          "discretionary",
+          "repayable",
+          "years",
+          "published",
+          "year_basis",
+          "official_url",
+          "relationships",
+          "versions",
+          "sources"
+        ],
+        "title": "SchemeDetail"
+      },
+      "SchemeSummary": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "provider": {
+            "type": "string",
+            "title": "Provider"
+          },
+          "jurisdiction": {
+            "$ref": "#/components/schemas/Jurisdiction",
+            "description": "Where the provider is. The rules say who can apply, and it can be wider"
+          },
+          "category": {
+            "$ref": "#/components/schemas/Category"
+          },
+          "benefit_type": {
+            "$ref": "#/components/schemas/BenefitType"
+          },
+          "discretionary": {
+            "type": "boolean",
+            "title": "Discretionary",
+            "description": "Places or funds are limited, so the provider decides"
+          },
+          "repayable": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Repayable"
+          },
+          "years": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Years",
+            "description": "Newest first"
+          },
+          "published": {
+            "type": "boolean",
+            "title": "Published",
+            "description": "False only in a preview"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "description",
+          "provider",
+          "jurisdiction",
+          "category",
+          "benefit_type",
+          "discretionary",
+          "repayable",
+          "years",
+          "published"
+        ],
+        "title": "SchemeSummary"
+      },
+      "SourceLink": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "url"
+        ],
+        "title": "SourceLink"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "Version": {
+        "properties": {
+          "year": {
+            "type": "string",
+            "title": "Year"
+          },
+          "valid_from": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid From"
+          },
+          "valid_to": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid To"
+          },
+          "application_method": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Application Method"
+          },
+          "application_url": {
+            "type": "string",
+            "title": "Application Url"
+          },
+          "required_documents": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Required Documents"
+          },
+          "closes_rule": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Closes Rule"
+          },
+          "late_applications": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Late Applications"
+          },
+          "apply_early_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Apply Early Note"
+          },
+          "other_funding_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Other Funding Note"
+          },
+          "windows": {
+            "items": {
+              "$ref": "#/components/schemas/Window"
+            },
+            "type": "array",
+            "title": "Windows"
+          },
+          "amounts": {
+            "items": {
+              "$ref": "#/components/schemas/Amount"
+            },
+            "type": "array",
+            "title": "Amounts"
+          },
+          "amounts_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Amounts Note",
+            "description": "Why no amounts are listed"
+          },
+          "missing": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/MissingReason"
+            },
+            "type": "object",
+            "title": "Missing",
+            "description": "Why a value above is null or empty"
+          },
+          "rules": {
+            "items": {
+              "$ref": "#/components/schemas/Rule"
+            },
+            "type": "array",
+            "title": "Rules"
+          },
+          "facts": {
+            "items": {
+              "$ref": "#/components/schemas/Fact"
+            },
+            "type": "array",
+            "title": "Facts",
+            "description": "Every other quote: for the values above, and for part of a rule"
+          },
+          "verified_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Verified On"
+          },
+          "published": {
+            "type": "boolean",
+            "title": "Published",
+            "description": "False only in a preview"
+          }
+        },
+        "type": "object",
+        "required": [
+          "year",
+          "valid_from",
+          "valid_to",
+          "application_method",
+          "application_url",
+          "required_documents",
+          "closes_rule",
+          "late_applications",
+          "apply_early_note",
+          "other_funding_note",
+          "windows",
+          "amounts",
+          "amounts_note",
+          "missing",
+          "rules",
+          "facts",
+          "verified_on",
+          "published"
+        ],
+        "title": "Version",
+        "description": "One year of a scheme."
+      },
+      "Window": {
+        "properties": {
+          "applies_to": {
+            "type": "string",
+            "title": "Applies To"
+          },
+          "status": {
+            "$ref": "#/components/schemas/WindowStatus",
+            "description": "Worked out from the dates on the day you ask"
+          },
+          "opens_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Opens On"
+          },
+          "closes_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Closes On",
+            "description": "The last day to apply"
+          },
+          "missing": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/MissingReason"
+            },
+            "type": "object",
+            "title": "Missing",
+            "description": "Why a date is null"
+          }
+        },
+        "type": "object",
+        "required": [
+          "applies_to",
+          "status",
+          "opens_on",
+          "closes_on",
+          "missing"
+        ],
+        "title": "Window"
+      },
+      "WindowStatus": {
+        "type": "string",
+        "enum": [
+          "not_open_yet",
+          "open",
+          "closed",
+          "no_dates",
+          "check"
+        ],
+        "title": "WindowStatus"
+      },
+      "YearBasis": {
+        "type": "string",
+        "enum": [
+          "academic_year",
+          "tax_year"
+        ],
+        "title": "YearBasis"
+      }
+    }
+  }
+}

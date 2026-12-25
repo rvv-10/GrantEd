@@ -1,0 +1,116 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.inner {
+  width: 100%;
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.skip {
+  position: absolute;
+  left: var(--gutter);
+  top: -5rem;
+  z-index: 1;
+  padding: var(--space-2) var(--space-3);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.skip:focus {
+  top: var(--space-2);
+}
+
+.header {
+  border-bottom: 1px solid var(--line);
+}
+
+.header .inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 4.5rem;
+}
+
+.brand {
+  font-family: var(--font-heading);
+  font-size: 1.625rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.ed {
+  padding-inline: 0.12em;
+  background: var(--marker);
+}
+
+.navLink {
+  display: inline-block;
+  padding-block: var(--space-2);
+  border-bottom: 3px solid transparent;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.navLink:hover {
+  border-color: var(--line-strong);
+}
+
+.navLink[aria-current='page'] {
+  border-color: var(--pen);
+}
+
+.status {
+  display: block;
+  position: relative;
+}
+
+/* A quick page change shouldn't flash a message, so it waits a moment before it shows. */
+.status span {
+  position: absolute;
+  inset-inline: 0;
+  width: fit-content;
+  margin-inline: auto;
+  padding: var(--space-1) var(--space-3);
+  border-radius: 0 0 var(--radius) var(--radius);
+  background: var(--ink);
+  color: var(--paper);
+  animation: appear 0s 400ms both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding: var(--space-6) var(--gutter) var(--space-7);
+}
+
+.footer {
+  padding-block: var(--space-5);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.9375rem;
+}
+
+.footer p {
+  max-width: var(--text-width);
+}
+
+.footer p + p {
+  margin-top: var(--space-3);
+}

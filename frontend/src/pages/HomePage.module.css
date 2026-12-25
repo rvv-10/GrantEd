@@ -1,0 +1,42 @@
+.hero {
+  padding-bottom: var(--space-6);
+}
+
+.hero h1 {
+  font-size: clamp(2.75rem, 1.6rem + 5.4vw, 5rem);
+  font-weight: 780;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+
+.line {
+  display: block;
+}
+
+.line mark {
+  margin-left: -0.12em; /* so the letters, not the yellow, line up with the row above */
+  white-space: nowrap;
+}
+
+.hero p {
+  font-size: 1.1875rem;
+  color: var(--ink-soft);
+}
+
+.promises {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+  gap: var(--space-5);
+  margin-top: var(--space-4);
+  list-style: none;
+}
+
+.promises li {
+  padding-top: var(--space-3);
+  border-top: 3px solid var(--ink);
+}
+
+.promises p {
+  margin-top: var(--space-2);
+  color: var(--ink-soft);
+}

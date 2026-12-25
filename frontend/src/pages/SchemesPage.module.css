@@ -1,0 +1,35 @@
+.preview {
+  width: fit-content;
+  margin-top: var(--space-4);
+  padding: var(--space-2) var(--space-3);
+  background: var(--marker);
+}
+
+.list {
+  margin-top: var(--space-5);
+  list-style: none;
+}
+
+.list li {
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+.list h2 {
+  font-size: 1.375rem;
+}
+
+.provider,
+.facts {
+  color: var(--ink-soft);
+}
+
+.description {
+  max-width: var(--text-width);
+  margin-block: var(--space-2);
+}
+
+.facts {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}

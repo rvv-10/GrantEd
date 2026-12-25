@@ -56,6 +56,16 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 - [x] Day 14 (25 Dec, issue 12): one set of validation models, and the Week 2 review
 - [x] CI rejects edits to a published version file (25 Dec, issue 13)
 
+## Week 3 (11 – 17 Jan, started early on 25 Dec): the website
+
+- [x] Day 15 (25 Dec): React foundation: routing, layout, design tokens, and a page connected to the API
+- [ ] Day 16: the questionnaire
+- [ ] Day 17: send the answers to the API
+- [ ] Day 18: the results
+- [ ] Day 19: browse, filter and search schemes, and a page for each
+- [ ] Day 20: mobile, keyboard and screen-reader review (saved schemes need accounts, so they're v1.1)
+- [ ] Day 21: the Week 3 review (the plan's Redis day is v1.1, ADR 0003)
+
 ## Status by component
 
 | Component | Status |
@@ -64,7 +74,7 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 | Data model | Implemented and tested (Days 9–10): 12 tables, two migrations that can be undone, and a loader that fills them from `research/` |
 | Eligibility engine | Implemented and tested (Day 11): rule models, operators, money bands and `evaluate`, checked against all 19 recorded rule trees |
 | API | Implemented and tested: health check (Day 8), `POST /api/v1/eligibility/evaluate` (Day 12), and `GET /api/v1/schemes` and `/schemes/{id}` (Day 13). Read-only, with no answer in any log or query |
-| Frontend | Not started (Week 3) |
+| Frontend | Started (Day 15): home page, a list of schemes, and error pages. Implemented and tested |
 | Source checker | Designed (ADR 0003) |
 | Deployment | Designed (Week 4) |
 
@@ -74,8 +84,9 @@ The only copy is `research/questions.yaml` (ADR 0005). None are open. Q-004 is a
 
 ## Waiting for the owner
 
-Nothing is blocking work. Two decisions can wait:
+Nothing is blocking work. One setting and two decisions can wait:
 
+- **GitHub setting:** make `frontend` a required check on `main`, like `backend`. Claude waits for it anyway, and never changes branch protection.
 - **Before launch (Week 4):** the go-ahead to publish the verified records (ADR 0010).
 - **Scope:** do `SCH-NI-SUPPORTFUNDS`, `SCH-ROI-SAA`, `SCH-ROI-UVERSITY`, `SCH-ROI-SUSI-PG` and `SCH-ROI-SUSI-PT` join v1.0? Until the owner says so, they stay out and are only `discovered`.
 
@@ -103,6 +114,13 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-25 (Day 15)
+- **Built:** the website's foundation: React, TypeScript, routing, layout, design tokens, and a scheme list from the real API, with loading and error handling (implemented, tested, and checked in a real browser at desktop and phone sizes). A `frontend` CI check
+- **Checked:** the automated accessibility check (axe) found no problems on any page. That isn't the full keyboard and screen-reader review, which is Day 20
+- **Decided:** plain CSS with design tokens, not Tailwind; React Router loads the data, with no extra library; TypeScript 5.9, because the type generator doesn't support newer versions. Reasons are in `frontend/README.md`
+- **Learned:** why a single-page app has to move focus itself; why the site and API share one address; why a font from Google is a privacy question
+- **Next task:** the last second checks (26 Dec), then Day 16, the questionnaire
 
 ### 2026-12-25 (Day 14)
 - **Built:** the research validator now checks rules, question fields and fixed lists with the app's own models, instead of its own copies (implemented, tested). A new test reads every import and fails if a file breaks the dependency rule

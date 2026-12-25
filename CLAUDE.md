@@ -89,6 +89,12 @@ Run these from `backend/`, in a virtual environment. CI (`backend`) runs them on
 - Load the research, after migrating: `python -m scripts.load_research`. It validates first, and changes nothing if anything fails
 - Run the API (set `GRANTED_ENVIRONMENT` and `GRANTED_DATABASE_URL` first): `uvicorn app.main:create_app --factory --reload`
 - Lint and format: `ruff check .` and `ruff format .`
+- After an API change: `python -m scripts.export_openapi`, then `npm run types` in `frontend/`
+
+Run these from `frontend/`, after `npm ci`. CI (`frontend`) runs the checks on every PR.
+
+- Run the website (needs the API on port 8000): `npm run dev`
+- Checks: `npm test`, `npm run lint`, `npm run format:check` and `npm run build`
 
 Update this section whenever a command is added.
 

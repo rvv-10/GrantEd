@@ -1,0 +1,110 @@
+/* Sensible defaults for plain HTML, so most elements need no class. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2rem, 1.5rem + 2.4vw, 3rem);
+}
+
+h2 {
+  font-size: 1.5rem;
+}
+
+h3 {
+  font-size: 1.1875rem;
+}
+
+h1 + p {
+  max-width: var(--text-width);
+  margin-top: var(--space-4);
+}
+
+a {
+  color: var(--pen);
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--pen-dark);
+}
+
+/* The keyboard's position is always clear: ink on light backgrounds, with a yellow halo. */
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 8px var(--marker);
+}
+
+/* Focus is moved here by the site, not by the student's Tab key, so there's nothing to show. */
+h1:focus,
+main:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+mark {
+  color: inherit;
+  background: linear-gradient(transparent 12%, var(--marker) 12% 90%, transparent 90%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding-inline: 0.12em;
+}
+
+.button {
+  display: inline-block;
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border: 2px solid var(--pen);
+  border-radius: var(--radius);
+  background: var(--pen);
+  color: var(--paper);
+  font: inherit;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  border-color: var(--pen-dark);
+  background: var(--pen-dark);
+  color: var(--paper);
+}

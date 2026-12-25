@@ -38,7 +38,11 @@ def write(repo: Path, text: str, name: str = NAME) -> None:
 ARCHIVED = PUBLISHED.replace(": published", ": archived")
 
 
-@pytest.mark.parametrize("text", [PUBLISHED, ARCHIVED], ids=["no change", "archived"])
+@pytest.mark.parametrize(
+    "text",
+    [PUBLISHED, ARCHIVED, PUBLISHED.replace("\n", "\r\n")],
+    ids=["same", "archived", "Windows"],
+)
 def test_an_allowed_change_passes(repo: Path, text: str) -> None:
     write(repo, text)
     write(repo, "id: SCH-ROI-A\nname: A better name\n", "research/schemes/sch-roi-a/scheme.yaml")

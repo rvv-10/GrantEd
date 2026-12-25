@@ -14,7 +14,7 @@ In development. Planned end of v1.0: 14 February 2027.
 | Database | 12 tables, filled from the research records by a tested loader |
 | Eligibility engine | Implemented and tested against every recorded rule |
 | API | Implemented and tested: browse the schemes, or send answers and get explained results |
-| Website | Not started |
+| Website | Started: a home page and a list of schemes. Tested |
 | Deployment | Designed |
 
 Designed ≠ implemented ≠ tested ≠ verified ≠ deployed. Day-to-day detail is in [docs/progress.md](docs/progress.md).
@@ -89,6 +89,22 @@ Start the API, then open http://127.0.0.1:8000/docs. Under `POST /api/v1/eligibi
 ```bash
 uvicorn app.main:create_app --factory --reload
 ```
+
+## Run the website
+
+You need [Node.js](https://nodejs.org) (the LTS version). Leave the API running, open a second terminal, and from `frontend/` run:
+
+```bash
+npm ci
+```
+
+```bash
+npm run dev
+```
+
+Then open http://localhost:5173. There's more in [frontend/README.md](frontend/README.md).
+
+## Run the database tests
 
 `pytest` skips the database tests until you point it at a server too:
 
