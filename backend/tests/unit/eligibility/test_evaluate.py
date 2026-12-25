@@ -120,6 +120,16 @@ def test_when_every_way_in_fails_the_closest_is_named() -> None:
     assert ids(tied.unmet) == ["a", "b"]
 
 
+def test_a_way_in_with_something_still_open_is_further_away() -> None:
+    """An income band can be over the basic limit and still straddle a large family's."""
+    large_family = {"all": [yes("four_children"), yes("under_higher_limit")]}
+    rule = {"any": [large_family, yes("under_limit")]}
+    found = judge(rule, under_limit=False, four_children=False)
+    assert (found.result, ids(found.unmet)) == (F, ["under_limit"])
+    checked = {"any": [{"all": [yes("a"), manual("m")]}, yes("b")]}
+    assert ids(judge(checked, a=False, b=False).unmet) == ["b"]
+
+
 def test_nothing_stands_in_the_way_while_an_answer_is_missing() -> None:
     found = judge({"all": [{"any": [yes("a"), yes("b")]}, yes("c")]}, a=False, c=True)
     assert (found.result, ids(found.met), ids(found.unmet)) == (U, ["c"], [])

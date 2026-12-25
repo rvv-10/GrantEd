@@ -144,14 +144,20 @@ def _conditions_behind(judged: _Judged) -> set[str]:
 
     With no children, "4 or more children and an income under €131,520" is false, but that isn't
     why anything happened if the income is under the basic limit. When every way in fails, the
-    closest one is the most useful to name: the one with the fewest conditions unmet.
+    closest one is the most useful to name: the one with the fewest conditions unmet, then the
+    fewest still open. A student with one child who gave an income band fails only "4 or more
+    children", and whether they're under that family's limit is open, so the basic limit is closer.
     """
     if judged.requirement:
         return set() if isinstance(judged.requirement, Manual) else {judged.requirement.id}
     if judged.kind == "any" and judged.result is Truth.FALSE:
-        ways_in = [way for way in map(_conditions_behind, judged.children) if way]
-        fewest = min(map(len, ways_in), default=0)
-        return set().union(*(way for way in ways_in if len(way) == fewest))
+        ways_in = [
+            ((len(behind), _still_open(way)), behind)
+            for way in judged.children
+            if (behind := _conditions_behind(way))
+        ]
+        closest = min((distance for distance, _ in ways_in), default=None)
+        return set().union(*(behind for distance, behind in ways_in if distance == closest))
     match judged.kind, judged.result:
         case "all", Truth.FALSE:
             matters = {Truth.FALSE}
@@ -163,6 +169,13 @@ def _conditions_behind(judged: _Judged) -> set[str]:
             matters = {Truth.TRUE, Truth.UNKNOWN}
     children = [child for child in judged.children if child.result in matters]
     return set().union(*map(_conditions_behind, children))
+
+
+def _still_open(judged: _Judged) -> int:
+    """How many requirements under here, conditions and checks, are UNKNOWN."""
+    if judged.requirement:
+        return int(judged.result is Truth.UNKNOWN)
+    return sum(map(_still_open, judged.children))
 
 
 def _explain(judged: _Judged, *, could_matter: bool = True) -> Iterator[Explanation]:

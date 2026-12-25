@@ -4,6 +4,7 @@ Grouping is here and not in the engine because it needs facts about the scheme, 
 funds, and about GrantEd, such as which questions it asks. The engine only knows the rule.
 """
 
+from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import date
 
@@ -131,13 +132,16 @@ def describe(
         discretionary=scheme.discretionary,
         needs_exception=found.needs_exception,
         questions=questions,
-        checks=[
-            write_reason(reason, known.links)
-            for reason in found.explanations
-            if is_for_the_student_to_check(reason, college_known=known.college)
-        ],
-        met=[write_reason(reason, known.links) for reason in found.met],
-        unmet=[write_reason(reason, known.links) for reason in found.unmet],
+        checks=write_reasons(
+            (
+                reason
+                for reason in found.explanations
+                if is_for_the_student_to_check(reason, college_known=known.college)
+            ),
+            known.links,
+        ),
+        met=write_reasons(found.met, known.links),
+        unmet=write_reasons(found.unmet, known.links),
         windows=[window for version_id, window in known.windows if version_id == version.id],
         closes_rule=version.closes_rule,
         late_applications=version.late_applications,
@@ -150,6 +154,14 @@ def describe(
         verified_on=version.verified_on,
         published=version.publication_status == "published",
     )
+
+
+def write_reasons(reasons: Iterable[Explanation], links: dict[str, Source]) -> list[Reason]:
+    """Two ways into a scheme can ask for the same thing. A student only needs to read it once."""
+    once: dict[str, Explanation] = {}
+    for reason in reasons:
+        once.setdefault(reason.plain_english, reason)
+    return [write_reason(reason, links) for reason in once.values()]
 
 
 def write_reason(reason: Explanation, links: dict[str, Source]) -> Reason:
