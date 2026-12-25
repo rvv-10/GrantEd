@@ -5,6 +5,7 @@
   "rules": {
     "react/rules-of-hooks": "error",
     "react/exhaustive-deps": "error",
+    "jsx-a11y/no-redundant-roles": ["error", { "ul": ["list"] }],
     "react/react-in-jsx-scope": "off"
   },
   "ignorePatterns": ["dist", "src/types/api.ts"]

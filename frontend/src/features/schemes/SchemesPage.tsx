@@ -39,7 +39,8 @@ export function SchemesPage() {
           : `Showing ${shown.length} of ${total}.`}
         {shown.length === 0 && ' Try another word, or fewer filters.'}
       </p>
-      <ul className={styles.list}>
+      {/* The role looks unneeded, but Safari ignores a list that has no bullets. */}
+      <ul role="list" className={styles.list}>
         {shown.map((scheme) => (
           <li key={scheme.id}>
             <h2>

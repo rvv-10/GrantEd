@@ -253,9 +253,10 @@ test('continuing without an answer explains what to do, and sends nothing', asyn
 
 test.each([
   ['', /enter a number, or/i],
-  ['two', /whole number in digits/i],
-  ['1.5', /whole number in digits/i],
-  ['-1', /whole number in digits/i],
+  ['two', /digits only/i],
+  ['1 2', /digits only/i],
+  ['-1', /digits only/i],
+  ['1.5', /without a decimal point/i],
   ['21', /from 0 to 20/i],
 ])('the number “%s” is refused with a reason', async (typed, reason) => {
   const { user } = open('/assessment')
@@ -268,6 +269,45 @@ test.each([
   expect(box.getAttribute('aria-invalid')).toBe('true')
   expect(box.getAttribute('aria-describedby')).toBe('hint mistake')
   expect(document.activeElement).toBe(box)
+})
+
+test('a mistake is an alert, and appears again if it’s made again', async () => {
+  const { user } = open('/assessment')
+  await heading('Who pays your rent?')
+  const alert = () => screen.getByText('Check your answer:').closest('[role=alert]')
+  await user.click(click('Continue'))
+  const first = alert()
+  expect(first?.textContent).toMatch(/choose an answer/i)
+  await user.click(click('Continue'))
+  expect(alert()).not.toBeNull()
+  expect(alert()).not.toBe(first) // a new element, so a screen reader reads it out again
+})
+
+test('the hint is read out with the question', async () => {
+  const { user } = open('/assessment')
+  await heading('Who pays your rent?')
+  await user.click(screen.getByLabelText(/i don’t rent/i))
+  await user.click(click('Continue'))
+  const question = await heading('How many children?')
+  const hint = document.getElementById(question.getAttribute('aria-describedby') ?? '')
+  expect(hint?.textContent).toBe('Count everyone under 16.')
+})
+
+test('going back to the first question moves focus to it, and skipping to the content stays there', async () => {
+  const { user, router } = open('/assessment')
+  await heading('Who pays your rent?')
+  await user.click(screen.getByLabelText('I do'))
+  await user.click(click('Continue'))
+  await heading('Is your landlord a council?')
+  await router.navigate(-1)
+  const first = await heading('Who pays your rent?')
+  await waitFor(() => expect(document.activeElement).toBe(first))
+
+  const { key } = router.state.location
+  await user.click(screen.getByRole('link', { name: 'Skip to main content' }))
+  expect(document.activeElement).toBe(screen.getByRole('main'))
+  await heading('Who pays your rent?') // not the newest question
+  expect(router.state.location.key).toBe(key) // and nothing new in the history
 })
 
 test('going back shows the old answer, with the button and with the browser', async () => {

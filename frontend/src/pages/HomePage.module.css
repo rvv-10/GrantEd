@@ -18,6 +18,12 @@
   white-space: nowrap;
 }
 
+@media (max-width: 18rem) {
+  .line mark {
+    white-space: normal;
+  }
+}
+
 .hero p {
   font-size: 1.1875rem;
   color: var(--ink-soft);
@@ -28,6 +34,10 @@
   flex-wrap: wrap;
   gap: var(--space-3) var(--space-4);
   align-items: baseline;
+}
+
+.actions a:last-child {
+  padding-block: var(--space-2); /* easier to tap */
 }
 
 .promises {

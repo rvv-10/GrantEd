@@ -41,7 +41,8 @@ export function HomePage() {
 
       <section aria-labelledby="promises">
         <h2 id="promises">What you can count on</h2>
-        <ul className={styles.promises}>
+        {/* The role looks unneeded, but Safari ignores a list that has no bullets. */}
+        <ul role="list" className={styles.promises}>
           {PROMISES.map(({ title, text }) => (
             <li key={title}>
               <h3>{title}</h3>

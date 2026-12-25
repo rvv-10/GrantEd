@@ -2,7 +2,7 @@
 
 The GrantEd website: React, TypeScript and Vite.
 
-**Status:** a home page and pages for errors and unknown addresses (Day 15), the questionnaire (Day 16), the results (Days 17 and 18), and the schemes with search, filters and a page each (Day 19). All tested. Not deployed.
+**Status:** a home page and pages for errors and unknown addresses (Day 15), the questionnaire (Day 16), the results (Days 17 and 18), and the schemes with search, filters and a page each (Day 19). Reviewed on phones, by keyboard and with a screen reader (Day 20). All tested. Not deployed.
 
 ## Run it
 
@@ -72,6 +72,20 @@ src/
 - **"Your college" and "Your level" come from the rules.** The API judges every rule with only that one answer, and the filter hides a scheme only if the answer alone rules it out.
 - **Search looks at the start of words,** so "rent" doesn't find "parent". It ignores accents, apostrophes and plurals.
 - **A scheme's page shows every recorded quote** when asked. One of a kind the page doesn't know still shows, under "What it is".
+
+## Accessibility
+
+The target is WCAG 2.2 AA. The Day 20 review used the keyboard only, the Orca screen reader on Linux, phone sizes down to 320 px, text at 200%, high-contrast mode, and axe on every page. **Not tested yet:** NVDA, JAWS, VoiceOver or TalkBack, a real phone, or a disabled student using the site.
+
+What the code relies on:
+
+- **Focus follows the page.** Only part of the page is swapped, so `Layout` moves focus to the new heading, also after the Back button. Otherwise a screen reader says nothing.
+- **A question's hint is tied to its heading,** so the two are read out together.
+- **A mistake is an alert.** It's a new element each time, so making the same mistake twice is read out twice. Orca never read it on multiple-choice questions before, though axe found no problem.
+- **The skip link moves focus and nothing else.** Following `#main` added a history entry without a position, which jumped the student to another question.
+- **On a narrow screen, the scheme filters fold away.** The button says how many are on, so a hidden filter can't quietly shorten the list.
+- **Lists without bullets have `role="list"`,** because [Safari ignores them otherwise](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/list-style#accessibility). The lint rule allows that one role.
+- **Colour is never the only sign.** High-contrast mode replaces every colour, so anything shown by colour also has words or a shape.
 
 ## Decisions
 

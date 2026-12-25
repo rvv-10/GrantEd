@@ -24,7 +24,7 @@ export function QuestionForm(props: Props) {
     choices.findIndex(({ value }) => before !== undefined && isSame(value, before)),
   )
   const [typed, setTyped] = useState(isChoice || before === undefined ? '' : String(before))
-  const [mistake, setMistake] = useState<string | null>(null)
+  const [mistake, setMistake] = useState<{ why: string; count: number } | null>(null)
   const { isSending, send, status } = useSend()
   const form = useRef<HTMLFormElement>(null)
   const skips: Skip[] = question.sensitive ? ['not_sure', 'rather_not_say'] : ['not_sure']
@@ -47,8 +47,8 @@ export function QuestionForm(props: Props) {
   }
 
   function refuse(why: string) {
-    setMistake(why)
-    form.current?.querySelector('input')?.focus() // this also reads the message out
+    setMistake((last) => ({ why, count: (last?.count ?? 0) + 1 }))
+    form.current?.querySelector('input')?.focus()
   }
 
   return (
@@ -65,7 +65,11 @@ export function QuestionForm(props: Props) {
       </div>
 
       {/* The title goes in the browser's history, so it doesn't name a question that may be private. */}
-      <PageHeading title={`Question ${position + 1}: ${question.topic}`} id="question">
+      <PageHeading
+        title={`Question ${position + 1}: ${question.topic}`}
+        id="question"
+        describedBy={question.hint ? 'hint' : undefined}
+      >
         {question.question}
       </PageHeading>
       {question.hint && (
@@ -75,9 +79,10 @@ export function QuestionForm(props: Props) {
       )}
 
       <form ref={form} onSubmit={submit} noValidate>
+        {/* An alert is read out when it appears. The key makes it appear again for the same mistake. */}
         {mistake && (
-          <p id="mistake" className={styles.mistake}>
-            <strong>Check your answer:</strong> {mistake}
+          <p key={mistake.count} id="mistake" role="alert" className={styles.mistake}>
+            <strong>Check your answer:</strong> {mistake.why}
           </p>
         )}
         {isChoice ? (
