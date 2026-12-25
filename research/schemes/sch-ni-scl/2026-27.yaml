@@ -24,6 +24,7 @@ sources:
   - SRC-SFNI-ACADYEAR
   - SRC-SFNI-HOWWHEN
   - SRC-SFNI-NEWS-FTUG2627
+  - SRC-HEA-FREEFEES
 
 application:
   windows:                   # basis interpretation: SFNI gives day and month; the year is worked out from the 9-month rule
@@ -62,8 +63,8 @@ application:
   apply_early_note: To have the money in place when the course starts, new students were asked to apply by 30 April 2026 and continuing students by 30 June 2026.
   apply_early_note_source:
     source: SRC-SFNI-NEWS-FTUG2627
-    locator: When should I apply?
-    quote: "You need to apply by Thursday 30 April to make sure your money is in place for your course starting."
+    locator: When should I apply? and How should I apply?
+    quote: "You need to apply by Thursday 30 April to make sure your money is in place for your course starting. … Make sure that you reapply by Tuesday 30 June to have your money in place."
   closes_rule: Apply within 9 months of the first day of your academic year.
   closes_rule_source:
     source: SRC-SFNI-SCL-WHAT
@@ -97,9 +98,13 @@ amounts:
       Up to the contribution your college charges, at most €2,500. HEA gives the 2026/27
       contribution as €2,350, so expect the loan to be lower (Q-009). Paid in euro; the 2026/27
       sterling equivalent is £2,133.75 at the agreed rate of 0.8535. Repayable with interest.
+    calculation_note_source:
+      source: SRC-HEA-FREEFEES
+      locator: Opening section
+      quote: "students who are eligible for the Free Fees Initiative are required to pay a student contribution charge of €2,350 per year (2026/27 academic year)"
     source: SRC-SFNI-SCL-HOWMUCH
     locator: "3. How much can I get?"
-    quote: "you could get up to €2,500 for the academic year 2026 to 2027. The loan is paid in Euros."
+    quote: "you could get up to €2,500 for the academic year 2026 to 2027. The loan is paid in Euros. … The agreed exchange rate for the 2026 to 2027 academic year is 0.8535, this means the maximum you can borrow in Sterling is £2,133.75."
     paid_to_source:
       source: SRC-SFNI-SCL-WHAT
       locator: "1. What is it?"
@@ -210,11 +215,14 @@ rules:
                     source: SRC-SFNI-SCL-WHO
                     locator: Nationality and residency
                     quote: "normally live in Northern Ireland"
+                    note: >-
+                      Moving to Northern Ireland only to study doesn't count. Students from elsewhere
+                      in the UK should ask their home funding body.
                 - condition:
                     id: three_years_uk_residence
                     plain_english: >-
                       You lived in the UK, the Channel Islands or the Isle of Man for the 3 years before
-                      your course started.
+                      the first day of your first academic year.
                     field: lived_in_uk_ci_iom_3_years_before_course
                     operator: equals
                     value: true

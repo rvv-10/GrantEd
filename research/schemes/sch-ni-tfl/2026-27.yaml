@@ -63,8 +63,8 @@ application:
     2026 and continuing students by 30 June 2026.
   apply_early_note_source:
     source: SRC-SFNI-NEWS-FTUG2627
-    locator: When should I apply?
-    quote: "You need to apply by Thursday 30 April to make sure your money is in place for your course starting."
+    locator: When should I apply? and How should I apply?
+    quote: "You need to apply by Thursday 30 April to make sure your money is in place for your course starting. … Make sure that you reapply by Tuesday 30 June to have your money in place."
   closes_rule: Apply within 9 months of the first day of your academic year.
   closes_rule_source:
     source: SRC-SFNI-TFL-APPLY
@@ -267,7 +267,7 @@ rules:
                     id: three_years_uk_residence
                     plain_english: >-
                       You lived in the UK, the Channel Islands or the Isle of Man for the 3 years
-                      before your course started.
+                      before the first day of your first academic year.
                     field: lived_in_uk_ci_iom_3_years_before_course
                     operator: equals
                     value: true
