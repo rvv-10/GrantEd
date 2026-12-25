@@ -71,7 +71,9 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 ## Week 4 (18 – 24 Jan, started early on 25 Dec): Docker, AWS and deployment
 
 - [x] Day 22 (25 Dec): the whole app in containers, started with one command
-- [ ] Day 23: AWS plan, costs, permissions and budget alerts. It needs the owner's AWS account and a decision on cost
+- [ ] Day 23, in two parts:
+  - [x] The plan, costs and permissions (25 Dec): `docs/deployment.md`
+  - [ ] The AWS account, budget alerts, role, bucket and server. Waiting for the owner's decision on cost
 - [ ] Day 24: the API online
 - [ ] Day 25: the website online
 - [ ] Day 26: backups, and a tested restore
@@ -96,7 +98,10 @@ The only copy is `research/questions.yaml` (ADR 0005). None are open. Q-004 is a
 
 ## Waiting for the owner
 
-Nothing is blocking work. One setting and two decisions can wait:
+The AWS part of Week 4 waits for the first of these. Other work goes on.
+
+- **AWS (Day 23):** an account, and a yes to about $14 a month before VAT. New accounts get credits that should cover the first months. See `docs/deployment.md`.
+- **Domain name (Day 25):** which one, if any.
 
 - **GitHub setting:** make `frontend` and `e2e` required checks on `main`, like `backend`. Claude waits for them anyway, and never changes branch protection.
 - **Before launch (Week 4):** the go-ahead to publish the verified records (ADR 0010).
@@ -139,7 +144,8 @@ _None right now. The owner's 25 Dec decision to hand verification to Claude is A
 - **Decided:** no Redis container (ADR 0003). Images are built from a list of allowed files, not a list of forbidden ones. Database changes and the research load run as a separate step before the API starts, so a failed load stops a release
 - **Checked:** stopping the API or the database gives a clear error and recovers; no IP address or web address reaches a log; production refuses to start with the preview on
 - **Learned:** why packages are copied before code; why "started" isn't "ready"; why a build image and a running image are different things
-- **Next task:** the last second checks (26 Dec), then Day 23, AWS preparation
+- **Also done:** the plan half of Day 23, with prices from AWS's own price list. Nothing is created on AWS
+- **Next task:** the last second checks (26 Dec), then the rest of Day 23 once the owner decides
 
 ### 2026-12-25 (Day 21)
 - **Reviewed:** all of Week 3's code, and the results of nine made-up students sent through the real questionnaire, read one by one

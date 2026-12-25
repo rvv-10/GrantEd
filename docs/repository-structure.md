@@ -17,7 +17,7 @@ GrantEd/
 │   ├── fields.md                  # profile field registry, human-readable (Day 5)
 │   ├── eligibility-engine.md      # logic, rule format, results (Day 6)
 │   ├── privacy.md                 # (before deployment)
-│   └── deployment.md              # runbook (Week 4)
+│   └── deployment.md              # the AWS plan, then the runbook (Week 4)
 ├── research/
 │   ├── README.md                  # rules for research data (now)
 │   ├── inventory.yaml, sources.yaml, questions.yaml           # (22 Dec, ADR 0005)
