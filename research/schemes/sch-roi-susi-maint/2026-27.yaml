@@ -28,7 +28,7 @@ verification:
     - about: [income limits]
       decision: >-
         The limit grows with the household, as SUSI's tables show (Q-005, ADR 0009).
-    - about: [rate shown as €1,818.44]
+    - about: ["rate shown as €1,818.44"]
       decision: >-
         SUSI rounds one rate to €1,819 in another table. The exact figure is used.
 publication_status: unpublished

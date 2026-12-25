@@ -11,7 +11,7 @@ In development. Planned end of v1.0: 14 February 2027.
 | Part | Status |
 | --- | --- |
 | Research records | 15 schemes recorded (16 yearly versions), checked by CI. 13 versions verified by Claude, none published yet |
-| Database | 12 tables built by a tested migration. Not loaded with data yet |
+| Database | 12 tables, filled from the research records by a tested loader |
 | Eligibility engine | Designed. The three-valued logic is implemented and tested |
 | API | Started: a tested health check. The scheme and eligibility routes are designed |
 | Website | Not started |
@@ -31,6 +31,14 @@ Built with Python, FastAPI, PostgreSQL and React, as one deployable app.
 ## Run the checks
 
 You need Python 3.12 or later.
+
+On Windows, in Git Bash:
+
+```bash
+cd backend && python -m venv .venv && source .venv/Scripts/activate && pip install -e ".[dev]"
+```
+
+On Mac or Linux:
 
 ```bash
 cd backend && python3 -m venv .venv && source .venv/bin/activate && pip install -e ".[dev]"
@@ -62,6 +70,12 @@ Create the tables:
 
 ```bash
 alembic upgrade head
+```
+
+Fill them with the research. Run this again whenever `research/` changes:
+
+```bash
+python -m scripts.load_research
 ```
 
 Start the API. It only has a health check so far, at http://127.0.0.1:8000/api/v1/health.

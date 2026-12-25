@@ -49,7 +49,7 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 
 - [x] Day 8 (25 Dec, issue 6): FastAPI foundation
 - [x] Day 9 (25 Dec, issue 7): SQLAlchemy models and first migration
-- [ ] Day 10 (issue 8): load research into PostgreSQL
+- [x] Day 10 (25 Dec, issue 8): load research into PostgreSQL
 - [ ] Day 11 (issue 9): rule models, operators and `evaluate`
 - [ ] Day 12 (issue 10): field registry and the evaluate endpoint
 - [ ] Day 13 (issue 11): read-only scheme catalogue API
@@ -61,7 +61,7 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 | Component | Status |
 | --- | --- |
 | Research database | Implemented as Git registers and validated in CI: 121 sources, 16 version files (15 schemes), 20 schemes in the inventory. 13 version files are verified by Claude (ADR 0010). `SCH-ROI-RTC` 2026 and `SCH-ROI-TFR` 2026 are due their last second check on 26 Dec; `SCH-ROI-RTC` 2027 waits for Revenue's 2027 claim page. Nothing is published |
-| Data model | Implemented and tested (Day 9): 12 tables, one migration that can be undone. Empty until the loader exists (Day 10) |
+| Data model | Implemented and tested (Days 9–10): 12 tables, two migrations that can be undone, and a loader that fills them from `research/`. No route reads them yet (Day 13) |
 | Eligibility engine | Designed (`docs/eligibility-engine.md`, ADR 0008); the three logic functions are implemented and tested. No rule models, operators or `evaluate` yet (Week 2) |
 | API | Foundation implemented and tested (Day 8): settings, safe logging, `GET /api/v1/health`. Scheme and evaluation routes are designed |
 | Frontend | Not started (Week 3) |
@@ -104,6 +104,13 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-25 (Day 10)
+- **Owner said:** they work in Git Bash inside VS Code on Windows. Recorded in CLAUDE.md, and the README now has commands for it
+- **Built:** `load_research.py`, which copies the research into PostgreSQL in one transaction (implemented, tested). Loaded for real into a local database: 15 schemes, 16 versions, 478 pieces of evidence, in under 2 seconds
+- **Found on the way:** five records borrow another provider's year dates but didn't mark them as an interpretation, so they would have loaded as official. Fixed, and the validator now asks for the written judgement. No date, amount or rule changed
+- **Learned:** why a load that can run twice is safer than one that must run once; why inserting before deleting needs uniqueness checked at commit; why one transaction isn't enough if a page runs several queries
+- **Next task:** the last second checks (26 Dec), then Day 11 (issue 9), the rule models and `evaluate`
 
 ### 2026-12-25 (Day 9)
 - **Owner decided:** commits, pushes, installs and migrations no longer ask for permission (`.claude/settings.json`). The blocked commands stay blocked

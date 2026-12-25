@@ -1,6 +1,6 @@
 # Database design
 
-**Status: implemented and tested (Day 9, 25 Dec 2026).** The models are in each module's `models.py`, and `backend/alembic/versions/0001_…` builds them. Loading the research comes on Day 10. A test fails if a table or column here and in the models differ. This document is the authority on columns (ADR 0007). The blueprint's §6.5 field list is the research checklist, not a column list.
+**Status: implemented and tested (Days 9–10, 25 Dec 2026).** The models are in each module's `models.py`, `backend/alembic/versions/` builds them, and `backend/scripts/load_research.py` fills them. A test fails if a table or column here and in the models differ. This document is the authority on columns (ADR 0007). The blueprint's §6.5 field list is the research checklist, not a column list.
 
 ## The idea in three sentences
 
@@ -112,13 +112,20 @@ With about 20 schemes, no index is needed for speed. These two evidence indexes 
 `load_research.py` runs in **one transaction**, so readers see the old data or the new data and never half of each.
 
 1. Validate the YAML. Stop on any error.
-2. Upsert by natural key, parents first: organisations → sources → schemes → versions → institutions.
-3. For each version, delete its child rows and insert them again.
+2. Delete the rows nothing else points to: checks, evidence, windows, amounts, rules and links.
+3. Upsert the rest by natural key, parents first: organisations → sources → schemes → versions → institutions.
 4. Delete rows whose YAML entry has gone.
+5. Insert the rows from step 2 again.
 
-Running it twice changes nothing, because the YAML decides the final state.
+Running it twice changes nothing, because the YAML decides the final state. A version keeps its generated `id`, because it's updated and not replaced.
 
-**Relationships.** A relationship may point to a scheme that has no record yet, so its foreign key would fail. The loader skips that link and says so. The validator refuses to **publish** a version while a relationship points to an unrecorded scheme, so a student never sees one scheme without the warning about the other.
+**What a reader sees.** Each query sees the old data or the new data, never half. An API request that runs several queries must still read them from one snapshot (`REPEATABLE READ`), or a load could land between two of them. Day 13 sets that up.
+
+**Uniqueness checked at commit.** An organisation's name, a source's URL and a college's organisation are unique, but checked at the end of the transaction. Otherwise, an entry that changes its id and keeps its URL would clash with its own old row.
+
+**Fact keys.** `evidence.fact_key` names what the quote supports: `description`, `valid`, `application.method`, `window.<applies to>`, `amount.<component>.<start date>`, `rule.<id>` or `relationship.<scheme>`. A quote for one part of a fact adds that part, such as `rule.<id>.increase`. A fact is `official` unless its record says `basis: interpretation`.
+
+**Relationships.** A relationship may point to a scheme that has no record yet, so its foreign key would fail. The loader skips that link and says so, and does the same when a college takes part in a scheme with no record. The validator refuses to **publish** a version while a relationship points to an unrecorded scheme, so a student never sees one scheme without the warning about the other.
 
 ## The review queue and history, without extra tables
 

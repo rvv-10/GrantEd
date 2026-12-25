@@ -475,10 +475,14 @@ def check_rule_node(
 
 
 def interpretations(v: dict) -> set[str]:
-    """Every fact Claude had to interpret: a rule node's id, or 'closing dates' for a window."""
+    """Every fact Claude had to interpret: a rule node's id, 'closing dates' or 'valid dates'."""
     found = {p["id"] for _, key, _, p in walk(v.get("rules")) if key == "id" and is_reading(p)}
     windows = (v.get("application") or {}).get("windows") or []
-    return found | ({"closing dates"} if any(is_reading(w) for w in windows) else set())
+    if any(is_reading(window) for window in windows):
+        found.add("closing dates")
+    if is_reading(v.get("valid_source") or {}):
+        found.add("valid dates")
+    return found
 
 
 def is_reading(fact: dict) -> bool:
@@ -494,6 +498,8 @@ def check_claude_verification(where: str, v: dict, sources: dict[str, dict]) -> 
     for judgement in block.get("judgements") or []:
         if not judgement.get("about") or not judgement.get("decision"):
             err(where, "each judgement needs about and decision")
+        if not all(isinstance(name, str) for name in judgement.get("about") or []):
+            err(where, "each about entry must be text (put quotes around one with a comma)")
         explained.update(judgement.get("about") or [])
     for fact in sorted(interpretations(v) - explained):
         err(where, f"interpretation '{fact}' needs a judgement (ADR 0010)")
@@ -606,6 +612,8 @@ def check_version(
     for path_, key, value, parent in walk(v):
         if key == "quote" and isinstance(parent, dict):
             check_fact(f"{w} {path_}", parent, source_ids)
+            if parent.get("basis", "official") not in BASIS:
+                err(w, f"{path_}: basis must be one of {sorted(BASIS)}")
         if value == "unknown" and not (
             parent.get("question") or parent.get("questions") if isinstance(parent, dict) else False
         ):
@@ -617,6 +625,8 @@ def check_version(
     claimants = [r.get("claimant") for r in v.get("rules", [])]
     if len(claimants) != len(set(claimants)):
         err(w, "one rule tree per claimant (approved 22 Dec)")
+    if set(claimants) != set(scheme.get("claimants") or []):
+        err(w, "the rules must cover exactly the claimants in scheme.yaml")
     ids: list[str] = []
     for r in v.get("rules", []):
         check_rule_node(f"{w} [{r.get('claimant')}]", r.get("rule"), source_ids, ids, fields)
