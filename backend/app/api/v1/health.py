@@ -14,5 +14,5 @@ class Health(BaseModel):
 
 @router.get("/health")
 def read_health() -> Health:
-    """200 means the process is up. It doesn't check the database (Day 9 adds one)."""
+    """200 means the process is up. It doesn't check the database."""
     return Health()

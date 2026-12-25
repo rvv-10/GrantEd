@@ -2,7 +2,7 @@
 
 from enum import StrEnum
 
-from pydantic import ValidationError
+from pydantic import SecretStr, ValidationError, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -25,7 +25,15 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_prefix="GRANTED_", frozen=True)
 
     environment: Environment
+    database_url: SecretStr  # holds the password, so printing the settings shows ********
     log_level: LogLevel = LogLevel.INFO
+
+    @field_validator("database_url")
+    @classmethod
+    def name_the_driver(cls, value: SecretStr) -> SecretStr:
+        if not value.get_secret_value().startswith("postgresql+psycopg://"):
+            raise ValueError("must start with postgresql+psycopg://")
+        return value
 
 
 class ConfigurationError(RuntimeError):

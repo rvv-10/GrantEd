@@ -48,7 +48,7 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 ## Week 2 (4 – 10 Jan, started early on 25 Dec): FastAPI, PostgreSQL and the eligibility engine
 
 - [x] Day 8 (25 Dec, issue 6): FastAPI foundation
-- [ ] Day 9 (issue 7): SQLAlchemy models and first migration
+- [x] Day 9 (25 Dec, issue 7): SQLAlchemy models and first migration
 - [ ] Day 10 (issue 8): load research into PostgreSQL
 - [ ] Day 11 (issue 9): rule models, operators and `evaluate`
 - [ ] Day 12 (issue 10): field registry and the evaluate endpoint
@@ -61,7 +61,7 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 | Component | Status |
 | --- | --- |
 | Research database | Implemented as Git registers and validated in CI: 121 sources, 16 version files (15 schemes), 20 schemes in the inventory. 13 version files are verified by Claude (ADR 0010). `SCH-ROI-RTC` 2026 and `SCH-ROI-TFR` 2026 are due their last second check on 26 Dec; `SCH-ROI-RTC` 2027 waits for Revenue's 2027 claim page. Nothing is published |
-| Data model | Designed (`docs/database.md`, ADR 0007); constraints tried in a throwaway PostgreSQL. No models or migrations yet (Week 2) |
+| Data model | Implemented and tested (Day 9): 12 tables, one migration that can be undone. Empty until the loader exists (Day 10) |
 | Eligibility engine | Designed (`docs/eligibility-engine.md`, ADR 0008); the three logic functions are implemented and tested. No rule models, operators or `evaluate` yet (Week 2) |
 | API | Foundation implemented and tested (Day 8): settings, safe logging, `GET /api/v1/health`. Scheme and evaluation routes are designed |
 | Frontend | Not started (Week 3) |
@@ -104,6 +104,13 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-25 (Day 9)
+- **Owner decided:** commits, pushes, installs and migrations no longer ask for permission (`.claude/settings.json`). The blocked commands stay blocked
+- **Built:** models for the 12 tables, the first migration, and 32 tests against a real PostgreSQL 16, including the 11 breaks tried by hand on Day 5 (implemented, tested). CI runs a PostgreSQL service
+- **Found on the way:** four optional notes and `repayable` were in the records but had no column, so loading would have lost them. Added
+- **Learned:** why a generated migration is still read line by line (Alembic left out the extension that the overlap rule needs); why two NULLs don't clash in a plain UNIQUE; why CI must fail, not skip, when its database is missing
+- **Next task:** Day 10 (issue 8), load the research into PostgreSQL
 
 ### 2026-12-25 (Day 8)
 - **Built:** FastAPI app factory, settings from environment variables, a health check, and logging that leaves out bodies, query strings, unknown paths and error messages (implemented, tested, and tried on a running server)

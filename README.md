@@ -11,7 +11,7 @@ In development. Planned end of v1.0: 14 February 2027.
 | Part | Status |
 | --- | --- |
 | Research records | 15 schemes recorded (16 yearly versions), checked by CI. 13 versions verified by Claude, none published yet |
-| Database | Designed |
+| Database | 12 tables built by a tested migration. Not loaded with data yet |
 | Eligibility engine | Designed. The three-valued logic is implemented and tested |
 | API | Started: a tested health check. The scheme and eligibility routes are designed |
 | Website | Not started |
@@ -46,10 +46,34 @@ python scripts/validate_research.py
 
 ## Run the API
 
-From `backend/`, in the same virtual environment. It only has a health check so far, at http://127.0.0.1:8000/api/v1/health.
+You need Docker, or your own PostgreSQL 16. Start a database that only your computer can reach:
 
 ```bash
-GRANTED_ENVIRONMENT=development uvicorn app.main:create_app --factory --reload
+docker run --name granted-db -e POSTGRES_PASSWORD=local-only -p 127.0.0.1:5432:5432 -d postgres:16
+```
+
+Then, from `backend/` in the same virtual environment, tell GrantEd where it is:
+
+```bash
+export GRANTED_ENVIRONMENT=development GRANTED_DATABASE_URL=postgresql+psycopg://postgres:local-only@localhost:5432/postgres
+```
+
+Create the tables:
+
+```bash
+alembic upgrade head
+```
+
+Start the API. It only has a health check so far, at http://127.0.0.1:8000/api/v1/health.
+
+```bash
+uvicorn app.main:create_app --factory --reload
+```
+
+`pytest` skips the database tests until you point it at a server too:
+
+```bash
+export GRANTED_TEST_DATABASE_URL=$GRANTED_DATABASE_URL
 ```
 
 ## Find your way around

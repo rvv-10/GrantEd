@@ -81,8 +81,9 @@ See `docs/repository-structure.md`. Each backend module (`schemes/`, `sources/`,
 Run these from `backend/`, in a virtual environment. CI (`backend`) runs them on every PR.
 
 - Install: `pip install -e ".[dev]"`
-- Tests: `pytest`
-- Run the API: `GRANTED_ENVIRONMENT=development uvicorn app.main:create_app --factory --reload`
+- Tests: `pytest`. The database tests need `GRANTED_TEST_DATABASE_URL` and are skipped without it (CI fails instead)
+- Migrations: `alembic upgrade head`, `alembic downgrade base`, and `alembic revision --autogenerate -m "<what>" --rev-id 000N`, then read the file before committing it
+- Run the API (set `GRANTED_ENVIRONMENT` and `GRANTED_DATABASE_URL` first): `uvicorn app.main:create_app --factory --reload`
 - Lint and format: `ruff check .` and `ruff format .`
 
 Update this section whenever a command is added.

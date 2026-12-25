@@ -1,6 +1,6 @@
 # Database design
 
-**Status: designed (Day 5, 22 Dec 2026).** Checked by loading all three real version files into a throwaway PostgreSQL 16 and trying to break 11 of the constraints below. The real SQLAlchemy models and Alembic migrations come in Week 2. This document is the authority on columns (ADR 0007). The blueprint's §6.5 field list is the research checklist, not a column list.
+**Status: implemented and tested (Day 9, 25 Dec 2026).** The models are in each module's `models.py`, and `backend/alembic/versions/0001_…` builds them. Loading the research comes on Day 10. A test fails if a table or column here and in the models differ. This document is the authority on columns (ADR 0007). The blueprint's §6.5 field list is the research checklist, not a column list.
 
 ## The idea in three sentences
 
@@ -35,8 +35,8 @@ PK = primary key. "→" = foreign key. Every column is required unless it says *
 | Table | Purpose | Key | Other columns |
 | --- | --- | --- | --- |
 | `organisations` | Who runs a scheme, publishes a source or is a college | `id` text (`ORG-REVENUE`) | `name` unique, `org_type`, `jurisdiction` |
-| `schemes` | A scheme's permanent identity | `id` text (`SCH-ROI-RTC`) | `organisation_id` →, `name`, `description`, `category`, `benefit_type`, `discretionary`, `jurisdiction`, `year_basis`, `official_url` |
-| `scheme_versions` | One scheme in one year | `id` generated; **unique** (`scheme_id`, `year`) | `valid_from`, `valid_to`, `application_method`, `application_url`, `required_documents`, `amounts_note` *nullable*, `verification_status`, `publication_status`, `verified_on`, `verified_by`, `recorded_by`, `owner_confirmation`, `published_on`, `missing_values` |
+| `schemes` | A scheme's permanent identity | `id` text (`SCH-ROI-RTC`) | `organisation_id` →, `name`, `description`, `category`, `benefit_type`, `discretionary`, `repayable` *nullable*, `jurisdiction`, `year_basis`, `official_url` |
+| `scheme_versions` | One scheme in one year | `id` generated; **unique** (`scheme_id`, `year`) | `valid_from`, `valid_to`, `application_method`, `application_url`, `required_documents`, `closes_rule`, `late_applications`, `apply_early_note`, `other_funding_note` and `amounts_note` *all nullable*, `verification_status`, `publication_status`, `verified_on`, `verified_by`, `recorded_by`, `owner_confirmation`, `published_on`, `missing_values` |
 | `application_windows` | When each group of applicants can apply | (`scheme_version_id`, `applies_to`) | `opens_on`, `closes_on`, `missing_values` |
 | `amount_schedule` | One row per amount and period | `id` generated | `scheme_version_id` →, `component`, `amount`, `amount_type`, `currency`, `benefit_type`, `paid_to`, `frequency`, `calculation_note` *nullable*, `effective_from`, `effective_to` |
 | `eligibility_rules` | One rule tree per claimant | (`scheme_version_id`, `claimant`) | `rule_schema_version`, `rule_definition` JSONB |
@@ -89,12 +89,15 @@ One spelling each, used in both the YAML and the database.
 | No overlapping amounts for the same component | `EXCLUDE USING gist` on a date range (needs the `btree_gist` extension) |
 | One rule tree per claimant | primary key (`scheme_version_id`, `claimant`) |
 | No published version that isn't verified | `CHECK (publication_status = 'unpublished' OR verification_status = 'verified')` |
-| Verified needs a date; published needs a date | `CHECK` on each pair |
-| A missing value always has a reason | `CHECK ((x IS NULL) = (missing_values ? 'x'))` for each such column |
+| Verified needs a date and a name; published needs a date | `CHECK` on each pair |
+| An owner's decision written down by Claude keeps the owner's words | `CHECK` (ADR 0006) |
+| A missing value always has a reason | `CHECK ((x IS NULL) = (missing_values ? 'x'))` for each such column. Two more refuse a misspelt column or an unknown reason |
 | No fact or participation without a real source | foreign keys, plus a `CHECK` on `scheme_institutions` |
 | Dates in order | `CHECK` on `valid_*`, `opens_on`/`closes_on` and `effective_*` |
 
 Some rules span several rows, so the validator checks them before loading, and a data-quality test checks them again (Week 2): published needs a tier-1 source and no open blocking question; `verified` allows no `not_researched` and no open blocking question; every rule field exists in `docs/fields.md`.
+
+Four optional notes (`closes_rule`, `late_applications`, `apply_early_note`, `other_funding_note`) and `schemes.repayable` were added on Day 9. Records already used them, but the design had no column for them, so loading would have lost them. NULL means there's nothing to say, so they need no reason.
 
 ## Indexes beyond the keys
 
