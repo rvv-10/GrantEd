@@ -162,7 +162,7 @@ Every condition is judged, but not every one explains the result. SUSI's rule ha
 | --- | --- | --- |
 | `all` | FALSE | The parts that are FALSE |
 | `any` | TRUE | The parts that are TRUE |
-| `any` | FALSE | The closest way in: the one with the fewest conditions unmet. Ties are all named |
+| `any` | FALSE | The closest way in: the one with the fewest conditions unmet, then the fewest still UNKNOWN. Ties are all named |
 | either | anything else | Every part that isn't FALSE |
 
 If a student needs an exception, `unmet` is worked out as if no exception applied, so it names what they need the exception for. A test on every real rule removes the `unmet` conditions and checks that the "no" is gone.

@@ -95,6 +95,7 @@ Run these from `frontend/`, after `npm ci`. CI (`frontend`) runs the checks on e
 
 - Run the website (needs the API on port 8000): `npm run dev`
 - Checks: `npm test`, `npm run lint`, `npm run format:check` and `npm run build`
+- End-to-end tests (needs the API on port 8000, with the preview on; once, `npx playwright install chromium`): `npm run e2e`. CI (`e2e`) runs them on every PR
 
 Update this section whenever a command is added.
 

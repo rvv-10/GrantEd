@@ -64,7 +64,9 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 - [x] Day 18 (25 Dec): the results in full: reasons, what's missing, next steps, deadlines, amounts, sources and check dates
 - [x] Day 19 (25 Dec): browse, filter and search schemes, and a page for each
 - [x] Day 20 (25 Dec): mobile, keyboard and screen-reader review, and clearer messages for mistakes (saved schemes need accounts, so they're v1.1)
-- [ ] Day 21: the Week 3 review (the plan's Redis day is v1.1, ADR 0003)
+- [x] Day 21 (25 Dec): the Week 3 review, and end-to-end tests (the plan's Redis day is v1.1, ADR 0003)
+
+**Week 3 acceptance criteria (blueprint):** all met except background processing, which is v1.1. The assessment, results, scheme pages, search, filters, missing information and phone layout are each covered by an end-to-end test.
 
 ## Status by component
 
@@ -74,7 +76,7 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 | Data model | Implemented and tested (Days 9–10): 12 tables, two migrations that can be undone, and a loader that fills them from `research/` |
 | Eligibility engine | Implemented and tested (Day 11): rule models, operators, money bands and `evaluate`, checked against all 19 recorded rule trees |
 | API | Implemented and tested: health check (Day 8), `POST /api/v1/eligibility/evaluate` (Day 12), `GET /api/v1/schemes` and `/schemes/{id}` (Day 13), and `POST /api/v1/eligibility/questions` (Day 16). Read-only, with no answer in any log or query |
-| Frontend | Started: home page and error pages (Day 15), the questionnaire (Day 16), the results, with reasons, deadlines, amounts and sources (Days 17–18), and the schemes, with search, filters and a page each (Day 19). Reviewed for phones, keyboard and screen readers (Day 20). Implemented and tested |
+| Frontend | Home page and error pages (Day 15), the questionnaire (Day 16), the results, with reasons, deadlines, amounts and sources (Days 17–18), and the schemes, with search, filters and a page each (Day 19). Reviewed for phones, keyboard and screen readers (Day 20). Implemented and tested, also end to end in a real browser (Day 21) |
 | Source checker | Designed (ADR 0003) |
 | Deployment | Designed (Week 4) |
 
@@ -86,7 +88,7 @@ The only copy is `research/questions.yaml` (ADR 0005). None are open. Q-004 is a
 
 Nothing is blocking work. One setting and two decisions can wait:
 
-- **GitHub setting:** make `frontend` a required check on `main`, like `backend`. Claude waits for it anyway, and never changes branch protection.
+- **GitHub setting:** make `frontend` and `e2e` required checks on `main`, like `backend`. Claude waits for them anyway, and never changes branch protection.
 - **Before launch (Week 4):** the go-ahead to publish the verified records (ADR 0010).
 - **Scope:** do `SCH-NI-SUPPORTFUNDS`, `SCH-ROI-SAA`, `SCH-ROI-UVERSITY`, `SCH-ROI-SUSI-PG` and `SCH-ROI-SUSI-PT` join v1.0? Until the owner says so, they stay out and are only `discovered`.
 
@@ -118,6 +120,17 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-25 (Day 21)
+- **Reviewed:** all of Week 3's code, and the results of nine made-up students sent through the real questionnaire, read one by one
+- **Found and fixed:**
+  - A student with one child and a high income was told the SUSI grant needs "4 or more dependent children". Day 18 had fixed this only for exact incomes, and the real form uses bands. The engine now prefers the way in with the fewest open questions
+  - The same reason could appear twice when two routes ask for the same thing
+  - Nobody could be "likely eligible" for a SUSI grant, because everyone got a check about earlier study. The rules for SUSI, the Student Assistance Fund and UCD Think Again now show such a check only to students it can affect. The sources are the same, and each change has a written judgement
+- **Built:** 7 end-to-end tests at two screen sizes, run by CI on every PR (implemented, tested). They replace the scripts Claude had been running by hand
+- **New development dependencies:** Playwright and its axe add-on. Nothing is added to the site itself
+- **Learned:** why tests built on tidy inputs miss what real ones do; why "closest" needs a tie-break; what an end-to-end test proves that a test with a made-up API can't
+- **Next task:** the last second checks (26 Dec), then Week 4: Docker, AWS and deployment
 
 ### 2026-12-25 (Day 20)
 - **Built:** an accessibility review and its fixes: scheme filters that fold away on a phone, mistakes that are read out, clearer messages for mistakes, bigger tap targets, and very large text that no longer runs off the screen (implemented, tested)

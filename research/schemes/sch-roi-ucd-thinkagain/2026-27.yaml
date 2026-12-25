@@ -24,6 +24,10 @@ verification:
     - about: [valid dates]
       decision: >-
         The provider doesn't give its academic year's dates, so these are SUSI's.
+    - about: [in_first_year, not_repeating]
+      decision: >-
+        UCD asks this of students it already has. Someone in first year for the first time has no
+        earlier stage to move on from. For anyone else, the student is told to check.
 publication_status: unpublished
 questions: [Q-005]
 
@@ -270,15 +274,37 @@ rules:
                     source: SRC-UCD-THINKAGAIN
                     locator: My household income is €50,840 or less
                     quote: "More than 8 dependent children - €60,445"
-        - manual:
-            id: progressing_if_already_at_ucd
-            kind: check
-            plain_english: >-
-              If you're already at UCD, you must be moving on to the next stage of your course.
-            basis: official
-            source: SRC-UCD-THINKAGAIN
-            locator: I am a student in UCD now and I will be progressing to the next stage
-            quote: "You must be progressing from one stage to another."
+        - any:
+            - all:
+                - condition:
+                    id: in_first_year
+                    plain_english: You're starting, or in, the first year of your course.
+                    field: is_first_year
+                    operator: equals
+                    value: true
+                    basis: interpretation
+                    source: SRC-UCD-THINKAGAIN
+                    locator: I am a student in UCD now and I will be progressing to the next stage
+                    quote: "You must be progressing from one stage to another."
+                - condition:
+                    id: not_repeating
+                    plain_english: You aren't repeating any part of your course.
+                    field: is_repeating
+                    operator: equals
+                    value: false
+                    basis: interpretation
+                    source: SRC-UCD-THINKAGAIN
+                    locator: I am a student in UCD now and I will be progressing to the next stage
+                    quote: "You must be progressing from one stage to another."
+            - manual:
+                id: progressing_if_already_at_ucd
+                kind: check
+                plain_english: >-
+                  If you're already at UCD, you must be moving on to the next stage of your course.
+                basis: official
+                source: SRC-UCD-THINKAGAIN
+                locator: I am a student in UCD now and I will be progressing to the next stage
+                quote: "You must be progressing from one stage to another."
         - manual:
             id: ucd_selects
             kind: check

@@ -31,6 +31,12 @@ verification:
     - about: ["rate shown as €1,818.44"]
       decision: >-
         SUSI rounds one rate to €1,819 in another table. The exact figure is used.
+    - about: [first_time_in_higher_education, in_first_year, course_level_7_or_higher]
+      decision: >-
+        SUSI limits earlier study and the number of years it funds. Someone in the first year of
+        their first higher education course has used none of those years. PLC courses stop at
+        level 6, so a course at level 7 or higher is above any they attended. All three must
+        hold. For anyone else, SUSI still checks.
 publication_status: unpublished
 questions: [Q-002, Q-005]
 
@@ -434,16 +440,48 @@ rules:
                 source: SRC-SUSI-PROGRESSION
                 locator: Repeat Period of Study
                 quote: "You are not eligible for a grant if you are repeating, except in exceptional circumstances."
-        - manual:
-            id: earlier_study_and_time_limits
-            kind: check
-            plain_english: >-
-              If you've studied before, SUSI checks what level it was and how many years of grant
-              funding you have left.
-            basis: official
-            source: SRC-SUSI-PROGRESSION
-            locator: Maximum Periods of Grant Funding - Full-Time Courses
-            quote: "The maximum periods of grant funding available to you at each level of study are outlined in the table below."
+        - any:
+            - all:
+                - condition:
+                    id: first_time_in_higher_education
+                    plain_english: This course is your first time in higher education.
+                    field: first_time_in_higher_education
+                    operator: equals
+                    value: true
+                    basis: interpretation
+                    source: SRC-SUSI-PROGRESSION
+                    locator: What are the Previous Education and Progression Criteria?
+                    quote: "that is at a higher level than any course you may have previously attended"
+                - condition:
+                    id: in_first_year
+                    plain_english: You're starting, or in, the first year of your course.
+                    field: is_first_year
+                    operator: equals
+                    value: true
+                    basis: interpretation
+                    source: SRC-SUSI-PROGRESSION
+                    locator: Maximum Periods of Grant Funding - Full-Time Courses
+                    quote: "The maximum periods of grant funding available to you at each level of study are outlined in the table below."
+                - condition:
+                    id: course_level_7_or_higher
+                    plain_english: Your course is at NFQ level 7 or higher.
+                    field: course_nfq_level
+                    operator: greater_than_or_equal
+                    value: 7
+                    basis: interpretation
+                    source: SRC-SUSI-PROGRESSION
+                    locator: What are the Previous Education and Progression Criteria?
+                    quote: "that is at a higher level than any course you may have previously attended"
+            - manual:
+                id: earlier_study_and_time_limits
+                kind: check
+                plain_english: >-
+                  If you've studied before, SUSI checks what level it was and how many years of grant
+                  funding you have left.
+                basis: official
+                source: SRC-SUSI-PROGRESSION
+                locator: Maximum Periods of Grant Funding - Full-Time Courses
+                quote: "The maximum periods of grant funding available to you at each level of study are outlined in the table below."
         - any:
             - condition:
                 id: income_basic

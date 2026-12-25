@@ -19,6 +19,10 @@ verification:
       decision: >-
         The guidelines only discuss awards at the same level, so a higher one is treated as
         fine. The college always decides, so this never gives a firm yes.
+    - about: [not_a_phd_student]
+      decision: >-
+        The four-year limit is only about PhD students, and a PhD is postgraduate. So only a
+        postgraduate is told about it.
 publication_status: unpublished
 questions: []
 
@@ -129,16 +133,27 @@ rules:
                 source: SRC-HEA-SAF-GUIDE-2627
                 locator: "2.1 Student eligibility"
                 quote: "Students with a previous higher education qualification at the same NFQ level, or who, in the past, attended higher education without ultimately obtaining a qualification, may be considered for support on a case-by-case basis"
-        - manual:
-            id: phd_first_four_years
-            kind: check
-            plain_english: >-
-              PhD students can apply in their first 4 years. After that, the college decides case by
-              case.
-            basis: official
-            source: SRC-HEA-SAF-GUIDE-2627
-            locator: "2.1 Student eligibility"
-            quote: "PhD students are eligible to apply for the SAF during the first four years of their studies."
+        - any:
+            - condition:
+                id: not_a_phd_student
+                plain_english: You're an undergraduate, so the limit for PhD students doesn't affect you.
+                field: study_level
+                operator: equals
+                value: undergraduate
+                basis: interpretation
+                source: SRC-HEA-SAF-GUIDE-2627
+                locator: "2.1 Student eligibility"
+                quote: "PhD students are eligible to apply for the SAF during the first four years of their studies."
+            - manual:
+                id: phd_first_four_years
+                kind: check
+                plain_english: >-
+                  PhD students can apply in their first 4 years. After that, the college decides case by
+                  case.
+                basis: official
+                source: SRC-HEA-SAF-GUIDE-2627
+                locator: "2.1 Student eligibility"
+                quote: "PhD students are eligible to apply for the SAF during the first four years of their studies."
         - manual:
             id: college_decides
             kind: check

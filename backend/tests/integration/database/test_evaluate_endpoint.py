@@ -216,3 +216,46 @@ def test_no_answer_reaches_a_log(
 @TAKES_ANSWERS
 def test_answers_cannot_be_sent_in_the_address(client: TestClient, url: str) -> None:
     assert client.get(url, params={"college": "ucd"}).status_code == 405
+
+
+FIRST_YEAR = STUDENT | {
+    "is_repeating": False,
+    "receives_btea_or_vtos": False,
+    "course_on_susi_approved_list": True,
+    "first_time_in_higher_education": True,
+    "dependent_children": 1,
+    "other_household_students": 0,
+}
+
+
+def test_a_check_about_earlier_study_is_only_for_someone_who_studied_before(
+    preview: TestClient,
+) -> None:
+    grant = assess(preview, FIRST_YEAR)["SCH-ROI-SUSI-MAINT"]
+    assert (grant["group"], grant["checks"]) == ("likely_eligible", [])
+    for earlier in (
+        {"first_time_in_higher_education": False},
+        {"is_first_year": False},
+        {"course_nfq_level": 6},
+    ):
+        grant = assess(preview, FIRST_YEAR | earlier)["SCH-ROI-SUSI-MAINT"]
+        assert grant["group"] == "potentially_eligible"
+        assert [check["id"] for check in grant["checks"]] == ["earlier_study_and_time_limits"]
+
+
+def test_an_income_band_over_the_limit_isnt_blamed_on_the_size_of_the_family(
+    preview: TestClient,
+) -> None:
+    over = {"household_income_eur": {"low": 58470, "high": None}}
+    grant = assess(preview, FIRST_YEAR | over)["SCH-ROI-SUSI-MAINT"]
+    assert grant["group"] == "not_matched"
+    assert [reason["id"] for reason in grant["unmet"]] == ["income_basic"]
+
+
+def test_the_same_words_are_never_a_reason_twice(preview: TestClient) -> None:
+    part_time = {"study_mode": "part_time", "study_level": "postgraduate"}
+    for answers in (STUDENT, FIRST_YEAR, part_time, {**part_time, "study_jurisdiction": "ROI"}):
+        for result in assess(preview, answers).values():
+            for part in ("met", "unmet", "checks"):
+                words = [reason["plain_english"] for reason in result[part]]
+                assert len(words) == len(set(words)), (result["scheme_id"], part)
