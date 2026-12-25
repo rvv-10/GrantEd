@@ -45,6 +45,12 @@ Then, with the API running and `GRANTED_PREVIEW_VERIFIED=true`:
 npm run e2e
 ```
 
+Or test the containers, if `docker compose up --build` is running. CI does this, and it adds three tests of what only Caddy does:
+
+```bash
+E2E_SITE=http://localhost:8080 npm run e2e
+```
+
 ## Where things are
 
 ```

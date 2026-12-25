@@ -1,19 +1,31 @@
 import { defineConfig } from '@playwright/test'
 
-/** The built site in a real browser, with the real API. The API has to be running on port 8000. */
+/**
+ * The built site in a real browser, with the real API.
+ *
+ * With E2E_SITE set, it tests a site that's already running, such as the containers. Without it,
+ * it builds and starts the site itself, and the API has to be running on port 8000.
+ */
+const site = process.env.E2E_SITE
+
 export default defineConfig({
   testDir: 'e2e',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   reporter: 'list',
-  use: { baseURL: 'http://localhost:4173', trace: process.env.CI ? 'retain-on-failure' : 'off' },
+  use: {
+    baseURL: site ?? 'http://localhost:4173',
+    trace: process.env.CI ? 'retain-on-failure' : 'off',
+  },
   projects: [
     { name: 'desktop', use: { viewport: { width: 1280, height: 800 } } },
     { name: 'phone', use: { viewport: { width: 360, height: 740 }, hasTouch: true } },
   ],
-  webServer: {
-    command: 'npm run build && npm run preview',
-    url: 'http://localhost:4173',
-    reuseExistingServer: false,
-  },
+  webServer: site
+    ? undefined
+    : {
+        command: 'npm run build && npm run preview',
+        url: 'http://localhost:4173',
+        reuseExistingServer: false,
+      },
 })
