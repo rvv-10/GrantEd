@@ -614,6 +614,9 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:ba6381f98d1e84526ae986b00676372a0678820e8129dc17834f97486daaec67
+      - date: 2026-12-23
+        by: claude
+        content_hash: sha256:ba6381f98d1e84526ae986b00676372a0678820e8129dc17834f97486daaec67
     notes: "Added 22 Dec (Day 4). Lists the HEIs the HEA works with under statute or that receive core public funding; UCD is listed."
 
   - id: SRC-HEA-PATH2-2627
@@ -626,6 +629,9 @@ sources:
     publication_date: not_stated
     checks:
       - date: 2026-12-22
+        by: claude
+        content_hash: sha256:0e970bd980e18166e3b71494e0090c5682d42b1c80bf843c2199765805f19f0b
+      - date: 2026-12-23
         by: claude
         content_hash: sha256:0e970bd980e18166e3b71494e0090c5682d42b1c80bf843c2199765805f19f0b
     notes: "Added 22 Dec (Day 4). Table 1 allocates 2026/27 bursaries by cluster; UCD is in Leinster Pillar I. No publication date on the document itself (file metadata doesn't count)."
@@ -696,6 +702,9 @@ sources:
     publication_date: 2026-07-27
     checks:
       - date: 2026-12-22
+        by: claude
+        content_hash: sha256:00fd28ddb03bd0a74492f3ac5bd5d6238e68cb0c9b59c4451559b288478ba5aa
+      - date: 2026-12-23
         by: claude
         content_hash: sha256:00fd28ddb03bd0a74492f3ac5bd5d6238e68cb0c9b59c4451559b288478ba5aa
     notes: "Added 22 Dec (Day 4). The scheme's official site, linked from HEA's 1916 Bursary page. Lists UCD and links to UCD's own 1916 Bursary page (www.ucd.ie, which Claude can't fetch). Date from the publisher's own page metadata (article:modified_time), not visible text."
@@ -777,6 +786,9 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:95892e26d6b2225f5b145bc8e4be58a99fffc0921434349d0c97fc144c47bb4c
+      - date: 2026-12-23
+        by: claude
+        content_hash: sha256:95892e26d6b2225f5b145bc8e4be58a99fffc0921434349d0c97fc144c47bb4c
     notes: "Added 22 Dec (Day 4). Official NI government site; describes QUB and links to www.qub.ac.uk. robots.txt asks for a 10-second crawl delay, which was respected. Date from the publisher's own page metadata (article:modified_time), not visible text."
 
   - id: SRC-NID-SUPPORTFUNDS
@@ -789,6 +801,9 @@ sources:
     publication_date: 2026-07-15
     checks:
       - date: 2026-12-22
+        by: claude
+        content_hash: sha256:aea4dbb56244b0bb607c56e90e8e7a62d656bc515dc91c3fa95ff6feb2a1ef7f
+      - date: 2026-12-23
         by: claude
         content_hash: sha256:aea4dbb56244b0bb607c56e90e8e7a62d656bc515dc91c3fa95ff6feb2a1ef7f
     notes: "Added 22 Dec (Day 4). NI hardship Support Funds; per-university application routes, including QUB's Student Financial Support page and Student Finance Office. Date from the publisher's own page metadata (article:modified_time), not visible text."
@@ -805,6 +820,9 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:7b3617eda7cc8ed7207113abc477b33eefdb9425ab982a5585c9158d97412811
+      - date: 2026-12-23
+        by: claude
+        content_hash: sha256:7b3617eda7cc8ed7207113abc477b33eefdb9425ab982a5585c9158d97412811
     notes: "Added 22 Dec (Day 4). DfE provides Support Funds through the NI higher education institutions. Date from the publisher's own page metadata (article:modified_time), not visible text."
 
   - id: SRC-DFE-SUPPORTFUNDS-2627
@@ -817,6 +835,9 @@ sources:
     publication_date: not_stated
     checks:
       - date: 2026-12-22
+        by: claude
+        content_hash: sha256:aa3dcb461bd7a480e20c4c63d14d5b03d818abd6bd7924a0579d6ff4040f809f
+      - date: 2026-12-23
         by: claude
         content_hash: sha256:aa3dcb461bd7a480e20c4c63d14d5b03d818abd6bd7924a0579d6ff4040f809f
     notes: "Added 22 Dec (Day 4). Conditions for the NI Support Funds (purpose, eligible students, payment). Doesn't name individual institutions."
@@ -1193,6 +1214,9 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:984c5aaff2fc2d4a67e91589c5688e31d4a49044ea0f4f619f5e37c57ca4c4d6
+      - date: 2026-12-23
+        by: claude
+        content_hash: sha256:984c5aaff2fc2d4a67e91589c5688e31d4a49044ea0f4f619f5e37c57ca4c4d6
     notes: "Added 22 Dec (Day 4). What every NI university must provide, and the Disabled Students' Allowance. Any date is from the publisher's own page metadata, not visible text."
 
   - id: SRC-QQI
@@ -1224,6 +1248,9 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:9dfa04c1601bb6b817a9c389436ec66e055712f1c4ecb8b34f711e003bd18212
+      - date: 2026-12-23
+        by: claude
+        content_hash: sha256:9dfa04c1601bb6b817a9c389436ec66e055712f1c4ecb8b34f711e003bd18212
     notes: "Homepage: no single publication date applies."
 
   - id: SRC-SFNI-GUIDE-2627
@@ -1236,6 +1263,9 @@ sources:
     publication_date: not_stated
     checks:
       - date: 2026-12-22
+        by: claude
+        content_hash: sha256:ae61a9fc1658c93874d1965a9a5497da9f3dc60fedc6410c25606121a7c03bdc
+      - date: 2026-12-23
         by: claude
         content_hash: sha256:ae61a9fc1658c93874d1965a9a5497da9f3dc60fedc6410c25606121a7c03bdc
     notes: "URL updated 22 Dec: the old /media/1889/ address redirects here. States it 'applies to the 2026/27 academic year only'. PDF file metadata says modified 2026-03-19 (file metadata, not a publisher date). Lists Tuition Fee Loan, Maintenance Grant, Maintenance Loan and DSA; refers to a separate DSA guide."
@@ -1252,6 +1282,9 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:e58ecc5ecce34c8111c82c865e84a05256321490835b221749e126cd87b4e20b
+      - date: 2026-12-23
+        by: claude
+        content_hash: sha256:e58ecc5ecce34c8111c82c865e84a05256321490835b221749e126cd87b4e20b
     notes: "Added 22 Dec (Q-006, Q-007). PDF page 8: the institution must be publicly funded in the UK or ROI, or privately funded in the UK with a specific designation from the Department for the Economy."
 
   - id: SRC-SFNI-SCL-WHAT
@@ -1264,6 +1297,9 @@ sources:
     publication_date: not_stated
     checks:
       - date: 2026-12-22
+        by: claude
+        content_hash: sha256:c9f967a6b96b4eaef7f818bcf32b5337b7c512fe6852a8b680fb2d55a69d29a7
+      - date: 2026-12-23
         by: claude
         content_hash: sha256:c9f967a6b96b4eaef7f818bcf32b5337b7c512fe6852a8b680fb2d55a69d29a7
     notes: "Added 22 Dec (review D4). Paid to the college; repayable with interest; apply within 9 months of the first day of the academic year; can't be funded by both SUSI and SFNI for the same purpose."
@@ -1280,6 +1316,9 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:b4123354861cbfec94e18c37739f7719270c9a6c7206052e8a1fe690eaf5defb
+      - date: 2026-12-23
+        by: claude
+        content_hash: sha256:b4123354861cbfec94e18c37739f7719270c9a6c7206052e8a1fe690eaf5defb
     notes: "States the SUSI exclusion. Says the ROI place of study 'can be private or public', which conflicts with SRC-SFNI-ENTITLE-2627 (Q-007)."
 
   - id: SRC-SFNI-SCL-HOWMUCH
@@ -1292,6 +1331,9 @@ sources:
     publication_date: not_stated
     checks:
       - date: 2026-12-22
+        by: claude
+        content_hash: sha256:503b81560f1471639301374361f78d9ccf886df943b8163411c5252bd3c5f72b
+      - date: 2026-12-23
         by: claude
         content_hash: sha256:503b81560f1471639301374361f78d9ccf886df943b8163411c5252bd3c5f72b
     notes: "Added 22 Dec (Q-003). Up to €2,500 for 2026 to 2027, paid in euro."
@@ -1308,6 +1350,9 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:cd02fdadaead1ca1650be285bd51fbe9e4f9361f0b760d8c45885e924e969c02
+      - date: 2026-12-23
+        by: claude
+        content_hash: sha256:cd02fdadaead1ca1650be285bd51fbe9e4f9361f0b760d8c45885e924e969c02
     notes: "Added 22 Dec (Day 5), from a link the owner supplied. Which academic year applies, from the course start date, and the 4 official start dates."
 
   - id: SRC-SFNI-HOWWHEN
@@ -1320,6 +1365,9 @@ sources:
     publication_date: not_stated
     checks:
       - date: 2026-12-22
+        by: claude
+        content_hash: sha256:0a38dec84b9addf12de1e965144cf2f24561ad9b01bb73f9f5e53fd4c487d578
+      - date: 2026-12-23
         by: claude
         content_hash: sha256:0a38dec84b9addf12de1e965144cf2f24561ad9b01bb73f9f5e53fd4c487d578
     notes: "Added 22 Dec (Day 5), from a link the owner supplied. Final deadlines by course start date, and what information applicants give."
@@ -1336,6 +1384,9 @@ sources:
       - date: 2026-12-22
         by: claude
         content_hash: sha256:6179a65d15e08b48ee14c62c7e3ff6d8e722ff65ad7fd410fe31a4406fe96d36
+      - date: 2026-12-23
+        by: claude
+        content_hash: sha256:6179a65d15e08b48ee14c62c7e3ff6d8e722ff65ad7fd410fe31a4406fe96d36
     notes: "Added 22 Dec (Day 5), from a link the owner supplied. Announces that 2026 to 2027 applications are open, with the dates to apply by for payment at the start of the course. Last modified 10 September 2026."
 
   - id: SRC-SFNI-SCL-APPLY
@@ -1348,6 +1399,9 @@ sources:
     publication_date: not_stated
     checks:
       - date: 2026-12-22
+        by: claude
+        content_hash: sha256:759e75964225a1330d0783f23795998a5558633332da0575aa14b6a6310dff33
+      - date: 2026-12-23
         by: claude
         content_hash: sha256:759e75964225a1330d0783f23795998a5558633332da0575aa14b6a6310dff33
     notes: "Added 22 Dec (Day 5), from a link the owner supplied. How to apply, and the 9-month deadline."

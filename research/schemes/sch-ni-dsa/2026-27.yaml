@@ -326,7 +326,7 @@ rules:
                     id: three_years_uk_residence
                     plain_english: >-
                       You lived in the UK, the Channel Islands or the Isle of Man for the 3 years
-                      before your course started.
+                      before the first day of your first academic year.
                     field: lived_in_uk_ci_iom_3_years_before_course
                     operator: equals
                     value: true
