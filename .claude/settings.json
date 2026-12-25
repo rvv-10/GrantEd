@@ -8,9 +8,7 @@
       "Bash(pytest *)",
       "Bash(pytest)",
       "Bash(ruff check *)",
-      "Bash(ruff format *)"
-    ],
-    "ask": [
+      "Bash(ruff format *)",
       "Bash(git push *)",
       "Bash(git commit *)",
       "Bash(pip install *)",
