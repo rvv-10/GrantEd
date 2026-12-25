@@ -1,10 +1,10 @@
 # Infrastructure
 
-Deployment files for one EC2 instance running Docker Compose. **Filled in Week 4.**
+Deployment files for one EC2 instance running Docker Compose. **Being filled in Week 4.** The Caddyfile is done (Day 22).
 
 ```
 infrastructure/
-├── caddy/      # Caddyfile: HTTPS (Let's Encrypt), reverse proxy to the API, static frontend, basic auth on /admin
+├── caddy/      # Caddyfile: HTTPS (Let's Encrypt), reverse proxy to the API, static frontend, size limit, security headers; later, basic auth on /admin
 └── scripts/    # backup.sh (nightly pg_dump → S3), restore.sh (tested restore)
 ```
 

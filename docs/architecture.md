@@ -64,6 +64,21 @@ The cost is a request for each answer instead of one at the end. The alternative
 
 The website does the filtering itself, so a student's college isn't sent to the API while they browse.
 
+## The containers
+
+`docker compose up --build` starts all of it, on a laptop, in CI and (from Day 24) on the server:
+
+| Container | What it does |
+| --- | --- |
+| `db` | PostgreSQL 16. Its data is in a volume, so it outlives the container. It has no open port |
+| `load` | Creates the tables, loads the research, then stops. It runs on every start |
+| `api` | FastAPI. It starts only if `load` succeeded |
+| `web` | Caddy: the built website, and `/api` passed to the API. The only one a browser can reach |
+
+- **Caddy limits what can go wrong at the edge.** It refuses a request over 64 KB, lets the browser load only GrantEd's own files (a Content Security Policy), and keeps no access log. If a request fails, it logs the failure without the request, because that holds an IP address.
+- **A stranger who got into the API or Caddy container couldn't change its files.** Both are read-only, with almost no system privileges, and the API doesn't run as root.
+- **No Redis container,** although the blueprint lists one (ADR 0003).
+
 ## Eligibility engine in one paragraph
 
 A rule is a validated tree of `Group` (all / any / not), `Condition` (field, operator, value, source) and `Manual` (a provider decision) nodes. Evaluation uses Kleene three-valued logic: a missing answer gives UNKNOWN, and UNKNOWN never becomes TRUE. `evaluate(profile, rule, as_of)` is a pure function. The same inputs always give the same result, with an explanation for every condition. A `Manual` node is always UNKNOWN, and the engine reports whether a missing answer or a provider's decision is what's left (ADR 0008).

@@ -1,0 +1,19 @@
+# What Docker may copy into an image. Everything is left out unless it's named here, so a .env file
+# or a database dump can't end up in an image by accident.
+*
+!backend/pyproject.toml
+!backend/alembic.ini
+!backend/alembic
+!backend/app
+!backend/scripts
+!research
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/tsconfig*.json
+!frontend/vite.config.ts
+!frontend/index.html
+!frontend/public
+!frontend/src
+!infrastructure/caddy/Caddyfile
+**/__pycache__
+**/.env*

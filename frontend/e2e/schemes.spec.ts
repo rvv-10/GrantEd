@@ -33,6 +33,7 @@ test('every scheme has a page that works', async ({ page, request }) => {
   expect(schemes.length).toBeGreaterThan(10)
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
+  page.on('console', (message) => message.type() === 'error' && errors.push(message.text()))
   for (const { id, name } of schemes) {
     await page.goto(`/schemes/${id}`)
     await expect(title(page)).toHaveText(name)

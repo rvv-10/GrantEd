@@ -15,7 +15,7 @@ In development. Planned end of v1.0: 14 February 2027.
 | Eligibility engine | Implemented and tested against every recorded rule |
 | API | Implemented and tested: browse the schemes, get the next question, or send answers and get explained results |
 | Website | Implemented and tested: a home page, the questionnaire, explained results, and a searchable list with a page for each scheme. Checked by keyboard and with one screen reader, and tested end to end in a real browser |
-| Deployment | Designed |
+| Deployment | Containers implemented and tested. Not deployed yet |
 
 Designed ≠ implemented ≠ tested ≠ verified ≠ deployed. Day-to-day detail is in [docs/progress.md](docs/progress.md).
 
@@ -27,6 +27,20 @@ Designed ≠ implemented ≠ tested ≠ verified ≠ deployed. Day-to-day detail
 - **Answers are never stored.** They exist only in the browser and in the request.
 
 Built with Python, FastAPI, PostgreSQL and React, as one deployable app.
+
+## Run everything with Docker
+
+The quickest way to see GrantEd. You need [Docker Desktop](https://www.docker.com/products/docker-desktop/), open and running, and nothing else. From the root of the repository:
+
+```bash
+docker compose up --build
+```
+
+The first time takes a few minutes. When the lines stop moving, open http://localhost:8080. Press Ctrl+C to stop it.
+
+This starts a database, loads the research, and runs the API and the website behind [Caddy](https://caddyserver.com), as in production. No scheme is published yet, so it shows the verified ones as a preview. After a `git pull`, run the same command again.
+
+To change the code and see it at once, run the API and the website yourself, as below.
 
 ## Run the checks
 

@@ -1,5 +1,5 @@
-# The built website, the real API and a real database, in a real browser, with the real research.
-# Runs on every pull request and on main.
+# The containers GrantEd is deployed as, started from nothing, with the real research, in a real
+# browser. Runs on every pull request and on main.
 name: e2e
 
 on:
@@ -14,40 +14,26 @@ jobs:
   e2e:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    services:
-      postgres:
-        image: postgres:16
-        env:
-          POSTGRES_PASSWORD: ci-only  # a throwaway database that lives for one run
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
-    env:
-      GRANTED_ENVIRONMENT: test
-      GRANTED_PREVIEW_VERIFIED: "true"  # nothing is published yet, so there'd be nothing to test
-      GRANTED_DATABASE_URL: postgresql+psycopg://postgres:ci-only@localhost:5432/postgres
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
           cache: npm
           cache-dependency-path: frontend/package-lock.json
-      - name: Start the API with the research loaded
-        working-directory: backend
+      # Nothing is published yet. The preview is on by default here, or there'd be nothing to test.
+      - name: Build and start the containers
         run: |
-          pip install -e .
-          alembic upgrade head
-          python -m scripts.load_research
-          uvicorn app.main:create_app --factory --port 8000 &
-          curl --fail --silent --retry 20 --retry-connrefused --retry-delay 1 http://127.0.0.1:8000/api/v1/schemes > /dev/null
+          docker compose up --build --detach
+          curl --fail --silent --show-error --retry 20 --retry-all-errors --retry-delay 1 http://localhost:8080/api/v1/schemes > /dev/null
       - run: npm ci
         working-directory: frontend
       - run: npx playwright install --with-deps --only-shell chromium
         working-directory: frontend
       - run: npm run e2e
         working-directory: frontend
+        env:
+          E2E_SITE: http://localhost:8080
+      - name: Show the containers' logs
+        if: failure()
+        run: docker compose ps --all && docker compose logs

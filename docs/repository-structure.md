@@ -45,7 +45,8 @@ GrantEd/
 ├── infrastructure/
 │   ├── caddy/
 │   └── scripts/
-├── docker-compose.yml             # (Week 4)
+├── docker-compose.yml             # the whole app in containers (Day 22)
+├── .dockerignore                  # what may go into an image (Day 22)
 ├── .editorconfig
 ├── .gitignore
 └── README.md
@@ -142,7 +143,7 @@ Creating empty folders for features you aren't building makes the project look b
 
 - `caddy/` holds the Caddyfile. Caddy handles HTTPS certificates automatically, proxies `/api` to FastAPI, serves the built frontend, and puts basic auth on `/admin` (R9, ADR 0001).
 - `scripts/` holds `backup.sh` and `restore.sh`. A backup is only real once a restore has been tested (Week 4, Day 26).
-- `docker-compose.yml` is at the **repo root**, not in `infrastructure/`, because `docker compose` looks for it in the current directory. It also describes the whole app (API, database, Caddy), not just infrastructure.
+- `docker-compose.yml` is at the **repo root**, not in `infrastructure/`, because `docker compose` looks for it in the current directory. It also describes the whole app (API, database, Caddy), not just infrastructure. The two Dockerfiles sit with the code they package, in `backend/` and `frontend/`.
 - There is no `terraform/` folder until v1.1 (ADR 0003).
 
 ---
@@ -153,6 +154,7 @@ Creating empty folders for features you aren't building makes the project look b
 | --- | --- |
 | `.gitignore` | Stops secrets (`.env`), dependencies (`node_modules/`, `.venv/`), build output, database dumps and Terraform state from ever being committed. The Terraform lines are there from day one so a v1.1 state file can't slip in. |
 | `.editorconfig` | Consistent whitespace across editors: 4 spaces for Python, 2 for everything else, LF line endings. It keeps diffs clean, and clean diffs matter when PR review *is* the verification step. |
+| `.dockerignore` | Names what may be copied into an image and leaves out everything else, so a secret or a database dump can't get in by being forgotten. |
 | `README.md` | What GrantEd is, the v1.0 scope, and an honest status table. The table follows Rule 9 of the blueprint: designed ≠ implemented ≠ verified. |
 | `CLAUDE.md` | Instructions Claude Code loads at the start of every session: how to work with me, the rules that must never break, and the project conventions. It imports the README, architecture, ADR index and progress log. |
 | `.claude/settings.json` | Shared Claude Code permissions. Routine commands run without asking. `.env` reads and force-pushes are denied. |
