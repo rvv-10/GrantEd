@@ -10,6 +10,7 @@ from pydantic import BaseModel
 from app.core.settings import Environment, Settings
 from app.main import create_app
 
+DATABASE = "postgresql+psycopg://nobody@localhost/none"  # never opened by these tests
 SECRET = "987654"  # stands in for a student's answer
 
 
@@ -19,7 +20,7 @@ class Answers(BaseModel):
 
 @pytest.fixture
 def app() -> FastAPI:
-    app = create_app(Settings(environment=Environment.TEST))
+    app = create_app(Settings(environment=Environment.TEST, database_url=DATABASE))
 
     @app.post("/echo/{item}")
     def echo(item: str, answers: Answers) -> dict[str, str]:

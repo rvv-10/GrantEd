@@ -7,12 +7,14 @@ name = "granted-backend"
 version = "0.1.0"
 description = "GrantEd API and eligibility engine"
 requires-python = ">=3.12"
-# SQLAlchemy arrives on Day 9, when code first uses it.
 dependencies = [
+    "alembic==1.20.1",
     "fastapi==0.168.4",
     "pydantic==2.14.4",
     "pydantic-settings==2.16.4",
+    "psycopg[binary]==3.3.11",
     "pyyaml==6.0.2",
+    "sqlalchemy==2.1.10",
     "uvicorn==0.58.0",
 ]
 
@@ -37,3 +39,7 @@ target-version = "py312"
 select = ["E", "F", "I", "UP", "B", "SIM", "ANN"]
 # Any is right for unvalidated YAML; Pydantic replaces it in Week 2.
 ignore = ["ANN401"]
+
+[tool.ruff.lint.isort]
+# Without this, ruff takes the package for our own alembic/ folder.
+known-third-party = ["alembic"]

@@ -4,6 +4,13 @@ import pytest
 
 from app.core.settings import ConfigurationError, Environment, LogLevel, load_settings
 
+URL = "postgresql+psycopg://user:hunter2@localhost/granted"
+
+
+@pytest.fixture(autouse=True)
+def database_url(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("GRANTED_DATABASE_URL", URL)
+
 
 def test_settings_come_from_environment_variables(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("GRANTED_ENVIRONMENT", "production")
@@ -11,6 +18,20 @@ def test_settings_come_from_environment_variables(monkeypatch: pytest.MonkeyPatc
     settings = load_settings()
     assert settings.environment is Environment.PRODUCTION
     assert settings.log_level is LogLevel.WARNING
+    assert settings.database_url.get_secret_value() == URL
+
+
+def test_printing_the_settings_hides_the_password(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("GRANTED_ENVIRONMENT", "test")
+    assert "hunter2" not in repr(load_settings())
+
+
+def test_the_database_url_must_name_the_driver(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("GRANTED_ENVIRONMENT", "test")
+    monkeypatch.setenv("GRANTED_DATABASE_URL", "postgres://user:hunter2@localhost/granted")
+    with pytest.raises(ConfigurationError, match="GRANTED_DATABASE_URL: .* must start") as caught:
+        load_settings()
+    assert "hunter2" not in str(caught.value)
 
 
 def test_a_missing_setting_is_named(monkeypatch: pytest.MonkeyPatch) -> None:
