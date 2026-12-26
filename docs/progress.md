@@ -32,16 +32,16 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 - [x] Day 4 (22 Dec): one ROI and one NI university checklist: owner chose UCD and QUB; `research/institutions.yaml` holds the 10-item checklist (blueprint §6.3) and per-scheme participation, validated in CI. www.ucd.ie and www.qub.ac.uk refuse automated requests (CloudFront 403), so items were filled from official national sources instead: HEA, SUSI, the 1916 Bursary site, nidirect and DfE NI (7 new sources, 13 quotes machine-checked). The owner then saved 12 UCD pages in a browser, and Claude read those copies (`via: owner_copy`). **UCD: all 10 items filled.** The owner saved 11 QUB pages plus Uversity's: **QUB: all 10 items filled** (disability support flagged as an interpretation). `research/award_screening.yaml` screens 40 awards for NI and ROI eligibility (29 include, 10 exclude, 1 needs evidence; all quotes machine-checked). Found `SCH-NI-SUPPORTFUNDS`, `SCH-ROI-SAA` and `SCH-ROI-UVERSITY` (all `discovered`). UCD awards chosen by the owner (22 Dec): `SCH-ROI-UCD-CNF` and `SCH-ROI-UCD-THINKAGAIN` (both `researching`; no version files yet). QUB awards chosen by the owner (22 Dec): `SCH-NI-QUB-BURSARY` and `SCH-NI-QUB-UFAF` (both `researching`; no version files yet). **Done 22 Dec:** SFNI Student Contribution Loan record drafted in `research/schemes/sch-ni-scl/` (`scheme.yaml` + `2026-27.yaml`, status `researching`, 17 quotes machine-checked, 10 rule nodes, SUSI exclusion kept as a card note per C6); Q-003 resolved. Q-007 resolved by owner decision (public ROI colleges only; flagged as interpretation)
 - [x] Day 5 (22 Dec): ER diagram tested against all three version files in a throwaway PostgreSQL 16 (11 constraint breaks, all blocked); `docs/database.md` (12 tables), `docs/fields.md` (20 fields), ADR 0007 and `research/organisations.yaml` written; records updated; validator now enforces the design (13 broken copies, all caught). SFNI loan dates filled in from pages the owner found
 - [x] Day 6 (22 Dec): `docs/eligibility-engine.md` and ADR 0008 written; `backend/pyproject.toml`, pytest and ruff set up, with a `backend` CI workflow; `and3`/`or3`/`not3` implemented and tested; Rent Tax Credit rule saved as a JSON fixture; the validator now has pytest tests
-- [ ] Day 7, in three parts:
+- [x] Day 7, in three parts:
   - [x] Repository review, Q-004, README, Week 2 issues and handover (22 Dec)
   - [x] Claude's second check, at least 24 hours after the first, in three parts (23 and 25 Dec). A trial run on 22 Dec had already found three gaps in the Rent Tax Credit record
     - [x] Part 1 (23 Dec, 01:20 UTC): all 22 pages read again. 21 unchanged; the DfE NI homepage changed only in its news and publications lists. Every quote citing them is still there. The three gaps are fixed, and an unsupported "no documents are uploaded" was removed. `SCH-ROI-RTC` 2026 is `awaiting_verification`; 2027 stays `researching`
     - [x] Part 2 (23 Dec, 13:25 UTC): the other 18 pages first read by 13:19 UTC on 22 Dec, read again. All 18 unchanged, and every quote citing them is still there. The `SCH-NI-SCL` record now cites HEA for the €2,350 contribution (it was only in Q-009), quotes the exchange rate and the 30 June date, and words the 3-year residence rule as SFNI does
     - [x] Part 3 (25 Dec, planned for 23 Dec): the last 54 pages, four of them fresh copies saved by the owner. 40 unchanged; 14 SUSI pages gained only a Christmas opening-hours notice. Every quote citing them is still there. `SCH-NI-SCL` 2026-27 is now `awaiting_verification`
-  - [ ] `SCH-ROI-RTC` 2026 and `SCH-NI-SCL` 2026-27 verified. The loan is (25 Dec, ADR 0010). The Rent Tax Credit went back to `researching`: its rules now cite the law, and that new source is due its second check on 26 Dec
+  - [x] `SCH-NI-SCL` 2026-27 (25 Dec) and `SCH-ROI-RTC` 2026 (26 Dec) verified by Claude (ADR 0010)
 - [x] The other 13 v1.0 schemes (issue 14), brought forward on 22 Dec at the owner's request, one PR each (PRs 17–29). Income limits were designed first (ADR 0009, PR 16). All 13 are drafted and `researching`; none is verified
 - [x] Claude's second check of those 13 (25 Dec): 12 are `awaiting_verification`. `SCH-ROI-TFR` stays `researching` until 26 Dec, when its two new sources are due their second check
-- [x] Those 13 verified by Claude (25 Dec, ADR 0010), except `SCH-ROI-TFR`, due 26 Dec
+- [ ] Those 13 verified by Claude (ADR 0010). 12 are (25 Dec). `SCH-ROI-TFR` now cites the law behind the relief, and that new source is due its second check on 27 Dec
 
 **Week 1 is done when:** ADRs are committed, both records are verified or have logged blockers, `database.md` and `eligibility-engine.md` exist, and `pytest` passes.
 
@@ -84,7 +84,7 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 
 | Component | Status |
 | --- | --- |
-| Research database | Implemented as Git registers and validated in CI: 121 sources, 16 version files (15 schemes), 20 schemes in the inventory. 13 version files are verified by Claude (ADR 0010). `SCH-ROI-RTC` 2026 and `SCH-ROI-TFR` 2026 are due their last second check on 26 Dec; `SCH-ROI-RTC` 2027 waits for Revenue's 2027 claim page. Nothing is published |
+| Research database | Implemented as Git registers and validated in CI: 122 sources, 16 version files (15 schemes), 20 schemes in the inventory. 14 version files are verified by Claude (ADR 0010). `SCH-ROI-TFR` 2026 is due its last second check on 27 Dec; `SCH-ROI-RTC` 2027 waits for Revenue's 2027 claim page. Nothing is published |
 | Data model | Implemented and tested (Days 9–10): 12 tables, two migrations that can be undone, and a loader that fills them from `research/` |
 | Eligibility engine | Implemented and tested (Day 11): rule models, operators, money bands and `evaluate`, checked against all 19 recorded rule trees |
 | API | Implemented and tested: health check (Day 8), `POST /api/v1/eligibility/evaluate` (Day 12), `GET /api/v1/schemes` and `/schemes/{id}` (Day 13), and `POST /api/v1/eligibility/questions` (Day 16). Read-only, with no answer in any log or query |
@@ -94,7 +94,7 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 
 ## Open research questions
 
-The only copy is `research/questions.yaml` (ADR 0005). None are open. Q-004 is answered, and gets its last check on 26 Dec. The rest are resolved.
+The only copy is `research/questions.yaml` (ADR 0005). All are resolved.
 
 ## Waiting for the owner
 
@@ -121,6 +121,8 @@ _None yet._
 
 ## Technical debt
 
+- The question about the landlord asks about "another State body". The law names only councils, housing associations, Government Ministers and the Office of Public Works, so a student in university-owned rooms could answer yes and be wrongly told no. The record is fixed (26 Dec). The question's wording, in `backend/app/profile/fields.py` and `docs/fields.md`, isn't yet, because the owner paused code changes during the design review. Fix it before launch.
+
 - The website has been tested with one screen reader, Orca on Linux. NVDA, VoiceOver, TalkBack and a real phone are still to do before launch (Week 6).
 
 - GrantEd doesn't record that Queen's is outside the Student Assistance Fund, so a Queen's student is told to check. HEA lists the colleges that take part, so it can be recorded with a source (next research PR).
@@ -135,6 +137,18 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-26 (last second checks)
+- **Checked:** the three law pages first read on 25 Dec, more than 24 hours later. All three are unchanged, and every quote citing them is still there. Q-004 is resolved
+- **Verified:** `SCH-ROI-RTC` 2026 (14 of 16 version files are now verified)
+- **Found by reading the records as the verifier, and fixed in the Rent Tax Credit (2026 and 2027):**
+  - A student renting a second home for work was told no. Revenue allows it, so it's now something to ask about
+  - "Another State body" as landlord was too wide. The law names four kinds, and a university isn't one
+  - A parent was told no if the landlord was any relative. The law's list has no cousins, so a distant relative is now something to ask about
+- **Fixed in the tuition fee relief:** part-time and postgraduate courses at public colleges have their own Revenue lists, so they're now a check and not a firm yes; a qualification equivalent to a degree is no longer a no; the €930 and €1,165 limits are for one academic year of a course
+- **Not verified:** `SCH-ROI-TFR` 2026. It now cites the law for how the relief works, and a new source needs a second read at least 24 hours later
+- **Learned:** why a page that hasn't changed can still show that a rule was wrong; why a firm "no" needs the full legal definition and not a summary of it
+- **Next task:** the second check of `SRC-ISB-TFR-2001` (27 Dec, after 15:15 UTC), then verify `SCH-ROI-TFR`
 
 ### 2026-12-25 (Day 22)
 - **Owner did:** tried the assessment, results and schemes on their own machine. All looked good
