@@ -1961,6 +1961,9 @@ sources:
       - date: 2026-12-25
         by: claude
         content_hash: sha256:18c79577dd064b2864fe80f28f14173cbc9f244129e624be20fe103106373111
+      - date: 2026-12-26
+        by: claude
+        content_hash: sha256:18c79577dd064b2864fe80f28f14173cbc9f244129e624be20fe103106373111
     notes: "Added 25 Dec (Q-004). Section 4 is the Rent Tax Credit, section 6 the tuition fee relief. This is the text the President signed; swap to the Act on the Irish Statute Book once it's published there."
 
   - id: SRC-ISB-ACTS-2026
@@ -1973,6 +1976,9 @@ sources:
     publication_date: not_applicable
     checks:
       - date: 2026-12-25
+        by: claude
+        content_hash: sha256:697f415f81b4614599ee1db02620cecd3569e40e84a1b8ebfba892261ff467ac
+      - date: 2026-12-26
         by: claude
         content_hash: sha256:697f415f81b4614599ee1db02620cecd3569e40e84a1b8ebfba892261ff467ac
     notes: "Added 25 Dec (Q-004). Lists the Finance (No. 2) Act 2026 as Act 46 of 2026, so the Bill is law. A list that grows, so its hash will change."
@@ -1989,4 +1995,21 @@ sources:
       - date: 2026-12-25
         by: claude
         content_hash: sha256:4aac677f8f5fe98579fa86feabcb07ac7ccadf9ca435cfed2b665045307f730c
+      - date: 2026-12-26
+        by: claude
+        content_hash: sha256:4aac677f8f5fe98579fa86feabcb07ac7ccadf9ca435cfed2b665045307f730c
     notes: "Added 25 Dec during verification. The text as enacted. Claude also read the later changes to section 473B (Finance (No.2) Act 2023 s.11, Finance Act 2024 s.5, Finance Act 2025 s.3, Finance (No. 2) Act 2026 s.4): none changes who counts as a supported tenant or a specified landlord."
+
+  - id: SRC-ISB-TFR-2001
+    title: "Finance Act 2001, section 29: Relief for fees paid for third level education (section 473A, Taxes Consolidation Act 1997)"
+    organisation: ORG-ISB
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.irishstatutebook.ie/2001/en/act/pub/0007/sec0029.html
+    source_type: legislation
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-26
+        by: claude
+        content_hash: sha256:0e6b3e3d76661dae58a394cc9e231ed48bd6ca316ab6822380babe5f9e736ef2
+    notes: "Added 26 Dec during verification, for how the relief works: it reduces Income Tax and stops at nil. The text as enacted. Later Acts changed the limits and may have changed what counts as an approved course, so that part isn't relied on."

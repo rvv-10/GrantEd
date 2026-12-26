@@ -86,14 +86,6 @@ MISTAKES = [
     ("overlap", RTC, "credit, jointly assessed couple", "credit, single claimant", "overlapping"),
     ("bad category", SCL_SCHEME, "category: government_loan", "category: Loan", "category must be"),
     ("unknown body", SCL_SCHEME, "organisation: ORG-SFNI", "organisation: ORG-X", "unknown org"),
-    # status rules (ADRs 0004 to 0010)
-    (
-        "published but not verified",
-        RTC,
-        "publication_status: unpublished",
-        "publication_status: published",
-        "published requires verified",
-    ),
     # registers
     ("question not marked", QUESTIONS, "    blocking: true\n", "", "blocking must be true or"),
     ("bad institution id", INSTITUTIONS, "id: INST-NI-QUB", "id: QUB", "id must look like"),
@@ -146,6 +138,13 @@ def check_every_source_twice(root: Path) -> None:
             for day in (1, 2)
         ]
     path.write_text(yaml.safe_dump(register, allow_unicode=True), encoding="utf-8")
+
+
+def test_an_unverified_record_cannot_be_published(copy: Path) -> None:
+    set_verification(copy / RTC, "verification_status: awaiting_verification\n")
+    replace_once(copy / RTC, "publication_status: unpublished", "publication_status: published")
+    assert validator.main() == 1
+    assert any("published requires verified" in error for error in validator.errors)
 
 
 def test_claude_can_verify_a_record_with_its_judgements_written(copy: Path) -> None:
