@@ -2012,4 +2012,7 @@ sources:
       - date: 2026-12-26
         by: claude
         content_hash: sha256:0e6b3e3d76661dae58a394cc9e231ed48bd6ca316ab6822380babe5f9e736ef2
+      - date: 2026-12-27
+        by: claude
+        content_hash: sha256:0e6b3e3d76661dae58a394cc9e231ed48bd6ca316ab6822380babe5f9e736ef2
     notes: "Added 26 Dec during verification, for how the relief works: it reduces Income Tax and stops at nil. The text as enacted. Later Acts changed the limits and may have changed what counts as an approved course, so that part isn't relied on."

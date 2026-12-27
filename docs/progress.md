@@ -40,8 +40,8 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
     - [x] Part 3 (25 Dec, planned for 23 Dec): the last 54 pages, four of them fresh copies saved by the owner. 40 unchanged; 14 SUSI pages gained only a Christmas opening-hours notice. Every quote citing them is still there. `SCH-NI-SCL` 2026-27 is now `awaiting_verification`
   - [x] `SCH-NI-SCL` 2026-27 (25 Dec) and `SCH-ROI-RTC` 2026 (26 Dec) verified by Claude (ADR 0010)
 - [x] The other 13 v1.0 schemes (issue 14), brought forward on 22 Dec at the owner's request, one PR each (PRs 17–29). Income limits were designed first (ADR 0009, PR 16). All 13 are drafted and `researching`; none is verified
-- [x] Claude's second check of those 13 (25 Dec): 12 are `awaiting_verification`. `SCH-ROI-TFR` stays `researching` until 26 Dec, when its two new sources are due their second check
-- [ ] Those 13 verified by Claude (ADR 0010). 12 are (25 Dec). `SCH-ROI-TFR` now cites the law behind the relief, and that new source is due its second check on 27 Dec
+- [x] Claude's second check of those 13 (25 Dec): 12 are `awaiting_verification`. `SCH-ROI-TFR` waited for its new law sources, and was verified on 27 Dec
+- [x] Those 13 verified by Claude (ADR 0010): 12 on 25 Dec, and `SCH-ROI-TFR` on 27 Dec
 
 **Week 1 is done when:** ADRs are committed, both records are verified or have logged blockers, `database.md` and `eligibility-engine.md` exist, and `pytest` passes.
 
@@ -84,7 +84,7 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 
 | Component | Status |
 | --- | --- |
-| Research database | Implemented as Git registers and validated in CI: 122 sources, 16 version files (15 schemes), 20 schemes in the inventory. 14 version files are verified by Claude (ADR 0010). `SCH-ROI-TFR` 2026 is due its last second check on 27 Dec; `SCH-ROI-RTC` 2027 waits for Revenue's 2027 claim page. Nothing is published |
+| Research database | Implemented as Git registers and validated in CI: 122 sources, 16 version files (15 schemes), 20 schemes in the inventory. 15 version files are verified by Claude (ADR 0010), at least one for every scheme; `SCH-ROI-RTC` 2027 waits for Revenue's 2027 claim page. Nothing is published |
 | Data model | Implemented and tested (Days 9–10): 12 tables, two migrations that can be undone, and a loader that fills them from `research/` |
 | Eligibility engine | Implemented and tested (Day 11): rule models, operators, money bands and `evaluate`, checked against all 19 recorded rule trees |
 | API | Implemented and tested: health check (Day 8), `POST /api/v1/eligibility/evaluate` (Day 12), `GET /api/v1/schemes` and `/schemes/{id}` (Day 13), and `POST /api/v1/eligibility/questions` (Day 16). Read-only, with no answer in any log or query |
@@ -137,6 +137,14 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-27 (tuition fee relief verified)
+- **Checked:** the law behind the tuition fee relief (`SRC-ISB-TFR-2001`), more than 24 hours after the first read. Unchanged, and its quote is still there
+- **Verified:** `SCH-ROI-TFR` 2026. All 15 schemes now have a verified record, and 15 of 16 version files are verified. Only Rent Tax Credit 2027 is left. Nothing is published
+- **Judgements written:** publicly funded colleges, fees at or below the disregard, paying Income Tax, and the amounts Claude worked out
+- **Tests:** verifying the record brings its tax and fee questions into the questionnaire, so the end-to-end student now answers them. The database and end-to-end tests were run locally before pushing
+- **Learned:** why verifying a record is a change students can see, and not only a label
+- **Next task:** waiting for the owner: merging PR 55, the landlord question's wording, and the design direction
 
 ### 2026-12-26 (last second checks)
 - **Checked:** the three law pages first read on 25 Dec, more than 24 hours later. All three are unchanged, and every quote citing them is still there. Q-004 is resolved
