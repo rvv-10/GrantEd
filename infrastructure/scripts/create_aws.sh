@@ -101,12 +101,13 @@ fi
 aws ec2 wait instance-running --instance-ids "$server"
 
 echo "6. An address that stays the same"
-read -r address allocation <<< "$(aws ec2 describe-addresses --filters "Name=tag:Name,Values=$name" \
-  --query 'Addresses[0].[PublicIp,AllocationId]' --output text)"
-if [[ $address == None ]]; then
-  read -r address allocation <<< "$(aws ec2 allocate-address --domain vpc \
-    --tag-specifications "$(tags elastic-ip)" --query '[PublicIp,AllocationId]' --output text)"
+found=$(aws ec2 describe-addresses --filters "Name=tag:Name,Values=$name" \
+  --query 'Addresses[0].[PublicIp,AllocationId]' --output text)
+if [[ $found == None* ]]; then
+  found=$(aws ec2 allocate-address --domain vpc --tag-specifications "$(tags elastic-ip)" \
+    --query '[PublicIp,AllocationId]' --output text)
 fi
+read -r address allocation <<< "$found"
 aws ec2 associate-address --instance-id "$server" --allocation-id "$allocation" > /dev/null
 
 echo "7. Emails if the server stops answering"
