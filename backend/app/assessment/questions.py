@@ -4,7 +4,6 @@ A student who says they don't rent is never asked about their landlord, and nobo
 that here: the engine reports only the questions whose answers could still change a result.
 """
 
-from collections.abc import Iterable
 from datetime import date
 
 from sqlalchemy.orm import Session
@@ -12,11 +11,11 @@ from sqlalchemy.orm import Session
 from app.assessment.schemas import Choice, NextQuestions, Question
 from app.assessment.service import judge, questions_to_ask
 from app.eligibility.bands import bands, edges
-from app.eligibility.evaluate import Evaluation, Profile, evaluate
+from app.eligibility.evaluate import Profile, fields_used, open_fields
 from app.eligibility.operators import Money
 from app.eligibility.rules import Node
 from app.institutions.service import college_facts
-from app.profile.fields import FIELDS
+from app.profile.fields import COLLEGE_FACTS, FIELDS
 from app.profile.questionnaire import LABELS, ORDER, SENSITIVE, TOPIC_OF, words
 from app.profile.schemas import MoneyBand
 
@@ -25,7 +24,11 @@ def find_questions(
     session: Session, answers: Profile, as_of: date, *, preview: bool
 ) -> NextQuestions:
     profile, judged = judge(session, answers, as_of, preview=preview)
-    needed = still_needed((found for *_, found in judged), college_known="college" in answers)
+    needed = {
+        name
+        for *_, found in judged
+        for name in questions_to_ask(found.unanswered, college_known="college" in answers)
+    }
     rules = [rule for *_, rule, _ in judged]
     questions = []
     for name in ORDER:
@@ -35,35 +38,35 @@ def find_questions(
                 splits = {edge for rule in rules for edge in edges(profile, rule, name, as_of)}
             questions.append(write_question(name, splits))
     facts = college_facts(session, answers.get("college"))
-    return NextQuestions(questions=questions, unneeded=find_unneeded(answers, facts, rules, as_of))
+    return NextQuestions(questions=questions, unneeded=find_unneeded(answers, facts, rules))
 
 
-def still_needed(judged: Iterable[Evaluation], *, college_known: bool) -> set[str]:
-    return {
-        name
-        for found in judged
-        for name in questions_to_ask(found.unanswered, college_known=college_known)
-    }
-
-
-def find_unneeded(answers: Profile, facts: Profile, rules: list[Node], as_of: date) -> list[str]:
+def find_unneeded(answers: Profile, facts: Profile, rules: list[Node]) -> list[str]:
     """Answers to questions that wouldn't be asked now, because an earlier answer has changed.
 
     It asks the questions again in order. Someone who goes back and says they don't rent shouldn't
     see their old answer about a landlord.
+
+    After each answer, only the rules that read it are judged again. Judging all of them each time
+    gives the same list, but made this the slowest request by far.
     """
     kept: dict = {}
     unneeded = []
+    used = [fields_used(rule) for rule in rules]
+    asks = [open_fields(kept, rule) for rule in rules]
     for name in ORDER:
         if name not in answers:
             continue
-        judged = (evaluate(kept, rule, as_of) for rule in rules)
-        if name not in still_needed(judged, college_known="college" in kept):
+        waiting = set().union(*asks)
+        # A fact about the college is never asked for. The question that leads to it is.
+        if name not in waiting and not (name == "college" and waiting & COLLEGE_FACTS):
             unneeded.append(name)
             continue
-        kept[name] = answers[name]
-        if name == "college":
-            kept.update(facts)
+        new = {name: answers[name], **(facts if name == "college" else {})}
+        kept.update(new)
+        for number, rule in enumerate(rules):
+            if used[number] & new.keys():
+                asks[number] = open_fields(kept, rule)
     return unneeded
 
 
