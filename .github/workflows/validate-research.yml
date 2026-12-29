@@ -14,14 +14,15 @@ jobs:
   validate-research:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5.1.0
         with:
+          persist-credentials: false  # no step needs to push
           fetch-depth: 2  # this commit and the one it builds on, to compare them
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6.3.0
         with:
           python-version: "3.12"
       - name: Install the backend (the validator uses the app's own rule models)
-        run: pip install -e ./backend
+        run: pip install --require-hashes -r backend/requirements.lock && pip install --no-deps -e ./backend
       - name: Validate research/
         run: python backend/scripts/validate_research.py
       - name: Refuse edits to published version files

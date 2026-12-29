@@ -91,6 +91,9 @@ Run these from `backend/`, in a virtual environment. CI (`backend`) runs them on
 - Load the research, after migrating: `python -m scripts.load_research`. It validates first, and changes nothing if anything fails
 - Run the API (set `GRANTED_ENVIRONMENT` and `GRANTED_DATABASE_URL` first): `uvicorn app.main:create_app --factory --reload`
 - Lint and format: `ruff check .` and `ruff format .`
+- After changing a package in `pyproject.toml`, make both lock files again with [uv](https://docs.astral.sh/uv/). CI and the containers install only what's in them, and a test fails if they're out of date:
+  - `uv pip compile pyproject.toml --universal --python-version 3.12 --generate-hashes --no-header -o requirements.lock`
+  - `uv pip compile pyproject.toml --extra dev -c requirements.lock --universal --python-version 3.12 --generate-hashes --no-header -o requirements-dev.lock`
 - After an API change: `python -m scripts.export_openapi`, then `npm run types` in `frontend/`
 
 Run these from `frontend/`, after `npm ci`. CI (`frontend`) runs the checks on every PR.

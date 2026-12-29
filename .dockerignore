@@ -2,6 +2,7 @@
 # or a database dump can't end up in an image by accident.
 *
 !backend/pyproject.toml
+!backend/requirements.lock
 !backend/alembic.ini
 !backend/alembic
 !backend/app
