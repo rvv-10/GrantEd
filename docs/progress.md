@@ -125,7 +125,6 @@ _None yet._
 
 - GrantEd doesn't record that Queen's is outside the Student Assistance Fund, so a Queen's student is told to check. HEA lists the colleges that take part, so it can be recorded with a source (next research PR).
 
-- Only the Python packages GrantEd names itself have a fixed version. The ones they bring in don't, so two builds of the image can differ. Add a lock file (Week 5, security).
 - Rent Tax Credit 2027 can't be verified yet: its application method is `not_researched`, because Revenue's claim page covers 2026 only. Re-check in January. The amounts are law, but Revenue's amount page hadn't been updated on 23 Dec.
 
 - The fee-only Tuition Fee Loan for Irish citizens living in the Republic is a manual exception in `SCH-NI-TFL`, so those students see "SFNI decides". SFNI's fee-only pages give clear conditions, so it could be a rule of its own. That needs a new question field, and two checks of those pages.
@@ -135,6 +134,13 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-29 (locked packages)
+- **Built:** lock files that name every Python package, direct or not, with its fingerprint. CI and the containers install only those, so two builds are the same (implemented, tested)
+- **Built:** a weekly check of Python and npm packages for known security holes. None today. It isn't a required check, so a hole announced overnight can't block an unrelated change
+- **Hardened:** the GitHub Actions we use are pinned to exact commits, and no longer leave the repository's token on disk
+- **Tool:** uv makes the lock files. It isn't needed to install or run GrantEd. The alternative, pip-tools, makes a file for one operating system only, and the owner is on Windows
+- **Learned:** why fixing your own versions isn't enough when packages bring in others; why a tag like `v4` can change under you and a commit can't
 
 ### 2026-12-29 (a faster "next question")
 - **Fixed:** asking for the next question took about 130 ms with every answer given, because each earlier answer meant judging every rule again. It now judges only the rules that read that answer, and takes about 40 ms, no slower than the results. A few people can no longer stall the site as easily

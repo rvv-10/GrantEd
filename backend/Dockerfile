@@ -7,11 +7,10 @@ ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
 
 WORKDIR /granted/backend
 
-# The packages come first, on their own. Docker reuses this step until pyproject.toml changes, so a
-# change to the code builds in seconds.
-COPY backend/pyproject.toml ./
-RUN python -c "import tomllib; print(*tomllib.load(open('pyproject.toml', 'rb'))['project']['dependencies'], sep='\n')" > /tmp/requirements.txt \
-    && pip install --no-cache-dir --root-user-action=ignore -r /tmp/requirements.txt
+# The packages come first, on their own. Docker reuses this step until the lock file changes, so a
+# change to the code builds in seconds. pip refuses a package that isn't the one we locked.
+COPY backend/requirements.lock ./
+RUN pip install --no-cache-dir --root-user-action=ignore --require-hashes -r requirements.lock
 
 COPY backend/ ./
 COPY research/ ../research/
