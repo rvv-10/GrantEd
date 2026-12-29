@@ -79,6 +79,7 @@ See `docs/repository-structure.md`. Each backend module (`schemes/`, `sources/`,
 ## Commands
 
 - Validate research (from the repo root, with the backend installed): `python backend/scripts/validate_research.py`. CI runs it on every PR.
+- Read every official page again and list the ones that changed (from `backend/`, about 3 minutes; needs `pdftotext`): `python -m scripts.check_sources report.md`. GitHub runs it every day and keeps an issue. What to do then is in `research/README.md`
 - Check that no published version file was edited (from the repo root): `python backend/scripts/check_published.py origin/main`. CI runs it on every PR.
 
 - Run everything in containers (from the repo root, with Docker running): `docker compose up --build`, then http://localhost:8080. `docker compose down` removes the containers and keeps the database
