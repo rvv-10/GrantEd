@@ -101,11 +101,15 @@ def walk(value: Any, path: str = "") -> Iterator[tuple[str, Any, Any, Any]]:
             yield from walk(child, f"{path}[{index}]")
 
 
-def check_no_blanks(where: str, data: Any) -> None:
-    """ADR 0004: a blank or null value is always invalid. Use a marker instead."""
+def check_values(where: str, data: Any) -> None:
+    """No blank or null anywhere (ADR 0004: use a marker instead), and only safe links."""
     for path, key, value, _ in walk(data):
         if value is None or (isinstance(value, str) and not value.strip()):
             err(where, f"blank value at {path}.{key}" if path else f"blank value at {key}")
+        # These become links on the website, and a link can also run code (`javascript:`).
+        is_link = key in ("url", "official_url") and value not in MARKERS
+        if is_link and not re.match(r"https://[a-z0-9.-]+(/|$)", str(value)):
+            err(where, f"{key} must be an https:// address")
 
 
 def check_fact(where: str, fact: dict, source_ids: set[str]) -> None:
@@ -136,7 +140,7 @@ def check_enum(where: str, name: str, value: Any, allowed: Iterable[str]) -> Non
 def check_organisations() -> set[str]:
     data = load(RESEARCH / "organisations.yaml") or {}
     items = data.get("organisations", [])
-    check_no_blanks("organisations.yaml", data)
+    check_values("organisations.yaml", data)
     ids = unique("organisations.yaml", items)
     unique("organisations.yaml", items, "name")
     for o in items:
@@ -169,7 +173,7 @@ def check_changes(where: str, checks: list[dict]) -> None:
 def check_sources(org_ids: set[str]) -> dict[str, dict]:
     data = load(RESEARCH / "sources.yaml") or {}
     items = data.get("sources", [])
-    check_no_blanks("sources.yaml", data)
+    check_values("sources.yaml", data)
     unique("sources.yaml", items)
     unique("sources.yaml", items, "url")
     for s in items:
@@ -198,7 +202,7 @@ def check_sources(org_ids: set[str]) -> dict[str, dict]:
 def check_questions(source_ids: set[str]) -> dict[str, dict]:
     data = load(RESEARCH / "questions.yaml") or {}
     items = data.get("questions", [])
-    check_no_blanks("questions.yaml", data)
+    check_values("questions.yaml", data)
     unique("questions.yaml", items)
     for q in items:
         w = f"questions.yaml {q.get('id')}"
@@ -227,7 +231,7 @@ def check_questions(source_ids: set[str]) -> dict[str, dict]:
 def check_inventory(source_ids: set[str]) -> dict[str, dict]:
     data = load(RESEARCH / "inventory.yaml") or {}
     items = data.get("schemes", [])
-    check_no_blanks("inventory.yaml", data)
+    check_values("inventory.yaml", data)
     unique("inventory.yaml", items)
     for s in items:
         w = f"inventory.yaml {s.get('id')}"
@@ -269,7 +273,7 @@ def check_institutions(
     if not path.exists():
         return
     data = load(path) or {}
-    check_no_blanks("institutions.yaml", data)
+    check_values("institutions.yaml", data)
     items = data.get("checklist_items", [])
     institutions = data.get("institutions", [])
     unique("institutions.yaml", institutions)
@@ -314,7 +318,7 @@ def check_award_screening(source_ids: set[str]) -> None:
     if not path.exists():
         return
     data = load(path) or {}
-    check_no_blanks("award_screening.yaml", data)
+    check_values("award_screening.yaml", data)
     awards = data.get("awards", [])
     unique("award_screening.yaml", awards)
     institutions = (load(RESEARCH / "institutions.yaml") or {}).get("institutions", [])
@@ -519,7 +523,7 @@ def check_version(
     v = load(path)
     if not isinstance(v, dict):
         return
-    check_no_blanks(w, v)
+    check_values(w, v)
     check_year(w, path, v, scheme.get("year_basis"))
     check_dates_and_amounts(w, v)
     source_ids = set(sources)
@@ -605,7 +609,7 @@ def check_schemes(
             err(w, "missing scheme.yaml")
             continue
         scheme = load(scheme_file) or {}
-        check_no_blanks(f"{w}/scheme.yaml", scheme)
+        check_values(f"{w}/scheme.yaml", scheme)
         scheme_id = scheme.get("id", "")
         if str(scheme_id).lower() != folder.name:
             err(f"{w}/scheme.yaml", f"id {scheme_id} doesn't match the folder name")

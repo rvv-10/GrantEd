@@ -20,6 +20,10 @@ verification:
       decision: >-
         No amount is shown, because the fund pays the college and the college decides what
         support to give.
+    - about: [college_elsewhere, eu_college]
+      decision: >-
+        This exception is about colleges elsewhere in the EEA or Switzerland, so only a student who
+        studies elsewhere is told about it. Corrected on 29 Dec, on the same page.
 publication_status: unpublished
 questions: []
 
@@ -303,16 +307,27 @@ rules:
                             source: SRC-HEA-FSD-UK-2627
                             locator: B1 - Eligible courses
                             quote: "Eligible students undertaking study in a publicly funded higher education institution in Northern Ireland can be enrolled on a full-time undergraduate course of not less than two years in duration, or a full-time postgraduate course of not less than one year in duration"
-            - manual:
-                id: eu_college
-                kind: exception
-                plain_english: >-
-                  Full-time undergraduate courses at publicly funded colleges elsewhere in the EEA
-                  or Switzerland can count too.
-                basis: official
-                source: SRC-HEA-FSD-UK-2627
-                locator: A1 - Introduction
-                quote: "studying on full-time undergraduate courses in publicly funded institutions in the EEA member states, United Kingdom and Switzerland"
+            - all:
+                - condition:
+                    id: college_elsewhere
+                    plain_english: You study outside the Republic of Ireland and the UK.
+                    field: study_jurisdiction
+                    operator: equals
+                    value: other
+                    basis: official
+                    source: SRC-HEA-FSD-UK-2627
+                    locator: A1 - Introduction
+                    quote: "studying on full-time undergraduate courses in publicly funded institutions in the EEA member states, United Kingdom and Switzerland"
+                - manual:
+                    id: eu_college
+                    kind: exception
+                    plain_english: >-
+                      Full-time undergraduate courses at publicly funded colleges elsewhere in the EEA
+                      or Switzerland can count too.
+                    basis: official
+                    source: SRC-HEA-FSD-UK-2627
+                    locator: A1 - Introduction
+                    quote: "studying on full-time undergraduate courses in publicly funded institutions in the EEA member states, United Kingdom and Switzerland"
         - manual:
             id: needs_assessment
             kind: check
