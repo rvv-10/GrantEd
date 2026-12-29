@@ -106,13 +106,14 @@ The owner asked for DCU, TU Dublin and Maynooth funding in v1.0, then approved a
   - [x] DCU: 168 awards screened, 15 recorded (29 Dec). Most of the others are only a name on a list, so they're logged as needing evidence
   - [x] Maynooth: 114 awards screened, 27 recorded (29 Dec)
   - [x] TU Dublin: 56 awards screened, 24 recorded (29 Dec). One draft was dropped, because its last call was for 2025/26
+- [x] Uversity verified (29 Dec): its page can now be read directly, a week after the first read
 - [ ] Second read of every new page, at least 24 hours after the first, then verification
 
 ## Status by component
 
 | Component | Status |
 | --- | --- |
-| Research database | Implemented as Git registers and validated in CI: 282 sources, 86 version files (85 schemes), 87 schemes in the inventory. 15 version files are verified by Claude (ADR 0010). `SCH-ROI-RTC` 2027 waits for Revenue's 2027 claim page, and everything recorded on 29 Dec waits for its second read. Nothing is published |
+| Research database | Implemented as Git registers and validated in CI: 282 sources, 86 version files (85 schemes), 87 schemes in the inventory. 16 version files are verified by Claude (ADR 0010). `SCH-ROI-RTC` 2027 waits for Revenue's 2027 claim page, and everything else recorded on 29 Dec waits for its second read. Nothing is published |
 | Data model | Implemented and tested (Days 9–10): 12 tables, two migrations that can be undone, and a loader that fills them from `research/` |
 | Eligibility engine | Implemented and tested (Day 11): rule models, operators, money bands and `evaluate`, checked against all 19 recorded rule trees, each with its own example students (Day 36) |
 | API | Implemented and tested: health check (Day 8), `POST /api/v1/eligibility/evaluate` (Day 12), `GET /api/v1/schemes` and `/schemes/{id}` (Day 13), `POST /api/v1/eligibility/questions` (Day 16), and `GET /api/v1/admin/review` (Days 31–32). Read-only, with no answer in any log or query |

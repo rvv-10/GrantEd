@@ -1,5 +1,5 @@
 # Uversity Scholarships for courses that start in 2027/28. Drafted by Claude on 2026-12-29 (ADR 0005) from a copy
-# of the Uversity page that the owner saved on 22 Dec. Applications are open from 1 February to 31 March 2027.
+# of the Uversity page that the owner saved on 22 Dec, and read again on the website on 29 Dec. Applications are open from 1 February to 31 March 2027.
 # Nobody has published the first and last day of 2027/28, so the dates follow SUSI's for 2026/27. That is an
 # interpretation.
 
@@ -14,7 +14,23 @@ valid_source:
   locator: Opening sentence
   quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
   note: The same months, one year later.
-verification_status: researching
+verification_status: verified
+verification:
+  verified_by: claude
+  verified_on: 2026-12-29
+  judgements:
+    - about: [valid dates]
+      decision: >-
+        Uversity doesn't give its year's first and last day, so these are SUSI's months for
+        2026/27, one year later. The application dates are Uversity's own.
+    - about: [lived_on_the_island]
+      decision: >-
+        Uversity counts the whole island, and GrantEd's question doesn't separate Northern
+        Ireland from the rest of the UK. So anyone who didn't live in the Republic is asked to
+        check, and never told no.
+    - about: [no_degree_yet, starts_in_2027]
+      decision: >-
+        Someone already on a degree can't apply. GrantEd can't ask that, so it's a check.
 publication_status: unpublished
 
 sources:

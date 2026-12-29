@@ -1265,6 +1265,10 @@ sources:
         by: claude
         via: owner_copy
         content_hash: sha256:5b218cafbbb719a5b1101fd811c3e1a659f6d1a2c3b95b75f71ba95b00164651
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:9f4fb4792449b530156abcf3602e2281457dce441648c2a0c04d8c01d0ac0512
+        change: none_to_facts     # read directly; the first was the owner's saved copy
     notes: "Added 22 Dec (Day 4). The scheme's own site (a charity registered in Ireland). Not a QUB award: an all-island scholarship for adult learners. The list of 36 participating institutions is on another page, not read."
 
   - id: SRC-QUB-BURSARIES
