@@ -214,6 +214,22 @@ institutions:
         source: SRC-NID-SUPPORTFUNDS
         locator: How to apply, Queen's University Belfast entry
         quote: "For the support funds application process including guidance notes, information on evidence requirements and the application visit QUB Student Financial Support"
+      - scheme: SCH-ROI-SAF
+        participates: false
+        source: SRC-HEA-SAF
+        locator: "Which colleges participate in the Student Assistance Fund?"
+        quote: "Atlantic Technological University Dublin City University Maynooth University Munster Technological University South East Technological University Trinity College Dublin Technological University Dublin Technological University of the Shannon University College Cork University College Dublin University of Galway University of Limerick"
+        note: >-
+          These are all the universities on HEA's list. Queen's isn't one of them, and neither of the
+          list's other groups (institutes of technology, other colleges) has a college in Northern Ireland.
+      - scheme: SCH-ROI-1916
+        participates: false
+        source: SRC-1916-COLLEGES
+        locator: "1916 Bursary - Eligible Higher Education Institutions"
+        quote: "See the full list of colleges and universities that participate in the 1916 Bursary below."
+        note: >-
+          The page calls it the full list. It names 19 colleges and campuses, all in the Republic of Ireland,
+          and Queen's isn't one of them.
     notes: >-
       Chosen for Day 4 by the owner (22 Dec). www.qub.ac.uk refuses automated requests (CloudFront 403),
       so the owner saved 11 QUB pages in a browser on 22 Dec and Claude read those copies

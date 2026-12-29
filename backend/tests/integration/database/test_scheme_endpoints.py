@@ -51,7 +51,8 @@ def test_a_scheme_is_ruled_out_for_a_college_only_by_its_own_rules(preview: Test
     assert college["SCH-ROI-UCD-CNF"] == ["ucd"]
     assert college["SCH-NI-QUB-BURSARY"] == ["qub"]
     assert college["SCH-ROI-SUSI-FEE"] == ["ucd", "other"]  # needs a college in the Republic
-    assert college["SCH-ROI-SAF"] == ["ucd", "qub", "other"]  # nothing recorded rules Queen's out
+    assert college["SCH-ROI-SAF"] == ["ucd", "other"]  # Queen's isn't on HEA's list
+    assert college["SCH-ROI-FSD"] == ["ucd", "qub", "other"]  # this fund reaches across the border
     level = {scheme_id: may_fit["study_level"] for scheme_id, may_fit in schemes.items()}
     assert level["SCH-ROI-SUSI-FEE"] == ["undergraduate"]
     assert level["SCH-ROI-SAF"] == ["undergraduate", "postgraduate"]
