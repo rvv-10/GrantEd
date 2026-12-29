@@ -69,6 +69,12 @@ AT_QUEENS = UNDERGRADUATE | {
     "age_at_course_start": 18,
     "household_income_gbp": pounds(15_000),
 }
+FROM_THE_REPUBLIC = {
+    "citizenship": "irish",
+    "ordinary_residence": "ROI",
+    "lived_in_uk_ci_iom_3_years_before_course": False,
+}
+EU_PRE_SETTLED = {"citizenship": "eu_eea_swiss", "uk_immigration_status": "pre_settled"}
 PRIVATE = {"institution_publicly_funded": False}
 PART_TIME = {"study_mode": "part_time"}
 POSTGRADUATE = {
@@ -382,8 +388,25 @@ EXAMPLES: dict[str, tuple[Profile, list[tuple[Profile, str]]]] = {
         ],
     ),
     "sch-ni-tfl 2026-27 student": (
-        AT_QUEENS,
+        AT_QUEENS | {"lived_in_uk_eea_ch_3_years_before_course": True},
         [
+            # In Great Britain, only the main route is open.
+            ({"study_jurisdiction": "GB", "citizenship": "irish"}, FITS),
+            (EU_PRE_SETTLED | {"study_jurisdiction": "GB"}, FITS),
+            ({"citizenship": "other", "uk_immigration_status": "pre_settled"}, EXCEPTION),
+            # Someone from the Republic can get a loan for fees only, in Northern Ireland.
+            (FROM_THE_REPUBLIC, FITS),
+            (FROM_THE_REPUBLIC | {"study_jurisdiction": "GB"}, EXCEPTION),
+            (FROM_THE_REPUBLIC | {"citizenship": "uk"}, EXCEPTION),
+            (FROM_THE_REPUBLIC | EU_PRE_SETTLED, FITS),
+            (FROM_THE_REPUBLIC | EU_PRE_SETTLED | {"uk_immigration_status": "none"}, EXCEPTION),
+            (FROM_THE_REPUBLIC | {"lived_in_uk_eea_ch_3_years_before_course": False}, EXCEPTION),
+            *(
+                (FROM_THE_REPUBLIC | {"course_qualification": course}, FITS)
+                for course in (*DIPLOMAS, "pgce_or_ite")
+            ),
+            (FROM_THE_REPUBLIC | {"course_qualification": "graduate_entry_medicine"}, EXCEPTION),
+            (FROM_THE_REPUBLIC | {"highest_qualification": "below_degree"}, CHECK),
             *SFNI_RESIDENCE,
             *SFNI_EU_CITIZEN,
             ({"study_jurisdiction": "GB"}, FITS),
