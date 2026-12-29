@@ -114,6 +114,11 @@ organisations:
     org_type: university
     jurisdiction: ROI
 
+  - id: ORG-TCD
+    name: "Trinity College Dublin"
+    org_type: university
+    jurisdiction: ROI
+
   - id: ORG-NUI
     name: "National University of Ireland"
     org_type: university

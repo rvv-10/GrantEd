@@ -23,6 +23,7 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 - [x] Commit scaffold: ADRs 0001–0003, PR template, folder structure (PR #1). README written on Day 7
 - [x] Commit Claude Code setup: CLAUDE.md, .claude/settings.json, skills, this file (PR #1)
 - [x] Protect `main` (confirmed via GitHub API, 21 Dec)
+- [x] The owner made `frontend` and `e2e` required checks on `main`, next to `validate-research` and `backend` (29 Dec, confirmed through the GitHub API)
 - [x] GitHub task tracking: milestones and issues instead of a Project board (22 Dec). Week 2 is issues 6–13; the remaining research is issue 14
 - [x] Daily Git workflow (22 Dec): owner set `main` to 0 approvals + auto-merge + delete merged branches; CI `validate-research` added; workflow written into CLAUDE.md; ADR 0006 (Claude records the owner's verification on explicit chat confirmation). The owner made `validate-research` a required check on `main` (22 Dec)
 - [x] Foundation cross-review: spreadsheet + foundation PDF + repo (22 Dec). Owner answered Q1–Q4 → ADR 0004 (status model, missing-value markers), ADR 0005 (Claude checks, owner signs off, tracking moves into Git)
@@ -98,7 +99,7 @@ The deployment days wait for the owner, so these came forward.
 
 ## Before launch: more colleges and schemes (owner's plan, 29 Dec)
 
-The owner asked for DCU, TU Dublin and Maynooth funding in v1.0, then approved a plan that starts with this research. Design and security come after it. Claude read the go-ahead as covering three more national schemes that the plan offered: SUSI's postgraduate grant, the accommodation fund for Traveller, Roma and care-experienced students, and Uversity.
+The owner asked for DCU, TU Dublin and Maynooth funding in v1.0, then approved a plan that starts with this research. Trinity joined it later the same day. Design and security come after it. Claude read the go-ahead as covering three more national schemes that the plan offered: SUSI's postgraduate grant, the accommodation fund for Traveller, Roma and care-experienced students, and Uversity.
 
 - [x] DCU, Maynooth and TU Dublin added as colleges, with the national funds each takes part in (29 Dec)
 - [x] The national schemes recorded, as four records: SUSI's fee and maintenance grants have different rules (29 Dec). None is verified
@@ -108,6 +109,10 @@ The owner asked for DCU, TU Dublin and Maynooth funding in v1.0, then approved a
   - [x] TU Dublin: 56 awards screened, 24 recorded (29 Dec). One draft was dropped, because its last call was for 2025/26
 - [x] Uversity verified (29 Dec): its page can now be read directly, a week after the first read
 - [x] The DCU Educational Trust's and NUI's own sites read (29 Dec): 32 awards that were only a name are now explained, and 3 more schemes recorded. DCU's list is down from 103 awards needing evidence to 73
+- [ ] Trinity College Dublin, added by the owner on 29 Dec, with the same process as the other three:
+  - [x] Added as a college, with the four national funds it takes part in (29 Dec)
+  - [ ] Its funding pages read, and every award screened
+  - [ ] Records for the awards where Trinity publishes who can apply, and its 10-item checklist
 - [ ] Second read of every new page, at least 24 hours after the first, then verification
 
 ## Status by component
@@ -132,7 +137,6 @@ The only copy is `research/questions.yaml` (ADR 0005). All are resolved.
 - **AWS account and free student domain (Days 23 and 25):** about an hour, in one sitting. The steps are in `docs/deployment.md`, under "Setting it up".
 - **Privacy, before launch:** a contact address for the notice, and answers to the five legal questions in `docs/privacy.md`.
 - **GitHub settings:** turn on Dependabot alerts, secret scanning, push protection and private vulnerability reporting.
-- **GitHub setting:** make `frontend` and `e2e` required checks on `main`, like `backend`. Claude waits for them anyway, and never changes branch protection.
 - **Before launch (Week 4):** the go-ahead to publish the verified records (ADR 0010).
 - **Scope:** `SCH-NI-SUPPORTFUNDS` and `SCH-ROI-SUSI-PT` stay `discovered` and wait for v1.1, unless the owner says otherwise.
 

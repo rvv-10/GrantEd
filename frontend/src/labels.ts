@@ -25,6 +25,7 @@ export const COLLEGES: Record<ListedScheme['may_fit']['college'][number], string
   dcu: 'DCU (Dublin City University)',
   maynooth: 'Maynooth University',
   qub: "Queen's University Belfast",
+  tcd: 'Trinity College Dublin (TCD)',
   tudublin: 'TU Dublin (Technological University Dublin)',
   ucd: 'UCD (University College Dublin)',
   other: 'Another college or university',

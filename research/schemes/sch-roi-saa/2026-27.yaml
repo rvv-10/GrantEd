@@ -79,13 +79,13 @@ rules:
                 plain_english: Your college takes part.
                 field: college
                 operator: in
-                value: [dcu, maynooth, tudublin, ucd]
+                value: [dcu, maynooth, tcd, tudublin, ucd]
                 basis: official
                 source: SRC-UCD-SAA
                 locator: "Is the Student Accommodation Assistance available in my college?"
                 quote: "Technological University Dublin Dublin City University Maynooth University Trinity College Dublin University College Cork University College Dublin"
                 note: >-
-                  UCD lists every college that takes part. These are the four that GrantEd knows by
+                  UCD lists every college that takes part. These are the five that GrantEd knows by
                   name.
             - all:
                 - condition:
@@ -104,7 +104,7 @@ rules:
                     id: another_college_on_the_list
                     kind: check
                     plain_english: >-
-                      22 public colleges take part, such as Trinity, Galway and Limerick. Ask your
+                      22 public colleges take part, such as Cork, Galway and Limerick. Ask your
                       college's access office if it's one of them.
                     basis: official
                     source: SRC-UCD-SAA

@@ -16,7 +16,7 @@ AT_NUI = AT_UCD | {"has_disability_affecting_study": True}
 COLLEGES = [
     ({"college": "maynooth"}, FITS),
     ({"college": "other"}, CHECK),
-    *each("college", "dcu", "tudublin", "qub", gives=NO),
+    *each("college", "dcu", "tcd", "tudublin", "qub", gives=NO),
 ]
 
 EXAMPLES: Examples = {

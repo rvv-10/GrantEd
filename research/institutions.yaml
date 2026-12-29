@@ -353,6 +353,52 @@ institutions:
       is filled; nothing is verified yet. The KickStart Scholarship pages ask for a DCU login, so
       they weren't read.
 
+  - id: INST-ROI-TCD
+    organisation: ORG-TCD
+    jurisdiction: ROI
+    provider_type: university
+    publicly_funded:
+      value: true
+      basis: interpretation
+      source: SRC-HEA-HEIS
+      locator: Higher Education Institutions, opening sentence and list
+      quote: "The higher education institutions (HEIs) with whom the HEA works under statute or who are in receipt of core public funding are listed below"
+      note: >-
+        Trinity is on this list. The sentence says "under statute or ... core public funding", so being
+        listed doesn't strictly prove core public funding. The same reading as for UCD.
+    checklist:
+      official_website: not_researched
+      student_finance_page: not_researched
+      access_office: not_researched
+      scholarships_and_bursaries: not_researched
+      hardship_support: not_researched
+      disability_support: not_researched
+      accommodation_support: not_researched
+      international_funding: not_researched
+      department_scholarships: not_researched
+      deadlines_and_application_links: not_researched
+    participation:
+      - scheme: SCH-ROI-SAF
+        participates: true
+        source: SRC-HEA-SAF
+        locator: "Which colleges participate in the Student Assistance Fund?"
+        quote: "South East Technological University Trinity College Dublin Technological University Dublin"
+      - scheme: SCH-ROI-FSD
+        participates: true
+        source: SRC-HEA-FSD
+        locator: "Which colleges participate in the FSD?"
+        quote: "Trinity College Dublin Technological University Dublin Technological University of the Shannon: Midlands Midwest"
+      - scheme: SCH-ROI-1916
+        participates: true
+        source: SRC-HEA-PATH2-2627
+        locator: "Table 1: Bursary Allocation by Cluster (2026/27)"
+        quote: "(UCD, TCD, NCAD, IADT, MIE, RCSI University of Medicine and Health Sciences)"
+      - scheme: SCH-ROI-SAA
+        participates: true
+        source: SRC-UCD-SAA
+        locator: Is the Student Accommodation Assistance available in my college?
+        quote: "Technological University Dublin Dublin City University Maynooth University Trinity College Dublin"
+
   - id: INST-ROI-TUDUBLIN
     organisation: ORG-TUDUBLIN
     jurisdiction: ROI
