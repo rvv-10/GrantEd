@@ -57,7 +57,7 @@ The API uses the same list in `backend/app/profile/fields.py`, and a test fails 
 | `first_time_in_higher_education` | boolean | `true`, `false` | Is your current course your first time in higher education? | SF, SM, 1916, TA |
 | `household_long_term_welfare_payment` | boolean | `true`, `false` | Did you or anyone in your household get a long-term social welfare payment in the year the scheme looks at (2025, for 2026/27)? | 1916 |
 | `college_in_fsd` | boolean | `true`, `false` | Not asked. Filled in from `institutions` when the student picks their college | FSD |
-| `college` | enum | `ucd`, `qub`, `other` | Which college or university are you at, or starting at? | CNF, TA, QB, UFAF |
+| `college` | enum | `dcu`, `maynooth`, `qub`, `tudublin`, `ucd`, `other` | Which college or university are you at, or starting at? | CNF, TA, QB, UFAF |
 | `is_first_year` | boolean | `true`, `false` | Are you starting, or in, the first year of your course? | SF, SM, CNF, TA |
 | `is_woman` | boolean | `true`, `false` | Do you identify as female? You can skip this | TA |
 | `age_on_1_january_of_entry_year` | integer | 0 to 120 | How old were you on 1 January of the year you started this course? | TA |

@@ -597,8 +597,11 @@
           "college": {
             "type": "string",
             "enum": [
-              "ucd",
+              "dcu",
+              "maynooth",
               "qub",
+              "tudublin",
+              "ucd",
               "other"
             ],
             "title": "College",
@@ -974,8 +977,11 @@
             "items": {
               "type": "string",
               "enum": [
-                "ucd",
+                "dcu",
+                "maynooth",
                 "qub",
+                "tudublin",
+                "ucd",
                 "other"
               ]
             },

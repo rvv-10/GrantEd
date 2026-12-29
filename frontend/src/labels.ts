@@ -22,8 +22,11 @@ export const CATEGORIES: Record<ListedScheme['category'], string> = {
 }
 
 export const COLLEGES: Record<ListedScheme['may_fit']['college'][number], string> = {
-  ucd: 'UCD (University College Dublin)',
+  dcu: 'DCU (Dublin City University)',
+  maynooth: 'Maynooth University',
   qub: "Queen's University Belfast",
+  tudublin: 'TU Dublin (Technological University Dublin)',
+  ucd: 'UCD (University College Dublin)',
   other: 'Another college or university',
 }
 

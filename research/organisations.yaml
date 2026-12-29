@@ -98,3 +98,18 @@ organisations:
     name: "Irish Statute Book (Office of the Attorney General)"
     org_type: government_body
     jurisdiction: ROI
+
+  - id: ORG-DCU
+    name: "Dublin City University"
+    org_type: university
+    jurisdiction: ROI
+
+  - id: ORG-TUDUBLIN
+    name: "Technological University Dublin"
+    org_type: university
+    jurisdiction: ROI
+
+  - id: ORG-MU
+    name: "Maynooth University"
+    org_type: university
+    jurisdiction: ROI

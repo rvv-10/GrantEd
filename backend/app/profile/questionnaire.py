@@ -91,8 +91,11 @@ _PLACES = {
 }
 LABELS: dict[str, dict[str, str]] = {
     "college": {
-        "ucd": "University College Dublin (UCD)",
+        "dcu": "Dublin City University (DCU)",
+        "maynooth": "Maynooth University",
         "qub": "Queen's University Belfast",
+        "tudublin": "Technological University Dublin (TU Dublin)",
+        "ucd": "University College Dublin (UCD)",
         "other": "Another college or university",
     },
     "study_jurisdiction": _PLACES,

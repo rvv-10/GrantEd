@@ -220,7 +220,14 @@ _ALL = (
     ),
     from_college("college_in_fsd"),
     choice(
-        "college", "Which college or university are you at, or starting at?", "ucd", "qub", "other"
+        "college",
+        "Which college or university are you at, or starting at?",
+        "dcu",
+        "maynooth",
+        "qub",
+        "tudublin",
+        "ucd",
+        "other",
     ),
     yes_or_no("is_first_year", "Are you starting, or in, the first year of your course?"),
     yes_or_no("is_woman", "Do you identify as female? You can skip this"),
