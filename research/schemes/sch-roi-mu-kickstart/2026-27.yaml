@@ -1,0 +1,68 @@
+# KickStart Scholarship (Maynooth), academic year 2026/27. Drafted by Claude on 2026-12-29 (ADR 0005).
+# The page is undated and gives no amount, dates or way to apply. It describes a priority group, not
+# strict limits, so everything except the college is a check. Maynooth's page doesn't give the year's
+# first and last day, so the dates are SUSI's. That is an interpretation.
+
+scheme: SCH-ROI-MU-KICKSTART
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-MU-KICKSTART
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: Students in 2026/27
+      opens: not_stated
+      closes: not_stated
+  method: The page doesn't say how to apply. Ask the Maynooth Access Programme (MAP).
+  url: https://www.maynoothuniversity.ie/access-office/kickstart-scholarship
+  required_documents: not_stated
+
+amounts: not_stated
+amounts_note: The page doesn't give an amount. Ask the Maynooth Access Programme.
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_maynooth
+            plain_english: You're studying at Maynooth University, or you will be.
+            field: college
+            operator: equals
+            value: maynooth
+            basis: official
+            source: SRC-MU-KICKSTART
+            locator: Opening paragraph
+            quote: "(Technological University of the Shannon Athlone Campus, Dublin City University, Dundalk Institute of Technology and Maynooth University)"
+        - manual:
+            id: conviction_and_disadvantage
+            kind: check
+            plain_english: You have a criminal conviction and face social or money disadvantage.
+            basis: official
+            source: SRC-MU-KICKSTART
+            locator: Priority group
+            quote: "(i) have a criminal conviction, (ii) are experiencing socio-economic disadvantage"
+            note: GrantEd never asks about convictions.
+        - manual:
+            id: undergraduate_priority
+            kind: check
+            plain_english: >-
+              You're an undergraduate this year. Undergraduates come first, so ask if you're a
+              postgraduate.
+            basis: official
+            source: SRC-MU-KICKSTART
+            locator: Priority group
+            quote: "(iii) are in undergraduate third level education in the year of application"

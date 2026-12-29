@@ -1,0 +1,89 @@
+# Music Scholarship for second-year students (Maynooth), academic year 2026/27. Drafted by Claude on
+# 2026-12-29 (ADR 0005). No amount or dates are given. Maynooth's page doesn't give the year's first
+# and last day, so the dates are SUSI's. That is an interpretation.
+
+scheme: SCH-ROI-MU-MUSIC-SECOND
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-MU-SCHOL-UG
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: Second-year Music students in 2026/27
+      opens: not_stated
+      closes: not_stated
+  method: Ask the Professor of Music for details.
+  method_source:
+    source: SRC-MU-SCHOL-UG
+    locator: Maynooth University Music Scholarship for second year students
+    quote: "For details apply to the Professor of Music."
+  url: https://www.maynoothuniversity.ie/study-maynooth/undergraduate-studies/scholarships
+  required_documents: not_stated
+
+amounts: not_stated
+amounts_note: The page doesn't give an amount. Ask the Music Department.
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_maynooth
+            plain_english: You're studying at Maynooth University, or you will be.
+            field: college
+            operator: equals
+            value: maynooth
+            basis: official
+            source: SRC-MU-SCHOL-UG
+            locator: Maynooth University Music Scholarship for second year students
+            quote: "The Head of the Maynooth University Music Department awards one undergraduate music scholar each year."
+        - condition:
+            id: undergraduate
+            plain_english: You're an undergraduate.
+            field: study_level
+            operator: equals
+            value: undergraduate
+            basis: official
+            source: SRC-MU-SCHOL-UG
+            locator: Maynooth University Music Scholarship for second year students
+            quote: "awards one undergraduate music scholar each year"
+        - condition:
+            id: past_first_year
+            plain_english: You're past the first year of your course.
+            field: is_first_year
+            operator: equals
+            value: false
+            basis: official
+            source: SRC-MU-SCHOL-UG
+            locator: Maynooth University Music Scholarship for second year students
+            quote: "Maynooth University Music Scholarship for second year students"
+        - manual:
+            id: second_year_music
+            kind: check
+            plain_english: You're in second year and study Music, through MH103 or MH101.
+            basis: official
+            source: SRC-MU-SCHOL-UG
+            locator: Maynooth University Music Scholarship for second year students
+            quote: "This scholarship is for current Music students in MH103 and MH101"
+        - manual:
+            id: best_results
+            kind: check
+            plain_english: You had the best end-of-year results. One student is chosen.
+            basis: interpretation
+            source: SRC-MU-SCHOL-UG
+            locator: Maynooth University Music Scholarship for second year students
+            quote: "is based on their year end results"
+            note: The page says results decide it, but not exactly how.

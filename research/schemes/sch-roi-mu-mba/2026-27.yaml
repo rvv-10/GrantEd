@@ -1,0 +1,110 @@
+# MBA Excellence Scholarship (Maynooth), academic year 2026/27. Drafted by Claude on 2026-12-29 (ADR
+# 0005). Students apply in 2026/27 for a course that starts in September 2027. The amount's dates are
+# this record's year, because that's the form the data takes. The money comes off 2027/28 fees.
+# Maynooth's page doesn't give the year's first and last day, so the dates are SUSI's. That is an
+# interpretation.
+
+scheme: SCH-ROI-MU-MBA
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-MU-PG-MBA
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: The MBA starting in 2027/28
+      opens: not_stated
+      closes: 2027-05-30
+      basis: official
+      source: SRC-MU-PG-MBA
+      locator: Application Deadline
+      quote: "The deadline for both of the above actions is 30th May 2027."
+  method: >-
+    Apply for the MBA on MU Apply and do the interview. If you get an offer, Maynooth invites you to
+    apply for the scholarship.
+  method_source:
+    source: SRC-MU-PG-MBA
+    locator: Application Process, 4
+    quote: "Where a programme offer is made, the applicant will then also be invited to apply for the MBA Excellence scholarship via a separate short application."
+  url: https://www.maynoothuniversity.ie/sites/default/files/assets/document/MBA%20Scholarship%20T%26C%202027-28.pdf
+  required_documents: Proof of your MBA offer and your CV. GrantEd never asks for these.
+  required_documents_source:
+    source: SRC-MU-PG-MBA
+    locator: Eligibility
+    quote: "evidence of your offer for the programme will be required as part of your scholarship application"
+
+amounts:
+  - component: scholarship
+    amount: 5000
+    amount_type: exact
+    currency: EUR
+    benefit_type: fee_payment
+    paid_to: institution
+    frequency: one_off
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    calculation_note: >-
+      Taken off your 2027/28 MBA fees. You pay it back if you leave before 31 January 2028.
+    source: SRC-MU-PG-MBA
+    locator: Scholarship Value
+    quote: "The total value of the scholarship is €5,000."
+    paid_to_source:
+      source: SRC-MU-PG-MBA
+      locator: Allocation of Scholarship
+      quote: "The scholarship is awarded to the student via a discount on the MBA programme tuition fee"
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_maynooth
+            plain_english: You're studying at Maynooth University, or you will be.
+            field: college
+            operator: equals
+            value: maynooth
+            basis: official
+            source: SRC-MU-PG-MBA
+            locator: Tenure
+            quote: "The MBA Excellence Scholarship is tenable only at Maynooth University in respect of the MBA programme."
+        - condition:
+            id: postgraduate
+            plain_english: You're a postgraduate.
+            field: study_level
+            operator: equals
+            value: postgraduate
+            basis: interpretation
+            source: SRC-MU-PG-MBA
+            locator: Eligibility
+            quote: "MH92D: Master of Business Administration (MBA)"
+            note: An MBA is a master's degree.
+        - manual:
+            id: mba_offer
+            kind: check
+            plain_english: You have an offer for the MBA (MH92D) starting in 2027/28.
+            basis: official
+            source: SRC-MU-PG-MBA
+            locator: Eligibility
+            quote: "Submitted an application and received an offer (full or conditional) for MH92D: Master of Business Administration (MBA)."
+        - manual:
+            id: no_other_scholarship
+            kind: check
+            plain_english: >-
+              You don't take another scholarship with it, such as the 30% Club or another Maynooth
+              one.
+            basis: official
+            source: SRC-MU-PG-MBA
+            locator: Ineligibility
+            quote: "A student may only be in receipt of one scholarship."

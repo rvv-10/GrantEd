@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-MU-EXILE-PME
+name: Excellence in Exile Professional Master of Education Scholarship (Maynooth)
+organisation: ORG-MU
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.maynoothuniversity.ie/edi/excellence-exile/mu-excellence-exile-professional-master-education-scholarship-pme
+description: >-
+  Free fees and a €5,000 stipend for people given protection in Ireland who want to train as
+  second-level teachers at Maynooth.
+description_source:
+  source: SRC-MU-PME-EXILE
+  locator: Opening section
+  quote: "open to individuals resident in Ireland who have been granted Refugee Status, Subsidiary Protection or Discretionary Leave to Remain (DLR) as a result of their application for international protection who are graduates of a Level 8 qualification"

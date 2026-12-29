@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-MU-SPORT
+name: Sport Scholarships (Maynooth)
+organisation: ORG-MU
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.maynoothuniversity.ie/study-maynooth/undergraduate-studies/scholarships/sport-scholarships
+description: >-
+  Help for students who compete at a high level in sport. It can include money, up to 60 CAO points,
+  coaching and priority for a room on campus.
+description_source:
+  source: SRC-MU-SPORT
+  locator: Eligibility criteria
+  quote: "Scholarships are reserved for students who have reached, or have the potential to reach a very high level of performance, competing at one or a combination of international, national, inter-provincial and inter-county level."

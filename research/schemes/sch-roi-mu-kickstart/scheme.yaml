@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-MU-KICKSTART
+name: KickStart Scholarship (Maynooth)
+organisation: ORG-MU
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.maynoothuniversity.ie/access-office/kickstart-scholarship
+description: >-
+  A scholarship for undergraduates who have a criminal conviction and face social or money
+  disadvantage. Maynooth is one of four colleges in it.
+description_source:
+  source: SRC-MU-KICKSTART
+  locator: Opening paragraph
+  quote: "to support persons with a criminal justice history experiencing socio-economic disadvantage to access Higher Education (HE) across the MEND cluster of 4 HEI’s"

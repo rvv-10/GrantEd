@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-MU-MBA
+name: MBA Excellence Scholarship (Maynooth)
+organisation: ORG-MU
+jurisdiction: ROI
+category: scholarship
+benefit_type: fee_payment
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.maynoothuniversity.ie/sites/default/files/assets/document/MBA%20Scholarship%20T%26C%202027-28.pdf
+description: >-
+  €5,000 off the fees for a student starting the Master of Business Administration (MBA) at Maynooth
+  in 2027/28.
+description_source:
+  source: SRC-MU-PG-MBA
+  locator: Opening paragraph
+  quote: "These terms and conditions apply to applicants seeking admission for the 2027/28 academic year who wish to be considered for the scholarship."

@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-MU-GAA-PG
+name: MUGAA/GPA Enhanced Scholarship for postgraduates (Maynooth)
+organisation: ORG-MU
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.maynoothuniversity.ie/study-maynooth/undergraduate-studies/scholarships/sport-scholarships
+description: >-
+  Three or four scholarships a year for postgraduates at Maynooth who are members of the Gaelic
+  Players Association (GPA).
+description_source:
+  source: SRC-MU-SPORT
+  locator: MUGAA/GPA Enhanced Scholarship Awards
+  quote: "Maynooth University GAA have partnered with the GPA to co-fund 3-4 postgraduate scholarships to GPA members."

@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-MU-BARRETT
+name: W.A. Barrett Scholarship in Engineering (Maynooth)
+organisation: ORG-MU
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.maynoothuniversity.ie/electronic-engineering/scholarships
+description: >-
+  €3,000 for two first-year engineering students a year who face a disadvantage or a serious
+  challenge.
+description_source:
+  source: SRC-MU-EE-SCHOL
+  locator: W.A Barrett Scholarship
+  quote: "The scholarship provides €3,000 to eligible first year engineering students in MH304/MH306 accredited programmes at Maynooth University."

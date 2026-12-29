@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-MU-MUSIC-ENTRANCE
+name: Music Entrance Scholarship, MH103 (Maynooth)
+organisation: ORG-MU
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: false
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.maynoothuniversity.ie/study-maynooth/undergraduate-studies/scholarships
+description: >-
+  €1,000 for the new Bachelor of Music (MH103) student with the best online audition. You get it
+  automatically.
+description_source:
+  source: SRC-MU-SCHOL-UG
+  locator: Bachelor of Music MH103 Entrance Scholarship
+  quote: "The Entrance Scholarship for one entrant to MH103 Music is awarded in September."

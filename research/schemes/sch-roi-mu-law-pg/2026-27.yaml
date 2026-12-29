@@ -1,0 +1,136 @@
+# School of Law and Criminology Postgraduate Scholarship (Maynooth), academic year 2026/27. Drafted by
+# Claude on 2026-12-29 (ADR 0005).  Maynooth's page doesn't give the year's first and last day, so the
+# dates are SUSI's. That is an interpretation.
+
+scheme: SCH-ROI-MU-LAW-PG
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-MU-LAW-SCHOL
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: Courses that started in September 2026
+      opens: not_stated
+      closes: 2026-07-09
+      basis: official
+      source: SRC-MU-LAW-SCHOL
+      locator: School of Law and Criminology Postgraduate Scholarship 2026-2027
+      quote: "with a set closing date of 12 noon Irish Standard Time on 9th July 2026"
+  method: >-
+    Email the application form, with a personal statement and your CV, to the School of Law and
+    Criminology.
+  method_source:
+    source: SRC-MU-LAW-SCHOL
+    locator: School of Law and Criminology Postgraduate Scholarship 2026-2027
+    quote: "Complete the application form (which includes the personal statement) and include a copy of your CV before the closing date"
+  url: https://www.maynoothuniversity.ie/law/scholarships
+  required_documents: A personal statement and your CV. GrantEd never asks for these.
+  required_documents_source:
+    source: SRC-MU-LAW-SCHOL
+    locator: School of Law and Criminology Postgraduate Scholarship 2026-2027
+    quote: "Complete the application form (which includes the personal statement) and include a copy of your CV before the closing date"
+
+amounts:
+  - component: scholarship
+    amount: 2000
+    amount_type: exact
+    currency: EUR
+    benefit_type: fee_payment
+    paid_to: institution
+    frequency: one_off
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    calculation_note: Taken off your postgraduate fees.
+    source: SRC-MU-LAW-SCHOL
+    locator: School of Law and Criminology Postgraduate Scholarship 2026-2027
+    quote: "The scholarship award is €2,000 in total."
+    paid_to_source:
+      source: SRC-MU-LAW-SCHOL
+      locator: School of Law and Criminology Postgraduate Scholarship 2026-2027
+      quote: "This will be paid by the School directly to the Maynooth University fees office, which will result in reduced overall Postgraduate fees."
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_maynooth
+            plain_english: You're studying at Maynooth University, or you will be.
+            field: college
+            operator: equals
+            value: maynooth
+            basis: official
+            source: SRC-MU-LAW-SCHOL
+            locator: School of Law and Criminology Postgraduate Scholarship 2026-2027
+            quote: "your motivation for and commitment to postgraduate study at Maynooth University"
+        - condition:
+            id: postgraduate
+            plain_english: You're a postgraduate.
+            field: study_level
+            operator: equals
+            value: postgraduate
+            basis: official
+            source: SRC-MU-LAW-SCHOL
+            locator: School of Law and Criminology Postgraduate Scholarship 2026-2027
+            quote: "Be an incoming postgraduate student"
+        - condition:
+            id: full_time
+            plain_english: You're a full-time student.
+            field: study_mode
+            operator: equals
+            value: full_time
+            basis: official
+            source: SRC-MU-LAW-SCHOL
+            locator: School of Law and Criminology Postgraduate Scholarship 2026-2027
+            quote: "on one of the School’s full-time postgraduate Master’s programmes"
+        - condition:
+            id: first_year
+            plain_english: You're in, or about to start, the first year of your course.
+            field: is_first_year
+            operator: equals
+            value: true
+            basis: official
+            source: SRC-MU-LAW-SCHOL
+            locator: School of Law and Criminology Postgraduate Scholarship 2026-2027
+            quote: "Be an incoming postgraduate student"
+        - manual:
+            id: law_masters
+            kind: check
+            plain_english: >-
+              You're starting an LLM (Global Legal Studies, International Business Law or
+              International Justice), the Dual LLM, or the MA in Comparative Criminology and
+              Criminal Justice.
+            basis: official
+            source: SRC-MU-LAW-SCHOL
+            locator: School of Law and Criminology Postgraduate Scholarship 2026-2027
+            quote: "LLM Global Legal Studies, LLM International Business Law, LLM International Justice, Dual LLM, MA Comparative Criminology and Criminal Justice"
+        - manual:
+            id: degree_2_1
+            kind: check
+            plain_english: You have an NFQ level 8 honours degree at 2.1 or better.
+            basis: official
+            source: SRC-MU-LAW-SCHOL
+            locator: School of Law and Criminology Postgraduate Scholarship 2026-2027
+            quote: "Have successfully completed an Undergraduate level 8 honours degree to a 2.1 minimum standard."
+        - manual:
+            id: no_other_scholarship
+            kind: check
+            plain_english: >-
+              You don't get any other academic scholarship for Maynooth. A SUSI grant is fine.
+            basis: official
+            source: SRC-MU-LAW-SCHOL
+            locator: School of Law and Criminology Postgraduate Scholarship 2026-2027
+            quote: "Not be in receipt of any other academic scholarship or awards for attending Maynooth University. Those in receipt of the SUSI grant are eligible to apply."

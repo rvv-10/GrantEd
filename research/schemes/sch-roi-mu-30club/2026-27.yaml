@@ -1,0 +1,99 @@
+# 30% Club Scholarship (Maynooth), academic year 2026/27. Drafted by Claude on 2026-12-29 (ADR 0005).
+# The scholarship's page still shows the 2026/27 round. The postgraduate funding page says the 2027
+# round opens in Spring 2027. Maynooth's page doesn't give the year's first and last day, so the dates
+# are SUSI's. That is an interpretation.
+
+scheme: SCH-ROI-MU-30CLUB
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-MU-PG-30CLUB
+  - SRC-MU-PG-FUNDING
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: Courses that started in September 2026
+      opens: not_stated
+      closes: not_stated
+    - applies_to: Courses starting in September 2027
+      opens: not_stated
+      closes: not_stated
+  closes_rule: Applications for 2027 open in spring 2027. No closing date is given.
+  closes_rule_source:
+    source: SRC-MU-PG-FUNDING
+    locator: 30% Club Scholarships
+    quote: "Applications for the 2027 scholarship will open in Spring 2027."
+  method: Check Maynooth's 30% Club page in spring 2027.
+  method_source:
+    source: SRC-MU-PG-FUNDING
+    locator: 30% Club Scholarships
+    quote: "Applications for the 2027 scholarship will open in Spring 2027."
+  url: https://www.maynoothuniversity.ie/study-maynooth/postgraduate-studies/fees-funding-scholarships/30-club-scholarship
+  required_documents: not_stated
+
+amounts: not_stated
+amounts_note: It pays the full course fee. Maynooth gives no figure.
+amounts_source:
+  source: SRC-MU-PG-FUNDING
+  locator: 30% Club Scholarships
+  quote: "Maynooth University is proud to offer a full fee scholarship as part of the 30% Club Scholarship programme."
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_maynooth
+            plain_english: You're studying at Maynooth University, or you will be.
+            field: college
+            operator: equals
+            value: maynooth
+            basis: official
+            source: SRC-MU-PG-30CLUB
+            locator: Main text
+            quote: "Maynooth University will be offering one full-fee scholarship to 30% Club members"
+        - condition:
+            id: postgraduate
+            plain_english: You're a postgraduate.
+            field: study_level
+            operator: equals
+            value: postgraduate
+            basis: official
+            source: SRC-MU-PG-30CLUB
+            locator: Main text
+            quote: "one of the following Master’s programmes"
+        - manual:
+            id: club_member
+            kind: check
+            plain_english: >-
+              You're a 30% Club member. The page doesn't say what counts as one, so ask Maynooth.
+            basis: official
+            source: SRC-MU-PG-30CLUB
+            locator: Main text
+            quote: "one full-fee scholarship to 30% Club members"
+            note: >-
+              The club wants more women in senior management. The page doesn't say the scholarship
+              is only for women, so GrantEd doesn't either.
+        - manual:
+            id: listed_masters
+            kind: check
+            plain_english: >-
+              You're doing one of the listed courses. For 2026/27 they were Strategy & Innovation,
+              Design Innovation, Finance, Consumer Insights and Branding Strategy, and the MBA.
+            basis: official
+            source: SRC-MU-PG-30CLUB
+            locator: Main text
+            quote: "1. MSc Strategy & Innovation 2. MSc Design Innovation 3. MSc Finance 4. MSc in Consumer Insights and Branding Strategy 5. Master of Business Administration (MBA)"
+            note: The list for 2027 may be different.

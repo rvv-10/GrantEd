@@ -1,0 +1,109 @@
+# W.A. Barrett Scholarship in Engineering (Maynooth), academic year 2026/27. Drafted by Claude on
+# 2026-12-29 (ADR 0005).  Maynooth's page doesn't give the year's first and last day, so the dates are
+# SUSI's. That is an interpretation.
+
+scheme: SCH-ROI-MU-BARRETT
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-MU-EE-SCHOL
+  - SRC-MU-SCHOL-UG
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: First-year engineering students in 2026/27
+      opens: not_stated
+      closes: 2026-11-08
+      basis: official
+      source: SRC-MU-EE-SCHOL
+      locator: W.A Barrett Scholarship
+      quote: "Application deadline: 8th November 2026"
+  method: Fill in the application form on the Electronic Engineering scholarships page.
+  method_source:
+    source: SRC-MU-EE-SCHOL
+    locator: W.A Barrett Scholarship
+    quote: "Application Form Application deadline: 8th November 2026"
+  url: https://www.maynoothuniversity.ie/electronic-engineering/scholarships
+  required_documents: not_stated
+
+amounts:
+  - component: scholarship
+    amount: 3000
+    amount_type: exact
+    currency: EUR
+    benefit_type: scholarship
+    paid_to: student
+    frequency: one_off
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    calculation_note: The page doesn't mention later years, so count on one payment.
+    source: SRC-MU-SCHOL-UG
+    locator: W.A. Barrett Scholarship in Engineering
+    quote: "The scholarship provides €3,000 to eligible first year students taking a Level 8 course that is accredited by Engineers Ireland at Maynooth University"
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_maynooth
+            plain_english: You're studying at Maynooth University, or you will be.
+            field: college
+            operator: equals
+            value: maynooth
+            basis: official
+            source: SRC-MU-EE-SCHOL
+            locator: W.A Barrett Scholarship
+            quote: "two post-entry first year undergraduate students taking a Level 8 course that is accredited by Engineers Ireland at Maynooth University"
+        - condition:
+            id: undergraduate
+            plain_english: You're an undergraduate.
+            field: study_level
+            operator: equals
+            value: undergraduate
+            basis: official
+            source: SRC-MU-EE-SCHOL
+            locator: W.A Barrett Scholarship
+            quote: "two post-entry first year undergraduate students"
+        - condition:
+            id: first_year
+            plain_english: You're in, or about to start, the first year of your course.
+            field: is_first_year
+            operator: equals
+            value: true
+            basis: official
+            source: SRC-MU-EE-SCHOL
+            locator: W.A Barrett Scholarship
+            quote: "two post-entry first year undergraduate students"
+        - manual:
+            id: accredited_engineering
+            kind: check
+            plain_english: >-
+              You're registered on Electronic Engineering (MH304) or Robotics and Intelligent
+              Devices (MH306).
+            basis: official
+            source: SRC-MU-SCHOL-UG
+            locator: W.A. Barrett Scholarship in Engineering
+            quote: "this currently refers to MH304 BE Electronic Engineering and MH306 BSc Robotics and Intelligent Devices"
+        - manual:
+            id: disadvantage_or_challenge
+            kind: check
+            plain_english: >-
+              You face a disadvantage or serious challenge. For example, you came through HEAR, have
+              a disability or are a mature student.
+            basis: official
+            source: SRC-MU-EE-SCHOL
+            locator: W.A Barrett Scholarship
+            quote: "Students with socio-economic disadvantage indicators as recognised by the Irish government, such as HEAR students, students with disabilities, mature entry students, and students facing significant challenges where the scholarship will make a positive impact can apply."

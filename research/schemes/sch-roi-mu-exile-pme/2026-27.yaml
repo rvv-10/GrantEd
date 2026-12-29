@@ -1,0 +1,145 @@
+# Excellence in Exile Professional Master of Education Scholarship (Maynooth), academic year 2026/27.
+# Drafted by Claude on 2026-12-29 (ADR 0005). Students apply in 2026/27 for a course that starts in
+# September 2027. The amount's dates are this record's year, because that's the form the data takes.
+# The money is paid from 2027/28. Maynooth's page doesn't give the year's first and last day, so the
+# dates are SUSI's. That is an interpretation.
+
+scheme: SCH-ROI-MU-EXILE-PME
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-MU-PME-EXILE
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: The Master of Education (PME) starting in September 2027
+      opens: 2026-12-07
+      closes: 2027-01-11
+      basis: official
+      source: SRC-MU-PME-EXILE
+      locator: Closing date
+      quote: "The Call for the above scholarship closes on the 11th of January 2027."
+  opens_source:
+    source: SRC-MU-PME-EXILE
+    locator: Opening date
+    quote: "The Call for the above scholarship opens on Monday the 7th of December 2026."
+  method: >-
+    Email Maynooth for a code so that you don't pay the application fee, then apply for the course
+    on MU Apply. Applicants with a code are asked the scholarship question. The code stops working
+    at 1pm on 6 January 2027, so apply by then. Codes asked for from 22 December are sent on 4
+    January.
+  method_source:
+    source: SRC-MU-PME-EXILE
+    locator: Process steps
+    quote: "This code will expire at 1pm on Wednesday 6th of January 2027."
+  url: https://www.maynoothuniversity.ie/edi/excellence-exile/mu-excellence-exile-professional-master-education-scholarship-pme
+  required_documents: >-
+    A personal statement of up to 1,000 words. If you get an offer, written proof of your legal
+    status. GrantEd never asks for these.
+  required_documents_source:
+    source: SRC-MU-PME-EXILE
+    locator: Terms and Conditions
+    quote: "official, written evidence of legal status will be required at time of Scholarship Offer"
+
+amounts:
+  - component: stipend
+    amount: 5000
+    amount_type: exact
+    currency: EUR
+    benefit_type: scholarship
+    paid_to: student
+    frequency: per_academic_year
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    calculation_note: >-
+      Paid from 2027/28, in two parts each year. Your tuition and registration fees are also waived,
+      and there's money towards a laptop. The page could be clearer about whether the €5,000 is for
+      each of the two years.
+    source: SRC-MU-PME-EXILE
+    locator: Supports
+    quote: "A €5,000 stipend to be paid in two instalments throughout the academic year for the duration of studies"
+    paid_to_source:
+      source: SRC-MU-PME-EXILE
+      locator: Supports
+      quote: "Students will receive the stipend in 2 instalments directly into their bank account"
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_maynooth
+            plain_english: You're studying at Maynooth University, or you will be.
+            field: college
+            operator: equals
+            value: maynooth
+            basis: official
+            source: SRC-MU-PME-EXILE
+            locator: Terms and Conditions
+            quote: "You must be offered a place on the MU Professional Master of Education Post Primary course (PME)"
+        - condition:
+            id: postgraduate
+            plain_english: You want to do a postgraduate course.
+            field: study_level
+            operator: equals
+            value: postgraduate
+            basis: official
+            source: SRC-MU-PME-EXILE
+            locator: Opening section
+            quote: "Applicants must intend to pursue the Maynooth University Professional Master of Education (PME) two-year Level 9 full-time degree"
+        - condition:
+            id: full_time
+            plain_english: You're a full-time student.
+            field: study_mode
+            operator: equals
+            value: full_time
+            basis: official
+            source: SRC-MU-PME-EXILE
+            locator: Opening section
+            quote: "Professional Master of Education (PME) two-year Level 9 full-time degree"
+        - manual:
+            id: pme_in_2027
+            kind: check
+            plain_english: >-
+              You're applying to start the two-year Professional Master of Education (post-primary)
+              in September 2027.
+            basis: interpretation
+            source: SRC-MU-PME-EXILE
+            locator: Closing date
+            quote: "Deadline for all PME applications. MU Apply closed after this date"
+            note: The page is for the course that opens to applicants in December 2026.
+        - manual:
+            id: granted_protection
+            kind: check
+            plain_english: >-
+              You live in Ireland and have been given refugee status, subsidiary protection or
+              discretionary leave to remain.
+            basis: official
+            source: SRC-MU-PME-EXILE
+            locator: Opening section
+            quote: "individuals resident in Ireland who have been granted Refugee Status, Subsidiary Protection or Discretionary Leave to Remain (DLR) as a result of their application for international protection"
+            note: >-
+              People still waiting for a decision aren't included. GrantEd never asks for your
+              status.
+        - manual:
+            id: level_8_degree
+            kind: check
+            plain_english: >-
+              You have an NFQ level 8 degree or equal, at 2.2 or better, in a subject that meets the
+              Teaching Council's rules.
+            basis: official
+            source: SRC-MU-PME-EXILE
+            locator: Opening section
+            quote: "The minimum requirement is a 2:2 grade /50%) in a Level 8 qualification or equivalent in a relevant discipline that meets the Teaching Council of Ireland requirements."

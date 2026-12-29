@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-MU-MASTERS
+name: Taught Master's Scholarships 2027 (Maynooth)
+organisation: ORG-MU
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.maynoothuniversity.ie/study-maynooth/postgraduate-studies/fees-funding-scholarships
+description: >-
+  Scholarships for Irish and EU students starting a full-time taught master's at Maynooth in
+  September 2027. Applications open in February 2027.
+description_source:
+  source: SRC-MU-PG-FUNDING
+  locator: Taught Masters Scholarships 2027
+  quote: "Maynooth University is offering a limited number of scholarships to support students registering on a full time Taught Master’s programme commencing in September 2027."

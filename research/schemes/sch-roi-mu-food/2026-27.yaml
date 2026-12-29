@@ -1,0 +1,100 @@
+# Emergency Food Voucher (Maynooth), academic year 2026/27. Drafted by Claude on 2026-12-29 (ADR
+# 0005). No dates are published. Maynooth's page doesn't give the year's first and last day, so the
+# dates are SUSI's. That is an interpretation.
+
+scheme: SCH-ROI-MU-FOOD
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-MU-FUNDING
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: When you have an emergency during the year
+      opens: not_stated
+      closes: not_stated
+  method: >-
+    Go to the Student Support Services Hub or an emergency clinic in the Student Services Centre,
+    North Campus.
+  method_source:
+    source: SRC-MU-FUNDING
+    locator: Emergency Food Vouchers, How to apply?
+    quote: "You apply by visiting the Student Support Services Hub or Emergency Clinic, upper ground floor, Student Services Centre, North Campus."
+  url: https://www.maynoothuniversity.ie/campus-life/student-budgeting-advice-service/financial-supportfunding
+  required_documents: not_stated
+
+amounts:
+  - component: food voucher
+    amount: 30
+    amount_type: exact
+    currency: EUR
+    benefit_type: grant
+    paid_to: student
+    frequency: one_off
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    calculation_note: >-
+      This is one voucher, not a yearly payment. Maynooth doesn't say how many you can get.
+    source: SRC-MU-FUNDING
+    locator: Emergency Food Vouchers, How is funding paid?
+    quote: "It is a card you recieve on the day to the value of €30."
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_maynooth
+            plain_english: You're studying at Maynooth University, or you will be.
+            field: college
+            operator: equals
+            value: maynooth
+            basis: official
+            source: SRC-MU-FUNDING
+            locator: Emergency Food Vouchers, Who can apply?
+            quote: "All registered students of Maynooth University and St. Patrick’s University Maynooth can apply"
+            note: >-
+              Students of St Patrick's Pontifical University, Maynooth can apply too. GrantEd
+              doesn't list that college.
+        - condition:
+            id: course_1_year
+            plain_english: Your course lasts at least 1 year. Full-time and part-time both count.
+            field: course_length_years
+            operator: greater_than_or_equal
+            value: 1
+            basis: official
+            source: SRC-MU-FUNDING
+            locator: Emergency Food Vouchers, Who can apply?
+            quote: "you must be completing a full or part time course of at least 1 year's duration leading to a Level 6-10 qualification on the National Framework of Qualifications"
+        - condition:
+            id: nfq_level_6_or_higher
+            plain_english: Your course is at NFQ level 6 to 10.
+            field: course_nfq_level
+            operator: greater_than_or_equal
+            value: 6
+            basis: official
+            source: SRC-MU-FUNDING
+            locator: Emergency Food Vouchers, Who can apply?
+            quote: "you must be completing a full or part time course of at least 1 year's duration leading to a Level 6-10 qualification on the National Framework of Qualifications"
+        - manual:
+            id: sudden_emergency
+            kind: check
+            plain_english: >-
+              You have a sudden emergency. The voucher isn't for regular bills such as rent or your
+              phone.
+            basis: official
+            source: SRC-MU-FUNDING
+            locator: Emergency Food Vouchers, What is covered?
+            quote: "Unexpected or unplanned events, emergency situations. Ongoing commitments such as rent, mobile phone costs etc. are excluded."

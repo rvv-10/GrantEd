@@ -1,0 +1,99 @@
+# Music Entrance Scholarship, MH103 (Maynooth), academic year 2026/27. Drafted by Claude on 2026-12-29
+# (ADR 0005).  Maynooth's page doesn't give the year's first and last day, so the dates are SUSI's.
+# That is an interpretation.
+
+scheme: SCH-ROI-MU-MUSIC-ENTRANCE
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-MU-SCHOL-UG
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: No application needed
+      opens: not_applicable
+      closes: not_applicable
+  closes_rule: There's no separate application. The winner is told after registering in September.
+  closes_rule_source:
+    source: SRC-MU-SCHOL-UG
+    locator: Bachelor of Music MH103 Entrance Scholarship
+    quote: "The successful applicant is informed following registration."
+  method: Do the online audition for MH103. The top scorer is offered the scholarship.
+  method_source:
+    source: SRC-MU-SCHOL-UG
+    locator: Bachelor of Music MH103 Entrance Scholarship
+    quote: "The top scoring applicant, based on the MH103 online video audition, is offered the scholarship of €1,000."
+  url: https://www.maynoothuniversity.ie/study-maynooth/undergraduate-studies/scholarships
+  required_documents: not_applicable
+
+amounts:
+  - component: scholarship
+    amount: 1000
+    amount_type: exact
+    currency: EUR
+    benefit_type: scholarship
+    paid_to: student
+    frequency: one_off
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    calculation_note: One payment, to one student a year.
+    source: SRC-MU-SCHOL-UG
+    locator: Bachelor of Music MH103 Entrance Scholarship
+    quote: "is offered the scholarship of €1,000"
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_maynooth
+            plain_english: You're studying at Maynooth University, or you will be.
+            field: college
+            operator: equals
+            value: maynooth
+            basis: official
+            source: SRC-MU-SCHOL-UG
+            locator: Bachelor of Music MH103 Entrance Scholarship
+            quote: "Maynooth University Entrance Scholarship for MH103 Bachelor of Music"
+        - condition:
+            id: undergraduate
+            plain_english: You're an undergraduate.
+            field: study_level
+            operator: equals
+            value: undergraduate
+            basis: official
+            source: SRC-MU-SCHOL-UG
+            locator: Bachelor of Music MH103 Entrance Scholarship
+            quote: "Maynooth University Entrance Scholarship for MH103 Bachelor of Music"
+        - condition:
+            id: first_year
+            plain_english: You're in, or about to start, the first year of your course.
+            field: is_first_year
+            operator: equals
+            value: true
+            basis: official
+            source: SRC-MU-SCHOL-UG
+            locator: Bachelor of Music MH103 Entrance Scholarship
+            quote: "The Entrance Scholarship for one entrant to MH103 Music is awarded in September."
+        - manual:
+            id: top_audition
+            kind: check
+            plain_english: >-
+              You're starting the Bachelor of Music (MH103) and got the best score in the online
+              audition.
+            basis: official
+            source: SRC-MU-SCHOL-UG
+            locator: Bachelor of Music MH103 Entrance Scholarship
+            quote: "The top scoring applicant, based on the MH103 online video audition, is offered the scholarship"
