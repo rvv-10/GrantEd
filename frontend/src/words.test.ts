@@ -58,6 +58,7 @@ test.each<[string | null, Amount[]]>([
   ],
   ['Up to €11,750 a year, some of it a loan, depending on your situation', [AMOUNT, loan]],
   ['€1,000 a tax year', [{ ...AMOUNT, amount: '1000.00', frequency: 'per_tax_year' }]],
+  ['€1,000 in total', [{ ...AMOUNT, amount: '1000.00', frequency: 'one_off' }]],
 ])('amounts read “%s”', (words, amounts) => {
   expect(worth(amounts)).toBe(words)
 })

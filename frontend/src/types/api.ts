@@ -484,7 +484,7 @@ export interface components {
          * Frequency
          * @enum {string}
          */
-        Frequency: "per_tax_year" | "per_academic_year";
+        Frequency: "per_tax_year" | "per_academic_year" | "one_off";
         /**
          * Group
          * @description In the order a student sees them.

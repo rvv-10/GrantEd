@@ -55,7 +55,7 @@ One spelling each, used in both the YAML and the database.
 - **category:** `government_grant`, `government_loan`, `tax_relief`, `hardship`, `bursary`, `scholarship`, `disability`, `accommodation`, `charitable`. Add `social_welfare`, `transport` or `private` (blueprint §6.4) when the first such scheme is recorded.
 - **benefit_type:** `grant`, `loan`, `scholarship`, `tax_credit`, `tax_relief`, `fee_payment`, `service`.
 - **paid_to:** `student`, `claimant` (a tax credit cuts that person's tax), `institution`.
-- **amount_type:** `exact`, `up_to`. **frequency:** `per_tax_year`, `per_academic_year`; add others when a record needs them.
+- **amount_type:** `exact`, `up_to`. **frequency:** `per_tax_year`, `per_academic_year`, `one_off` (the whole award, even if it's paid in parts); add others when a record needs them.
 
 ## Decisions worth explaining
 

@@ -832,7 +832,8 @@
         "type": "string",
         "enum": [
           "per_tax_year",
-          "per_academic_year"
+          "per_academic_year",
+          "one_off"
         ],
         "title": "Frequency"
       },
