@@ -21,8 +21,8 @@ def test_settings_come_from_environment_variables(monkeypatch: pytest.MonkeyPatc
     assert settings.database_url.get_secret_value() == URL
 
 
-@pytest.mark.parametrize("environment", ["development", "test"])
-def test_a_preview_is_allowed_while_developing(
+@pytest.mark.parametrize("environment", ["development", "test", "staging"])
+def test_a_preview_is_allowed_before_launch(
     monkeypatch: pytest.MonkeyPatch, environment: str
 ) -> None:
     monkeypatch.setenv("GRANTED_ENVIRONMENT", environment)
@@ -40,14 +40,17 @@ def test_production_refuses_to_start_with_a_preview(monkeypatch: pytest.MonkeyPa
 
 
 @pytest.mark.parametrize("address", ["granted.example", "https://granted.example", "203.0.113.5"])
-def test_a_public_site_must_be_production(monkeypatch: pytest.MonkeyPatch, address: str) -> None:
+def test_a_public_site_must_be_production_or_locked(
+    monkeypatch: pytest.MonkeyPatch, address: str
+) -> None:
     """docker-compose.yml defaults to a preview, so forgetting a setting on a server is caught."""
     monkeypatch.setenv("GRANTED_SITE_ADDRESS", address)
     monkeypatch.setenv("GRANTED_ENVIRONMENT", "development")
     with pytest.raises(ConfigurationError, match="GRANTED_SITE_ADDRESS: .* must be production"):
         load_settings()
-    monkeypatch.setenv("GRANTED_ENVIRONMENT", "production")
-    assert load_settings().preview_verified is False
+    for environment in ("staging", "production"):
+        monkeypatch.setenv("GRANTED_ENVIRONMENT", environment)
+        assert load_settings().preview_verified is False
 
 
 @pytest.mark.parametrize("address", ["", ":80", "localhost", "http://localhost:8080"])
@@ -59,13 +62,14 @@ def test_your_own_computer_can_be_development(
     assert load_settings().environment is Environment.DEVELOPMENT
 
 
-def test_production_refuses_the_password_everyone_can_read(
-    monkeypatch: pytest.MonkeyPatch,
+@pytest.mark.parametrize("environment", ["staging", "production"])
+def test_a_server_refuses_the_password_everyone_can_read(
+    monkeypatch: pytest.MonkeyPatch, environment: str
 ) -> None:
     monkeypatch.setenv("GRANTED_DATABASE_URL", URL.replace("hunter2", "local-only"))
     monkeypatch.setenv("GRANTED_ENVIRONMENT", "development")
     load_settings()
-    monkeypatch.setenv("GRANTED_ENVIRONMENT", "production")
+    monkeypatch.setenv("GRANTED_ENVIRONMENT", environment)
     with pytest.raises(ConfigurationError, match="GRANTED_DATABASE_URL: .* anyone can read"):
         load_settings()
 

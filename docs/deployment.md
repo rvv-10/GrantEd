@@ -1,6 +1,6 @@
 # Deployment
 
-**Status:** planned. Nothing has been created on AWS. This becomes the runbook as each step is done (ADR 0003).
+**Status:** chosen by the owner on 29 Dec 2026. The server's files are written and tested on a development machine. Nothing has been created on AWS. This becomes the runbook as each step is done (ADR 0003).
 
 ## The plan
 
@@ -9,7 +9,7 @@ One small server in Dublin (`eu-west-1`) runs the same containers as a laptop an
 ```
 Browser → HTTPS → EC2 server [ Caddy → API → PostgreSQL ] → nightly backup → S3
                                 ↑
-              images built by GitHub Actions, after the checks pass
+              images stored by GitHub Actions, after the tests pass
 ```
 
 | Choice | Why | Instead of |
@@ -33,9 +33,11 @@ AWS prices for Ireland, read from AWS's own price list on 25 Dec 2026. In US dol
 | Backups in S3 | a few cents |
 | **Total** | **about $14** |
 
-- **New AWS accounts** get $100 in credits, and up to $100 more for trying certain services. The free plan ends after 6 months, or when the credits run out. Someone who has had an AWS account before doesn't qualify.
+- **The first 6 months cost nothing.** The owner has never had an AWS account, so a new one gets $100 in credits, and 6 months of this is about $82. AWS says its free plan can't charge at all.
+- **Then the free plan ends,** and the account closes unless it's upgraded. Credits that are left carry over to a paid account, probably until month 12. Up to $100 more can be earned by trying five services.
+- **Before month 6, choose:** upgrade, or move the same containers to Lightsail (below), or stop.
 - **Cheaper:** Lightsail, AWS's simpler server, is $7 a month for the same memory with the address and disk included. It leaves out much of what this week is meant to teach: roles, security groups and networks.
-- **A domain name** is separate. A `.ie` costs roughly €15 for the first year and €23 a year after that, plus VAT, and needs proof of a connection to Ireland.
+- **A domain name:** name.com gives students a free one for a year with the GitHub Student Developer Pack. Check the renewal price first, and turn off automatic renewal. A `.ie` instead costs roughly €15 for the first year and €23 a year after that, plus VAT, and needs proof of a connection to Ireland.
 
 ## Security
 
@@ -58,14 +60,34 @@ Set `GRANTED_ADMIN_PASSWORD_HASH` to what it prints, inside **single quotes** be
 
 Without containers (`npm run dev`), there's no Caddy, so the page opens with no password on your own computer. **Anywhere else, it needs a lock of its own.** If GrantEd is ever hosted without Caddy, this has to be solved first.
 
-## Before launch
+## The three environments
 
-Nothing is published yet, and production refuses to show unpublished schemes (ADR 0006). So until the owner approves the launch, the site runs as a preview behind a password, set in Caddy. That tests everything on the real server without showing unapproved results to a student.
+`GRANTED_ENVIRONMENT` decides what the app may show and what Caddy locks. An unknown one stops both.
+
+| | Unpublished schemes | What needs the password |
+| --- | --- | --- |
+| `development` | Shown, as a preview | The admin page |
+| `staging`: the real server before launch | Shown, as a preview | **Everything**, except a health check that only says "ok" |
+| `production` | Refuses to start with the preview on | The admin page |
+
+A public address refuses to start as `development`, and a server refuses the database password that's written in `docker-compose.yml`. Launching is one change, from `staging` to `production` with the preview off, and it needs the owner's go-ahead (ADR 0006).
+
+## How a new version gets there
+
+1. A pull request merges into `main`, and the end-to-end tests run on containers built from it.
+2. If they pass, GitHub stores **those same images**, named after the commit.
+3. Every few minutes the server asks GitHub what `main` is (`infrastructure/scripts/deploy.sh`). When the images are there, it downloads and starts them.
+4. If the new version doesn't start, the server goes back to the one before and leaves that one alone.
+
+The server asks, so GitHub holds no key to it and no port is open for it. The cost is a delay of a few minutes, and a few seconds without an answer while the containers change over.
+
+`sudo infrastructure/scripts/compose.sh ps` shows what's running, and `… logs api` what it logged.
 
 ## Steps
 
+- [x] Before the account: a locked preview, the server's settings, storing the tested images, and updates that undo themselves (29 Dec)
 - [ ] Day 23: account, two-step sign-in, budget alerts at $5, $15 and $25, role, bucket, security group and server
-- [ ] Day 24: build and store the images in CI; start the containers; check the API and its logs
+- [ ] Day 24: start the containers; check the API and its logs
 - [ ] Day 25: domain name and HTTPS; the website, behind its password
 - [ ] Day 26: nightly backup, and a restore that's been tried
 - [ ] Day 27: monitoring, log limits, automatic security updates, a look at the bill

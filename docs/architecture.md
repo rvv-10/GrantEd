@@ -102,7 +102,7 @@ Caddy asks for a password for the page and its data. It stays locked until someo
 
 ## The containers
 
-`docker compose up --build` starts all of it, on a laptop, in CI and (from Day 24) on the server:
+`docker compose up --build` starts all of it, on a laptop, in CI and on the server, which adds `infrastructure/compose.server.yml`:
 
 | Container | What it does |
 | --- | --- |

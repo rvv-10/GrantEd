@@ -9,5 +9,7 @@ COPY frontend/ ./
 RUN npm run build
 
 FROM caddy:2.11-alpine
+# Links the image to the repository on GitHub.
+LABEL org.opencontainers.image.source=https://github.com/rvv-10/GrantEd
 COPY infrastructure/caddy/Caddyfile /etc/caddy/Caddyfile
 COPY --from=build /website/dist /srv
