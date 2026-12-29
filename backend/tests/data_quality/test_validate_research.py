@@ -243,7 +243,7 @@ def test_publishing_needs_the_related_scheme_recorded(copy: Path) -> None:
     replace_once(
         copy / SCL_SCHEME,
         "related_scheme: SCH-ROI-SUSI-FEE",
-        "related_scheme: SCH-ROI-UVERSITY",  # in the inventory, but only discovered
+        "related_scheme: SCH-ROI-SUSI-PT",  # in the inventory, but only discovered
     )
     replace_once(copy / SCL, "publication_status: unpublished", "publication_status: published")
     assert validator.main() == 1

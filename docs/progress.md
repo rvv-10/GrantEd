@@ -96,11 +96,20 @@ The deployment days wait for the owner, so these came forward.
 - [x] Day 36 (29 Dec): made-up students for every rule, and a test that every requirement is covered
 - [x] Day 39 (29 Dec): documentation: an architecture diagram, the API's addresses, and interview questions with short answers. Deployment steps are written as they're done
 
+## Before launch: more colleges and schemes (owner's plan, 29 Dec)
+
+The owner asked for DCU, TU Dublin and Maynooth funding in v1.0, then approved a plan that starts with this research. Design and security come after it. Claude read the go-ahead as covering three more national schemes that the plan offered: SUSI's postgraduate grant, the accommodation fund for Traveller, Roma and care-experienced students, and Uversity.
+
+- [x] DCU, Maynooth and TU Dublin added as colleges, with the national funds each takes part in (29 Dec)
+- [x] The national schemes recorded, as four records: SUSI's fee and maintenance grants have different rules (29 Dec). None is verified
+- [ ] The three universities' own awards: screened and drafted by three agents, then reviewed by Claude
+- [ ] Second read of every new page, at least 24 hours after the first, then verification
+
 ## Status by component
 
 | Component | Status |
 | --- | --- |
-| Research database | Implemented as Git registers and validated in CI: 122 sources, 16 version files (15 schemes), 20 schemes in the inventory. 15 version files are verified by Claude (ADR 0010), at least one for every scheme; `SCH-ROI-RTC` 2027 waits for Revenue's 2027 claim page. Nothing is published |
+| Research database | Implemented as Git registers and validated in CI: 125 sources, 20 version files (19 schemes), 21 schemes in the inventory. 15 version files are verified by Claude (ADR 0010). `SCH-ROI-RTC` 2027 waits for Revenue's 2027 claim page, and the four recorded on 29 Dec wait for their second read. Nothing is published |
 | Data model | Implemented and tested (Days 9–10): 12 tables, two migrations that can be undone, and a loader that fills them from `research/` |
 | Eligibility engine | Implemented and tested (Day 11): rule models, operators, money bands and `evaluate`, checked against all 19 recorded rule trees, each with its own example students (Day 36) |
 | API | Implemented and tested: health check (Day 8), `POST /api/v1/eligibility/evaluate` (Day 12), `GET /api/v1/schemes` and `/schemes/{id}` (Day 13), `POST /api/v1/eligibility/questions` (Day 16), and `GET /api/v1/admin/review` (Days 31–32). Read-only, with no answer in any log or query |
@@ -119,7 +128,7 @@ The only copy is `research/questions.yaml` (ADR 0005). All are resolved.
 - **GitHub settings:** turn on Dependabot alerts, secret scanning, push protection and private vulnerability reporting.
 - **GitHub setting:** make `frontend` and `e2e` required checks on `main`, like `backend`. Claude waits for them anyway, and never changes branch protection.
 - **Before launch (Week 4):** the go-ahead to publish the verified records (ADR 0010).
-- **Scope:** do `SCH-NI-SUPPORTFUNDS`, `SCH-ROI-SAA`, `SCH-ROI-UVERSITY`, `SCH-ROI-SUSI-PG` and `SCH-ROI-SUSI-PT` join v1.0? Until the owner says so, they stay out and are only `discovered`.
+- **Scope:** `SCH-NI-SUPPORTFUNDS` and `SCH-ROI-SUSI-PT` stay `discovered` and wait for v1.1, unless the owner says otherwise.
 
 The judgements behind each verified record are in its `verification` block.
 
