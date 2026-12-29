@@ -16,6 +16,7 @@ REPO = Path(__file__).resolve().parents[3]
 RTC = "research/schemes/sch-roi-rtc/2026.yaml"
 SCL = "research/schemes/sch-ni-scl/2026-27.yaml"
 SCL_SCHEME = "research/schemes/sch-ni-scl/scheme.yaml"
+RTC_SCHEME = "research/schemes/sch-roi-rtc/scheme.yaml"
 CNF = "research/schemes/sch-roi-ucd-cnf/2026-27.yaml"
 SOURCES = "research/sources.yaml"
 QUESTIONS = "research/questions.yaml"
@@ -86,6 +87,9 @@ MISTAKES = [
     ("overlap", RTC, "credit, jointly assessed couple", "credit, single claimant", "overlapping"),
     ("bad category", SCL_SCHEME, "category: government_loan", "category: Loan", "category must be"),
     ("unknown body", SCL_SCHEME, "organisation: ORG-SFNI", "organisation: ORG-X", "unknown org"),
+    # links that reach the website
+    ("link that runs code", RTC_SCHEME, "https://www.revenue", "javascript:x//", "an https://"),
+    ("link without HTTPS", RTC_SCHEME, "https://www.revenue", "http://www.revenue", "an https://"),
     # registers
     ("question not marked", QUESTIONS, "    blocking: true\n", "", "blocking must be true or"),
     ("bad institution id", INSTITUTIONS, "id: INST-NI-QUB", "id: QUB", "id must look like"),
