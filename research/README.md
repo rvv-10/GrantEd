@@ -54,3 +54,19 @@ The shape of every file and its fixed lists (category, benefit type, amount type
    `python backend/scripts/validate_research.py` enforces these rules, and CI runs it on every PR.
 5. A published version file is never edited, except to change `publication_status` to `archived`. A correction is a new version file. CI refuses anything else (`backend/scripts/check_published.py`).
 6. Tier-3 sources (news, forums) can help you discover a scheme, but never verify one.
+
+## When an official page changes
+
+`backend/scripts/check_sources.py` reads the pages again every day and keeps one GitHub issue, labelled `source-changed`, with the ones that need a look. It never changes a record. For each page on the list:
+
+1. Read the page, and compare it with every fact that cites it. A missing quote comes first.
+2. Add a check to that source in `sources.yaml`, with the new hash and `change`: `none_to_facts`, `facts_changed`, or `under_review` if it needs more work.
+3. If a fact changed, correct the record. A published version is never edited, so that means a new version file (rule 5).
+
+After the merge, the next run takes the page off the list, and closes the issue when nothing is left. A notice that will go away by itself, such as holiday opening hours, can be left alone.
+
+It can't see everything:
+
+- 27 pages are on sites that refuse automatic visits, or were read from a copy the owner saved. Those need a new copy, by hand.
+- A page that nothing quotes is only mentioned in the log of the run.
+- New schemes, and new pages, still have to be looked for.

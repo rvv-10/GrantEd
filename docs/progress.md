@@ -80,6 +80,14 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 - [ ] Day 27: production settings, monitoring and HTTPS
 - [ ] Day 28: end-to-end tests against the live site
 
+## Week 5 (25 – 31 Jan, started early on 29 Dec): security and source monitoring
+
+The deployment days wait for the owner, so these came forward.
+
+- [x] Locked Python packages and a weekly check for known security holes (29 Dec)
+- [x] Day 33 (29 Dec): the source checker
+- [ ] Day 34: the security and privacy checklist
+
 ## Status by component
 
 | Component | Status |
@@ -89,7 +97,7 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 | Eligibility engine | Implemented and tested (Day 11): rule models, operators, money bands and `evaluate`, checked against all 19 recorded rule trees |
 | API | Implemented and tested: health check (Day 8), `POST /api/v1/eligibility/evaluate` (Day 12), `GET /api/v1/schemes` and `/schemes/{id}` (Day 13), and `POST /api/v1/eligibility/questions` (Day 16). Read-only, with no answer in any log or query |
 | Frontend | Home page and error pages (Day 15), the questionnaire (Day 16), the results, with reasons, deadlines, amounts and sources (Days 17–18), and the schemes, with search, filters and a page each (Day 19). Reviewed for phones, keyboard and screen readers (Day 20). Implemented and tested, also end to end in a real browser (Day 21) |
-| Source checker | Designed (ADR 0003) |
+| Source checker | Implemented and tested, and run once by hand against the 94 pages it can read (29 Dec). The daily run starts after the merge |
 | Deployment | Containers implemented and tested, and run by CI (Day 22). AWS designed, nothing created |
 
 ## Open research questions
@@ -134,6 +142,14 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-29 (Day 33, the source checker)
+- **Built:** a script that reads the official pages again every day, checks that every quote we rely on is still there, and keeps one GitHub issue with the pages that need a look (implemented, tested). It asks each site's `robots.txt` first, waits between pages, and never changes the research
+- **Tried on the real pages:** 87 unchanged, 3 to look at, and 4 with news on pages we quote nothing from. All of SUSI's are its Christmas closing dates. No fact changed
+- **Decided:** it checks quotes and not only the page as a whole, so it can say which rule or amount is at risk. A page that doesn't answer today is only logged, and one that refuses us is reported
+- **Decided:** the issue never repeats a page's own words, because anyone could have written them
+- **Limits:** 28 of the 122 pages can't be checked this way, mostly UCD's and Queen's, which refuse automatic visits. A site that puts a notice on every page makes all its pages show up at once
+- **Learned:** why an alarm that goes off for everything soon gets ignored; why a check should fail loudly when nothing at all looks right
 
 ### 2026-12-29 (locked packages)
 - **Built:** lock files that name every Python package, direct or not, with its fingerprint. CI and the containers install only those, so two builds are the same (implemented, tested)

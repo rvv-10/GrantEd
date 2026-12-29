@@ -19,7 +19,7 @@ While developing, `GRANTED_PREVIEW_VERIFIED=true` also shows verified records th
 **Research path (scheme data)**
 
 ```
-Source checker (scheduled GitHub Action) → opens issue
+Source checker (daily GitHub Action) → opens or updates one issue
   → Claude edits research/*.yaml, checks sources twice (≥ 24 h apart)
   → pull request + CI validation → Claude sets `verified` with written judgements (ADR 0010)
   → merge → load_research.py seeds PostgreSQL

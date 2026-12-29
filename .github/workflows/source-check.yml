@@ -1,0 +1,51 @@
+# Reads the official pages again every day, and keeps one issue with the ones that need a look
+# (ADR 0003). It never changes the research. See backend/scripts/check_sources.py.
+name: source-check
+
+on:
+  schedule:
+    - cron: "41 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency: source-check  # two runs at once could open two issues
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04  # named, because another pdftotext could space a PDF's words differently
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5.1.0
+        with:
+          persist-credentials: false  # no step needs to push
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6.3.0
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update -q && sudo apt-get install -yq poppler-utils
+      - run: pip install --require-hashes -r backend/requirements.lock
+      - run: python -m scripts.check_sources "$RUNNER_TEMP/report.md"
+        working-directory: backend
+      - name: Open, update or close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}  # only this step gets it, after the pages have been read
+          GH_REPO: ${{ github.repository }}
+        run: |
+          report="$RUNNER_TEMP/report.md"
+          gh label create source-changed --color FBCA04 --force \
+            --description "An official page no longer matches the research"
+          issue=$(gh issue list --label source-changed --state open --limit 1 \
+            --json number --jq '.[].number')
+          if [ ! -s "$report" ]; then
+            if [ -n "$issue" ]; then
+              gh issue close "$issue" --comment "Every page that answered matches the research again."
+            fi
+          elif [ -z "$issue" ]; then
+            gh issue create --title "Official pages to check again" --label source-changed \
+              --body-file "$report"
+          elif [ "$(gh issue view "$issue" --json body --jq .body)" != "$(cat "$report")" ]; then
+            gh issue edit "$issue" --body-file "$report"
+            gh issue comment "$issue" --body "The list has changed."
+          fi
