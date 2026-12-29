@@ -15,6 +15,22 @@
 	}
 }
 
+# What needs the password, for each kind of environment. An unknown one stops Caddy from starting.
+# Everywhere, that's the admin page, because it shows records nobody has published.
+(locked-in-development) {
+	@locked path /admin /admin/* /api/v1/admin /api/v1/admin/*
+}
+
+(locked-in-production) {
+	import locked-in-development
+}
+
+# The real server before launch shows a preview, so everything is locked. Only the health check is
+# open, and it says nothing but "ok".
+(locked-in-staging) {
+	@locked not path /api/v1/health
+}
+
 {$GRANTED_SITE_ADDRESS::80} {
 	root /srv
 	encode zstd gzip
@@ -28,13 +44,16 @@
 		-Server
 	}
 
-	# The admin page shows records nobody has published, so it needs a password. The one below is
-	# random and was never kept, so the page stays locked until GRANTED_ADMIN_PASSWORD_HASH is set.
-	# How to set it is in docs/deployment.md.
-	@admin path /admin /admin/* /api/v1/admin /api/v1/admin/*
-	basic_auth @admin {
+	# The password below is random and was never kept, so what's locked stays locked until
+	# GRANTED_ADMIN_PASSWORD_HASH is set. How to set it is in docs/deployment.md.
+	import locked-in-{$GRANTED_ENVIRONMENT:development}
+	basic_auth @locked {
 		admin {$GRANTED_ADMIN_PASSWORD_HASH:$2a$10$0spidUREd87/1.Nz1NeRAeNfgd3N7vrNoR1NQhwfcjTLqjNFtbMb.}
 	}
+
+	# Over HTTPS, tell the browser to never use anything else for this site, for a year.
+	@https protocol https
+	header @https Strict-Transport-Security "max-age=31536000"
 
 	handle /api/* {
 		# A full set of answers is about 2 KB. Without a limit, the API reads any size into memory.

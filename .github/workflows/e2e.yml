@@ -1,5 +1,6 @@
 # The containers GrantEd is deployed as, started from nothing, with the real research, in a real
-# browser. Runs on every pull request and on main.
+# browser. Runs on every pull request and on main. On main, the images that passed are then stored,
+# and the server downloads those (infrastructure/scripts/deploy.sh).
 name: e2e
 
 on:
@@ -23,14 +24,18 @@ jobs:
           node-version: "24"
           cache: npm
           cache-dependency-path: frontend/package-lock.json
+      - run: shellcheck infrastructure/scripts/*.sh
       # Nothing is published yet. The preview is on by default here, or there'd be nothing to test.
-      # The admin page's password is made up here, and gone when the job ends.
+      # The passwords are made up here, and gone when the job ends.
       - name: Build and start the containers
         run: |
           password=$(openssl rand -hex 16)
           echo "E2E_ADMIN_PASSWORD=$password" >> "$GITHUB_ENV"
-          GRANTED_ADMIN_PASSWORD_HASH=$(printf %s "$password" | docker run --rm --interactive caddy:2.11-alpine caddy hash-password --algorithm bcrypt --bcrypt-cost 10)
-          export GRANTED_ADMIN_PASSWORD_HASH
+          export GRANTED_DB_PASSWORD=$(openssl rand -hex 16)
+          echo "GRANTED_DB_PASSWORD=$GRANTED_DB_PASSWORD" >> "$GITHUB_ENV"
+          hash=$(printf %s "$password" | docker run --rm --interactive caddy:2.11-alpine caddy hash-password --algorithm bcrypt --bcrypt-cost 10)
+          echo "GRANTED_ADMIN_PASSWORD_HASH=$hash" >> "$GITHUB_ENV"
+          export GRANTED_ADMIN_PASSWORD_HASH=$hash
           docker compose up --build --detach
           curl --fail --silent --show-error --retry 20 --retry-all-errors --retry-delay 1 http://localhost:8080/api/v1/schemes > /dev/null
       - run: npm ci
@@ -49,6 +54,53 @@ jobs:
           docker compose logs --no-color > "$RUNNER_TEMP/logs"
           grep --quiet evaluate "$RUNNER_TEMP/logs"  # the request was logged, so this looks at the right thing
           ! grep --extended-regexp '765432|\b(172|10)\.[0-9]+\.[0-9]+\.[0-9]+|\b192\.168\.' "$RUNNER_TEMP/logs"
+      # Before launch, the real server shows unpublished schemes. Nobody may see them without the
+      # password, and only the health check is open.
+      - name: In staging, the whole site is locked
+        run: |
+          GRANTED_ENVIRONMENT=staging docker compose up --no-build --detach
+          # Wait until Caddy listens again. This also shows that the health check is open.
+          curl --fail --silent --show-error --retry 20 --retry-all-errors --retry-delay 1 http://localhost:8080/api/v1/health
+          status() { curl --silent --output /dev/null --write-out '%{http_code}' "$@"; }
+          for path in / /schemes /admin /assets/x.js /api/v1/schemes /api/v1/health/ /api/v1/health/../schemes; do
+            found=$(status --path-as-is "http://localhost:8080$path")
+            echo "$path $found"
+            test "$found" = 401
+          done
+          test "$(status --user "admin:$E2E_ADMIN_PASSWORD" http://localhost:8080/api/v1/schemes)" = 200
       - name: Show the containers' logs
         if: failure()
         run: docker compose ps --all && docker compose logs
+      - name: Keep the images that passed
+        if: github.event_name == 'push'
+        run: docker save granted-api granted-web | gzip > "$RUNNER_TEMP/images.tar.gz"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7.0.1
+        if: github.event_name == 'push'
+        with:
+          name: images
+          path: ${{ runner.temp }}/images.tar.gz
+          retention-days: 1
+
+  # A job of its own, so nothing from npm or a pull request ever runs with permission to publish.
+  publish:
+    needs: e2e
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      packages: write
+    steps:
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c  # v8.0.1
+        with:
+          name: images
+          path: ${{ runner.temp }}
+      - name: Store the images, named after the commit
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          docker load --input "$RUNNER_TEMP/images.tar.gz"
+          printf %s "$TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          for image in granted-api granted-web; do
+            docker tag "$image" "ghcr.io/$GITHUB_REPOSITORY_OWNER/$image:$GITHUB_SHA"
+            docker push "ghcr.io/$GITHUB_REPOSITORY_OWNER/$image:$GITHUB_SHA"
+          done

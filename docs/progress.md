@@ -73,7 +73,8 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 - [x] Day 22 (25 Dec): the whole app in containers, started with one command
 - [ ] Day 23, in two parts:
   - [x] The plan, costs and permissions (25 Dec): `docs/deployment.md`
-  - [ ] The AWS account, budget alerts, role, bucket and server. Waiting for the owner's decision on cost
+  - [x] The server's files (29 Dec): a locked preview, the tested images stored for the server, and updates that undo themselves
+  - [ ] The AWS account, budget alerts, role, bucket and server. The owner chose this plan on 29 Dec. They open the account once the setup steps are ready
 - [ ] Day 24: the API online
 - [ ] Day 25: the website online
 - [ ] Day 26: backups, and a tested restore
@@ -112,10 +113,7 @@ The only copy is `research/questions.yaml` (ADR 0005). All are resolved.
 
 ## Waiting for the owner
 
-The AWS part of Week 4 waits for the first of these. Other work goes on.
-
-- **AWS (Day 23):** an account, and a yes to about $14 a month before VAT. New accounts get credits that should cover the first months. See `docs/deployment.md`.
-- **Domain name (Day 25):** which one, if any.
+- **AWS account and free student domain (Days 23 and 25):** in one sitting, once Claude says the setup steps are ready. Not before, because the 6 free months and the domain's free year start straight away.
 
 - **Privacy, before launch:** a contact address for the notice, and answers to the five legal questions in `docs/privacy.md`.
 - **GitHub settings:** turn on Dependabot alerts, secret scanning, push protection and private vulnerability reporting.
@@ -148,6 +146,14 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-29 (Day 23, getting the server ready)
+- **Owner decided:** one AWS server, as planned, paid for by a new account's credits for the first 6 months, with a free student domain. They've never had an AWS account
+- **Found:** the plan said the server would show a locked preview before launch, but the app refused any preview on a public address. There's now a `staging` environment that may show one, where the whole site needs the password
+- **Built:** the server's settings, storing the images that passed the tests, and an update script that goes back by itself if a new version doesn't start (implemented, tested on a development machine with real containers, a good version and a broken one)
+- **Decided:** the server asks GitHub for new versions, instead of GitHub logging in to the server. So there's no key to steal and no port to open
+- **Learned:** why the image that was tested should be the one that runs; why a missing setting should stop a server and not fall back to a default
+- **Next task:** the backup, the restore and the AWS setup steps
 
 ### 2026-12-29 (Days 31–32, the admin page)
 - **Built:** `/admin`, a read-only page with the records that need attention, every record's status, and the official pages that changed (implemented, tested, and opened in a real browser). Today it lists one record: Rent Tax Credit 2027
