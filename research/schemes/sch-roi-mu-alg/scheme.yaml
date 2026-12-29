@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-MU-ALG
+name: A&L Goodbody Student Awards in Law (Maynooth)
+organisation: ORG-MU
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.maynoothuniversity.ie/law/scholarships
+description: >-
+  One scholarship of €3,000 and two bursaries of €1,000, for second-year Law students registered
+  with the Maynooth Access Programme.
+description_source:
+  source: SRC-MU-LAW-ALG
+  locator: Scholarship Overview
+  quote: "The A&L Goodbody Student Award comprises the following opportunities for Year 2 School of Law and Criminology students"

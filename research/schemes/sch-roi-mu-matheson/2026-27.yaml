@@ -1,0 +1,160 @@
+# Matheson Scholarship in Law (Maynooth), academic year 2026/27. Drafted by Claude on 2026-12-29 (ADR
+# 0005).  Maynooth's page doesn't give the year's first and last day, so the dates are SUSI's. That is
+# an interpretation.
+
+scheme: SCH-ROI-MU-MATHESON
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-MU-LAW-MATHESON
+  - SRC-MU-LAW-SCHOL
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: Second-year students in 2026/27
+      opens: not_stated
+      closes: 2026-10-12
+      basis: official
+      source: SRC-MU-LAW-MATHESON
+      locator: Important Information
+      quote: "by 1PM Irish standard time, 12 October 2026"
+  method: >-
+    Fill in the online form on the School of Law and Criminology's scholarships page. You may be
+    asked to an interview.
+  method_source:
+    source: SRC-MU-LAW-MATHESON
+    locator: Eligibility criteria, 6
+    quote: "Complete the application form before the closing date, and if required, attend an interview with Maynooth University representatives."
+  url: https://www.maynoothuniversity.ie/law/scholarships
+  required_documents: A personal statement. GrantEd never asks for this.
+  required_documents_source:
+    source: SRC-MU-LAW-MATHESON
+    locator: Eligibility criteria, 4
+    quote: "Provide a personal statement as part of your application"
+
+amounts:
+  - component: scholarship
+    amount: 2000
+    amount_type: exact
+    currency: EUR
+    benefit_type: scholarship
+    paid_to: student
+    frequency: one_off
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    calculation_note: Paid in two parts, one each semester.
+    source: SRC-MU-LAW-MATHESON
+    locator: Award
+    quote: "The education scholarship award is €2,000 in total."
+    paid_to_source:
+      source: SRC-MU-LAW-MATHESON
+      locator: Important Information
+      quote: "Funds will be transferred directly into the student’s bank account by Maynooth University Foundation."
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_maynooth
+            plain_english: You're studying at Maynooth University, or you will be.
+            field: college
+            operator: equals
+            value: maynooth
+            basis: official
+            source: SRC-MU-LAW-MATHESON
+            locator: Scholarship Overview
+            quote: "The Matheson LLP Scholarship in Law at Maynooth University"
+        - condition:
+            id: undergraduate
+            plain_english: You're an undergraduate.
+            field: study_level
+            operator: equals
+            value: undergraduate
+            basis: official
+            source: SRC-MU-LAW-MATHESON
+            locator: Eligibility criteria
+            quote: "one Year 2 undergraduate student per annum"
+        - condition:
+            id: full_time
+            plain_english: You're a full-time student.
+            field: study_mode
+            operator: equals
+            value: full_time
+            basis: official
+            source: SRC-MU-LAW-MATHESON
+            locator: Eligibility criteria, 1
+            quote: "on a full-time Level 8 qualification"
+        - condition:
+            id: nfq_level_8
+            plain_english: Your course is at NFQ level 8 (an honours degree).
+            field: course_nfq_level
+            operator: equals
+            value: 8
+            basis: official
+            source: SRC-MU-LAW-MATHESON
+            locator: Eligibility criteria, 1
+            quote: "on a full-time Level 8 qualification"
+        - condition:
+            id: past_first_year
+            plain_english: You're past the first year of your course.
+            field: is_first_year
+            operator: equals
+            value: false
+            basis: official
+            source: SRC-MU-LAW-MATHESON
+            locator: Eligibility criteria, 1
+            quote: "Be a registered Year 2 student for the academic year 2026-27"
+        - manual:
+            id: second_year_law
+            kind: check
+            plain_english: >-
+              You're in second year of a Bachelor of Civil Law (BCL) or Bachelor of Laws (LLB) at
+              Maynooth.
+            basis: official
+            source: SRC-MU-LAW-SCHOL
+            locator: The Matheson LLP Scholarship in Law
+            quote: "These scholarships are open to students registered in any Year 2 BCL programme or Year 2 of the LLB programme in the 2026/2027 academic year."
+            note: >-
+              The criteria document lists the course codes and leaves out Law and Languages (MH503).
+              The web page says any BCL.
+        - manual:
+            id: first_year_2_1
+            kind: check
+            plain_english: >-
+              You got a 2.1 or better overall in first year, passed the four common law modules
+              (LW151, LW155, LW156 and LW157) and had good attendance.
+            basis: official
+            source: SRC-MU-LAW-MATHESON
+            locator: Eligibility criteria, 2
+            quote: "A minimum academic achievement of a 2.1 overall for year 1 programme results."
+        - manual:
+            id: free_for_placement
+            kind: check
+            plain_english: You can do the year-long placement at Matheson.
+            basis: official
+            source: SRC-MU-LAW-MATHESON
+            locator: Eligibility criteria, 5
+            quote: "Confirm availability to participate in the Matheson LLP year-long placement"
+        - manual:
+            id: no_other_scholarship
+            kind: check
+            plain_english: >-
+              You don't get any other scholarship. A SUSI grant or Maynooth Access Programme support
+              is fine.
+            basis: official
+            source: SRC-MU-LAW-MATHESON
+            locator: Eligibility criteria
+            quote: "Not be in receipt of any other scholarship, excluding any supports such as SUSI grants or Maynooth Access Programme."

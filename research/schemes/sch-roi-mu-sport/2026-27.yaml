@@ -1,0 +1,97 @@
+# Sport Scholarships (Maynooth), academic year 2026/27. Drafted by Claude on 2026-12-29 (ADR 0005).
+# One application covers soccer, GAA, golf, rugby, basketball, snooker and other sports, so this is
+# one record. The page gives 1 April with no year because it is the same every year; 2027 is an
+# interpretation. Maynooth's page doesn't give the year's first and last day, so the dates are SUSI's.
+# That is an interpretation.
+
+scheme: SCH-ROI-MU-SPORT
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-MU-SPORT
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: First-year students starting through the CAO in September 2027
+      opens: not_stated
+      closes: 2027-04-01
+      basis: interpretation
+      source: SRC-MU-SPORT
+      locator: Opening section
+      quote: "The application for a Sports Scholarship at Maynooth University closes on April 1st annually."
+      note: >-
+        The page says 1 April every year. The next one is in 2027. Applications open in November.
+    - applies_to: GAA players already at Maynooth, or postgraduates
+      opens: not_stated
+      closes: not_stated
+  closes_rule: >-
+    Applications close on 1 April every year. GAA players in second year or later, and
+    postgraduates, can apply from the first day of term in September.
+  closes_rule_source:
+    source: SRC-MU-SPORT
+    locator: GAA, Continuing and Postgraduate Applicants
+    quote: "Scholarship applications open on the first day of the academic term in September yearly for continuing and postgraduate students to apply to the High Performance Programme."
+  method: >-
+    Fill in the online sport scholarship form. You may have an interview, and each sport can ask for
+    more.
+  method_source:
+    source: SRC-MU-SPORT
+    locator: Soccer Scholarship Application Process
+    quote: "Complete a short interview with the Admissions Office and the soccer development officer"
+  url: https://www.maynoothuniversity.ie/study-maynooth/undergraduate-studies/scholarships/sport-scholarships
+  required_documents: not_stated
+
+amounts: not_stated
+amounts_note: The money depends on the award, and the page gives no figure. Ask the sports office.
+amounts_source:
+  source: SRC-MU-SPORT
+  locator: Soccer Scholarship Supports
+  quote: "Financial Bursary (Dependant on award)"
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_maynooth
+            plain_english: You're studying at Maynooth University, or you will be.
+            field: college
+            operator: equals
+            value: maynooth
+            basis: official
+            source: SRC-MU-SPORT
+            locator: Opening section
+            quote: "MU Sports Scholarships are designed to support sporting excellence - we encourage our students to pursue and excel in their sport and academic study at Maynooth University."
+        - manual:
+            id: high_level_of_sport
+            kind: check
+            plain_english: >-
+              You compete at a very high level in your sport, or could: international, national,
+              inter-provincial or inter-county.
+            basis: official
+            source: SRC-MU-SPORT
+            locator: Eligibility criteria
+            quote: "Scholarships are reserved for students who have reached, or have the potential to reach a very high level of performance"
+        - manual:
+            id: sport_requirements
+            kind: check
+            plain_english: >-
+              You meet your own sport's rules. For example, golf asks for a handicap of scratch or
+              better for men and 2 or better for women, and GAA is for full-time students.
+            basis: official
+            source: SRC-MU-SPORT
+            locator: Golf and GAA sections
+            quote: "Hold a handicap of Scratch or better for men / 2 or better for women"
+            note: Each sport has its own section on the page.

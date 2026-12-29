@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-MU-ENDRESS
+name: Endress+Hauser Scholarship in Engineering (Maynooth)
+organisation: ORG-MU
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.maynoothuniversity.ie/electronic-engineering/scholarships
+description: >-
+  €4,000 a year for three years, for second-year engineering students at Maynooth with strong
+  results.
+description_source:
+  source: SRC-MU-EE-SCHOL
+  locator: Endress+Hauser Scholarship
+  quote: "Open to full-time second-year students enrolled in BE Electronic Engineering and BSc Robotics and Intelligent Devices."

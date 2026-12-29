@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-MU-FOOD
+name: Emergency Food Voucher (Maynooth)
+organisation: ORG-MU
+jurisdiction: ROI
+category: hardship
+benefit_type: grant
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.maynoothuniversity.ie/campus-life/student-budgeting-advice-service/financial-supportfunding
+description: >-
+  A €30 Aldi card for Maynooth students in a sudden emergency. You get it the same day and don't pay
+  it back.
+description_source:
+  source: SRC-MU-FUNDING
+  locator: Emergency Food Vouchers, What is a Emergency Food Voucher?
+  quote: "The Emergency Food Voucher is for Aldi and is only intended to help with an unexpected and immediate emergency or crisis"

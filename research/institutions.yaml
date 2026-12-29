@@ -413,16 +413,75 @@ institutions:
         Maynooth is on this list. The sentence says "under statute or ... core public funding", so being
         listed doesn't strictly prove core public funding. The same reading as for UCD.
     checklist:
-      official_website: not_researched
-      student_finance_page: not_researched
-      access_office: not_researched
-      scholarships_and_bursaries: not_researched
-      hardship_support: not_researched
-      disability_support: not_researched
-      accommodation_support: not_researched
-      international_funding: not_researched
-      department_scholarships: not_researched
-      deadlines_and_application_links: not_researched
+      official_website:
+        url: https://www.maynoothuniversity.ie/
+        source: SRC-MU-SCHOL-UG
+        locator: Opening section
+        quote: "Academic and sport scholarships are available for undergraduate students at Maynooth University."
+        note: The page is on www.maynoothuniversity.ie.
+      student_finance_page:
+        url: https://www.maynoothuniversity.ie/student-services/student-budgeting-advice-service
+        source: SRC-MU-BUDGETING
+        locator: Opening section
+        quote: "The Student Budgeting Advice Service is here to support you with any financial queries"
+      access_office:
+        url: https://www.maynoothuniversity.ie/access-office/about-map
+        source: SRC-MU-ACCESS-ABOUT
+        locator: Opening section
+        quote: "MAP supports students from under-represented backgrounds"
+        note: The Maynooth Access Programme (MAP).
+      scholarships_and_bursaries:
+        url: https://www.maynoothuniversity.ie/study-maynooth/undergraduate-studies/scholarships
+        source: SRC-MU-SCHOL-UG
+        locator: Opening section
+        quote: "Take a look below to find out about eligibility requirements, deadlines and making an application."
+        note: Postgraduate awards are on SRC-MU-PG-FUNDING.
+      hardship_support:
+        url: https://www.maynoothuniversity.ie/campus-life/student-budgeting-advice-service/financial-supportfunding
+        source: SRC-MU-FUNDING
+        locator: Student Emergency Fund, What is this Fund?
+        quote: "a fund which is available to assist students who are experiencing unforeseen and immediate financial difficulties as a result of a once-off emergency event"
+        note: >-
+          The same page has a small loan and food vouchers. The Student Assistance Fund is on
+          SRC-MU-SAF.
+      disability_support:
+        url: https://www.maynoothuniversity.ie/disability
+        source: SRC-MU-DISABILITY
+        locator: How to Apply for Disability Supports
+        quote: "If you wish to arrange a meeting you can schedule an appointment with your MAP Student Advisor - Disability"
+        note: Also has a €1,400 a year scholarship (SCH-ROI-MU-DISABILITY).
+      accommodation_support:
+        url: https://www.maynoothuniversity.ie/student-services/student-budgeting-advice-service
+        source: SRC-MU-BUDGETING
+        locator: Financial assistance with accommodation costs
+        quote: "ring-fenced financial assistance for accommodation costs for students from Traveller/Roma backgrounds or students who have experience of the Care of the State system, who are living independently"
+        note: >-
+          National money, only for these groups. No amount or closing date is given. Rooms on campus
+          are on SRC-MU-ACCOMMODATION, but no other housing money was found.
+      international_funding:
+        url: https://www.maynoothuniversity.ie/international/scholarships
+        source: SRC-MU-INTL
+        locator: Opening section
+        quote: "Our International Scholarships provide both financial support and recognition to outstanding students"
+        note: All but the MBA scholarship need non-EU fees.
+      department_scholarships:
+        url: https://www.maynoothuniversity.ie/law/scholarships
+        source: SRC-MU-LAW-SCHOL
+        locator: The Matheson LLP Scholarship in Law
+        quote: "These scholarships are open to students registered in any Year 2 BCL programme or Year 2 of the LLB programme in the 2026/2027 academic year."
+        note: >-
+          Law has the most. Engineering, Music, Economics, Modern Languages, Science and Business
+          have awards too (SRC-MU-EE-SCHOL, SRC-MU-SCHOL-UG, SRC-MU-PG-ECONOMICS,
+          SRC-MU-PG-LANGUAGES, SRC-MU-FSE-SCHOL).
+      deadlines_and_application_links:
+        url: https://www.maynoothuniversity.ie/study-maynooth/undergraduate-studies/scholarships/sport-scholarships
+        source: SRC-MU-SPORT
+        locator: Opening section
+        quote: "The application for a Sports Scholarship at Maynooth University closes on April 1st annually."
+        note: >-
+          There's no single list of dates. Still to come in 2027: teacher training for refugees 11
+          January, disability scholarship March, sport 1 April, languages 30 April, MBA 30 May,
+          Economics 2 July.
     participation:
       - scheme: SCH-ROI-SAF
         participates: true
@@ -441,6 +500,6 @@ institutions:
         quote: "(DCU, MU, DkIT, TUS Midlands)"
       - scheme: SCH-ROI-SAA
         participates: true
-        source: SRC-UCD-SAA
-        locator: Is the Student Accommodation Assistance available in my college?
-        quote: "Technological University Dublin Dublin City University Maynooth University Trinity College Dublin"
+        source: SRC-MU-BUDGETING
+        locator: Financial assistance with accommodation costs
+        quote: "This funding has been made available from the Dormant Accounts Fund. Eligibility rules apply. If you could be eligible for this support, please contact"

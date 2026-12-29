@@ -1,0 +1,147 @@
+# Edgeworth Graduate Student Scholarship in Economics (Maynooth), academic year 2026/27. Drafted by
+# Claude on 2026-12-29 (ADR 0005). Students apply in 2026/27 for a course that starts in September
+# 2027. The amount's dates are this record's year, because that's the form the data takes. The money
+# comes off 2027/28 fees. Maynooth's page doesn't give the year's first and last day, so the dates are
+# SUSI's. That is an interpretation.
+
+scheme: SCH-ROI-MU-ECONOMICS
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-MU-PG-ECONOMICS
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: Students from Ireland and other EU countries
+      opens: not_stated
+      closes: 2027-07-02
+      basis: official
+      source: SRC-MU-PG-ECONOMICS
+      locator: Edgeworth Graduate Student Scholarships
+      quote: "Application deadline for students from Ireland and other EU countries: FRIDAY, JULY 2nd, 2027, 5PM (Irish time)."
+    - applies_to: Students from outside the EU
+      opens: not_stated
+      closes: 2027-03-05
+      basis: official
+      source: SRC-MU-PG-ECONOMICS
+      locator: Edgeworth Graduate Student Scholarships
+      quote: "Application deadline for non-EU students: Closes FRIDAY, MARCH 5TH, 2027, 5PM (Irish time)."
+  closes_rule: >-
+    Late applications may be looked at if there's money left. The page doesn't say which date is for
+    British students from Northern Ireland, so ask before 5 March.
+  closes_rule_source:
+    source: SRC-MU-PG-ECONOMICS
+    locator: Edgeworth Graduate Student Scholarships
+    quote: "Note that if scholarships have not all been allocated after the initial deadlines, later applicants may be considered."
+  method: >-
+    Apply for the course on MU Apply with all your documents, and email a statement of about 150
+    words to the Department of Economics.
+  method_source:
+    source: SRC-MU-PG-ECONOMICS
+    locator: Edgeworth Graduate Student Scholarships
+    quote: "Applicants for the Edgeworth Graduate Student Scholarship must write a short statement (around 150 words)"
+  url: https://www.maynoothuniversity.ie/economics/scholarships
+  required_documents: >-
+    A short statement, your transcripts and reference letters. GrantEd never asks for these.
+  required_documents_source:
+    source: SRC-MU-PG-ECONOMICS
+    locator: Edgeworth Graduate Student Scholarships
+    quote: "Only applicants who have uploaded all documents (application form, academic transcripts, reference letters) as part of the MU Apply online application process by the scholarship application deadline will be considered eligible."
+
+amounts:
+  - component: scholarship
+    amount: 3500
+    amount_type: exact
+    currency: EUR
+    benefit_type: scholarship
+    paid_to: institution
+    frequency: one_off
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    calculation_note: >-
+      It pays your tuition fees first, and anything left is paid to you in two parts. The page says
+      the fees are for September 2026, which looks like last year's text.
+    source: SRC-MU-PG-ECONOMICS
+    locator: Edgeworth Graduate Student Scholarships
+    quote: "The total value of the Edgeworth Graduate Student Scholarship for each student is €3,500."
+    paid_to_source:
+      source: SRC-MU-PG-ECONOMICS
+      locator: Edgeworth Graduate Student Scholarships
+      quote: "will first be applied to awardees’ tuition fees in September 2026, with any remaining funds (due, for example, to receipt of a SUSI grant) paid in two instalments"
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_maynooth
+            plain_english: You're studying at Maynooth University, or you will be.
+            field: college
+            operator: equals
+            value: maynooth
+            basis: official
+            source: SRC-MU-PG-ECONOMICS
+            locator: Edgeworth Graduate Student Scholarships
+            quote: "an academic panel chaired by the Dean of Faculty of Social Sciences of Maynooth University"
+        - condition:
+            id: postgraduate
+            plain_english: You're a postgraduate.
+            field: study_level
+            operator: equals
+            value: postgraduate
+            basis: official
+            source: SRC-MU-PG-ECONOMICS
+            locator: Edgeworth Graduate Student Scholarships
+            quote: "those beginning the one-year MSc Economics Programme"
+        - manual:
+            id: msc_economics
+            kind: check
+            plain_english: >-
+              You're starting the one-year MSc Economics (MHH52) in September 2027, or going into
+              second year of the two-year (MHH70) or part-time (MHH53) MSc.
+            basis: official
+            source: SRC-MU-PG-ECONOMICS
+            locator: Edgeworth Graduate Student Scholarships
+            quote: "Two-year MSc Economics students (MU Apply Code: MHH70) and part-time MSc Economics students (MU ApplyCode: MHH53) who have excelled in the first year of their programme are also eligible to apply for the scholarship in their second year."
+        - manual:
+            id: result_2_1
+            kind: check
+            plain_english: >-
+              You have a 2.1 or better in your honours degree. If you're going into second year of
+              the MSc, it's a 2.1 in first year.
+            basis: official
+            source: SRC-MU-PG-ECONOMICS
+            locator: Edgeworth Graduate Student Scholarships
+            quote: "must achieve a minimum 2.1 overall result in their honours (level 8 or equivalent) undergraduate degree"
+        - manual:
+            id: non_eu_first
+            kind: check
+            plain_english: >-
+              If you're Irish or from another EU country, no student from outside the EU has been
+              given the award. They come first.
+            basis: official
+            source: SRC-MU-PG-ECONOMICS
+            locator: Edgeworth Graduate Student Scholarships
+            quote: "Scholarships will initially be reserved for non-EU students. If no non-EU student receives the award, the resources will be directed to EU students (including those from Ireland)."
+        - manual:
+            id: no_other_scholarship
+            kind: check
+            plain_english: >-
+              You don't get another scholarship from Maynooth or another funder. The page mentions
+              SUSI grants as something you can have.
+            basis: official
+            source: SRC-MU-PG-ECONOMICS
+            locator: Edgeworth Graduate Student Scholarships
+            quote: "Applicants will not be awarded more than one scholarship from Maynooth University or another funder."

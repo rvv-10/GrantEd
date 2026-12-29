@@ -1,0 +1,126 @@
+# Taught Master's Scholarships 2027 (Maynooth), academic year 2026/27. Drafted by Claude on 2026-12-29
+# (ADR 0005). Maynooth's own page about these scholarships refuses our reader, so the amount, closing
+# date and any grade needed aren't known. Students apply in 2026/27 for 2027/28. Maynooth's page
+# doesn't give the year's first and last day, so the dates are SUSI's. That is an interpretation.
+
+scheme: SCH-ROI-MU-MASTERS
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-MU-PG-FUNDING
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: Courses starting in September 2027
+      opens: not_stated
+      closes: not_stated
+  closes_rule: Applications open in February 2027. No closing date is given.
+  closes_rule_source:
+    source: SRC-MU-PG-FUNDING
+    locator: Taught Masters Scholarships 2027
+    quote: "Applications for these scholarships will open in February 2027."
+  method: Check Maynooth's postgraduate funding page in February 2027.
+  method_source:
+    source: SRC-MU-PG-FUNDING
+    locator: Taught Masters Scholarships 2027
+    quote: "Applications for these scholarships will open in February 2027."
+  url: https://www.maynoothuniversity.ie/study-maynooth/postgraduate-studies/fees-funding-scholarships
+  required_documents: not_stated
+
+amounts: not_stated
+amounts_note: The page we could read doesn't give an amount. Check it when applications open.
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_maynooth
+            plain_english: You're studying at Maynooth University, or you will be.
+            field: college
+            operator: equals
+            value: maynooth
+            basis: official
+            source: SRC-MU-PG-FUNDING
+            locator: Taught Masters Scholarships 2027
+            quote: "Maynooth University is offering a limited number of scholarships to support students registering on a full time Taught Master’s programme"
+        - condition:
+            id: postgraduate
+            plain_english: You're a postgraduate.
+            field: study_level
+            operator: equals
+            value: postgraduate
+            basis: official
+            source: SRC-MU-PG-FUNDING
+            locator: Taught Masters Scholarships 2027
+            quote: "a full time Taught Master’s programme"
+        - condition:
+            id: full_time
+            plain_english: You're a full-time student.
+            field: study_mode
+            operator: equals
+            value: full_time
+            basis: official
+            source: SRC-MU-PG-FUNDING
+            locator: Taught Masters Scholarships 2027
+            quote: "a full time Taught Master’s programme"
+        - manual:
+            id: taught_masters_2027
+            kind: check
+            plain_english: >-
+              You're starting a taught master's in September 2027. It isn't for research degrees or
+              courses that have already started.
+            basis: official
+            source: SRC-MU-PG-FUNDING
+            locator: Taught Masters Scholarships 2027
+            quote: "a full time Taught Master’s programme commencing in September 2027"
+        - any:
+            - condition:
+                id: irish_or_eu
+                plain_english: You're an Irish or EU citizen.
+                field: citizenship
+                operator: in
+                value: [irish, eu_eea_swiss]
+                basis: interpretation
+                source: SRC-MU-PG-FUNDING
+                locator: Taught Masters Scholarships 2027
+                quote: "These scholarships are open to Irish / EU students only (including those applying through Recognition of Prior Learning)."
+                note: >-
+                  GrantEd's question puts EEA and Swiss citizens in the same answer. The page names
+                  only Irish and EU students.
+            - all:
+                - condition:
+                    id: not_international_fees
+                    plain_english: You don't pay international (non-EU) fees.
+                    field: fee_status
+                    operator: not_equals
+                    value: international
+                    basis: official
+                    source: SRC-MU-PG-FUNDING
+                    locator: Taught Masters Scholarships 2027
+                    quote: "Applications received from Non EU / International students will not be considered."
+                - manual:
+                    id: asks_about_nationality
+                    kind: check
+                    plain_english: >-
+                      If you're British, or from elsewhere and pay the EU fee rate, ask Maynooth.
+                      The page says only 'Irish / EU students'.
+                    basis: interpretation
+                    source: SRC-MU-PG-FUNDING
+                    locator: Taught Masters Scholarships 2027
+                    quote: "These scholarships are open to Irish / EU students only (including those applying through Recognition of Prior Learning)."
+                    note: >-
+                      Maynooth's languages scholarship explains 'Irish / EU students' as people who
+                      pay the EU fee rate. This page doesn't.

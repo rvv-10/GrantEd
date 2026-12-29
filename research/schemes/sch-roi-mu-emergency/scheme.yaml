@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-MU-EMERGENCY
+name: Student Emergency Fund (Maynooth)
+organisation: ORG-MU
+jurisdiction: ROI
+category: hardship
+benefit_type: grant
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.maynoothuniversity.ie/campus-life/student-budgeting-advice-service/financial-supportfunding
+description: >-
+  Money for Maynooth students hit by a sudden, one-off emergency, such as medical costs, a
+  bereavement or an urgent journey. You talk to an advisor first.
+description_source:
+  source: SRC-MU-FUNDING
+  locator: Student Emergency Fund, What is this Fund?
+  quote: "The Student Emergency Fund is a fund which is available to assist students who are experiencing unforeseen and immediate financial difficulties as a result of a once-off emergency event."

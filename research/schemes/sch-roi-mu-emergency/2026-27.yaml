@@ -1,0 +1,137 @@
+# Student Emergency Fund (Maynooth), academic year 2026/27. Drafted by Claude on 2026-12-29 (ADR
+# 0005). No amount and no dates are published. Maynooth's page doesn't give the year's first and last
+# day, so the dates are SUSI's. That is an interpretation.
+
+scheme: SCH-ROI-MU-EMERGENCY
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-MU-BUDGETING
+  - SRC-MU-FUNDING
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: When you have an emergency during the year
+      opens: not_stated
+      closes: not_stated
+  closes_rule: >-
+    No closing date is given. Emergency clinics run every Wednesday from 10am to 12pm in term time.
+  closes_rule_source:
+    source: SRC-MU-BUDGETING
+    locator: When are the Emergency Clinics held?
+    quote: "operates from 10 am to 12pm only, registration form closes at 11:45, every Wednesday during term time."
+  method: >-
+    Book an appointment with the Student Budgeting Advisor, or go to an emergency clinic. If they
+    refer you to the fund, they send you a short application form.
+  method_source:
+    source: SRC-MU-FUNDING
+    locator: Student Emergency Fund, How to apply?
+    quote: "Students being referred to the fund will be sent an application form by their Advisor."
+  url: https://www.maynoothuniversity.ie/campus-life/student-budgeting-advice-service/financial-supportfunding
+  required_documents: >-
+    Documents that support your application, and your bank details. GrantEd never asks for these.
+  required_documents_source:
+    source: SRC-MU-FUNDING
+    locator: Student Emergency Fund, How to apply?
+    quote: "You will be required to complete this short application form, fill out your bank details and provide supporting documents."
+
+amounts: not_stated
+amounts_note: >-
+  Maynooth decides the amount, if any, for each student. It can't be used for tuition fees, exam or
+  repeat fees, the student contribution or levy, loans or credit card debt.
+amounts_source:
+  source: SRC-MU-FUNDING
+  locator: Student Emergency Fund, How to apply?
+  quote: "Each application is assessed on its merits, maintaining confidentiality, and a decision made on the amount, if any, to be awarded."
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_maynooth
+            plain_english: You're studying at Maynooth University, or you will be.
+            field: college
+            operator: equals
+            value: maynooth
+            basis: official
+            source: SRC-MU-FUNDING
+            locator: Student Emergency Fund, Who can apply?
+            quote: "All registered students of Maynooth University and St. Patrick’s University Maynooth can apply"
+            note: >-
+              Students of St Patrick's Pontifical University, Maynooth can apply too. GrantEd
+              doesn't list that college.
+        - condition:
+            id: course_1_year
+            plain_english: Your course lasts at least 1 year. Full-time and part-time both count.
+            field: course_length_years
+            operator: greater_than_or_equal
+            value: 1
+            basis: official
+            source: SRC-MU-FUNDING
+            locator: Student Emergency Fund, Who can apply?
+            quote: "you must be completing a full or part time course of at least 1 year's duration leading to a Level 6-10 qualification on the National Framework of Qualifications"
+        - condition:
+            id: nfq_level_6_or_higher
+            plain_english: Your course is at NFQ level 6 to 10.
+            field: course_nfq_level
+            operator: greater_than_or_equal
+            value: 6
+            basis: official
+            source: SRC-MU-FUNDING
+            locator: Student Emergency Fund, Who can apply?
+            quote: "you must be completing a full or part time course of at least 1 year's duration leading to a Level 6-10 qualification on the National Framework of Qualifications"
+        - condition:
+            id: not_international_fees
+            plain_english: You don't pay international (non-EU) fees.
+            field: fee_status
+            operator: not_equals
+            value: international
+            basis: official
+            source: SRC-MU-BUDGETING
+            locator: Information for International Students
+            quote: "Students with International Fee status and paying international fees are not eligible to apply for funding through the Student Assistance Fund or Student Emergency Fund."
+            note: >-
+              If you pay international fees, ask the International Office about its own emergency
+              fund.
+        - manual:
+            id: one_off_emergency
+            kind: check
+            plain_english: >-
+              You have sudden money trouble because of a one-off emergency you couldn't have
+              expected.
+            basis: official
+            source: SRC-MU-FUNDING
+            locator: Student Emergency Fund, What is this Fund?
+            quote: "unforeseen and immediate financial difficulties as a result of a once-off emergency event"
+        - manual:
+            id: no_other_help
+            kind: check
+            plain_english: >-
+              You've tried every other source of money, you can't pay for daily living, and it's
+              harming your studies.
+            basis: official
+            source: SRC-MU-FUNDING
+            locator: Student Emergency Fund, What is this Fund?
+            quote: "In addition you must have exhausted all other sources of financial support; be unable to meet daily living expenses and your financial difficulties are negatively impacting on your education."
+        - manual:
+            id: not_helped_before
+            kind: check
+            plain_english: >-
+              You haven't had money from this fund before. It usually helps each student only once.
+            basis: official
+            source: SRC-MU-FUNDING
+            locator: Student Emergency Fund, What is this Fund?
+            quote: "The Emergency Fund generally makes funds available to a student only once during their time in University."

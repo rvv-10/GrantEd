@@ -3179,3 +3179,1617 @@ awards:
       - source: SRC-DCU-SCHOL-LIST
         locator: "Full list of Scholarships, Awards and Prizes"
         quote: "US-Ireland Alliance Scholarship"
+
+  - id: mu-emergency-fund
+    name: "Student Emergency Fund"
+    institution: INST-ROI-MU
+    level: ug_pg
+    amount: "not_stated"
+    ni: conditional
+    roi: conditional
+    decision: include
+    why: "For a sudden, one-off emergency, after trying everything else. Not for students who pay international fees. No closing date. Recorded."
+    evidence:
+      - source: SRC-MU-FUNDING
+        locator: "Student Emergency Fund, Who can apply?"
+        quote: "All registered students of Maynooth University and St. Patrick’s University Maynooth can apply"
+      - source: SRC-MU-BUDGETING
+        locator: "Information for International Students"
+        quote: "Students with International Fee status and paying international fees are not eligible to apply for funding through the Student Assistance Fund or Student Emergency Fund."
+
+  - id: mu-short-term-loan
+    name: "Short Term Loan"
+    institution: INST-ROI-MU
+    level: ug_pg
+    amount: "up to €50, repaid"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "A small loan for an emergency. No closing date. Recorded."
+    evidence:
+      - source: SRC-MU-BUDGETING-FAQ
+        locator: "Short-Term Loan"
+        quote: "The Short-Term Loan is usually for a small amount (maximum €50.00)"
+      - source: SRC-MU-FUNDING
+        locator: "Short Term Loan, Who can apply?"
+        quote: "All registered students of Maynooth University and St. Patrick’s Pontifical University can apply"
+
+  - id: mu-food-voucher
+    name: "Emergency Food Voucher"
+    institution: INST-ROI-MU
+    level: ug_pg
+    amount: "€30 Aldi card"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For an emergency, given on the day. How many you can get isn't stated. Recorded."
+    evidence:
+      - source: SRC-MU-FUNDING
+        locator: "Emergency Food Vouchers, How is funding paid?"
+        quote: "It is a card you recieve on the day to the value of €30."
+
+  - id: mu-disability-scholarship
+    name: "Undergraduate Scholarship for Students with Disabilities"
+    institution: INST-ROI-MU
+    level: ug
+    amount: "€1,400 a year"
+    ni: conditional
+    roi: conditional
+    decision: include
+    why: "For first-year undergraduates. You must have lived in Ireland for 3 of the last 5 years. Opens in February 2027 and closes in March; the exact days aren't given yet. Recorded."
+    evidence:
+      - source: SRC-MU-DISABILITY
+        locator: "Residency criteria"
+        quote: "Legally resident in Ireland for at least 3 of the last 5 years."
+      - source: SRC-MU-DISABILITY
+        locator: "Opening paragraph of the scholarship"
+        quote: "Successful applicants will be awarded a scholarship of €1,400 for each year of their undergraduate degree"
+
+  - id: mu-kickstart
+    name: "KickStart Scholarship"
+    institution: INST-ROI-MU
+    level: ug
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For students with a criminal conviction who face disadvantage. The page is undated, and gives no amount, dates or way to apply. Recorded."
+    evidence:
+      - source: SRC-MU-KICKSTART
+        locator: "Priority group"
+        quote: "The priority group for the KickStart Scholarship Fund are applicants who: (i) have a criminal conviction, (ii) are experiencing socio-economic disadvantage, and (iii) are in undergraduate third level education in the year of application."
+
+  - id: mu-sanctuary
+    name: "University of Sanctuary Scholarship"
+    institution: INST-ROI-MU
+    level: ug_pg
+    amount: "fee waiver and up to €5,000"
+    ni: conditional
+    roi: conditional
+    decision: include
+    why: "Only for people seeking or given protection in Ireland who can't get state support for their studies. The 2026/27 round closed on 20 March 2026. The next is expected in February 2027. Recorded."
+    evidence:
+      - source: SRC-MU-SANCTUARY
+        locator: "Who is eligible"
+        quote: "Scholarships are open to: (1) International protection applicants in Ireland; and (2) Refugees, beneficiaries of subsidiary protection, and those with leave to remain in Ireland, who do not have access to state support for their studies"
+
+  - id: mu-exile-pme
+    name: "Excellence in Exile Professional Master of Education Scholarship"
+    institution: INST-ROI-MU
+    level: pg
+    amount: "fee waiver and €5,000"
+    ni: conditional
+    roi: conditional
+    decision: include
+    why: "Open now, until 11 January 2027, for September 2027. Only for people living in Ireland who have been given protection. Recorded."
+    evidence:
+      - source: SRC-MU-PME-EXILE
+        locator: "Opening section"
+        quote: "open to individuals resident in Ireland who have been granted Refugee Status, Subsidiary Protection or Discretionary Leave to Remain (DLR) as a result of their application for international protection"
+
+  - id: mu-entrance
+    name: "Entrance Scholarship"
+    institution: INST-ROI-MU
+    level: ug
+    amount: "€1,000"
+    ni: stated
+    roi: stated
+    decision: include
+    why: "Automatic for new first-years with 575 CAO points or more. The page gives rules for A Levels too. Recorded."
+    evidence:
+      - source: SRC-MU-SCHOL-UG
+        locator: "Maynooth University Entrance Scholarships"
+        quote: "All EU, EEA, and UK applicants for first-year undergraduate degree programmes at Maynooth University must apply through the CAO."
+      - source: SRC-MU-SCHOL-UG
+        locator: "Maynooth University Entrance Scholarships"
+        quote: "For students presenting GCE A Levels, the award is based on achieving the required points from three or four A-Level subjects."
+
+  - id: mu-music-entrance
+    name: "Music Entrance Scholarship (MH103)"
+    institution: INST-ROI-MU
+    level: ug
+    amount: "€1,000"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "Automatic for the best MH103 audition each September. Recorded."
+    evidence:
+      - source: SRC-MU-SCHOL-UG
+        locator: "Bachelor of Music MH103 Entrance Scholarship"
+        quote: "The top scoring applicant, based on the MH103 online video audition, is offered the scholarship of €1,000."
+
+  - id: mu-music-second-year
+    name: "Music Scholarship for second-year students"
+    institution: INST-ROI-MU
+    level: ug
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For one second-year Music student a year, based on results. No amount or dates. Recorded."
+    evidence:
+      - source: SRC-MU-SCHOL-UG
+        locator: "Maynooth University Music Scholarship for second year students"
+        quote: "This scholarship is for current Music students in MH103 and MH101 and is based on their year end results."
+
+  - id: mu-barrett
+    name: "W.A. Barrett Scholarship in Engineering"
+    institution: INST-ROI-MU
+    level: ug
+    amount: "€3,000 (2 awards)"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For first-year engineering students facing disadvantage or a serious challenge. Closed on 8 November 2026. Recorded."
+    evidence:
+      - source: SRC-MU-EE-SCHOL
+        locator: "W.A Barrett Scholarship"
+        quote: "two post-entry first year undergraduate students taking a Level 8 course that is accredited by Engineers Ireland at Maynooth University"
+
+  - id: mu-endress-hauser
+    name: "Endress+Hauser Scholarship in Engineering"
+    institution: INST-ROI-MU
+    level: ug
+    amount: "€4,000 a year for 3 years (2 awards)"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For second-year engineering students. The page still shows the 2025/26 round, which closed on 19 October 2025. The 2026/27 date isn't known. Recorded."
+    evidence:
+      - source: SRC-MU-EE-SCHOL
+        locator: "Endress+Hauser Scholarship"
+        quote: "Open to full-time second-year students enrolled in BE Electronic Engineering and BSc Robotics and Intelligent Devices."
+
+  - id: mu-glenveagh
+    name: "Glenveagh Scholarship"
+    institution: INST-ROI-MU
+    level: ug
+    amount: "€5,000 (3 awards)"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For the second-last undergraduate year in science, technology, engineering, maths, business or design innovation. One page also lists Masters students. Closed on 11 October 2026. Recorded."
+    evidence:
+      - source: SRC-MU-GLENVEAGH
+        locator: "Overview"
+        quote: "Scholarships are available to students in their undergraduate penultimate year across STEM, Business and Design Innovation courses."
+
+  - id: mu-ivan-mulligan
+    name: "Ivan Mulligan Memorial Scholarship"
+    institution: INST-ROI-MU
+    level: ug
+    amount: "€5,000"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For final-year Law, Music or Froebel students, and some second-last-year Education students, who faced hardship. The leaflet says 29 November with no year. Recorded."
+    evidence:
+      - source: SRC-MU-MULLIGAN
+        locator: "Eligibility criteria, 1"
+        quote: "Demonstrate significant hardship or challenge, including those registered with Maynooth Access Programme."
+
+  - id: mu-brigid-oconnor
+    name: "Brigid O'Connor Women in Science Scholarship"
+    institution: INST-ROI-MU
+    level: ug
+    amount: "€6,000"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For women in the final year of a science degree. For 2026/27; the leaflet says 13 November with no year. Recorded."
+    evidence:
+      - source: SRC-MU-SCHOL-UG
+        locator: "The Brigid O'Connor Women in Science Scholarship"
+        quote: "The scholarship is open to all female students entering their final year of an undergraduate Level 8 degree in Science, Biology, Physics and/or Chemistry within the Faculty of Science and Engineering."
+
+  - id: mu-sport
+    name: "Sport Scholarships"
+    institution: INST-ROI-MU
+    level: ug_pg
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For students at a very high level in their sport. Covers soccer, GAA, golf, rugby, basketball, snooker and others. Closes on 1 April each year. Recorded."
+    evidence:
+      - source: SRC-MU-SPORT
+        locator: "Eligibility criteria"
+        quote: "Scholarships are reserved for students who have reached, or have the potential to reach a very high level of performance"
+      - source: SRC-MU-SPORT
+        locator: "Opening section"
+        quote: "Scholarships are awarded to both undergraduate and postgraduate students."
+
+  - id: mu-gaa-gpa
+    name: "MUGAA/GPA Enhanced Scholarship"
+    institution: INST-ROI-MU
+    level: pg
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For postgraduates who are GPA members. Apply in June each year. No amount or closing day. Recorded."
+    evidence:
+      - source: SRC-MU-SPORT
+        locator: "MUGAA/GPA Enhanced Scholarship Awards"
+        quote: "Maynooth University GAA have partnered with the GPA to co-fund 3-4 postgraduate scholarships to GPA members."
+
+  - id: mu-foran
+    name: "Foran Family Scholarship in Law and Criminology"
+    institution: INST-ROI-MU
+    level: ug
+    amount: "€4,000"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For final-year Law and Criminology students with a 2.1 average. Closed on 31 August 2026. Recorded."
+    evidence:
+      - source: SRC-MU-LAW-FORAN
+        locator: "Eligibility criteria, 1"
+        quote: "Be a registered final year student for academic year 2026/27 on a full-time Level 8 qualification (undergraduate) within the School of Law and Criminology"
+
+  - id: mu-tracey
+    name: "Tracey Solicitors Scholarship in Law and Criminology"
+    institution: INST-ROI-MU
+    level: ug
+    amount: "€3,000"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For final-year students registered with the Maynooth Access Programme. The web page says it closed on 7 October 2026 and the PDF says 31 August. Recorded."
+    evidence:
+      - source: SRC-MU-LAW-TRACEY
+        locator: "Eligibility criteria, 3"
+        quote: "Be registered with the Maynooth Access Programme."
+
+  - id: mu-matheson
+    name: "Matheson Scholarship in Law"
+    institution: INST-ROI-MU
+    level: ug
+    amount: "€2,000"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For second-year Law students with a 2.1 in first year. Closed on 12 October 2026. Recorded."
+    evidence:
+      - source: SRC-MU-LAW-MATHESON
+        locator: "Eligibility criteria, 1"
+        quote: "Be a registered Year 2 student for the academic year 2026-27 on a full-time Level 8 qualification"
+
+  - id: mu-alg
+    name: "A&L Goodbody Student Awards in Law"
+    institution: INST-ROI-MU
+    level: ug
+    amount: "€3,000 (1 award) and €1,000 (2 awards)"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For second-year Law students registered with the Maynooth Access Programme. Closed on 12 October 2026. Recorded."
+    evidence:
+      - source: SRC-MU-LAW-ALG
+        locator: "Eligibility criteria, 4"
+        quote: "Be registered with the Maynooth Access Programme (or be eligible under the criteria listed on the application form)."
+
+  - id: mu-law-pg
+    name: "School of Law and Criminology Postgraduate Scholarship"
+    institution: INST-ROI-MU
+    level: pg
+    amount: "€2,000 off fees (8 awards)"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For new full-time master's students in Law or Criminology with a 2.1. Closed on 9 July 2026. Recorded."
+    evidence:
+      - source: SRC-MU-LAW-SCHOL
+        locator: "School of Law and Criminology Postgraduate Scholarship 2026-2027"
+        quote: "Be an incoming postgraduate student on one of the School’s full-time postgraduate Master’s programmes"
+
+  - id: mu-taught-masters
+    name: "Taught Master's Scholarships 2027"
+    institution: INST-ROI-MU
+    level: pg
+    amount: "not_stated"
+    ni: conditional
+    roi: stated
+    decision: include
+    why: "For Irish and EU students starting a full-time master's in September 2027. Opens in February 2027. British citizens should ask. The page with the details refused our reader. Recorded."
+    evidence:
+      - source: SRC-MU-PG-FUNDING
+        locator: "Taught Masters Scholarships 2027"
+        quote: "These scholarships are open to Irish / EU students only (including those applying through Recognition of Prior Learning)."
+
+  - id: mu-languages-pg
+    name: "Modern Languages Postgraduate Scholarships 2027"
+    institution: INST-ROI-MU
+    level: pg
+    amount: "half of tuition fees"
+    ni: conditional
+    roi: stated
+    decision: include
+    why: "For two language master's courses starting in September 2027. Closes on 30 April 2027. NI students who pay the EU rate fit the wording. Recorded."
+    evidence:
+      - source: SRC-MU-PG-LANGUAGES
+        locator: "Value"
+        quote: "2 scholarships of 50% tuition fee discount for Irish / EU students (i.e. those paying an EU fee rate)"
+
+  - id: mu-mba
+    name: "MBA Excellence Scholarship"
+    institution: INST-ROI-MU
+    level: pg
+    amount: "€5,000 off fees"
+    ni: stated
+    roi: stated
+    decision: include
+    why: "For the MBA starting in 2027/28. Closes on 30 May 2027. Recorded."
+    evidence:
+      - source: SRC-MU-PG-MBA
+        locator: "Opening paragraph"
+        quote: "The MBA Excellence Scholarship is open to both EU and non-EU applicants."
+
+  - id: mu-30-club
+    name: "30% Club Scholarship"
+    institution: INST-ROI-MU
+    level: pg
+    amount: "full fees (1 award)"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For 30% Club members on one of five business master's courses. The next round opens in spring 2027. What counts as a member isn't stated. Recorded."
+    evidence:
+      - source: SRC-MU-PG-30CLUB
+        locator: "Main text"
+        quote: "Maynooth University will be offering one full-fee scholarship to 30% Club members"
+
+  - id: mu-edgeworth
+    name: "Edgeworth Graduate Student Scholarship (Economics)"
+    institution: INST-ROI-MU
+    level: pg
+    amount: "€3,500"
+    ni: conditional
+    roi: stated
+    decision: include
+    why: "For the MSc Economics from September 2027. Non-EU students come first, then EU and Irish students. Closes on 2 July 2027 (5 March for non-EU). It doesn't say which group British citizens are in. Recorded."
+    evidence:
+      - source: SRC-MU-PG-ECONOMICS
+        locator: "Edgeworth Graduate Student Scholarships"
+        quote: "Application deadline for students from Ireland and other EU countries: FRIDAY, JULY 2nd, 2027, 5PM (Irish time)."
+
+  - id: mu-lendermarket
+    name: "Lendermarket Scholarship in Business"
+    institution: INST-ROI-MU
+    level: ug
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For School of Business undergraduates in their second-last year. Five for 2026/27. The amount, closing date and full criteria are on an outside form we can't read, so there's no record."
+    evidence:
+      - source: SRC-MU-SCHOL-UG
+        locator: "Lendermarket Scholarship in Business"
+        quote: "This prestigious scholarship aims to support undergraduate School of Business students in their penultimate year"
+
+  - id: mu-irish-american-partnership
+    name: "Irish American Partnership Scholars Program"
+    institution: INST-ROI-MU
+    level: ug
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For undergraduates registered with the Maynooth Access Programme. Awards are made in September and October. The amount and how students are chosen aren't stated, so there's no record."
+    evidence:
+      - source: SRC-MU-SCHOL-UG
+        locator: "Irish American Partnership Scholars Program"
+        quote: "supports undergraduate students registered with the Maynooth Access Programme into and through their studies. Awards are made in September/October each year."
+
+  - id: mu-hear-support
+    name: "HEAR financial support and laptop"
+    institution: INST-ROI-MU
+    level: ug
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "For students who came in through HEAR. Support in first year, longer with 5 or more HEAR indicators, and a free laptop. The page gives no amount. The Student Assistance Fund page has a HEAR part, which may be the same money."
+    evidence:
+      - source: SRC-MU-HEAR
+        locator: "HEAR Financial Supports"
+        quote: "in your first year and if you met 5 or more HEAR indicators you will continue to receive financial support"
+
+  - id: mu-laptop-loan
+    name: "Laptop Loan Scheme"
+    institution: INST-ROI-MU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Discontinued, by the name in the menu."
+    evidence:
+      - source: SRC-MU-KICKSTART
+        locator: "Menu"
+        quote: "Laptop Loan Scheme (Discontinued)"
+
+  - id: mu-medical-fee-waiver
+    name: "Medical tuition fee waiver"
+    institution: INST-ROI-MU
+    level: ug_pg
+    amount: "part of tuition fees"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "For students who stopped, or are repeating, on medical grounds. It covers one year, and undergraduates still pay the student contribution and levy. The policy doesn't say who can get it by residence or fee status."
+    evidence:
+      - source: SRC-MU-FEES-POLICY
+        locator: "Medical tuition fee waiver assessment"
+        quote: "Students who previously ceased attendance on medical grounds or are repeating a year on medical grounds can submit an online application"
+
+  - id: mu-spur
+    name: "Summer Programme for Undergraduate Research (SPUR)"
+    institution: INST-ROI-MU
+    level: ug
+    amount: "€1,500 for 6 weeks"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "A paid summer research placement, not a grant. The next call's dates aren't on the page."
+    evidence:
+      - source: SRC-MU-FSS-FUNDING
+        locator: "Undergraduate Research"
+        quote: "an annual opportunity for undergraduate students to participate in academic research over 6 weeks during the summer months and receive a tax-free stipend of €1500"
+
+  - id: mu-lackendarragh
+    name: "Lackendarragh Scholarship in Music Performance"
+    institution: INST-ROI-MU
+    level: ug
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "First awarded in December 2026, to a final-year Bachelor of Music student. Only news of it: no criteria, amount or dates."
+    evidence:
+      - source: SRC-MU-MUSIC-LACKENDARRAGH
+        locator: "Opening paragraph"
+        quote: "the first Lackendarragh Scholarship in Music Performance has been awarded"
+
+  - id: mu-intel-gordon-moore
+    name: "Intel Gordon Moore STEM Scholarship"
+    institution: INST-ROI-MU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Launched in December 2026. Only a news headline: no criteria, amount or dates."
+    evidence:
+      - source: SRC-MU-UG-NEWS
+        locator: "News of 3 December 2026"
+        quote: "launch The Intel Gordon Moore STEM Scholarship"
+
+  - id: mu-jnj-wistem2d
+    name: "Johnson & Johnson WiSTEM2D Awards"
+    institution: INST-ROI-MU
+    level: ug
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Ten students won it for 2026/27. The news item gives no amount, criteria or closing date."
+    evidence:
+      - source: SRC-MU-FSE-JNJ
+        locator: "Opening paragraph"
+        quote: "following a highly competitive application and interview process"
+
+  - id: mu-intel-wit
+    name: "Intel Women in Technology (WIT)"
+    institution: INST-ROI-MU
+    level: ug
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Name only."
+    evidence:
+      - source: SRC-MU-FSE-SCHOL
+        locator: "Undergraduate scholarships affiliated with the faculty"
+        quote: "Intel Women in Technology (WIT)"
+
+  - id: mu-google-insight
+    name: "Google Insight Scholarship Programme"
+    institution: INST-ROI-MU
+    level: ug
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Name only."
+    evidence:
+      - source: SRC-MU-FSE-SCHOL
+        locator: "Undergraduate scholarships affiliated with the faculty"
+        quote: "Google Insight Scholarship Programme"
+
+  - id: mu-iwla
+    name: "Irish Women Lawyers Association Scholarship"
+    institution: INST-ROI-MU
+    level: ug
+    amount: "€5,000"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "Last year's round, closed on 20 April 2026 (the PDF says 13 April). For second-year women registered with the Maynooth Access Programme, with a summer internship. A new round isn't announced, so there's no record."
+    evidence:
+      - source: SRC-MU-LAW-SCHOL
+        locator: "The Irish Women Lawyer Association (IWLA) Scholarship"
+        quote: "Female students in Year 2 of an undergraduate programme within the School of Law and Criminology"
+      - source: SRC-MU-LAW-IWLA
+        locator: "Important Information"
+        quote: "with a set closing date of 5PM, Monday 13 April 2026"
+
+  - id: mu-flynn-odriscoll
+    name: "Flynn O'Driscoll Scholarship in Law and Criminology"
+    institution: INST-ROI-MU
+    level: ug
+    amount: "€2,000"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "An old round, for 2025/26, closed on 29 August 2025. For one third-year student. Nothing for 2026/27."
+    evidence:
+      - source: SRC-MU-LAW-FLYNN
+        locator: "Scholarship Overview"
+        quote: "to one third year undergraduate School of Law and Criminology student at Maynooth University"
+
+  - id: mu-brics-summer-school
+    name: "BRICS Legal Studies Summer School Scholarship"
+    institution: INST-ROI-MU
+    level: ug_pg
+    amount: "up to €1,000 for flights, and the summer school"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For two Law students to go to Brazil in summer 2026. Closed on 27 February 2026. No new round is announced."
+    evidence:
+      - source: SRC-MU-LAW-SCHOL
+        locator: "UFMG Brazil, BRICS Legal Studies Summer School Scholarship"
+        quote: "you must be a registered Year 3 BCL, Year 3/4 LLB, or LLM School of Law and Criminology student"
+
+  - id: mu-iapp-westin
+    name: "IAPP Westin Scholar Award"
+    institution: INST-ROI-MU
+    level: pg
+    amount: "$1,000"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "For the top student in one Law module. Paused until further notice."
+    evidence:
+      - source: SRC-MU-LAW-SCHOL
+        locator: "IAPP Westin Scholar Award 2024-2025"
+        quote: "Please note the IAPP Westin Scholar Award is currently paused until further notice."
+
+  - id: mu-version1-internship
+    name: "Version 1 Legal Operations Internship"
+    institution: INST-ROI-MU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "A job, not a scholarship. Closed on 6 June 2025."
+    evidence:
+      - source: SRC-MU-LAW-SCHOL
+        locator: "Legal Operations Internship with Version1"
+        quote: "Legal Operations Internship with Version1 Deadline to apply: 6 June 2025"
+
+  - id: mu-bar-internship
+    name: "Bar of Ireland Summer Internship"
+    institution: external
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "A two-week paid internship in summer 2025, now closed. Open to law schools across Ireland."
+    evidence:
+      - source: SRC-MU-LAW-SCHOL
+        locator: "Bar of Ireland Summer Internship Programme"
+        quote: "Four successful students drawn from across law schools in Ireland will spend two weeks"
+
+  - id: mu-map-internships
+    name: "MAP Summer Internships, Pathways to the Legal Profession"
+    institution: INST-ROI-MU
+    level: ug
+    amount: "€2,000 and a €500 stipend"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "Paid internships for final-year Law or Criminology students in the Maynooth Access Programme. The 2025 round is closed and no new one is announced."
+    evidence:
+      - source: SRC-MU-LAW-SCHOL
+        locator: "MAP Summer Internships 2025"
+        quote: "Two internships are open to final year undergraduates studying law or criminology who are supported by the Maynooth Access Programme."
+
+  - id: mu-stem-passport
+    name: "STEM Passport for Inclusion"
+    institution: INST-ROI-MU
+    level: ug
+    amount: "no money: up to 60 CAO points"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "Points, not money. For holders of the Level 6 STEM Passport."
+    evidence:
+      - source: SRC-MU-SCHOL-UG
+        locator: "STEM Passport for Inclusion"
+        quote: "Holders of Level 6 STEM Passport awards will be eligible to apply for concessions of up to 60 points for MH304, MH601 and MH602"
+
+  - id: mu-irish-residence
+    name: "Scéim Chónaithe na Mac Léinn (Irish-language residence scheme)"
+    institution: INST-ROI-MU
+    level: not_stated
+    amount: "no money: rooms on campus"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "Rooms for students who want to use Irish. The page gives no money and no dates."
+    evidence:
+      - source: SRC-MU-IRISH
+        locator: "Scéim Chónaithe na Mac Léinn"
+        quote: "Gach bliain cuirtear seomraí ar fáil dóibh siúd a bhfuil spéis acu an Ghaeilge a úsáid"
+
+  - id: mu-ngb-support
+    name: "Support for students picked to represent Ireland in sport"
+    institution: INST-ROI-MU
+    level: not_stated
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For students whose sport's national body picks them for Ireland. The amount and dates aren't stated. Ask the sports office."
+    evidence:
+      - source: SRC-MU-SPORT
+        locator: "Other sports"
+        quote: "we have a capitation budget to provide some financial support MU students who are selected by their NGB to represent Ireland"
+
+  - id: mu-ee-prizes
+    name: "Electronic Engineering student awards"
+    institution: INST-ROI-MU
+    level: ug_pg
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "Prizes for first place in each year, best final-year project and best MSc poster. No application, and no amount stated."
+    evidence:
+      - source: SRC-MU-EE-PRIZES
+        locator: "2025/2026"
+        quote: "BE Electronic Engineering - First Place Award"
+
+  - id: mu-law-prizes
+    name: "Law student prizes"
+    institution: INST-ROI-MU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Photos of a ceremony only. No names, criteria or amounts."
+    evidence:
+      - source: SRC-MU-LAW-PRIZES
+        locator: "Main text"
+        quote: "We are delighted to share some moments from our 2025 Student Awards Ceremony."
+
+  - id: mu-business-excellence
+    name: "School of Business Academic Excellence Awards"
+    institution: INST-ROI-MU
+    level: ug_pg
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "Prizes for results. No application, amount or criteria stated."
+    evidence:
+      - source: SRC-MU-BUSINESS-AWARDS
+        locator: "School of Business Academic Excellence Awards"
+        quote: "recognise and celebrate Academic Excellence across undergraduate and postgraduate programmes in the School of Business"
+
+  - id: mu-accountancy-showcase
+    name: "Accountancy Showcase Awards"
+    institution: INST-ROI-MU
+    level: not_stated
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "Prizes for results in accounting courses. No application, amount or criteria stated."
+    evidence:
+      - source: SRC-MU-BUSINESS-AWARDS
+        locator: "Accountancy Showcase Awards"
+        quote: "Industry sponsored student awards recognising academic success across Accounting Programmes in the School of Business"
+
+  - id: mu-alumni-scholarships
+    name: "Alumni Scholarships"
+    institution: INST-ROI-MU
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Name only, on an undated Electronic Engineering page. Maynooth's main postgraduate page doesn't list it."
+    evidence:
+      - source: SRC-MU-EE-PG
+        locator: "Main text"
+        quote: "Taught Masters Scholarships / Alumni Scholarships/ John & Pat Hume Scholarship/ INTEL Scholarships / Irish Research Council Scholarship"
+
+  - id: mu-intel-pg
+    name: "INTEL Scholarships (postgraduate)"
+    institution: INST-ROI-MU
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Name only, on an undated Electronic Engineering page."
+    evidence:
+      - source: SRC-MU-EE-PG
+        locator: "Main text"
+        quote: "Taught Masters Scholarships / Alumni Scholarships/ John & Pat Hume Scholarship/ INTEL Scholarships / Irish Research Council Scholarship"
+
+  - id: mu-susan-hunter
+    name: "Susan Hunter Postgraduate Scholarship (Anthropology)"
+    institution: INST-ROI-MU
+    level: pg
+    amount: "€2,000"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "An old call, for the MA in 2024/25. No newer one is shown, so there's no record."
+    evidence:
+      - source: SRC-MU-ANTHROPOLOGY
+        locator: "Susan Hunter Postgraduate Scholarship"
+        quote: "will support an incoming MA student commencing study in the Department of Anthropology from the beginning of the 2024/25 academic year"
+
+  - id: mu-celtic-studies-ma
+    name: "School of Celtic Studies MA Scholarship"
+    institution: INST-ROI-MU
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Name only, in an old list of winners."
+    evidence:
+      - source: SRC-MU-EARLY-IRISH
+        locator: "Awards list"
+        quote: "School of Celtic Studies MA Scholarship"
+
+  - id: mu-saf
+    name: "Student Assistance Fund"
+    institution: external
+    level: ug_pg
+    amount: "€500 to €600; €1,200 for HEAR and access students"
+    ni: conditional
+    roi: conditional
+    decision: include
+    why: "The national fund, recorded as SCH-ROI-SAF. Semester 1 closed on 20 November 2026. Students in exceptional need can still ask the Budgeting Advice Service."
+    evidence:
+      - source: SRC-MU-SAF
+        locator: "Top of the page"
+        quote: "The Student Assistance Fund (SAF) 2026/27 - Semester 1 (Open 15 October - 20 November)"
+
+  - id: mu-1916-bursary
+    name: "1916 Bursary"
+    institution: external
+    level: ug
+    amount: "not_stated"
+    ni: conditional
+    roi: conditional
+    decision: include
+    why: "The national bursary, recorded as SCH-ROI-1916. Closed on 9 October 2026; another line on the same page says 10 October."
+    evidence:
+      - source: SRC-MU-BUDGETING
+        locator: "1916 Bursary 2026/27"
+        quote: "open to first-time first year undergraduate students from Thursday 3rd September - 5pm on Friday 9th October 2026"
+
+  - id: mu-fsd
+    name: "Fund for Students with Disabilities"
+    institution: external
+    level: ug_pg
+    amount: "not_stated"
+    ni: conditional
+    roi: conditional
+    decision: include
+    why: "The national fund, recorded as SCH-ROI-FSD. Students can't apply themselves: the Disability Office does it after a needs assessment."
+    evidence:
+      - source: SRC-MU-DISABILITY
+        locator: "Fund for Students with Disabilities"
+        quote: "Applications cannot be made directly to the FSD by students."
+
+  - id: mu-accommodation-fund
+    name: "Accommodation help for Traveller, Roma and care-experienced students"
+    institution: external
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "National money, SCH-ROI-SAA in the inventory. For students living on their own. Maynooth gives no amount, criteria or closing date, only an email address."
+    evidence:
+      - source: SRC-MU-BUDGETING
+        locator: "Financial assistance with accommodation costs"
+        quote: "ring-fenced financial assistance for accommodation costs for students from Traveller/Roma backgrounds or students who have experience of the Care of the State system, who are living independently"
+
+  - id: mu-denis-donoghue
+    name: "NUI Denis Donoghue Award"
+    institution: external
+    level: ug
+    amount: "€2,000 to €5,000, once"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "For undergraduates in second to fourth year from an under-represented group. Closed on 23 October 2026. The full rules are on NUI's site, which we haven't read."
+    evidence:
+      - source: SRC-MU-BUDGETING
+        locator: "NUI Denis Donoghue Award"
+        quote: "If you are an undergraduate continuing student in year 2,3 or 4 of a full-time or part-time course and are from a group that is under-represented in higher education in Ireland, you can apply for this fund."
+
+  - id: mu-denham
+    name: "Denham Fellowship"
+    institution: external
+    level: ug
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Name and link only on Maynooth's page. The provider's page hasn't been read."
+    evidence:
+      - source: SRC-MU-SCHOL-UG
+        locator: "Denham Fellowship"
+        quote: "Details of the Denham Fellowship (external scholarship)"
+
+  - id: mu-dublin-port
+    name: "Dublin Port Company Scholarships"
+    institution: external
+    level: ug
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Name and link only on Maynooth's page. The provider's page hasn't been read."
+    evidence:
+      - source: SRC-MU-SCHOL-UG
+        locator: "Dublin Port Company Scholarships"
+        quote: "Dublin Port Company Scholarships (external scholarship)"
+
+  - id: mu-energia
+    name: "Energia Meenadreen Windfarm Scholarship Fund"
+    institution: external
+    level: ug
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Name and link only on Maynooth's page. The provider's page hasn't been read."
+    evidence:
+      - source: SRC-MU-SCHOL-UG
+        locator: "Energia Meenadreen Windfarm Scholarship Fund"
+        quote: "The Energia Meenadreen Windfarm Scholarship Fund (external scholarship)"
+
+  - id: mu-google-techmakers
+    name: "Google Women Techmakers Scholarships"
+    institution: external
+    level: ug
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Name and link only on Maynooth's page. The provider's page hasn't been read."
+    evidence:
+      - source: SRC-MU-SCHOL-UG
+        locator: "Google Women Techmakers Scholarships"
+        quote: "Google Women Techmakers Scholarships (external scholarship)"
+
+  - id: mu-link-credit-union
+    name: "Link Credit Union Scholarships"
+    institution: external
+    level: ug
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Name and link only on Maynooth's page. The provider's page hasn't been read."
+    evidence:
+      - source: SRC-MU-SCHOL-UG
+        locator: "Link Credit Union Scholarships"
+        quote: "Link Credit Union Scholarships (external scholarship)"
+
+  - id: mu-naughton
+    name: "Naughton Foundation Scholarships"
+    institution: external
+    level: ug
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Name and link only on Maynooth's page. The provider's page hasn't been read."
+    evidence:
+      - source: SRC-MU-SCHOL-UG
+        locator: "Naughton Foundation Scholarships"
+        quote: "The Naughton Foundation Scholarships (external scholarship)"
+
+  - id: mu-ncbi
+    name: "NCBI Gerard Byrne Bursary"
+    institution: external
+    level: ug
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Name and link only on Maynooth's page. The provider's page hasn't been read."
+    evidence:
+      - source: SRC-MU-SCHOL-UG
+        locator: "NCBI Gerard Byrne Bursary"
+        quote: "The Gerard Byrne Bursary (external scholarship)"
+
+  - id: mu-nui-disability
+    name: "NUI Award for Students with Disabilities"
+    institution: external
+    level: ug
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Name and link only on Maynooth's page. The provider's page hasn't been read."
+    evidence:
+      - source: SRC-MU-SCHOL-UG
+        locator: "NUI Award for Students with Disabilities"
+        quote: "NUI Award for Students with Disabilities"
+
+  - id: mu-svp
+    name: "St. Vincent de Paul Education Grant"
+    institution: external
+    level: ug
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Name and link only on Maynooth's page. The provider's page hasn't been read."
+    evidence:
+      - source: SRC-MU-SCHOL-UG
+        locator: "St. Vincent de Paul Education Grant"
+        quote: "St. Vincent de Paul Education Grant Webpage (external scholarship)"
+
+  - id: mu-hea-bursaries
+    name: "HEA Scholarships and Bursaries (a list)"
+    institution: external
+    level: ug
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Name and link only on Maynooth's page. The provider's page hasn't been read."
+    evidence:
+      - source: SRC-MU-SCHOL-UG
+        locator: "HEA Scholarships and Bursaries (a list)"
+        quote: "HEA Scholarships and Bursaries (external scholarship)"
+
+  - id: mu-uversity
+    name: "Uversity Scholarships"
+    institution: external
+    level: ug
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "For adults doing their first degree, on the island of Ireland. Last year it opened in February 2026. The inventory has it as SCH-ROI-UVERSITY. The provider's page hasn't been read here."
+    evidence:
+      - source: SRC-MU-ACCESS-NEWS
+        locator: "News of 6 February 2026"
+        quote: "Uversity’s Scholarships are for adult learners who wish to complete a Bachelor’s (Ordinary or Higher) Degree, for the first time"
+
+  - id: mu-bord-na-mona
+    name: "Bord na Móna scholarship"
+    institution: external
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Name only. The faculty says it isn't run by Maynooth, but its students may be able to apply."
+    evidence:
+      - source: SRC-MU-FSE-SCHOL
+        locator: "Other scholarship opportunities"
+        quote: "Bord na Móna Google Generation Scholarship"
+
+  - id: mu-google-generation
+    name: "Google Generation Scholarship"
+    institution: external
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Name only. The faculty says it isn't run by Maynooth, but its students may be able to apply."
+    evidence:
+      - source: SRC-MU-FSE-SCHOL
+        locator: "Other scholarship opportunities"
+        quote: "Google Generation Scholarship"
+
+  - id: mu-loreal
+    name: "L'Oréal Women in Science"
+    institution: external
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Name only. The faculty says it isn't run by Maynooth, but its students may be able to apply."
+    evidence:
+      - source: SRC-MU-FSE-SCHOL
+        locator: "Other scholarship opportunities"
+        quote: "L’Oréal Women in Science"
+
+  - id: mu-tech4her
+    name: "Tech4Her"
+    institution: external
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Name only. The faculty says it isn't run by Maynooth, but its students may be able to apply."
+    evidence:
+      - source: SRC-MU-FSE-SCHOL
+        locator: "Other scholarship opportunities"
+        quote: "Tech4Her O'Reilly DEIJ Scholarship Programme"
+
+  - id: mu-oreilly
+    name: "O'Reilly DEIJ Scholarship Programme"
+    institution: external
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Name only. The faculty says it isn't run by Maynooth, but its students may be able to apply."
+    evidence:
+      - source: SRC-MU-FSE-SCHOL
+        locator: "Other scholarship opportunities"
+        quote: "O'Reilly DEIJ Scholarship Programme"
+
+  - id: mu-bending-spoons
+    name: "Bending Spoons Women in Computer Science Scholarship"
+    institution: external
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Name only. The faculty says it isn't run by Maynooth, but its students may be able to apply."
+    evidence:
+      - source: SRC-MU-FSE-SCHOL
+        locator: "Other scholarship opportunities"
+        quote: "The Bending Spoons Women in Computer Science Scholarship"
+
+  - id: mu-german-embassy
+    name: "German Embassy Award (NUI)"
+    institution: external
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "News of one past winner. No criteria, amount or dates."
+    evidence:
+      - source: SRC-MU-GERMAN-EMBASSY
+        locator: "Opening paragraph"
+        quote: "who was awarded one of the inaugural German Embassy awards at the NUI Awards ceremony in November"
+
+  - id: mu-george-moore
+    name: "George Moore Scholars"
+    institution: external
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "For a Master's in the USA, not at Maynooth. The page is old, and the provider's page hasn't been read."
+    evidence:
+      - source: SRC-MU-ANTHROPOLOGY
+        locator: "External Funding"
+        quote: "an all-Ireland scholarship programme which supports academically talented students who wish to undertake a Master's degree in the USA"
+
+  - id: mu-fulbright
+    name: "Fulbright Irish Awards"
+    institution: external
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Closed on 29 October 2026. Name only on Maynooth's page, and the provider's page hasn't been read."
+    evidence:
+      - source: SRC-MU-GRA-FUNDING
+        locator: "Other External Scholarships"
+        quote: "Fulbright Irish Awards (current call open to Thursday 29th October 2026)"
+
+  - id: mu-nui-travelling
+    name: "NUI Travelling Scholarships"
+    institution: external
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Likely to open in early 2027. Name only on Maynooth's page, and the provider's page hasn't been read."
+    evidence:
+      - source: SRC-MU-GRA-FUNDING
+        locator: "Other External Scholarships"
+        quote: "NUI Travelling Scholarships (call likely to open in early 2027)"
+
+  - id: mu-chilean
+    name: "Chilean Masters and PhD Scheme"
+    institution: external
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "No dates. Name only on Maynooth's page, and the provider's page hasn't been read."
+    evidence:
+      - source: SRC-MU-GRA-FUNDING
+        locator: "Other External Scholarships"
+        quote: "Chilean Masters and PhD Scheme"
+
+  - id: mu-teagasc-walsh
+    name: "Teagasc Walsh Fellowships"
+    institution: external
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "PhD posts, usually advertised in late spring. Name only on Maynooth's page, and the provider's page hasn't been read."
+    evidence:
+      - source: SRC-MU-GRA-FUNDING
+        locator: "Other External Scholarships"
+        quote: "Teagasc Walsh Fellowships Programme (advertisements for roles typically open in late spring / early summer)"
+
+  - id: mu-north-south
+    name: "North/South Postgraduate Scholarships"
+    institution: external
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Not open now. Name only on Maynooth's page, and the provider's page hasn't been read."
+    evidence:
+      - source: SRC-MU-GRA-FUNDING
+        locator: "Other External Scholarships"
+        quote: "North/South Postgraduate Scholarships (this call is not currently open)"
+
+  - id: mu-de-chastelain
+    name: "De Chastelain Scholarship"
+    institution: external
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Closed in March 2026. Name only on Maynooth's page, and the provider's page hasn't been read."
+    evidence:
+      - source: SRC-MU-GRA-FUNDING
+        locator: "Other External Scholarships"
+        quote: "De Chastelain Scholarship (call currently closed - application deadline was in March 2026)"
+
+  - id: mu-goi-ies
+    name: "Government of Ireland International Education Scholarships 2027"
+    institution: external
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "The call is expected in early 2027. Maynooth lists it for international students. Name only on Maynooth's page, and the provider's page hasn't been read."
+    evidence:
+      - source: SRC-MU-GRA-FUNDING
+        locator: "Other External Scholarships"
+        quote: "Government of Ireland International Education Scholarships 2027 (call goes out in early 2027)"
+
+  - id: mu-ireland-fellows
+    name: "Ireland Fellows Programme"
+    institution: external
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "No dates. Maynooth lists it for international students. Name only on Maynooth's page, and the provider's page hasn't been read."
+    evidence:
+      - source: SRC-MU-GRA-FUNDING
+        locator: "Other External Scholarships"
+        quote: "Ireland Fellows Programme"
+
+  - id: mu-hume
+    name: "Hume - Government of Ireland Doctoral Awards 2027-2028"
+    institution: INST-ROI-MU
+    level: pg
+    amount: "€25,000 a year, €4,000 expenses and EU fees, for 4 years"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "PhD only. Opens on 12 January 2027 and closes on 23 February 2027. Includes awards for women in science and for the Access Programme."
+    evidence:
+      - source: SRC-MU-HUME
+        locator: "Opening section"
+        quote: "The annual four year scholarship offers a €25,000 stipend, €4,000 research expenses plus EU fees each year."
+
+  - id: mu-research-call-2027
+    name: "Maynooth funding call to replace the Government of Ireland Postgraduate Scholarship"
+    institution: INST-ROI-MU
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "For research degrees. Details are due in January 2027."
+    evidence:
+      - source: SRC-MU-GRA-FUNDING
+        locator: "Research Ireland Postgraduate Funding Opportunities"
+        quote: "From 2027, Maynooth University will run a funding call to replace these schemes."
+
+  - id: mu-mu-doctoral
+    name: "MU Doctoral Scholarships"
+    institution: INST-ROI-MU
+    level: pg
+    amount: "€25,000 a year and full fees"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "PhD only. Departments offer these one at a time. These terms are for people who started in 2026/27."
+    evidence:
+      - source: SRC-MU-PHD-TERMS
+        locator: "Mode of study and eligibility"
+        quote: "Applicants must be new entrants to their PhD programme and commencing in AY 2026-2027."
+
+  - id: mu-nursing-phd
+    name: "PhD Doctoral Prize, School of Nursing"
+    institution: INST-ROI-MU
+    level: pg
+    amount: "part-time EU fees for up to 6 years"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "PhD only, for registered nurses living in Ireland during the course. Closes on 31 March 2027."
+    evidence:
+      - source: SRC-MU-GRA-FUNDING
+        locator: "Open Calls for PhD Scholarships"
+        quote: "PhD Doctoral Prize (Part-time) Nursing Dr Katja Savolainen 5pm, (Irish time) 31st March 2027"
+
+  - id: mu-ardu
+    name: "ARDÚ Doctoral Scholarships"
+    institution: INST-ROI-MU
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "PhD only: 24 projects in Science and Engineering. Most are closed, and the last date shown is 30 November 2026."
+    evidence:
+      - source: SRC-MU-ARDU
+        locator: "Opening section"
+        quote: "24 PhD researchers working across three of the University’s Research Beacons"
+
+  - id: mu-law-doctoral
+    name: "School of Law and Criminology Doctoral Scholarship"
+    institution: INST-ROI-MU
+    level: pg
+    amount: "€25,000 a year and fees"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "PhD only. Closed on 9 June 2026."
+    evidence:
+      - source: SRC-MU-LAW-PHD
+        locator: "Value of the scholarship"
+        quote: "Student stipend: €25,000 per annum Annual Tuition Fees Support"
+
+  - id: mu-business-doctoral
+    name: "School of Business Doctoral Scholarship"
+    institution: INST-ROI-MU
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "PhD only. The page we read names it without an amount or dates."
+    evidence:
+      - source: SRC-MU-BUSINESS-PHD
+        locator: "Other scholarships"
+        quote: "In addition to the School of Business Doctoral Scholarship, Maynooth University also offers several other scholarships."
+
+  - id: mu-teagasc-economics
+    name: "Teagasc PhD Scholarship, Economics"
+    institution: external
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "PhD only. Closed on 1 June 2026."
+    evidence:
+      - source: SRC-MU-FSS-FUNDING
+        locator: "Postgraduate Researchers"
+        quote: "Teagasc PhD Scholarship Economics. Closing date 5pm on 1st June 2026"
+
+  - id: mu-p2green
+    name: "P2GreeN PhD researcher"
+    institution: INST-ROI-MU
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "PhD only. Closed on 17 February 2023."
+    evidence:
+      - source: SRC-MU-LAW-PHD-OTHER
+        locator: "Main text"
+        quote: "Closing Date: 23:30hrs (local Irish time) on 17th February 2023"
+
+  - id: mu-research-travel-fund
+    name: "Postgraduate Research Travel Fund"
+    institution: INST-ROI-MU
+    level: pg
+    amount: "up to €300 to €800"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For research degrees only, for travel to a conference or course. The last deadline was 18 December 2026."
+    evidence:
+      - source: SRC-MU-GRA-FUNDING
+        locator: "Terms and Conditions of the Postgraduate Research Travel Fund"
+        quote: "Applicants must be registered for a research degree (PhD, Master’s by Research, Professional or Practitioner Doctorate) at Maynooth University (MU)"
+
+  - id: mu-collins-kitchin
+    name: "Postgraduate Travel Fund and Collins Kitchin Fund (Anthropology)"
+    institution: INST-ROI-MU
+    level: pg
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For research students in Anthropology. No closing date. The page is old."
+    evidence:
+      - source: SRC-MU-ANTHROPOLOGY
+        locator: "Postgraduate Travel Fund and Collins Kitchin Fund"
+        quote: "designed to support research students in presenting at conferences as part of their research programme"
+
+  - id: mu-nui-doctoral-travelling
+    name: "NUI Doctoral Travelling Studentships"
+    institution: external
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "PhD only. The page describes 2020."
+    evidence:
+      - source: SRC-MU-ANTHROPOLOGY
+        locator: "External Funding"
+        quote: "In 2020, the maximum value of a full Travelling Doctoral Studentship for NUI students will be €24,000 per annum"
+
+  - id: mu-wenner-gren
+    name: "Wenner-Gren Foundation grants"
+    institution: external
+    level: pg
+    amount: "not_stated"
+    ni: stated
+    roi: stated
+    decision: include
+    why: "PhD only, in anthropology. The page is old."
+    evidence:
+      - source: SRC-MU-ANTHROPOLOGY
+        locator: "External Funding"
+        quote: "Wenner-Gren Foundation grants are open to PhD students of any nationality or country of residence."
+
+  - id: mu-emslie-horniman
+    name: "Emslie Horniman Anthropological Scholarship Fund"
+    institution: external
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: stated
+    decision: include
+    why: "PhD only, for anthropology research abroad. The page is old."
+    evidence:
+      - source: SRC-MU-ANTHROPOLOGY
+        locator: "External Funding"
+        quote: "is open to PhD students in the Republic of Ireland"
+
+  - id: mu-open-society
+    name: "Open Society Civil Society Scholar Awards"
+    institution: external
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "PhD only, for citizens of certain countries, which the page doesn't name. The page is old."
+    evidence:
+      - source: SRC-MU-ANTHROPOLOGY
+        locator: "External Funding"
+        quote: "social science doctoral students and university faculty who are citizens of eligible countries"
+
+  - id: mu-wellcome
+    name: "Wellcome Trust Doctoral Studentships"
+    institution: external
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "PhD only, on health topics. The page is old."
+    evidence:
+      - source: SRC-MU-ANTHROPOLOGY
+        locator: "External Funding"
+        quote: "This scheme enables researchers to undertake humanities or social science doctoral degrees in any area of health."
+
+  - id: mu-vp-international
+    name: "Vice President International Scholar Award"
+    institution: INST-ROI-MU
+    level: pg
+    amount: "€7,500 off fees"
+    ni: excluded
+    roi: excluded
+    decision: exclude
+    why: "Only for students who pay non-EU fees."
+    evidence:
+      - source: SRC-MU-INTL
+        locator: "Vice President International Scholar Award"
+        quote: "The Vice President International Scholar Award offers a €7,500 tuition fee discount to two outstanding Postgraduate Taught international applicants"
+
+  - id: mu-international-excellence
+    name: "International Excellence Scholarship"
+    institution: INST-ROI-MU
+    level: pg
+    amount: "€5,000 off fees"
+    ni: excluded
+    roi: excluded
+    decision: exclude
+    why: "Only for students who pay non-EU fees."
+    evidence:
+      - source: SRC-MU-INTL
+        locator: "Maynooth University International Excellence Scholarship"
+        quote: "awards a €5,000 tuition fee discount (for one year) to six exceptional Postgraduate Taught international students"
+
+  - id: mu-international-loyalty
+    name: "International Loyalty Scholarship"
+    institution: INST-ROI-MU
+    level: pg
+    amount: "€1,500 off fees"
+    ni: excluded
+    roi: excluded
+    decision: exclude
+    why: "Only for students who pay non-EU fees."
+    evidence:
+      - source: SRC-MU-INTL
+        locator: "Maynooth University International Loyalty Scholarship"
+        quote: "Must be a non-EU fee paying student. Must be a Maynooth University international alumni."
+
+  - id: mu-international-merit
+    name: "International Merit Award"
+    institution: INST-ROI-MU
+    level: ug_pg
+    amount: "€2,000"
+    ni: excluded
+    roi: excluded
+    decision: exclude
+    why: "Only for students who pay non-EU fees."
+    evidence:
+      - source: SRC-MU-INTL
+        locator: "Maynooth University International Merit Award"
+        quote: "Be a Non-EU fee-paying student. Hold an offer for a full-time undergraduate or postgraduate programme at Maynooth University."
+
+  - id: mu-international-guaranteed
+    name: "Guaranteed Postgraduate Scholarships"
+    institution: INST-ROI-MU
+    level: pg
+    amount: "€3,000 or €5,000 off fees"
+    ni: excluded
+    roi: excluded
+    decision: exclude
+    why: "Only for students who pay non-EU fees."
+    evidence:
+      - source: SRC-MU-INTL
+        locator: "Guaranteed Postgraduate Scholarships"
+        quote: "Be a Non-EU fee-paying student. Apply for one of the eligible full-time postgraduate programmes listed above."
+
+  - id: mu-international-emergency
+    name: "International Student Emergency Fund"
+    institution: INST-ROI-MU
+    level: not_stated
+    amount: "not_stated"
+    ni: excluded
+    roi: excluded
+    decision: exclude
+    why: "Only for international students. The Student Emergency Fund is for everyone else."
+    evidence:
+      - source: SRC-MU-BUDGETING
+        locator: "Information for International Students"
+        quote: "The International Student Emergency Fund is a fund limited to international students"
+
+  - id: mu-sport-changes-life
+    name: "Sport Changes Life Victory Scholarship"
+    institution: INST-ROI-MU
+    level: not_stated
+    amount: "not_stated"
+    ni: excluded
+    roi: excluded
+    decision: exclude
+    why: "Only for students from the United States."
+    evidence:
+      - source: SRC-MU-SPORT-BASKETBALL
+        locator: "Main text"
+        quote: "For US-based students, the University also offers Sport Changes Life’ Victory Scholarship programme"
+
+  - id: mu-us-ireland-alliance
+    name: "US-Ireland Alliance Scholarship Program"
+    institution: external
+    level: not_stated
+    amount: "not_stated"
+    ni: excluded
+    roi: excluded
+    decision: exclude
+    why: "Only for applicants from the United States."
+    evidence:
+      - source: SRC-MU-INTL
+        locator: "External Scholarships"
+        quote: "US-Ireland Alliance Scholarship Program (US applicants only)"
+
+  - id: mu-claddagh
+    name: "Claddagh Scholarship"
+    institution: external
+    level: not_stated
+    amount: "not_stated"
+    ni: excluded
+    roi: excluded
+    decision: exclude
+    why: "Only for Chinese students."
+    evidence:
+      - source: SRC-MU-INTL
+        locator: "External Scholarships"
+        quote: "Claddagh Scholarship - Chinese Students"
+
+  - id: mu-wemakescholars
+    name: "WeMakeScholars"
+    institution: external
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Name only, on the page for international students."
+    evidence:
+      - source: SRC-MU-INTL
+        locator: "External Scholarships"
+        quote: "WeMakeScholars"

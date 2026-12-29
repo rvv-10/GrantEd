@@ -1,0 +1,18 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-MU-FORAN
+name: Foran Family Scholarship in Law and Criminology (Maynooth)
+organisation: ORG-MU
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.maynoothuniversity.ie/law/scholarships
+description: €4,000 for a final-year Law and Criminology student at Maynooth with a 2.1 average.
+description_source:
+  source: SRC-MU-LAW-FORAN
+  locator: Eligibility criteria, 1
+  quote: "Be a registered final year student for academic year 2026/27 on a full-time Level 8 qualification (undergraduate) within the School of Law and Criminology"

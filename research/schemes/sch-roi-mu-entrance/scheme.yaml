@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-MU-ENTRANCE
+name: Entrance Scholarship (Maynooth)
+organisation: ORG-MU
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: false
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.maynoothuniversity.ie/study-maynooth/undergraduate-studies/scholarships
+description: >-
+  €1,000 for new first-year students at Maynooth who get 575 CAO points or more. You get it
+  automatically.
+description_source:
+  source: SRC-MU-SCHOL-UG
+  locator: Maynooth University Entrance Scholarships
+  quote: "The €1,000 Entrance Scholarship is automatically awarded to incoming first-year students who apply through the Central Applications Office (CAO) and achieve 575 CAO points or higher in their school-leaving examinations."

@@ -559,3 +559,378 @@ schemes:
     notes: >-
       Drafted 29 Dec (2026-27). For Gaelic Players Association members. Closed on 14 August 2026,
       though the page still says open.
+
+  - id: SCH-ROI-MU-EMERGENCY
+    name: Student Emergency Fund (Maynooth)
+    jurisdiction: ROI
+    benefit_type: grant
+    category: hardship
+    provider: Maynooth University
+    applies_to: current
+    discretionary: true
+    priority: 40
+    primary_source: SRC-MU-FUNDING
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec (2026-27 drafted). Ongoing, with no amount or dates published. Students see
+      the budgeting advisor first.
+
+  - id: SCH-ROI-MU-LOAN
+    name: Short Term Loan (Maynooth)
+    jurisdiction: ROI
+    benefit_type: loan
+    category: hardship
+    provider: Maynooth University
+    applies_to: current
+    discretionary: true
+    priority: 41
+    primary_source: SRC-MU-FUNDING
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27 drafted). A repayable loan of at most €50. Ongoing.
+
+  - id: SCH-ROI-MU-FOOD
+    name: Emergency Food Voucher (Maynooth)
+    jurisdiction: ROI
+    benefit_type: grant
+    category: hardship
+    provider: Maynooth University
+    applies_to: current
+    discretionary: true
+    priority: 42
+    primary_source: SRC-MU-FUNDING
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27 drafted). A €30 Aldi card, given on the day. Ongoing.
+
+  - id: SCH-ROI-MU-DISABILITY
+    name: Undergraduate Scholarship for Students with Disabilities (Maynooth)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: disability
+    provider: Maynooth University
+    applies_to: current
+    discretionary: true
+    priority: 43
+    primary_source: SRC-MU-DISABILITY
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec (2026-27 drafted). Opens in February 2027 for this year's first-years. The
+      income limit on the page is last year's.
+
+  - id: SCH-ROI-MU-KICKSTART
+    name: KickStart Scholarship (Maynooth)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Maynooth University
+    applies_to: both
+    discretionary: true
+    priority: 44
+    primary_source: SRC-MU-KICKSTART
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27 drafted). The page gives no amount, dates or way to apply.
+
+  - id: SCH-ROI-MU-SANCTUARY
+    name: University of Sanctuary Scholarship (Maynooth)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Maynooth University
+    applies_to: both
+    discretionary: true
+    priority: 45
+    primary_source: SRC-MU-SANCTUARY
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec (2026-27 drafted). The 2026/27 round is closed. The next is expected in
+      February 2027.
+
+  - id: SCH-ROI-MU-EXILE-PME
+    name: Excellence in Exile Professional Master of Education Scholarship (Maynooth)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Maynooth University
+    applies_to: prospective
+    discretionary: true
+    priority: 46
+    primary_source: SRC-MU-PME-EXILE
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec (2026-27 drafted). New this year. Open from 7 December 2026 to 11 January
+      2027, for September 2027.
+
+  - id: SCH-ROI-MU-ENTRANCE
+    name: Entrance Scholarship (Maynooth)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Maynooth University
+    applies_to: prospective
+    discretionary: false
+    priority: 47
+    primary_source: SRC-MU-SCHOL-UG
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27 drafted). Automatic at 575 CAO points or more.
+
+  - id: SCH-ROI-MU-SPORT
+    name: Sport Scholarships (Maynooth)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Maynooth University
+    applies_to: both
+    discretionary: true
+    priority: 48
+    primary_source: SRC-MU-SPORT
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec (2026-27 drafted). One application for every sport, closing on 1 April each
+      year. No amount published.
+
+  - id: SCH-ROI-MU-GAA-PG
+    name: MUGAA/GPA Enhanced Scholarship for postgraduates (Maynooth)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Maynooth University
+    applies_to: both
+    discretionary: true
+    priority: 49
+    primary_source: SRC-MU-SPORT
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27 drafted). Apply in June. No amount published.
+
+  - id: SCH-ROI-MU-MUSIC-ENTRANCE
+    name: Music Entrance Scholarship, MH103 (Maynooth)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Maynooth University
+    applies_to: prospective
+    discretionary: false
+    priority: 50
+    primary_source: SRC-MU-SCHOL-UG
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27 drafted). Automatic, for one student a year.
+
+  - id: SCH-ROI-MU-MUSIC-SECOND
+    name: Music Scholarship for second-year students (Maynooth)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Maynooth University
+    applies_to: current
+    discretionary: true
+    priority: 51
+    primary_source: SRC-MU-SCHOL-UG
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27 drafted). No amount or dates published.
+
+  - id: SCH-ROI-MU-BARRETT
+    name: W.A. Barrett Scholarship in Engineering (Maynooth)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Maynooth University
+    applies_to: current
+    discretionary: true
+    priority: 52
+    primary_source: SRC-MU-EE-SCHOL
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27 drafted). Closed on 8 November 2026.
+
+  - id: SCH-ROI-MU-ENDRESS
+    name: Endress+Hauser Scholarship in Engineering (Maynooth)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Maynooth University
+    applies_to: current
+    discretionary: true
+    priority: 53
+    primary_source: SRC-MU-EE-SCHOL
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec (2026-27 drafted). The page still shows the 2025/26 round. Ask about 2026/27.
+
+  - id: SCH-ROI-MU-GLENVEAGH
+    name: Glenveagh Scholarship (Maynooth)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Maynooth University
+    applies_to: current
+    discretionary: true
+    priority: 54
+    primary_source: SRC-MU-GLENVEAGH
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27 drafted). Closed on 11 October 2026.
+
+  - id: SCH-ROI-MU-MULLIGAN
+    name: Ivan Mulligan Memorial Scholarship (Maynooth)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Maynooth University
+    applies_to: current
+    discretionary: true
+    priority: 55
+    primary_source: SRC-MU-MULLIGAN
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27 drafted). The leaflet says 29 November with no year.
+
+  - id: SCH-ROI-MU-OCONNOR
+    name: Brigid O'Connor Women in Science Scholarship (Maynooth)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Maynooth University
+    applies_to: current
+    discretionary: true
+    priority: 56
+    primary_source: SRC-MU-SCHOL-UG
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec (2026-27 drafted). For 2026/27. The leaflet says 13 November with no year.
+
+  - id: SCH-ROI-MU-FORAN
+    name: Foran Family Scholarship in Law and Criminology (Maynooth)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Maynooth University
+    applies_to: current
+    discretionary: true
+    priority: 57
+    primary_source: SRC-MU-LAW-FORAN
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27 drafted). Closed on 31 August 2026.
+
+  - id: SCH-ROI-MU-TRACEY
+    name: Tracey Solicitors Scholarship in Law and Criminology (Maynooth)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Maynooth University
+    applies_to: current
+    discretionary: true
+    priority: 58
+    primary_source: SRC-MU-LAW-SCHOL
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec (2026-27 drafted). The web page and the PDF give different closing dates. Both
+      have passed.
+
+  - id: SCH-ROI-MU-MATHESON
+    name: Matheson Scholarship in Law (Maynooth)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Maynooth University
+    applies_to: current
+    discretionary: true
+    priority: 59
+    primary_source: SRC-MU-LAW-MATHESON
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27 drafted). Closed on 12 October 2026.
+
+  - id: SCH-ROI-MU-ALG
+    name: A&L Goodbody Student Awards in Law (Maynooth)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Maynooth University
+    applies_to: current
+    discretionary: true
+    priority: 60
+    primary_source: SRC-MU-LAW-ALG
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec (2026-27 drafted). One application for the scholarship and the bursaries.
+      Closed on 12 October 2026.
+
+  - id: SCH-ROI-MU-LAW-PG
+    name: School of Law and Criminology Postgraduate Scholarship (Maynooth)
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: scholarship
+    provider: Maynooth University
+    applies_to: prospective
+    discretionary: true
+    priority: 61
+    primary_source: SRC-MU-LAW-SCHOL
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27 drafted). Closed on 9 July 2026.
+
+  - id: SCH-ROI-MU-MASTERS
+    name: Taught Master's Scholarships 2027 (Maynooth)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Maynooth University
+    applies_to: prospective
+    discretionary: true
+    priority: 62
+    primary_source: SRC-MU-PG-FUNDING
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec (2026-27 drafted). Opens in February 2027. Maynooth's own page about it
+      couldn't be read.
+
+  - id: SCH-ROI-MU-LANGUAGES
+    name: Modern Languages Postgraduate Scholarships 2027 (Maynooth)
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: scholarship
+    provider: Maynooth University
+    applies_to: prospective
+    discretionary: true
+    priority: 63
+    primary_source: SRC-MU-PG-LANGUAGES
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec (2026-27 drafted). Closes on 30 April 2027, for September 2027. Half of
+      tuition fees.
+
+  - id: SCH-ROI-MU-MBA
+    name: MBA Excellence Scholarship (Maynooth)
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: scholarship
+    provider: Maynooth University
+    applies_to: prospective
+    discretionary: true
+    priority: 64
+    primary_source: SRC-MU-PG-MBA
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27 drafted). Closes on 30 May 2027, for 2027/28.
+
+  - id: SCH-ROI-MU-30CLUB
+    name: 30% Club Scholarship (Maynooth)
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: scholarship
+    provider: Maynooth University
+    applies_to: prospective
+    discretionary: true
+    priority: 65
+    primary_source: SRC-MU-PG-30CLUB
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec (2026-27 drafted). The next round opens in spring 2027. One full-fee
+      scholarship.
+
+  - id: SCH-ROI-MU-ECONOMICS
+    name: Edgeworth Graduate Student Scholarship in Economics (Maynooth)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Maynooth University
+    applies_to: prospective
+    discretionary: true
+    priority: 66
+    primary_source: SRC-MU-PG-ECONOMICS
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec (2026-27 drafted). Closes on 2 July 2027 for Irish and EU students. Non-EU
+      students come first.

@@ -1,0 +1,135 @@
+# University of Sanctuary Scholarship (Maynooth), academic year 2026/27. Drafted by Claude on
+# 2026-12-29 (ADR 0005). The rules come from FAQs about the round for 2026/27. The page says the round
+# for 2027/28 is expected in February 2027. Maynooth's page doesn't give the year's first and last
+# day, so the dates are SUSI's. That is an interpretation.
+
+scheme: SCH-ROI-MU-SANCTUARY
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-MU-SANCTUARY
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: Courses that started in September 2026
+      opens: 2026-02-19
+      closes: 2026-03-20
+      basis: official
+      source: SRC-MU-SANCTUARY
+      locator: When does the call close
+      quote: "The call will close at 5pm on Friday 20th of March 2026."
+    - applies_to: Courses starting in September 2027
+      opens: not_stated
+      closes: not_stated
+  opens_source:
+    source: SRC-MU-SANCTUARY
+    locator: When does the call open
+    quote: "The call will open at 10am on Thursday the 19th of February 2026."
+  closes_rule: >-
+    For courses starting in September 2027, applications are expected to open in February 2027. No
+    closing date is given yet.
+  closes_rule_source:
+    source: SRC-MU-SANCTUARY
+    locator: Sanctuary Scholarships 2027/28
+    quote: "We expect applications to open for the Sanctuary Scholarship 2027/28 programme in February 2027."
+  method: >-
+    Apply for your course first, through the CAO or MU Apply, then fill in the online scholarship
+    form. Do both before the closing date. If you're shortlisted, there's an interview. New students
+    come first, but current students can apply.
+  method_source:
+    source: SRC-MU-SANCTUARY
+    locator: What happens after I submit my application?
+    quote: "Reviewers will check that applicants have applied for/ have been offered an undergraduate course via the CAO application process or a postgraduate course via the MU Apply process."
+  url: https://www.maynoothuniversity.ie/edi/excellence-exile/university-of-sanctuary
+  required_documents: >-
+    Proof of your protection status and a personal statement. A reference is optional. GrantEd never
+    asks for these.
+  required_documents_source:
+    source: SRC-MU-SANCTUARY
+    locator: Who is eligible
+    quote: "Applicants must be registered with the Department of Justice, and documentation of status will be required."
+
+amounts:
+  - component: stipend
+    amount: 5000
+    amount_type: up_to
+    currency: EUR
+    benefit_type: scholarship
+    paid_to: student
+    frequency: per_academic_year
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    calculation_note: >-
+      Paid in two parts. You also get a fee waiver and money towards a laptop, but no figure is
+      given for those. These are from the 2026/27 round.
+    source: SRC-MU-SANCTUARY
+    locator: What supports does the Sanctuary Scholarship include?
+    quote: "Up to €5,000 stipend to be paid in two instalments throughout the academic year for the duration of studies"
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_maynooth
+            plain_english: You're studying at Maynooth University, or you will be.
+            field: college
+            operator: equals
+            value: maynooth
+            basis: official
+            source: SRC-MU-SANCTUARY
+            locator: What is the University of Sanctuary Scholarship?
+            quote: "MU established a Sanctuary Scholarships Scheme for students living in Ireland, from an asylum-seeking or refugee background wishing to study at the University"
+        - condition:
+            id: full_time
+            plain_english: You're a full-time student.
+            field: study_mode
+            operator: equals
+            value: full_time
+            basis: official
+            source: SRC-MU-SANCTUARY
+            locator: Does the scholarship cover part-time courses?
+            quote: "No, the scholarship is for full-time courses only."
+        - condition:
+            id: not_a_phd
+            plain_english: Your course isn't a PhD (NFQ level 10).
+            field: course_nfq_level
+            operator: less_than_or_equal
+            value: 9
+            basis: official
+            source: SRC-MU-SANCTUARY
+            locator: What level courses can I apply for?
+            quote: "The scholarship is offered at Undergraduate and Postgraduate level. PhD scholarships are not currently offered on this programme."
+        - manual:
+            id: protection_status
+            kind: check
+            plain_english: >-
+              You live in Ireland and are an international protection applicant, a refugee, or have
+              subsidiary protection or leave to remain.
+            basis: official
+            source: SRC-MU-SANCTUARY
+            locator: Who is eligible
+            quote: "(1) International protection applicants in Ireland; and (2) Refugees, beneficiaries of subsidiary protection, and those with leave to remain in Ireland"
+            note: GrantEd never asks for your status.
+        - manual:
+            id: no_state_support
+            kind: check
+            plain_english: >-
+              You can't get state support for your studies, such as free fees or a SUSI grant. The
+              Back to Education Allowance doesn't rule you out.
+            basis: official
+            source: SRC-MU-SANCTUARY
+            locator: Who is eligible
+            quote: "who do not have access to state support for their studies (meaning ‘free fees’, the state Student Support Scheme , SUSI grant, social welfare payments)"

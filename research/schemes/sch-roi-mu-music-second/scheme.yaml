@@ -1,0 +1,19 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-MU-MUSIC-SECOND
+name: Music Scholarship for second-year students (Maynooth)
+organisation: ORG-MU
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.maynoothuniversity.ie/study-maynooth/undergraduate-studies/scholarships
+description: >-
+  One scholarship a year for a second-year Music student at Maynooth, based on end-of-year results.
+description_source:
+  source: SRC-MU-SCHOL-UG
+  locator: Maynooth University Music Scholarship for second year students
+  quote: "The Head of the Maynooth University Music Department awards one undergraduate music scholar each year."

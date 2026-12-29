@@ -1,0 +1,127 @@
+# Short Term Loan (Maynooth), academic year 2026/27. Drafted by Claude on 2026-12-29 (ADR 0005). No
+# dates are published. Maynooth's page doesn't give the year's first and last day, so the dates are
+# SUSI's. That is an interpretation.
+
+scheme: SCH-ROI-MU-LOAN
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-MU-BUDGETING-FAQ
+  - SRC-MU-FUNDING
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: When you have an emergency during the year
+      opens: not_stated
+      closes: not_stated
+  closes_rule: >-
+    No closing date is given. The Student Support Hub takes applications on working days at 10am or
+    2:30pm.
+  closes_rule_source:
+    source: SRC-MU-BUDGETING-FAQ
+    locator: Short-Term Loan
+    quote: "Apply at the Student Support Hub any working day at 10 am or 2:30 pm."
+  method: Go to the Student Support Services Hub in the Student Services Centre, North Campus.
+  method_source:
+    source: SRC-MU-FUNDING
+    locator: Short Term Loan, How to apply?
+    quote: "You apply by visiting the Student Support Services Hub, upper ground floor, Student Services Centre, North Campus."
+  url: https://www.maynoothuniversity.ie/campus-life/student-budgeting-advice-service/financial-supportfunding
+  required_documents: not_stated
+
+amounts:
+  - component: short term loan
+    amount: 50
+    amount_type: up_to
+    currency: EUR
+    benefit_type: loan
+    paid_to: student
+    frequency: one_off
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    calculation_note: >-
+      This is one loan, not a yearly payment. You must pay it back in full before you can ask for
+      another.
+    source: SRC-MU-BUDGETING-FAQ
+    locator: Short-Term Loan
+    quote: "The Short-Term Loan is usually for a small amount (maximum €50.00)"
+    paid_to_source:
+      source: SRC-MU-FUNDING
+      locator: Short Term Loan, How is funding paid?
+      quote: "It is lodged to your bank account as soon as possible."
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_maynooth
+            plain_english: You're studying at Maynooth University, or you will be.
+            field: college
+            operator: equals
+            value: maynooth
+            basis: official
+            source: SRC-MU-FUNDING
+            locator: Short Term Loan, Who can apply?
+            quote: "All registered students of Maynooth University and St. Patrick’s Pontifical University can apply"
+            note: >-
+              Students of St Patrick's Pontifical University, Maynooth can apply too. GrantEd
+              doesn't list that college.
+        - condition:
+            id: course_1_year
+            plain_english: Your course lasts at least 1 year. Full-time and part-time both count.
+            field: course_length_years
+            operator: greater_than_or_equal
+            value: 1
+            basis: official
+            source: SRC-MU-FUNDING
+            locator: Short Term Loan, Who can apply?
+            quote: "you must be completing a full or part time course of at least 1 year's duration leading to a Level 6-10 qualification on the National Framework of Qualifications"
+        - condition:
+            id: nfq_level_6_or_higher
+            plain_english: Your course is at NFQ level 6 to 10.
+            field: course_nfq_level
+            operator: greater_than_or_equal
+            value: 6
+            basis: official
+            source: SRC-MU-FUNDING
+            locator: Short Term Loan, Who can apply?
+            quote: "you must be completing a full or part time course of at least 1 year's duration leading to a Level 6-10 qualification on the National Framework of Qualifications"
+        - manual:
+            id: sudden_emergency
+            kind: check
+            plain_english: >-
+              You have a sudden emergency. The loan can't pay for regular bills such as rent or your
+              phone.
+            basis: official
+            source: SRC-MU-FUNDING
+            locator: Short Term Loan, What is covered?
+            quote: "Unexpected or unplanned events, emergency situations. Ongoing commitments such as rent, mobile phone costs etc. are excluded."
+        - manual:
+            id: earlier_loan_repaid
+            kind: check
+            plain_english: If you've had this loan before, you've paid it all back.
+            basis: official
+            source: SRC-MU-BUDGETING-FAQ
+            locator: Short-Term Loan
+            quote: "you can only apply for a second or subsequent short-term loan if the previous loan has been repaid in full"
+        - manual:
+            id: advisor_agrees
+            kind: check
+            plain_english: The budgeting advisor agrees to the loan. They look at each case.
+            basis: official
+            source: SRC-MU-FUNDING
+            locator: Short Term Loan, What is this Loan?
+            quote: "is given out at the discretion of the Budgeting Advisor on a case by case basis"

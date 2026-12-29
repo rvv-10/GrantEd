@@ -3108,3 +3108,745 @@ sources:
         by: claude
         content_hash: sha256:0a1c7e5991101aa0170b46175bb03aa4d819a6952abf120d2dd63aa94a9b3f14
     notes: "For United States nationals."
+
+  - id: SRC-MU-SCHOL-UG
+    title: "Undergraduate scholarships (Maynooth University)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/study-maynooth/undergraduate-studies/scholarships
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:757b479d0e632028f19d69825361c5505a45ec832bd859464c4a551e9b22f716
+    notes: "The university's own awards and links to external ones. Headed 2027, with some 2026/27 awards."
+
+  - id: SRC-MU-FUNDING
+    title: "Financial support and funding (Maynooth University)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/campus-life/student-budgeting-advice-service/financial-supportfunding
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:36282fb99da3896757c3f3f029b164f0ffeec6620f010064ff3967d04176663a
+    notes: "Student Emergency Fund, Short Term Loan and Emergency Food Vouchers. Undated."
+
+  - id: SRC-MU-BUDGETING
+    title: "Student Budgeting Advice Service (Maynooth University)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/student-services/student-budgeting-advice-service
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:c7d6d52e2953585c773ecde6f08c04627b8be18b20d51ebde8d1e73a850ff6b5
+    notes: "Clinics, 1916 Bursary dates, accommodation help. Shows 2026/27 dates next to some 2025/26 SUSI text."
+
+  - id: SRC-MU-BUDGETING-FAQ
+    title: "Student Budgeting Advice Service FAQ (Maynooth University)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/student-services/student-budgeting-advice-service/faq
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:d340da797b6ce28ba41a38693d3395feb045d4cc8213a74e449449b73cd2f679
+    notes: "Gives the most a Short Term Loan can be. Undated."
+
+  - id: SRC-MU-SAF
+    title: "Student Assistance Fund 2026/27 (Maynooth University)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/access-office/SAF
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:f34b368c9d6ed35571ddfbd5c089a6fc56081db72bbcc77eb1068044ab12ac45
+    notes: "Local dates and steps for the national fund."
+
+  - id: SRC-MU-FEES-POLICY
+    title: "Fees and Grants Office Policy v26.8.26 (Maynooth University)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/sites/default/files/assets/document/MASTER%20F%26G%20POLICY%20%28v26.8.26%29.pdf
+    source_type: pdf
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:974706fdceea3493637c55140c7574c770a4498a2b668444768f2dee20299419
+    notes: "Includes the medical tuition fee waiver."
+
+  - id: SRC-MU-KICKSTART
+    title: "KickStart Scholarship (Maynooth University)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/access-office/kickstart-scholarship
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:85e85dd7c21317e6b32fb4670d2c90fe4e9f64053513e844b94a57856e58a231
+    notes: "No amount, dates or way to apply. Undated."
+
+  - id: SRC-MU-DISABILITY
+    title: "Supporting Students with Disabilities (Maynooth University)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/disability
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:70ec1eea49db2dddf2ce4401fbcd9f3d403b41c79c1804bfa1ee5480dc6815f9
+    notes: "Includes the undergraduate scholarship for students with disabilities. Its income year and FSD criteria are last year's."
+
+  - id: SRC-MU-ACCESS-NEWS
+    title: "Maynooth Access Programme news (Maynooth University)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/access-office/news
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:fd50c44e758040f158f7482f04bf945f29bd508a7e564cc4efad8cfe3166abbc
+    notes: "Shows that last year's disability scholarship closed on 27 February 2026."
+
+  - id: SRC-MU-HEAR
+    title: "Higher Education Access Route (Maynooth University)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/study-maynooth/tackling-educational-disadvantage-hear
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:781161035ab9617f24cc47b8a1167f026989af0c246cbadfc485a2dde40ebe3a
+    notes: "Financial supports and a laptop for HEAR entrants. Undated."
+
+  - id: SRC-MU-PME-EXILE
+    title: "Excellence in Exile Professional Master of Education Scholarship (Maynooth University)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/edi/excellence-exile/mu-excellence-exile-professional-master-education-scholarship-pme
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:162511a4b383d9ada51754e4a25df9b732d925c9858b0f537ec31ec6c73dfbf3
+    notes: "Open 7 December 2026 to 11 January 2027."
+
+  - id: SRC-MU-SANCTUARY
+    title: "University of Sanctuary scholarships (Maynooth University)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/edi/excellence-exile/university-of-sanctuary
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:635ba625ef1649cfa03e1c12cbe5ac79cd9b96f1c74625cd4bbc2db727f50e2a
+    notes: "FAQs describe the 2026/27 round. The 2027/28 round is expected in February 2027."
+
+  - id: SRC-MU-EE-SCHOL
+    title: "Electronic Engineering undergraduate scholarships (Maynooth University)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/electronic-engineering/scholarships
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:2bda8c339e09da557bff94429fd6fe7c07376d4907fc91b150918fdc1a897dec
+    notes: "W.A. Barrett and Glenveagh are for 2026/27. The Endress+Hauser part still shows 2025/26."
+
+  - id: SRC-MU-GLENVEAGH
+    title: "Glenveagh Scholarship leaflet (Maynooth University)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/sites/default/files/assets/document/Glenveagh%20Scholarship%20at%20MU%20Flyer.pdf
+    source_type: pdf
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:c9d118750b5dd503d1ad8c5fdf5e0e89727c503f7bb01411c9ca3422bb181e58
+    notes: "For 2026/27."
+
+  - id: SRC-MU-MULLIGAN
+    title: "Ivan Mulligan Memorial Scholarship leaflet (Maynooth University)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/sites/default/files/assets/document/10112026%20Promotional%20Leaflet%20Ivan%20Mulligan%20Memorial%20Scholarship%20Final.pdf
+    source_type: pdf
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:b74fc90f68d4a0f0c51364dab07f3f201db736bd276e51bfbd657b6008edbf16
+    notes: "Closing date has no year."
+
+  - id: SRC-MU-OCONNOR
+    title: "Brigid O'Connor Women in Science Scholarship leaflet (Maynooth University)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/sites/default/files/assets/document/20261002%20Brigid%20OConnor%20WIS%20Scholarship%20for%20Slides.pdf
+    source_type: pdf
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:22ec05879056138cded071485f8ada63a61d90aa8aa168dcef38f15e97e0fc9a
+    notes: "For 2026/27. Closing date has no year."
+
+  - id: SRC-MU-SPORT
+    title: "Sport scholarships (Maynooth University)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/study-maynooth/undergraduate-studies/scholarships/sport-scholarships
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:59ae814424afe25ad469e87be5d11a2bfd8045009849605f15463dbb7949323a
+    notes: "All sports. Closes on 1 April every year."
+
+  - id: SRC-MU-SPORT-BASKETBALL
+    title: "Basketball (Maynooth University)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/campus-life/sports/sports-scholarships/basketball
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:05e8a375cf4ed04786eaf473373b3e186cc455d19122474de5d855c91d4c61e2
+    notes: "One men's and one women's bursary a year for new first-year students."
+
+  - id: SRC-MU-LAW-SCHOL
+    title: "School of Law and Criminology scholarships (Maynooth University)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/law/scholarships
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:6c4bd4b759ae21dd484aea4a071344b56329825cd73133cdae82e135aa3d91d4
+    notes: "Mixes 2026/27 awards with closed ones from 2025 and 2025/26."
+
+  - id: SRC-MU-LAW-FORAN
+    title: "Foran Family Scholarship criteria 2026-2027 (Maynooth University)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/sites/default/files/assets/document/Foran%20Family%20Scholarship%20Criteria%202026-2027.pdf
+    source_type: pdf
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:99030fa7b584349ad25c71054f7424ec846032858b8e94a29e127db31083f364
+    notes: "Criteria for 2026/27."
+
+  - id: SRC-MU-LAW-TRACEY
+    title: "Tracey Solicitors Scholarship criteria 2026 (Maynooth University)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/sites/default/files/assets/document/Tracey%20Solicitors%20Eligibility%20Criteria%202026.pdf
+    source_type: pdf
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:4c83cf289de6a36225b195b73fd276dedfcea7aeb05b64394553d9f6b8f4a8de
+    notes: "Its closing date differs from the web page's."
+
+  - id: SRC-MU-LAW-MATHESON
+    title: "Matheson LLP Scholarship criteria 2026-2027 (Maynooth University)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/sites/default/files/assets/document/Matheson%20Scholarship%20Criteria%20%202026-2027.pdf
+    source_type: pdf
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:55ad9625d6daac59971eb01d75cce155c7c8c3cdf3ccc812bd3359b155c64d0d
+    notes: "Criteria for 2026/27."
+
+  - id: SRC-MU-LAW-ALG
+    title: "A&L Goodbody Student Awards criteria 2026-2027 (Maynooth University)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/sites/default/files/assets/document/ALG%20Scholarship%20Criteria%202026.pdf
+    source_type: pdf
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:32a61921bfa9768ddbdaa29b9ed88d79f051068037973e7d6adc5216b547c8bb
+    notes: "One scholarship and two bursaries for 2026/27."
+
+  - id: SRC-MU-LAW-IWLA
+    title: "Irish Women Lawyers Association Scholarship criteria 2025-2026 (Maynooth University)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/sites/default/files/assets/document/IWLA%20Criteria%202025-2026.pdf
+    source_type: pdf
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:c18c9d761e1f996685d3bd10b189e3717d199471b490c096f5617689d9c775e1
+    notes: "Last year's round."
+
+  - id: SRC-MU-LAW-FLYNN
+    title: "Flynn O'Driscoll Scholarship criteria 2025 (Maynooth University)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/sites/default/files/assets/document/Flynn%20O%20Driscoll%20Criteria%202025%20%281%29.pdf
+    source_type: pdf
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:8e4b91b4f91acb27645d9bb1cfce217dd029b9b6a0458d0aca5a1f6f5342cd59
+    notes: "Last year's round."
+
+  - id: SRC-MU-LAW-PRIZES
+    title: "Law student prizes (Maynooth University)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/law/student-prizes
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:2177d68167eb0b3c5ceed3c7d268d70bfcbdf9148475e31a5992e48bdb6fdbf7
+    notes: "Photos of past ceremonies. No criteria."
+
+  - id: SRC-MU-PG-FUNDING
+    title: "Postgraduate fees, funding and scholarships (Maynooth University)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/study-maynooth/postgraduate-studies/fees-funding-scholarships
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:ddfa9ccbd8fd8fa03f823e35bc5252479e88b6b90fc174d7b3b26dd8274a3119
+    notes: "Awards for students who start in September 2027."
+
+  - id: SRC-MU-PG-30CLUB
+    title: "30% Club scholarship (Maynooth University)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/study-maynooth/postgraduate-studies/fees-funding-scholarships/30-club-scholarship
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:54badf32e7161bf972499dc38770b53d482810405423fd9e74bb83d76856b75c
+    notes: "Still shows the 2026/27 round."
+
+  - id: SRC-MU-PG-LANGUAGES
+    title: "Modern Languages postgraduate scholarships 2027: terms and conditions (Maynooth University)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/sites/default/files/assets/document/Maynooth%20University%20SMLLC%20Postgraduate%20Scholarships%20Terms%20and%20Conditions%202027.pdf
+    source_type: pdf
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:3ed200d577b8cd6041ce1b03f00f8a87f3b28851fe486ee69336fe12e48ce969
+    notes: "For students who start in September 2027."
+
+  - id: SRC-MU-PG-MBA
+    title: "MBA Excellence Scholarship 2027-28: terms and conditions (Maynooth University)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/sites/default/files/assets/document/MBA%20Scholarship%20T%26C%202027-28.pdf
+    source_type: pdf
+    publication_date: 2026-11-19
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:3198becc6b56ff5fb1afd5111e5cb7d9c543eb8b487c8f929d476ca98098a8a6
+    notes: "Updated 19 November 2026."
+
+  - id: SRC-MU-PG-ECONOMICS
+    title: "Economics scholarships (Maynooth University)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/economics/scholarships
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:ce1e181f81fbb8e6afe6a423dab1689187075a18de996abdef8bdd6e53dd2539
+    notes: "Edgeworth scholarships for September 2027."
+
+  - id: SRC-MU-ANTHROPOLOGY
+    title: "Anthropology funding opportunities (Maynooth University)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/anthropology/funding-opportunities
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:872674c76753b05089e4640a62d1e38a69b566b2328d3ffe20ed90e3606e72ad
+    notes: "An old page: it has dates from 2020 and 2024/25."
+
+  - id: SRC-MU-BUSINESS-AWARDS
+    title: "School of Business student awards (Maynooth University)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/school-business/student-careers/student-awards
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:5bfe00d9e35084fa03918eb33cc7ff24487ad8631812c95ec1d85507c18b6d05
+    notes: "Award ceremonies. No criteria or amounts."
+
+  - id: SRC-MU-EE-PRIZES
+    title: "Electronic Engineering student awards (Maynooth University)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/electronic-engineering/prizes-awards
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:b7ed56f8d8df6a87461a252fb95fc01fd73b1b69f712dbb5f7a292af31db7e91
+    notes: "Winners for 2024/25 and 2025/26. No criteria or amounts."
+
+  - id: SRC-MU-EE-PG
+    title: "Electronic Engineering postgraduate scholarships (Maynooth University)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/electronic-engineering/scholarships-postgraduate
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:b5310a98dfd888d6d2be9c97e5901c5faae576164daa043548cf1fb8e1cde91e
+    notes: "Names only. Undated."
+
+  - id: SRC-MU-MUSIC-LACKENDARRAGH
+    title: "Lackendarragh Scholarship in Music Performance (Maynooth University news)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/study-maynooth/undergraduate-studies/news/lackendarragh-scholarship-music-performance-awarded-kaitlyn-giles
+    source_type: webpage
+    publication_date: 2026-12-08
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:8378359a49e65995ace00842378988776d16d45074e04c005eb5ee8d9afd2ed0
+    notes: "News of the first award. No criteria or amount."
+
+  - id: SRC-MU-UG-NEWS
+    title: "Undergraduate news (Maynooth University)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/study-maynooth/undergraduate-studies/news
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:0a8fbbf862ad0d2859cd14949dbbdbf6dd662b7f82aaa32b47e102cf3659e917
+    notes: "A list of news. Mentions the new Intel Gordon Moore STEM Scholarship."
+
+  - id: SRC-MU-FSE-SCHOL
+    title: "Science and Engineering scholarships (Maynooth University)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/faculty-science-engineering/scholarships
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:769c139a78cf6e9ab8168d0489e655af3f944ee9edbf06827c32c9aae413da2c
+    notes: "Names and links only."
+
+  - id: SRC-MU-FSE-JNJ
+    title: "Johnson & Johnson WiSTEM2D awards 2026/27 (Maynooth University news)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/faculty-science-engineering/news/10-outstanding-mu-students-receive-202627-johnson-johnson-winning-stem-2d-awards
+    source_type: webpage
+    publication_date: 2026-12-03
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:d5a55c4163ed71e9824d84f7e0af34d2c60d99c5fe98e68f1e5b396d07ecaa69
+    notes: "News of ten awards. No criteria or amount."
+
+  - id: SRC-MU-FSS-FUNDING
+    title: "Social Sciences scholarships and funding (Maynooth University)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/faculty-social-sciences/research/scholarships-opportunities
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:e4f9254a4bd590515c7b72395256204b15fe62e4458a4f1bb925d90e7788db0b
+    notes: "Mostly research funding."
+
+  - id: SRC-MU-GRA-FUNDING
+    title: "Research scholarships, fees and funding (Maynooth University)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/graduate-research-academy/scholarships-funding
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:0ba88287a618b09bf96474b5bd087d5e7c9b1acb94a72e6301c51966473543e8
+    notes: "Research funding and the research travel fund."
+
+  - id: SRC-MU-HUME
+    title: "Hume - Government of Ireland Doctoral Awards 2027-2028 (Maynooth University)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/graduate-research-academy/hume-government-of-ireland-doctoral-awards
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:50f8a1bab53e93227f840c77bb3be13b6f6b6533cb2c62153c6a78f690640313
+    notes: "PhD funding. Opens 12 January 2027."
+
+  - id: SRC-MU-PHD-TERMS
+    title: "Terms and conditions, MU Doctoral Scholarships, March 2026 (Maynooth University)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/sites/default/files/assets/document/Terms%20and%20Conditions%20MU%20Doctoral%20Scholarships%20March%202026.pdf
+    source_type: pdf
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:72f30a0e4aa2404f6fe5f8a7011895df907bc0aceb9b4a1dfcb30b8f6bb2f27d
+    notes: "PhD funding for 2026/27 entrants."
+
+  - id: SRC-MU-ARDU
+    title: "ARDÚ Doctoral Scholarships (Maynooth University)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/graduate-research-academy/scholarships-funding/ardu-scholarships
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:e74e9083c8df781f09556eb3bbc82b730f7bafd38df9a2ed4907ec804eea1585
+    notes: "PhD projects in Science and Engineering."
+
+  - id: SRC-MU-BUSINESS-PHD
+    title: "School of Business: information for research applicants (Maynooth University)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/school-business/information-prospective-postgraduate-students-research
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:8cc1d6d193805e9984a571cfc9fee4f27cc57007d6745f04c77c3462529ee2ff
+    notes: "PhD funding."
+
+  - id: SRC-MU-LAW-PHD
+    title: "School of Law and Criminology Doctoral Scholarship 2026 (Maynooth University)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/law/funding-opportunities/doctoralscholarship
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:6d97537baeb98a8f0a068363d4ebc1c4c6d56916c7c30dc08ee89f254850e981
+    notes: "Closed on 9 June 2026."
+
+  - id: SRC-MU-ACCOMMODATION
+    title: "New undergraduate room bookings (Maynooth University)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/accommodation/accommodation-campus/applications-overview/incoming-cao-students
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:5f0570244d547ef777a337fd957bc0df8c4126c355bc8dd5fa08f60b25a78063
+    notes: "On-campus rooms. Not money."
+
+  - id: SRC-MU-GERMAN-EMBASSY
+    title: "Maynooth graduate receives German Embassy Award (Maynooth University news)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/faculty-arts-humanities/news/maynooth-graduate-receives-german-embassy-award
+    source_type: webpage
+    publication_date: 2026-12-21
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:b880d463cccef0282d761123fa0844fd897066efa24c1e99fc0a2207fcd5ac99
+    notes: "News of a past award."
+
+  - id: SRC-MU-EARLY-IRISH
+    title: "Early Irish awards (Maynooth University)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/early-irish-sean-ghaeilge/awards
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:680a7b346176a76285fcb132cee1867834232d1dae9f6ce25fae8634800b374d
+    notes: "A list of past staff and student awards."
+
+  - id: SRC-MU-LAW-PHD-OTHER
+    title: "School of Law and Criminology: other funding opportunities (Maynooth University)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/law/funding-opportunities/other-funding-opportunities
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:12f3dff203a064de85d22fe8b46d7c6d7fd517e86462bc384212e77ed18ca405
+    notes: "A PhD post that closed in February 2023."
+
+  - id: SRC-MU-IRISH
+    title: "Oifig na Gaeilge (Maynooth University)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/oifig-na-gaeilge
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:c8a5c452413b385f0b2525f19adb367c7342d4ece8fc3182c6ff6f64955db23b
+    notes: "In Irish. Includes the Irish-language residence scheme."
+
+  - id: SRC-MU-ACCESS-ABOUT
+    title: "About the Maynooth Access Programme (Maynooth University)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/access-office/about-map
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:1daeec72dbe85fb865542d2c7b0f5c7c27d658ed6480fd0f0da898f55f0a97eb
+    notes: "Undated."
+
+  - id: SRC-MU-INTL
+    title: "International scholarships and awards (Maynooth University)"
+    organisation: ORG-MU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.maynoothuniversity.ie/international/scholarships
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:786a4bc09afb2878108566e0d5d63e70f6202358e73426086ff8e5ec35ce33f0
+    notes: "For students who pay non-EU fees, except the MBA scholarship."
