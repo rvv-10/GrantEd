@@ -113,3 +113,8 @@ organisations:
     name: "Maynooth University"
     org_type: university
     jurisdiction: ROI
+
+  - id: ORG-NUI
+    name: "National University of Ireland"
+    org_type: university
+    jurisdiction: ROI

@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-NUI-DONOGHUE
+name: NUI Denis Donoghue Award
+organisation: ORG-NUI
+jurisdiction: ROI
+category: scholarship
+benefit_type: grant
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.nui.ie/what-we-do/nui-awards/inclusion-grants/nui-denis-donoghue-award/
+description: >-
+  €2,000 to €5,000 for undergraduates past first year, from a group that's under-represented in
+  college, to deal with something that's holding back their studies. Winners are drawn by lottery.
+description_source:
+  source: SRC-NUI-DONOGHUE-REGS
+  locator: "1.2 Objectives"
+  quote: "The award may be used to address a barrier/challenge, including, but not limited to, equipment, training, unpaid internships and travel."

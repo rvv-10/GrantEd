@@ -4260,3 +4260,73 @@ sources:
         by: claude
         content_hash: sha256:39893df695e419f2cc5ed08086e417843cbccb71b3f4a2e114e76ddff170d487
     notes: "Advice only: TU Dublin has no on-campus accommodation."
+
+  - id: SRC-DCU-TRUST-SCHOL
+    title: "DCU Educational Trust: Memorial and Endowed Scholarships"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://dcuedtrust.ie/memorial-and-endowed-scholarships/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:b4259600f8594f4a960d4bba747b7c2e58e993a96d5a950cc26c93f37e6ea166
+    notes: "DCU's own charity, which raises the money for DCU's access scholarships. Undated. Explains the awards that DCU's list only names."
+
+  - id: SRC-NUI-DISABILITY
+    title: "NUI Grant Scheme for Students with Disabilities"
+    organisation: ORG-NUI
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.nui.ie/what-we-do/nui-awards/inclusion-grants/nui-grant-scheme-for-students-with-disabilities/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:1837ef8376ce892c1f775afb220b5d89a6907d17985633e1107594082687c162
+    notes: "The scheme's own page. Undated, and gives no amount or closing date."
+
+  - id: SRC-NUI-DONOGHUE
+    title: "NUI Denis Donoghue Award"
+    organisation: ORG-NUI
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.nui.ie/what-we-do/nui-awards/inclusion-grants/nui-denis-donoghue-award/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:925ae8ee5e5bf95e93fbedb932bdd9c091d9bf39a1fd2fcd21c813d1b27d084a
+    notes: "The 2026 award. Closed on 23 October 2026."
+
+  - id: SRC-NUI-DONOGHUE-REGS
+    title: "NUI Denis Donoghue Award 2026: Regulations and Procedures"
+    organisation: ORG-NUI
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.nui.ie/app/uploads/2026/09/NUI-Denis-Donoghue-26-Regs.pdf
+    source_type: pdf
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:ea1cae2a8ea3e74a9aeece6182f3f3104c09e04ac97804496036ce4e2c284ecf
+    notes: "Has the full list of NUI member institutions."
+
+  - id: SRC-NUI-PRIZES
+    title: "NUI Graduate Prizes"
+    organisation: ORG-NUI
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.nui.ie/what-we-do/nui-awards/graduate-prizes/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:d010bd39e21b16d89f6f53416f7aac6743ccbcf1552e7cf5d1a33520d8940ea6
+    notes: "Prizes that a college puts students forward for. Students can't apply."

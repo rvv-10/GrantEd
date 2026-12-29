@@ -1,0 +1,135 @@
+# NUI Grant Scheme for Students with Disabilities, academic year 2026/27. Drafted by Claude on 2026-12-29
+# (ADR 0005). NUI's page gives no year, amount or closing date. NUI doesn't give the year's first and last
+# day, so the dates are SUSI's. That is an interpretation.
+
+scheme: SCH-ROI-NUI-DISABILITY
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-NUI-DISABILITY
+  - SRC-NUI-DONOGHUE-REGS
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: New undergraduates
+      opens: not_stated
+      closes: not_stated
+  closes_rule: It starts every autumn. No closing date is given, so ask your access office soon.
+  closes_rule_source:
+    source: SRC-NUI-DISABILITY
+    locator: Last paragraph
+    quote: "The Scheme is launched every Autumn for new undergraduates."
+  method: Ask your college's access office in September or October, when you start.
+  method_source:
+    source: SRC-NUI-DISABILITY
+    locator: Last paragraph
+    quote: "new undergraduate students should contact their local Access Office when they begin undergraduate studies in September/October"
+  url: https://www.nui.ie/what-we-do/nui-awards/inclusion-grants/nui-grant-scheme-for-students-with-disabilities/
+  required_documents: not_stated
+
+amounts: not_stated
+amounts_note: NUI doesn't say how much the grant is.
+amounts_source:
+  source: SRC-NUI-DISABILITY
+  locator: Opening paragraph
+  quote: "This Scheme provides financial support for undergraduate students"
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - any:
+            - condition:
+                id: at_nui_college
+                plain_english: You study at Maynooth University or University College Dublin (UCD).
+                field: college
+                operator: in
+                value: [maynooth, ucd]
+                basis: official
+                source: SRC-NUI-DONOGHUE-REGS
+                locator: "3.1 Who can apply? – Programme criteria"
+                quote: "Maynooth University o University College Cork (UCC) o University College Dublin (UCD), including NCAD and the IoB o University of Galway, including the Burren College of Art o Institute of Public Administration o RCSI University of Medicine and Health Sciences"
+                note: These are the two member colleges that GrantEd knows by name.
+            - all:
+                - condition:
+                    id: not_at_a_college_outside_nui
+                    plain_english: You don't study at DCU, Queen's or TU Dublin, which aren't part of NUI.
+                    field: college
+                    operator: not_in
+                    value: [dcu, qub, tudublin]
+                    basis: interpretation
+                    source: SRC-NUI-DONOGHUE-REGS
+                    locator: "3.1 Who can apply? – Programme criteria"
+                    quote: "Maynooth University o University College Cork (UCC) o University College Dublin (UCD), including NCAD and the IoB o University of Galway, including the Burren College of Art o Institute of Public Administration o RCSI University of Medicine and Health Sciences"
+                    note: The regulations list every member, and these three aren't on the list.
+                - manual:
+                    id: at_another_nui_college
+                    kind: check
+                    plain_english: >-
+                      Your college is part of the National University of Ireland (NUI): University College
+                      Cork, University of Galway, RCSI, the Institute of Public Administration, NCAD or
+                      Burren College of Art.
+                    basis: official
+                    source: SRC-NUI-DONOGHUE-REGS
+                    locator: "3.1 Who can apply? – Programme criteria"
+                    quote: "Maynooth University o University College Cork (UCC) o University College Dublin (UCD), including NCAD and the IoB o University of Galway, including the Burren College of Art o Institute of Public Administration o RCSI University of Medicine and Health Sciences"
+        - condition:
+            id: undergraduate
+            plain_english: You're an undergraduate.
+            field: study_level
+            operator: equals
+            value: undergraduate
+            basis: official
+            source: SRC-NUI-DISABILITY
+            locator: Opening paragraph
+            quote: "undergraduate students who have serious physical and/or sensory disabilities"
+        - condition:
+            id: first_year
+            plain_english: You're in the first year of your course.
+            field: is_first_year
+            operator: equals
+            value: true
+            basis: official
+            source: SRC-NUI-DISABILITY
+            locator: Opening paragraph
+            quote: "who are in the first year/stage of a primary degree programme"
+        - condition:
+            id: has_disability
+            plain_english: You have a disability or long-term condition that affects your studies.
+            field: has_disability_affecting_study
+            operator: equals
+            value: true
+            basis: official
+            source: SRC-NUI-DISABILITY
+            locator: Opening paragraph
+            quote: "undergraduate students who have serious physical and/or sensory disabilities"
+            note: GrantEd only asks yes or no, never which condition.
+        - manual:
+            id: serious_physical_or_sensory
+            kind: check
+            plain_english: Your disability is physical or sensory, and serious.
+            basis: official
+            source: SRC-NUI-DISABILITY
+            locator: Opening paragraph
+            quote: "undergraduate students who have serious physical and/or sensory disabilities"
+        - manual:
+            id: has_other_support
+            kind: check
+            plain_english: >-
+              You already get help from SUSI, the Student Assistance Fund or HEAR.
+            basis: official
+            source: SRC-NUI-DISABILITY
+            locator: Second paragraph
+            quote: "should also be in receipt of financial support from one or more of the following schemes: SUSI, the Student Assistance Fund or HEAR"
