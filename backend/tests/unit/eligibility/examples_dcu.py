@@ -12,7 +12,7 @@ from tests.unit.eligibility.students import (
 
 # DCU is a public university in the same national schemes as UCD, so only the college changes.
 AT_DCU = AT_UCD | {"college": "dcu", "age_on_1_january_of_entry_year": 18, "is_woman": True}
-ELSEWHERE = each("college", "ucd", "tudublin", "maynooth", "qub", "other", gives=NO)
+ELSEWHERE = each("college", "ucd", "tcd", "tudublin", "maynooth", "qub", "other", gives=NO)
 A_MASTERS = AT_DCU | POSTGRADUATE | {"is_first_year": True}
 NOT_A_WOMAN = ({"is_woman": False}, NO)
 

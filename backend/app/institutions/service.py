@@ -10,6 +10,7 @@ COLLEGES = {
     "dcu": "INST-ROI-DCU",
     "maynooth": "INST-ROI-MU",
     "qub": "INST-NI-QUB",
+    "tcd": "INST-ROI-TCD",
     "tudublin": "INST-ROI-TUDUBLIN",
     "ucd": "INST-ROI-UCD",
 }

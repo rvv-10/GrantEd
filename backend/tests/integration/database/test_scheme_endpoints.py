@@ -45,7 +45,7 @@ def test_the_list_can_be_filtered(preview: TestClient) -> None:
     assert listed(preview, jurisdiction="NI", category="tax_relief") == []
 
 
-COLLEGES = ["dcu", "maynooth", "qub", "tudublin", "ucd"]
+COLLEGES = ["dcu", "maynooth", "qub", "tcd", "tudublin", "ucd"]
 REPUBLIC = [college for college in COLLEGES if college != "qub"]
 
 

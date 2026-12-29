@@ -225,6 +225,7 @@ _ALL = (
         "dcu",
         "maynooth",
         "qub",
+        "tcd",
         "tudublin",
         "ucd",
         "other",

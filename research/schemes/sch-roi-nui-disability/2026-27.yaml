@@ -65,15 +65,15 @@ rules:
             - all:
                 - condition:
                     id: not_at_a_college_outside_nui
-                    plain_english: You don't study at DCU, Queen's or TU Dublin, which aren't part of NUI.
+                    plain_english: You don't study at DCU, Queen's, Trinity or TU Dublin, which aren't in NUI.
                     field: college
                     operator: not_in
-                    value: [dcu, qub, tudublin]
+                    value: [dcu, qub, tcd, tudublin]
                     basis: interpretation
                     source: SRC-NUI-DONOGHUE-REGS
                     locator: "3.1 Who can apply? – Programme criteria"
                     quote: "Maynooth University o University College Cork (UCC) o University College Dublin (UCD), including NCAD and the IoB o University of Galway, including the Burren College of Art o Institute of Public Administration o RCSI University of Medicine and Health Sciences"
-                    note: The regulations list every member, and these three aren't on the list.
+                    note: The regulations list every member, and these four aren't on the list.
                 - manual:
                     id: at_another_nui_college
                     kind: check

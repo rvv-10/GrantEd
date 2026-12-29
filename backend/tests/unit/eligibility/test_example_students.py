@@ -21,6 +21,7 @@ from tests.unit.eligibility import (
     examples_dcu,
     examples_maynooth,
     examples_nui,
+    examples_trinity,
     examples_tudublin,
 )
 from tests.unit.eligibility.students import (
@@ -248,7 +249,7 @@ EXAMPLES: Examples = {
     "sch-roi-saa 2026-27 student": (
         AT_UCD | {"receives_state_housing_support": False},
         [
-            *each("college", "dcu", "maynooth", "tudublin", gives=FITS),
+            *each("college", "dcu", "maynooth", "tcd", "tudublin", gives=FITS),
             ({"college": "other"}, CHECK),  # is it on the list?
             ({"college": "qub", "study_jurisdiction": "NI"}, NO),
             ({"ordinary_residence": "NI"}, CHECK),  # the rules say "Ireland"
@@ -489,7 +490,7 @@ EXAMPLES: Examples = {
 }
 
 
-for college in (examples_dcu, examples_maynooth, examples_nui, examples_tudublin):
+for college in (examples_dcu, examples_maynooth, examples_nui, examples_trinity, examples_tudublin):
     EXAMPLES |= college.EXAMPLES
 
 

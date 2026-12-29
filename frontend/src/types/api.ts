@@ -363,7 +363,7 @@ export interface components {
              * @description Which college or university are you at, or starting at?
              * @enum {string}
              */
-            college?: "dcu" | "maynooth" | "qub" | "tudublin" | "ucd" | "other";
+            college?: "dcu" | "maynooth" | "qub" | "tcd" | "tudublin" | "ucd" | "other";
             /**
              * Is First Year
              * @description Are you starting, or in, the first year of your course?
@@ -555,7 +555,7 @@ export interface components {
          */
         MayFit: {
             /** College */
-            college: ("dcu" | "maynooth" | "qub" | "tudublin" | "ucd" | "other")[];
+            college: ("dcu" | "maynooth" | "qub" | "tcd" | "tudublin" | "ucd" | "other")[];
             /** Study Level */
             study_level: ("undergraduate" | "postgraduate")[];
         };
