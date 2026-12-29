@@ -7,10 +7,12 @@
 	persist_config off
 
 	# Caddy keeps no access log. If a request fails, it does log that, but without the request
-	# itself, because that holds the student's IP address (ADR 0001).
+	# itself, because that holds the student's IP address (ADR 0001). The request limit logs that
+	# address on its own, so it goes too.
 	log {
 		format filter {
 			request delete
+			remote_ip delete
 		}
 	}
 }
@@ -42,6 +44,31 @@
 		# A provider's site isn't told which GrantEd page a student came from.
 		Referrer-Policy no-referrer
 		-Server
+	}
+
+	# One address may send 300 requests in 10 seconds, which keeps about one of the server's two
+	# processors busy, so one visitor can't stop everyone else. It isn't lower because a whole
+	# lecture hall can share one address. It's counted in memory only.
+	# The second part is for people guessing the password, because checking one is slow on purpose.
+	rate_limit {
+		zone api {
+			match {
+				path /api/*
+			}
+			key {remote_host}
+			window 10s
+			events 300
+			ipv6_prefix 64
+		}
+		zone password {
+			match {
+				header Authorization *
+			}
+			key {remote_host}
+			window 10s
+			events 100
+			ipv6_prefix 64
+		}
 	}
 
 	# The password below is random and was never kept, so what's locked stays locked until
