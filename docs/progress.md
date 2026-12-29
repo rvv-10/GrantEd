@@ -150,6 +150,7 @@ _None yet._
 
 ## Technical debt
 
+- **For the redesign:** once the new records are verified, a typical student sees about 80 of 92 results under "didn't match", nearly all of them awards at other colleges, and the reply grows from about 100 KB to 280 KB. Those need to be left out or folded away. Tried on 29 Dec with every record marked verified in a throwaway database. The questions hardly grow (undergraduates still get about 36, postgraduates 31 instead of 25), and each reply took under a quarter of a second.
 - The website has been tested with one screen reader, Orca on Linux. NVDA, VoiceOver, TalkBack and a real phone are still to do before launch (Week 6).
 
 - Rent Tax Credit 2027 can't be verified yet: its application method is `not_researched`, because Revenue's claim page covers 2026 only. Re-check in January. The amounts are law, but Revenue's amount page hadn't been updated on 23 Dec.
