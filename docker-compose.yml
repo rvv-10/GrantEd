@@ -67,6 +67,7 @@ services:
       dockerfile: frontend/Dockerfile
     environment:
       GRANTED_SITE_ADDRESS: ${GRANTED_SITE_ADDRESS:-:80}
+      GRANTED_ADMIN_PASSWORD_HASH:  # only passed on if you set it. Without it, /admin stays locked
     ports:
       - "127.0.0.1:8080:80"
     volumes:

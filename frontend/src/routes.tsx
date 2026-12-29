@@ -8,7 +8,7 @@ import { SchemePage } from './features/schemes/SchemePage'
 import { SchemesPage } from './features/schemes/SchemesPage'
 import { HomePage } from './pages/HomePage'
 import { NotFoundPage } from './pages/NotFoundPage'
-import { listQuestions, listSchemes, readScheme } from './services/api'
+import { listQuestions, listSchemes, readReview, readScheme } from './services/api'
 
 /**
  * Which page each address shows. A `loader` runs before its page does, so a page never has to deal
@@ -42,6 +42,15 @@ export const routes: RouteObject[] = [
             Component: AssessmentPage,
           },
           { path: '/results', Component: ResultsPage }, // the assessment has already fetched them
+          {
+            path: '/admin',
+            loader: ({ request }) => readReview(request.signal),
+            // Downloaded only when it's opened, so a student never fetches it.
+            lazy: async () => {
+              const { ReviewPage } = await import('./features/review/ReviewPage')
+              return { Component: ReviewPage }
+            },
+          },
           { path: '*', Component: NotFoundPage },
         ],
       },

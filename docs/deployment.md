@@ -46,6 +46,18 @@ AWS prices for Ireland, read from AWS's own price list on 25 Dec 2026. In US dol
 - **GitHub gets no AWS keys.** The server downloads the public images itself.
 - **Secrets** are only the database password, made on the server and never committed.
 
+## The admin page's password
+
+`/admin` is locked until you set a password. Choose a long one and type it when this asks. It prints a scrambled version (a hash), which can't be turned back:
+
+```bash
+docker run --rm -it caddy:2.11-alpine caddy hash-password --algorithm bcrypt --bcrypt-cost 10
+```
+
+Set `GRANTED_ADMIN_PASSWORD_HASH` to what it prints, inside **single quotes** because it has `$` signs in it, and start the containers. The user name is `admin`. The usual cost of 14 would let a stranger tie up a small server just by guessing.
+
+Without containers (`npm run dev`), there's no Caddy, so the page opens with no password on your own computer. **Anywhere else, it needs a lock of its own.** If GrantEd is ever hosted without Caddy, this has to be solved first.
+
 ## Before launch
 
 Nothing is published yet, and production refuses to show unpublished schemes (ADR 0006). So until the owner approves the launch, the site runs as a preview behind a password, set in Caddy. That tests everything on the real server without showing unapproved results to a student.

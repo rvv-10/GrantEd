@@ -2,7 +2,7 @@
 
 Reviewed on 29 Dec 2026 (Day 34), on a local copy with made-up answers. "Tested" names the test that would fail if it stopped being true. "Checked" means looked at once, by hand. Nothing is deployed, so nothing here is about a live site, and this isn't legal advice.
 
-GrantEd has no accounts, sessions, passwords, payments or uploads. What's left to protect is the answers a student gives, the research, and whether the site stays up.
+GrantEd has no accounts, sessions, payments or uploads. Its one password opens the read-only admin page. What's left to protect is the answers a student gives, the research, and whether the site stays up.
 
 ## Answers aren't kept
 
@@ -27,6 +27,7 @@ While a request is answered, the answers are in the server's memory. That's stil
 | Running code through a rule | Rules are data. Operators come from a fixed list, with no `eval` | Tested |
 | Overload | 64 KB limit on a request, 20 errors at most in a reply, and a test that counts the work of the slowest request | Tested. **There's still no limit on how many requests one visitor can send** |
 | Unapproved schemes shown by mistake | Production refuses to start with the preview on. A public address refuses to start outside production | Tested |
+| A stranger opens the admin page | Caddy asks for a password, and nobody has one until it's set. The page can only be read, and what it shows is public on GitHub anyway | Tested on the containers, with the address written six ways. Guessing isn't slowed down yet: that's the request limit below |
 | A published record changed quietly | CI compares each one with `main` | Tested |
 | A hostile official page | The source checker never changes a record, and never repeats a page's words | Tested |
 

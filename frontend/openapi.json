@@ -226,6 +226,28 @@
           }
         }
       }
+    },
+    "/api/v1/admin/review": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Read Review",
+        "description": "Every record's status, published or not, and every official page that changed.",
+        "operationId": "read_review_api_v1_admin_review_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Review"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -669,6 +691,15 @@
         ],
         "title": "Category"
       },
+      "CheckChange": {
+        "type": "string",
+        "enum": [
+          "none_to_facts",
+          "facts_changed",
+          "under_review"
+        ],
+        "title": "CheckChange"
+      },
       "CheckedSource": {
         "properties": {
           "id": {
@@ -705,6 +736,14 @@
           "last_checked_on"
         ],
         "title": "CheckedSource"
+      },
+      "Checker": {
+        "type": "string",
+        "enum": [
+          "claude",
+          "owner"
+        ],
+        "title": "Checker"
       },
       "Choice": {
         "properties": {
@@ -1029,6 +1068,62 @@
         ],
         "title": "NextQuestions"
       },
+      "PageChange": {
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "title": "Source Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "checked_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Checked On"
+          },
+          "checked_before": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Checked Before"
+          },
+          "change": {
+            "$ref": "#/components/schemas/CheckChange"
+          },
+          "schemes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Schemes",
+            "description": "Ids of the schemes that cite it"
+          }
+        },
+        "type": "object",
+        "required": [
+          "source_id",
+          "title",
+          "url",
+          "checked_on",
+          "checked_before",
+          "change",
+          "schemes"
+        ],
+        "title": "PageChange",
+        "description": "An official page that was different from the time before."
+      },
       "PaidTo": {
         "type": "string",
         "enum": [
@@ -1037,6 +1132,15 @@
           "institution"
         ],
         "title": "PaidTo"
+      },
+      "PublicationStatus": {
+        "type": "string",
+        "enum": [
+          "unpublished",
+          "published",
+          "archived"
+        ],
+        "title": "PublicationStatus"
       },
       "Question": {
         "properties": {
@@ -1171,6 +1275,115 @@
         ],
         "title": "Reason",
         "description": "One requirement, how it came out, and the official words behind it."
+      },
+      "Record": {
+        "properties": {
+          "scheme_id": {
+            "type": "string",
+            "title": "Scheme Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "provider": {
+            "type": "string",
+            "title": "Provider"
+          },
+          "year": {
+            "type": "string",
+            "title": "Year"
+          },
+          "verification_status": {
+            "$ref": "#/components/schemas/VerificationStatus"
+          },
+          "publication_status": {
+            "$ref": "#/components/schemas/PublicationStatus"
+          },
+          "verified_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verified On"
+          },
+          "verified_by": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Checker"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "published_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Published On"
+          },
+          "sources": {
+            "type": "integer",
+            "title": "Sources",
+            "description": "How many official pages it cites"
+          },
+          "oldest_check": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Oldest Check",
+            "description": "When its pages were last read, going by the one read longest ago"
+          },
+          "under_review": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Under Review",
+            "description": "Pages it cites that changed, and nobody has decided yet what that means"
+          },
+          "needs_attention": {
+            "type": "boolean",
+            "title": "Needs Attention",
+            "description": "Not verified, or a page it cites is under review"
+          }
+        },
+        "type": "object",
+        "required": [
+          "scheme_id",
+          "name",
+          "provider",
+          "year",
+          "verification_status",
+          "publication_status",
+          "verified_on",
+          "verified_by",
+          "published_on",
+          "sources",
+          "oldest_check",
+          "under_review",
+          "needs_attention"
+        ],
+        "title": "Record",
+        "description": "One scheme in one year, whatever its status."
       },
       "RelationType": {
         "type": "string",
@@ -1503,6 +1716,32 @@
         "title": "Result",
         "description": "One scheme, in one year, for one kind of claimant."
       },
+      "Review": {
+        "properties": {
+          "records": {
+            "items": {
+              "$ref": "#/components/schemas/Record"
+            },
+            "type": "array",
+            "title": "Records",
+            "description": "Those that need attention first, then by name"
+          },
+          "changes": {
+            "items": {
+              "$ref": "#/components/schemas/PageChange"
+            },
+            "type": "array",
+            "title": "Changes",
+            "description": "Newest first"
+          }
+        },
+        "type": "object",
+        "required": [
+          "records",
+          "changes"
+        ],
+        "title": "Review"
+      },
       "Rule": {
         "properties": {
           "claimant": {
@@ -1731,6 +1970,15 @@
           "type"
         ],
         "title": "ValidationError"
+      },
+      "VerificationStatus": {
+        "type": "string",
+        "enum": [
+          "researching",
+          "awaiting_verification",
+          "verified"
+        ],
+        "title": "VerificationStatus"
       },
       "Version": {
         "properties": {

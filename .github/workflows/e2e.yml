@@ -24,8 +24,13 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       # Nothing is published yet. The preview is on by default here, or there'd be nothing to test.
+      # The admin page's password is made up here, and gone when the job ends.
       - name: Build and start the containers
         run: |
+          password=$(openssl rand -hex 16)
+          echo "E2E_ADMIN_PASSWORD=$password" >> "$GITHUB_ENV"
+          GRANTED_ADMIN_PASSWORD_HASH=$(printf %s "$password" | docker run --rm --interactive caddy:2.11-alpine caddy hash-password --algorithm bcrypt --bcrypt-cost 10)
+          export GRANTED_ADMIN_PASSWORD_HASH
           docker compose up --build --detach
           curl --fail --silent --show-error --retry 20 --retry-all-errors --retry-delay 1 http://localhost:8080/api/v1/schemes > /dev/null
       - run: npm ci

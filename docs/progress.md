@@ -86,7 +86,7 @@ The deployment days wait for the owner, so these came forward.
 
 - [x] Locked Python packages and a weekly check for known security holes (29 Dec)
 - [x] Day 33 (29 Dec): the source checker
-- [ ] Days 31–32: the read-only admin view (what needs a check, what changed). `review/` is still empty
+- [x] Days 31–32 (29 Dec): the read-only admin page: which records need attention, every record's status, and the official pages that changed
 - [x] Day 34 (29 Dec): the security and privacy checklist (`docs/security-and-privacy.md`), and a draft privacy notice (`docs/privacy.md`). What waits for the hosting or the owner is listed in both
 
 ## Week 6 (1 – 7 Feb, started early on 29 Dec): testing, documentation and release
@@ -101,7 +101,7 @@ The deployment days wait for the owner, so these came forward.
 | Research database | Implemented as Git registers and validated in CI: 122 sources, 16 version files (15 schemes), 20 schemes in the inventory. 15 version files are verified by Claude (ADR 0010), at least one for every scheme; `SCH-ROI-RTC` 2027 waits for Revenue's 2027 claim page. Nothing is published |
 | Data model | Implemented and tested (Days 9–10): 12 tables, two migrations that can be undone, and a loader that fills them from `research/` |
 | Eligibility engine | Implemented and tested (Day 11): rule models, operators, money bands and `evaluate`, checked against all 19 recorded rule trees, each with its own example students (Day 36) |
-| API | Implemented and tested: health check (Day 8), `POST /api/v1/eligibility/evaluate` (Day 12), `GET /api/v1/schemes` and `/schemes/{id}` (Day 13), and `POST /api/v1/eligibility/questions` (Day 16). Read-only, with no answer in any log or query |
+| API | Implemented and tested: health check (Day 8), `POST /api/v1/eligibility/evaluate` (Day 12), `GET /api/v1/schemes` and `/schemes/{id}` (Day 13), `POST /api/v1/eligibility/questions` (Day 16), and `GET /api/v1/admin/review` (Days 31–32). Read-only, with no answer in any log or query |
 | Frontend | Home page and error pages (Day 15), the questionnaire (Day 16), the results, with reasons, deadlines, amounts and sources (Days 17–18), and the schemes, with search, filters and a page each (Day 19). Reviewed for phones, keyboard and screen readers (Day 20). Implemented and tested, also end to end in a real browser (Day 21) |
 | Source checker | Implemented and tested, and run once by hand against the 94 pages it can read (29 Dec). The first run on GitHub opened [issue 61](https://github.com/rvv-10/GrantEd/issues/61), with the same three pages |
 | Deployment | Containers implemented and tested, and run by CI (Day 22). AWS designed, nothing created |
@@ -148,6 +148,13 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-29 (Days 31–32, the admin page)
+- **Built:** `/admin`, a read-only page with the records that need attention, every record's status, and the official pages that changed (implemented, tested, and opened in a real browser). Today it lists one record: Rent Tax Credit 2027
+- **Decided:** the page is locked until a password is set, so forgetting to set one is safe. Without Caddy there's no lock, so another kind of hosting would need its own
+- **Decided:** nothing can be approved on the page. That stays a pull request (ADR 0002)
+- **Learned:** why a lock should start closed; why a strong password check can itself be used to overload a small server; why a password rule must match every way of writing an address
+- **Next task:** 30 Dec, after 15:45 UTC: the second read of SFNI's fees-only pages (branch `research/fee-only-loan`)
 
 ### 2026-12-29 (Day 39, documentation)
 - **Written:** an architecture diagram, a table of the API's addresses, and `docs/interview.md`: the blueprint's interview questions with short answers, what each choice cost, and where to look in the code
