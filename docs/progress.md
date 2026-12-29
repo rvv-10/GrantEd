@@ -170,6 +170,7 @@ _None right now. The owner's 25 Dec decision to hand verification to Claude is A
 - **Decided:** an award gets a record only where the college publishes who can apply. A name on a list stays in `research/award_screening.yaml`, marked as needing evidence
 - **Found:** many of DCU's named scholarships aren't separate awards. They're paid through its Access Programme, so a student doesn't have to look for them one by one
 - **Fixed:** a prize paid once would have shown as money every year. Amounts can now say `one_off`
+- **Fixed:** the `e2e` check failed at random. Some of GitHub's machines run a program of their own on port 443, which our test of the server also asked for. Found by opening the port 1,200 times on 20 machines and writing down what held it
 - **Learned:** why "we couldn't find who can apply" has to be written down, and not left out; why a yearly amount and a one-time prize can't share one label
 - **Next task:** 30 Dec, from 15:45 UTC: the second reads, SFNI's fees-only pages first
 
