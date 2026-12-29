@@ -88,13 +88,17 @@ The deployment days wait for the owner, so these came forward.
 - [x] Day 33 (29 Dec): the source checker
 - [x] Day 34 (29 Dec): the security and privacy checklist (`docs/security-and-privacy.md`), and a draft privacy notice (`docs/privacy.md`). What waits for the hosting or the owner is listed in both
 
+## Week 6 (1 – 7 Feb, started early on 29 Dec): testing, documentation and release
+
+- [x] Day 36 (29 Dec): made-up students for every rule, and a test that every requirement is covered
+
 ## Status by component
 
 | Component | Status |
 | --- | --- |
 | Research database | Implemented as Git registers and validated in CI: 122 sources, 16 version files (15 schemes), 20 schemes in the inventory. 15 version files are verified by Claude (ADR 0010), at least one for every scheme; `SCH-ROI-RTC` 2027 waits for Revenue's 2027 claim page. Nothing is published |
 | Data model | Implemented and tested (Days 9–10): 12 tables, two migrations that can be undone, and a loader that fills them from `research/` |
-| Eligibility engine | Implemented and tested (Day 11): rule models, operators, money bands and `evaluate`, checked against all 19 recorded rule trees |
+| Eligibility engine | Implemented and tested (Day 11): rule models, operators, money bands and `evaluate`, checked against all 19 recorded rule trees, each with its own example students (Day 36) |
 | API | Implemented and tested: health check (Day 8), `POST /api/v1/eligibility/evaluate` (Day 12), `GET /api/v1/schemes` and `/schemes/{id}` (Day 13), and `POST /api/v1/eligibility/questions` (Day 16). Read-only, with no answer in any log or query |
 | Frontend | Home page and error pages (Day 15), the questionnaire (Day 16), the results, with reasons, deadlines, amounts and sources (Days 17–18), and the schemes, with search, filters and a page each (Day 19). Reviewed for phones, keyboard and screen readers (Day 20). Implemented and tested, also end to end in a real browser (Day 21) |
 | Source checker | Implemented and tested, and run once by hand against the 94 pages it can read (29 Dec). The first run on GitHub opened [issue 61](https://github.com/rvv-10/GrantEd/issues/61), with the same three pages |
@@ -142,6 +146,15 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-29 (Day 36, example students for every rule)
+- **Built:** made-up students for all 19 rules, with the result each should get worked out from the official quotes. They include every income limit, one euro either side, for the smallest and largest families
+- **Built:** a test that gets each requirement slightly wrong, one at a time (more than 500 ways), and expects a student's result to change. The first try missed 86, so the examples were filled in. One is left, and it's harmless
+- **Found by writing the results by hand, and fixed in three records:**
+  - `SCH-NI-MAINT` and `SCH-NI-DSA`: a student at a private college in the Republic was told an exception might help. SFNI's exception is only for private colleges in the UK
+  - `SCH-ROI-FSD`: a student whose course was too short or part-time was told about an exception that's only for colleges elsewhere in Europe
+- Nobody was told no by mistake. The pages are the same ones, already read twice, and each change has a written judgement
+- **Learned:** why the expected answer must come from the source and not from the program; why breaking the code on purpose shows more than counting covered lines
 
 ### 2026-12-29 (Day 34, security and privacy)
 - **Reviewed:** every privacy and security claim, each with the test or check behind it, in `docs/security-and-privacy.md`. Marked fake answers were sent while PostgreSQL logged every statement, then searched for in both logs and the database's files. None was there

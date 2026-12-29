@@ -136,6 +136,8 @@ The engine returns the values. Choosing the group is the `assessment` module's j
 
 These are automated tests, in `test_real_rules.py`. The same file gives every recorded rule 150 random part-filled forms and checks two promises: a decided result stays the same whatever the skipped answers turn out to be, and answering a question the engine didn't ask for never changes anything.
 
+`test_example_students.py` gives every rule its own made-up students, with the results worked out from the official quotes. It then gets each requirement slightly wrong, one at a time, and fails if no student's result changes. **A new condition needs a student who meets it and one who doesn't.**
+
 ## Explanations
 
 The engine evaluates **every** node, even once the result is settled, so a student can see every reason and not just the first. Each condition and manual check gives the values below, plus its `kind`, whether it `could_matter` and the fields it's `missing`:
