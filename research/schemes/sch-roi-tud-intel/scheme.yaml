@@ -1,0 +1,18 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TUD-INTEL
+name: Intel Awards Programme (TU Dublin)
+organisation: ORG-TUDUBLIN
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tudublin.ie/connect/tu-dublin-foundation/scholarships/all-scholarships/faculty-of-engineering-built-environment--apprenticeship-scholarships/
+description: "€4,000 for up to ten second-year engineering and computing students at TU Dublin."
+description_source:
+  source: SRC-TUDUBLIN-ENG-SCHOL
+  locator: Intel Scholarship Programme
+  quote: "The Intel Awards are open to 2nd year students in the below programmes:"

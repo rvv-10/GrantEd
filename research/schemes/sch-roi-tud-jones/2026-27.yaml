@@ -1,0 +1,119 @@
+# Jones Engineering Awards (TU Dublin), academic year 2026/27. Drafted by Claude on 2026-12-29 (ADR
+# 0005). The page gives the closing date as "Monday 30th November" for its 2026 awards. That day
+# was a Monday in 2026. The arts page still says the awards are closed and lists other courses; it
+# looks older. TU Dublin's page doesn't give the year's first and last day, so the dates are
+# SUSI's. That is an interpretation.
+
+scheme: SCH-ROI-TUD-JONES
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-SUSI-LATE
+  - SRC-TUDUBLIN-ENG-SCHOL
+  - SRC-TUDUBLIN-SCHOL-FAQ
+
+application:
+  windows:
+    - applies_to: 2026 awards
+      opens: not_stated
+      closes: 2026-11-30
+      basis: interpretation
+      source: SRC-TUDUBLIN-ENG-SCHOL
+      locator: Jones Engineering Awards
+      quote: "Closing date is Monday 30th November at 5pm. To apply click here"
+  method: >-
+    Fill in the online form linked from the page. There's one for engineering and one for the
+    Conservatoire.
+  method_source:
+    source: SRC-TUDUBLIN-ENG-SCHOL
+    locator: Jones Engineering Awards
+    quote: "for Engineerng and here"
+  url: https://www.tudublin.ie/connect/tu-dublin-foundation/scholarships/all-scholarships/faculty-of-engineering-built-environment--apprenticeship-scholarships/
+  required_documents: not_stated
+
+amounts:
+  - component: award
+    amount: 5000
+    amount_type: exact
+    currency: EUR
+    benefit_type: scholarship
+    paid_to: student
+    frequency: one_off
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    calculation_note: The page doesn't mention later payments, so expect it once.
+    source: SRC-TUDUBLIN-ENG-SCHOL
+    locator: Jones Engineering Awards
+    quote: "which will recognise six exceptional students at TU Dublin with an award of €5,000 each."
+    paid_to_source:
+      source: SRC-TUDUBLIN-SCHOL-FAQ
+      locator: What is a scholarship?
+      quote: "Scholarship funds are disbursed directly to the recipient's bank account."
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_tudublin
+            plain_english: You study at TU Dublin.
+            field: college
+            operator: equals
+            value: tudublin
+            basis: official
+            source: SRC-TUDUBLIN-ENG-SCHOL
+            locator: Jones Engineering Awards
+            quote: "The Jones Engineering Awards are open to the below students in their 2nd or 3rd year:"
+        - condition:
+            id: undergraduate
+            plain_english: You're an undergraduate.
+            field: study_level
+            operator: equals
+            value: undergraduate
+            basis: interpretation
+            source: SRC-TUDUBLIN-ENG-SCHOL
+            locator: Jones Engineering Awards
+            quote: "TU963 Bachelor of Arts in Music Performance"
+            note: Every course on the list is a bachelor degree.
+        - condition:
+            id: past_first_year
+            plain_english: You're past the first year of your course.
+            field: is_first_year
+            operator: equals
+            value: false
+            basis: official
+            source: SRC-TUDUBLIN-ENG-SCHOL
+            locator: Jones Engineering Awards
+            quote: "The Jones Engineering Awards are open to the below students in their 2nd or 3rd year:"
+        - manual:
+            id: on_a_listed_course
+            kind: check
+            plain_english: >-
+              You're in second or third year of Drama (TU962), Music Performance (TU963), Quantity
+              Surveying (TU837), or one of these engineering courses: Building (TU703 or TU825),
+              Mechanical (TU717, TU718, TU809 or TU822), Manufacturing and Design (TU823),
+              Electrical Services (TU706 or TU802), Electrical and Electronic (TU821) or Electrical
+              and Control (TU705).
+            basis: official
+            source: SRC-TUDUBLIN-ENG-SCHOL
+            locator: Jones Engineering Awards
+            quote: "The Jones Engineering Awards are open to the below students in their 2nd or 3rd year:"
+        - manual:
+            id: tudublin_selects
+            kind: check
+            plain_english: Six students are chosen.
+            basis: official
+            source: SRC-TUDUBLIN-ENG-SCHOL
+            locator: Jones Engineering Awards
+            quote: "which will recognise six exceptional students at TU Dublin with an award of €5,000 each."

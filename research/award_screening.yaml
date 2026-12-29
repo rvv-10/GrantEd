@@ -4793,3 +4793,808 @@ awards:
       - source: SRC-MU-INTL
         locator: "External Scholarships"
         quote: "WeMakeScholars"
+
+  - id: tudublin-ecf
+    name: "Exceptional Circumstances Fund"
+    institution: INST-ROI-TUDUBLIN
+    level: ug_pg
+    amount: "not_stated (the middle payment was €500 in 2025)"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For extreme and immediate financial difficulty, when other support isn't enough. No closing date, and the page doesn't say how to apply. Recorded as SCH-ROI-TUD-ECF."
+    evidence:
+      - source: SRC-TUDUBLIN-EQUAL-OPPS
+        locator: "Exceptional Circumstances Fund"
+        quote: "It is open to the entire student body, including our apprentices and international students, across all our campuses."
+
+  - id: tudublin-research-fund
+    name: "Graduate Research Student Assistance Fund"
+    institution: INST-ROI-TUDUBLIN
+    level: pg
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For students on a research degree who are short of money. No closing date is given. Recorded as SCH-ROI-TUD-RESEARCH-FUND."
+    evidence:
+      - source: SRC-TUDUBLIN-RESEARCH-CURRENT
+        locator: "Supports"
+        quote: "The fund is open to any full-time or part-time student currently registered for one of the four research degrees in TU Dublin"
+
+  - id: tudublin-emergency-fund
+    name: "Emergency Assistance Fund"
+    institution: INST-ROI-TUDUBLIN
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Named once, on the page for current Access students, with no details. It may be another name for the Exceptional Circumstances Fund."
+    evidence:
+      - source: SRC-TUDUBLIN-ACCESS-CURRENT
+        locator: "Navigating Your Finances: Guide to Financial Support"
+        quote: "offers resources like the Student Assistance Fund, Rent Assistance Scheme, Emergency Assistance Fund, Compulsory Travel Scheme"
+
+  - id: tudublin-enterprise
+    name: "Enterprise Mobility Lone Parent Grant"
+    institution: INST-ROI-TUDUBLIN
+    level: ug
+    amount: "€5,000 in total, shared between four students"
+    ni: conditional
+    roi: conditional
+    decision: include
+    why: "For lone parents on the Access Foundation Programme who get a payment such as the One-Parent Family Payment. An equivalent counts, but the page doesn't say if a Northern Irish payment would. No record: the last call shown was for 2025/26, and nothing says it runs in 2026/27."
+    evidence:
+      - source: SRC-TUDUBLIN-ACCESS-SCHOL
+        locator: "Enterprise Mobility Lone Parent Grant"
+        quote: "All applicants must be in receipt of the one parent family payment, jobseekers transitional, back to education allowance or equivalent."
+
+  - id: tudublin-chadwicks
+    name: "Chadwicks Group Scholarship"
+    institution: INST-ROI-TUDUBLIN
+    level: ug
+    amount: "€3,000 a year until the end of the course"
+    ni: unclear
+    roi: conditional
+    decision: include
+    why: "For students who came in through an Access route, in the Faculty of Engineering and Built Environment. Not taking applications; the last scholars named are from 2024. One Access route is only for people living in the Republic, so Northern Ireland isn't settled."
+    evidence:
+      - source: SRC-TUDUBLIN-ACCESS-SCHOL
+        locator: "Chadwicks Group Scholarship Programme"
+        quote: "to award and support talented and committed Access students in the Faculty of Engineering and Built Environment in TU Dublin."
+      - source: SRC-TUDUBLIN-ACCESS-SCHOL
+        locator: "Chadwicks Group Scholarship Programme"
+        quote: "The scholarship is not currently accepting applications."
+      - source: SRC-TUDUBLIN-ACCESS
+        locator: "Introduction"
+        quote: "Access students are students who are under 23 years of age, who enter TU Dublin through one of four Access entry routes"
+
+  - id: tudublin-topcon
+    name: "Topcon Scholarship"
+    institution: INST-ROI-TUDUBLIN
+    level: not_stated
+    amount: "Two fully funded four-year scholarships"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Closed, with no date, and the page doesn't say who could apply."
+    evidence:
+      - source: SRC-TUDUBLIN-ACCESS-SCHOL
+        locator: "Topcon"
+        quote: "The donation included two fully funded, four-year scholarships to the University"
+      - source: SRC-TUDUBLIN-ACCESS-SCHOL
+        locator: "Topcon"
+        quote: "*Applications have now closed for this award.*"
+
+  - id: tudublin-ipas
+    name: "International Protection Applicants Scholarship (University of Sanctuary)"
+    institution: INST-ROI-TUDUBLIN
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Under review. No new students for 2026/27; details for 2027/28 are promised. For people who have asked for international protection."
+    evidence:
+      - source: SRC-TUDUBLIN-IPAS
+        locator: "IPAS"
+        quote: "are currently under review and will not be offered to new entrants for 2026/2027."
+
+  - id: tudublin-sport
+    name: "Sport Scholarship (Athlete Support Programme)"
+    institution: INST-ROI-TUDUBLIN
+    level: ug_pg
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For athletes at county, national or international level. Closed for 2026/27 on 1 June 2026. Recorded as SCH-ROI-TUD-SPORT."
+    evidence:
+      - source: SRC-TUDUBLIN-SPORT-SCHOL
+        locator: "Introduction"
+        quote: "can only be awarded where a student has applied for and gained a place on any TU Dublin undergraduate or postgraduate programme."
+
+  - id: tudublin-internship
+    name: "Student Internship Scholarship Programme"
+    institution: INST-ROI-TUDUBLIN
+    level: ug
+    amount: "€1,000, paid in two parts"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "100 hours of work and a 4-week course, for full-time undergraduates who passed first year. Closes in mid-January 2027, date to be confirmed. Recorded as SCH-ROI-TUD-INTERNSHIP."
+    evidence:
+      - source: SRC-TUDUBLIN-INTERNSHIP
+        locator: "Eligibility"
+        quote: "Students who are full-time, registered (paid registration fees) on an undergraduate programme and have passed the first year of their programme."
+
+  - id: tudublin-alumni-fee
+    name: "TU Dublin graduate fee reduction"
+    institution: INST-ROI-TUDUBLIN
+    level: pg
+    amount: "10% off a taught Masters"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For TU Dublin graduates starting a taught Masters. You ask for it on the course application, so there's no closing date. Recorded as SCH-ROI-TUD-ALUMNI-FEE."
+    evidence:
+      - source: SRC-TUDUBLIN-PG-FEES
+        locator: "TU Dublin graduates"
+        quote: "As a TU Dublin graduate, you may be able to avail of a 10% reduction in fees for any of our Level 9 taught Masters programmes."
+
+  - id: tudublin-linesight
+    name: "Linesight Scholarship"
+    institution: INST-ROI-TUDUBLIN
+    level: ug
+    amount: "€3,000 a year for four years"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For first-years in Quantity Surveying and Construction Economics (TU837). An application form is linked, with no dates. Recorded as SCH-ROI-TUD-LINESIGHT."
+    evidence:
+      - source: SRC-TUDUBLIN-ENG-SCHOL
+        locator: "Linesight Scholarship"
+        quote: "is open to all 1st year students on the below programme:"
+
+  - id: tudublin-henderson
+    name: "Henderson Park Scholarship"
+    institution: INST-ROI-TUDUBLIN
+    level: ug
+    amount: "€3,000 a year for each year left"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For first and second years in Quantity Surveying (TU837) or Property Economics (TU836). Closed for 2026/27 on 30 November 2026. Recorded as SCH-ROI-TUD-HENDERSON."
+    evidence:
+      - source: SRC-TUDUBLIN-ENG-SCHOL
+        locator: "Henderson Park Scholarship"
+        quote: "The scholarship is open to 1st & 2nd year students in Quantity Surveying and Construction Economics (TU837) or Property Economics (TU836.)"
+
+  - id: tudublin-intel
+    name: "Intel Awards"
+    institution: INST-ROI-TUDUBLIN
+    level: ug
+    amount: "€4,000 once (up to 10 awards)"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For second-years on 11 engineering and computing courses. Closed for 2026/27 on 30 November 2026. Recorded as SCH-ROI-TUD-INTEL."
+    evidence:
+      - source: SRC-TUDUBLIN-ENG-SCHOL
+        locator: "Intel Scholarship Programme"
+        quote: "The Intel Awards are open to 2nd year students in the below programmes:"
+
+  - id: tudublin-intel-women-technology
+    name: "Intel Women in Technology Awards"
+    institution: INST-ROI-TUDUBLIN
+    level: ug
+    amount: "€3,000"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For women in third or final year of level 8 Physics, Computer Science or Electrical/Electronic Engineering. Closed, and the page gives no year, so ask if it still runs."
+    evidence:
+      - source: SRC-TUDUBLIN-ENG-SCHOL
+        locator: "Intel Women in Technology Awards"
+        quote: "The scholarship is open to female students who are pursuing a Level 8 Degree in Physics, Computer Science or Electrical/Electronic Engineering."
+      - source: SRC-TUDUBLIN-ENG-SCHOL
+        locator: "Intel Women in Technology Awards"
+        quote: "*Applications are not currently being accepted for this award."
+
+  - id: tudublin-intel-trailblazher-ug
+    name: "Intel TrailblazHER Scholarship (undergraduate)"
+    institution: INST-ROI-TUDUBLIN
+    level: ug
+    amount: "€3,000 a year for up to three years (1 award)"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For a woman in the first year of a listed computing or engineering course. Closed on 18 November 2026. Recorded as SCH-ROI-TUD-INTEL-TRAILBLAZHER."
+    evidence:
+      - source: SRC-TUDUBLIN-INTEL-CALL
+        locator: "Eligibility Criteria, 1"
+        quote: "Be a registered undergraduate or postgraduate woman student at Technological University Dublin."
+
+  - id: tudublin-intel-trailblazher-pg
+    name: "Intel TrailblazHER Scholarship (postgraduate)"
+    institution: INST-ROI-TUDUBLIN
+    level: pg
+    amount: "Up to €9,000 in total (1 award)"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For a woman in the first year of a listed Masters. Closed on 18 November 2026. In the same record as the undergraduate one."
+    evidence:
+      - source: SRC-TUDUBLIN-INTEL-CALL
+        locator: "Scholarship Payment Schedule"
+        quote: "up to a maximum total value of €9,000 for the duration of the eligible postgraduate programme (up to a maximum of two years)."
+
+  - id: tudublin-esb-trailblazher
+    name: "ESB TrailblazHER Scholarship"
+    institution: INST-ROI-TUDUBLIN
+    level: ug
+    amount: "€3,000 a year for three years"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For women in first year of a listed level 8 engineering course. The 2026 call closed on 20 March 2026, and there's no 2027 date yet. Recorded as SCH-ROI-TUD-ESB-TRAILBLAZHER."
+    evidence:
+      - source: SRC-TUDUBLIN-ENG-SCHOL
+        locator: "ESB TrailblazHER Scholarship"
+        quote: "The Scholarship is open to female-identifying students in their first year of one of the following eligible Level 8 programmes:"
+
+  - id: tudublin-trailblazher-horizon
+    name: "TrailblazHER Horizon Scheme"
+    institution: INST-ROI-TUDUBLIN
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "To help women go to conferences and workshops. One student was sponsored to a summer school; no rules, amount or dates are published yet."
+    evidence:
+      - source: SRC-TUDUBLIN-TRAILBLAZHER
+        locator: "TrailblazHER Horizon"
+        quote: "which will help to support women at third-level to attend conferences and workshops to enhance their skills"
+
+  - id: tudublin-jones
+    name: "Jones Engineering Awards"
+    institution: INST-ROI-TUDUBLIN
+    level: ug
+    amount: "€5,000 (6 awards)"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For second and third years on listed engineering, quantity surveying, drama and music courses. Closed for 2026/27 on 30 November 2026. Recorded as SCH-ROI-TUD-JONES."
+    evidence:
+      - source: SRC-TUDUBLIN-ENG-SCHOL
+        locator: "Jones Engineering Awards"
+        quote: "The Jones Engineering Awards are open to the below students in their 2nd or 3rd year:"
+
+  - id: tudublin-schneider
+    name: "Schneider Electric Awards for Women in Engineering"
+    institution: INST-ROI-TUDUBLIN
+    level: ug
+    amount: "€3,250"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For women in second year of Electrical and Electronic Engineering. Closed for 2026/27 on 6 November 2026. Recorded as SCH-ROI-TUD-SCHNEIDER."
+    evidence:
+      - source: SRC-TUDUBLIN-ENG-SCHOL
+        locator: "Schneider Electric Ireland Scholarship"
+        quote: "These awards recognise dedicated and motivated female students in Electrical and Electronic Engineering"
+
+  - id: tudublin-wallace
+    name: "Wallace Family Scholarship for Engineering"
+    institution: INST-ROI-TUDUBLIN
+    level: ug
+    amount: "€4,500, a year or in total (not clear)"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "One new engineering student each year, for third and fourth year. Closed for 2026 on 30 October 2026. Recorded as SCH-ROI-TUD-WALLACE."
+    evidence:
+      - source: SRC-TUDUBLIN-ENG-SCHOL
+        locator: "Wallace Family Scholarship"
+        quote: "1 new student is chosen for two years of support of €4,500 for their 3rd and 4th year of study."
+
+  - id: tudublin-elliott
+    name: "Noel Elliott Senior Scholarship"
+    institution: INST-ROI-TUDUBLIN
+    level: ug
+    amount: "€3,000 a year until the end of the degree"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For first-years in TU833 or TU837 and second-years in TU826. Open for 2026/27 with no closing date; interviews were in late November 2026. Recorded as SCH-ROI-TUD-ELLIOTT."
+    evidence:
+      - source: SRC-TUDUBLIN-ENG-SCHOL
+        locator: "The Noel Elliott Senior Scholarship Programme"
+        quote: "The Scholarship will be awarded to a TU Dublin student enrolled in the following programmes:"
+
+  - id: tudublin-barrett
+    name: "Seamus Barrett Scholarship"
+    institution: INST-ROI-TUDUBLIN
+    level: ug_pg
+    amount: "€5,000 a year until the end of the course"
+    ni: unclear
+    roi: conditional
+    decision: include
+    why: "For architecture and planning students from west of the River Shannon. A form is linked with no dates, and the last students named are from 2020. Recorded as SCH-ROI-TUD-BARRETT."
+    evidence:
+      - source: SRC-TUDUBLIN-ENG-SCHOL
+        locator: "The Seamus Barrett Scholarship"
+        quote: "who hail from “West of the River Shannon”."
+
+  - id: tudublin-rhomberg
+    name: "Rhomberg Sersa Rail Group Award"
+    institution: INST-ROI-TUDUBLIN
+    level: ug
+    amount: "€5,000 (1 award)"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For the final year of a level 7 or 8 Civil Engineering degree in 2026/27. No closing date; interviews were planned for November 2026. Recorded as SCH-ROI-TUD-RHOMBERG."
+    evidence:
+      - source: SRC-TUDUBLIN-ENG-SCHOL
+        locator: "Rhomberg Sersa Rail Group Award"
+        quote: "An award for €5,000 is open for applications to students entering their final year in 2026/27 of a Civil Engineering degree course at TU Dublin (level 7 or level 8)."
+
+  - id: tudublin-sirus
+    name: "Sirus Awards"
+    institution: INST-ROI-TUDUBLIN
+    level: ug
+    amount: "€2,000 once (3 awards)"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For students moving into third year of Building Engineering (TU825) in September 2026. No closing date; interviews were planned for 2 November 2026. Recorded as SCH-ROI-TUD-SIRUS."
+    evidence:
+      - source: SRC-TUDUBLIN-ENG-SCHOL
+        locator: "Sirus Awards"
+        quote: "Students must be registered as a full-time student on TU825/3 (BEng (Hons) Building Engineering) by the start of the new academic year 2026-2027"
+
+  - id: tudublin-fortivum
+    name: "Fortivum Scholarship"
+    institution: INST-ROI-TUDUBLIN
+    level: ug
+    amount: "€3,000 a year for four years"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For first-years in mechanical, building or electrical services engineering. Closed for 2026/27 on 27 November 2026. Recorded as SCH-ROI-TUD-FORTIVUM."
+    evidence:
+      - source: SRC-TUDUBLIN-ENG-SCHOL
+        locator: "Fortivum Scholarship Programme"
+        quote: "The scholarship is open to 1st year students on the below programmes:"
+
+  - id: tudublin-marco
+    name: "Marco Beverage Systems Scholarship"
+    institution: INST-ROI-TUDUBLIN
+    level: ug
+    amount: "€3,000 a year until the end of the course"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For women in first or second year of a listed engineering or design course. Not open, and the page gives no year, so ask if it still runs."
+    evidence:
+      - source: SRC-TUDUBLIN-ENG-SCHOL
+        locator: "Marco Beverage Systems Scholarship"
+        quote: "is open to all 1st and 2nd Year female students enrolled on one of the below courses:"
+      - source: SRC-TUDUBLIN-ENG-SCHOL
+        locator: "Marco Beverage Systems Scholarship"
+        quote: "*Applications are not currently open."
+
+  - id: tudublin-cygnum
+    name: "Cygnum Award"
+    institution: INST-ROI-TUDUBLIN
+    level: not_stated
+    amount: "€1,000 for each winner"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "A prize for a timber construction project or dissertation, in three subjects. The page doesn't say how it's awarded or when it last was."
+    evidence:
+      - source: SRC-TUDUBLIN-ENG-SCHOL
+        locator: "Cygnum Awards"
+        quote: "The award is based on academic excellence in a timber construction-related project or dissertation."
+
+  - id: tudublin-john-paul
+    name: "John Paul Construction Award"
+    institution: INST-ROI-TUDUBLIN
+    level: ug
+    amount: "€1,000"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "A prize for the best second-year results in Quantity Surveying and Construction Economics. No application; last winner named is from 2025. Recorded as SCH-ROI-TUD-JOHN-PAUL."
+    evidence:
+      - source: SRC-TUDUBLIN-ENG-SCHOL
+        locator: "John Paul Construction Awards"
+        quote: "The John Paul Construction Award is open to 2nd year students in Quantity Surveying and Construction Economics."
+
+  - id: tudublin-mercury
+    name: "Mercury Engineering Award"
+    institution: INST-ROI-TUDUBLIN
+    level: ug
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "A prize for the best dissertation on the part-time BSc in Quantity Surveying and Construction Economics. No amount or year is given."
+    evidence:
+      - source: SRC-TUDUBLIN-ENG-SCHOL
+        locator: "Mercury Engineering"
+        quote: "The Mercury Engineering Award is given for Best Overall Student Performance in the Dissertation module on the part-time BSc Quantity Surveying & Construction Economics programme."
+
+  - id: tudublin-morrison-excellence
+    name: "Morrison Student Excellence Prize"
+    institution: INST-ROI-TUDUBLIN
+    level: not_stated
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "A prize for architecture and architectural technology students, chosen by the year team. No application or amount is shown."
+    evidence:
+      - source: SRC-TUDUBLIN-ENG-SCHOL
+        locator: "The Sir Richard Morrison Architecture Awards"
+        quote: "Each prize will be awarded with regard to academic performance combined with a record of engagement based on the judgment of the year team."
+
+  - id: tudublin-morrison-postgraduate
+    name: "Morrison Postgraduate Scholarship Prize"
+    institution: INST-ROI-TUDUBLIN
+    level: pg
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For architecture students going on to postgraduate study at TU Dublin. Awarded in 2026. No amount or way to apply is shown."
+    evidence:
+      - source: SRC-TUDUBLIN-ENG-SCHOL
+        locator: "The Sir Richard Morrison Architecture Awards"
+        quote: "have been awarded the 2026 Morrison Postgraduate Scholarship Prize in recognition of proven engagement and academic excellence to pursue postgraduate studies at TU Dublin."
+
+  - id: tudublin-omara-walsh
+    name: "Eileen O'Mara Walsh Scholarship"
+    institution: INST-ROI-TUDUBLIN
+    level: pg
+    amount: "€4,000 (1 award)"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For one student on the MSc in Tourism Management. The 2026 winner is announced; no dates for the next one. Recorded as SCH-ROI-TUD-OMARA-WALSH."
+    evidence:
+      - source: SRC-TUDUBLIN-ARTS-SCHOL
+        locator: "The Eileen O’Mara Walsh Scholarship"
+        quote: "The Scholarship will support one student on one of the following 1-year Masters’ in Tourism Management programmes:"
+
+  - id: tudublin-lee-hotels
+    name: "Lee Hotels Scholarship"
+    institution: INST-ROI-TUDUBLIN
+    level: ug
+    amount: "€3,000 in each of second and third year (1 award)"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For second-years on BA Hospitality Management (TU745). Due to open in the first semester of 2026/27; no closing date. Recorded as SCH-ROI-TUD-LEE-HOTELS."
+    evidence:
+      - source: SRC-TUDUBLIN-ARTS-SCHOL
+        locator: "Lee Hotels Scholarship"
+        quote: "The Lee Hotels Scholarship is open to 2nd year students of TU745 BA Hospitality Management Level 7."
+
+  - id: tudublin-maria-wallace
+    name: "Maria Wallace Foundation Scholarship"
+    institution: INST-ROI-TUDUBLIN
+    level: pg
+    amount: "€15,000 (1 award)"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For the MSc in Fashion Buying and Management starting in September 2027, for someone who couldn't afford it otherwise. One page says it opens in late 2026, another in 2027. Recorded as SCH-ROI-TUD-MARIA-WALLACE."
+    evidence:
+      - source: SRC-TUDUBLIN-ARTS-SCHOL
+        locator: "The Maria Wallace Foundation - MSc. in Fashion Buying & Management Scholarship"
+        quote: "Applications for the scholarship for term starting September 2027 will open in late 2026"
+      - source: SRC-TUDUBLIN-FASHION-MSC
+        locator: "Scholarship Opportunity"
+        quote: "The Maria Wallace Scholarship is now closed for 2026 and will re-commence in 2027."
+
+  - id: tudublin-musgrave
+    name: "Musgrave MarketPlace Scholarship"
+    institution: INST-ROI-TUDUBLIN
+    level: ug
+    amount: "€3,000 a year for second, third and fourth year (3 awards)"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For second-years in Culinary Arts (TU942) or Baking and Pastry Arts Management (TU741). Closed; the last scholars named are for 2024/25."
+    evidence:
+      - source: SRC-TUDUBLIN-ARTS-SCHOL
+        locator: "Musgrave Marketplace Scholarship"
+        quote: "Musgrave Marketplace generously provide three scholarships to 2nd year students in Culinary Arts, and Baking and Pastry Arts Management."
+
+  - id: tudublin-panelto
+    name: "Panelto Scholarship"
+    institution: INST-ROI-TUDUBLIN
+    level: ug
+    amount: "€3,000 a year until the end of the course"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For first-years in Culinary Arts or Baking and Pastry Arts Management. Closed; the last winner named is for 2025/26. Recorded as SCH-ROI-TUD-PANELTO."
+    evidence:
+      - source: SRC-TUDUBLIN-ARTS-SCHOL
+        locator: "Panelto Scholarship"
+        quote: "The Panelto Scholarship is open to 1st Year students enrolled in Culinary Arts and Baking and Pastry Arts Management."
+
+  - id: tudublin-sodexo
+    name: "Sodexo Scholarship"
+    institution: INST-ROI-TUDUBLIN
+    level: ug
+    amount: "€3,000 in first year and €3,000 in second year (1 award)"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For first-years on the Higher Certificate in Professional Cookery (TU643). Closed. The page is old: it says it would open again in late 2023."
+    evidence:
+      - source: SRC-TUDUBLIN-ARTS-SCHOL
+        locator: "Sodexo Scholarship"
+        quote: "is open to 1st year students in the Higher Certificate of Professional Cookery, TU643, and will reopen to new applicants in late 2023."
+
+  - id: tudublin-teeling
+    name: "Teeling Whiskey Scholarship"
+    institution: INST-ROI-TUDUBLIN
+    level: ug
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For Tourism Management (TU747) and Brewing and Distilling (TU881) students. Closed, with no amount; the last scholars named are from 2024."
+    evidence:
+      - source: SRC-TUDUBLIN-ARTS-SCHOL
+        locator: "Teeling Whiskey Scholarship"
+        quote: "The Teeling Whiskey Scholarship Programme will support students from the below courses:"
+
+  - id: tudublin-diageo-rising-star
+    name: "Diageo Rising Star Award"
+    institution: INST-ROI-TUDUBLIN
+    level: ug
+    amount: "€1,000"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "A prize for a Culinary Entrepreneurship student, nominated by staff, so there's no application. The page describes the first award, in 2023."
+    evidence:
+      - source: SRC-TUDUBLIN-ARTS-SCHOL
+        locator: "Diageo Rising Star Award"
+        quote: "the recipient was chosen from students in all years of the Culinary Entrepreneurship programme by the teaching team"
+
+  - id: tudublin-cocktail
+    name: "School of Culinary Arts Cocktail Competition"
+    institution: INST-ROI-TUDUBLIN
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Three prizes in a 2023 competition. No rules or amounts are given."
+    evidence:
+      - source: SRC-TUDUBLIN-ARTS-SCHOL
+        locator: "Diageo Rising Star Award"
+        quote: "Diageo also supported the TU Dublin School Wide Cocktail Competition in School of Culinary Arts in 2023"
+
+  - id: tudublin-silver-hill
+    name: "Silver Hill Duck Cooking Competition"
+    institution: INST-ROI-TUDUBLIN
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "A cooking competition for culinary students. The last one shown is 2023, with no prize amount or rules."
+    evidence:
+      - source: SRC-TUDUBLIN-ARTS-SCHOL
+        locator: "Silver Hill Duck"
+        quote: "the third annual Silver Hill Duck cooking competition at TU Dublin"
+
+  - id: tudublin-huawei
+    name: "Huawei Maths & Tech4Her Scholarship"
+    institution: INST-ROI-TUDUBLIN
+    level: ug
+    amount: "€3,000"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For women on undergraduate courses in the Faculty of Computing, Digital and Data. Closed; the last winners named are for 2025/26. Recorded as SCH-ROI-TUD-HUAWEI."
+    evidence:
+      - source: SRC-TUDUBLIN-COMPUTING-SCHOL
+        locator: "Huawei Maths & Tech4Her Scholarship"
+        quote: "Female students enrolled in an undergraduate programme in the Faculty of Computing, Digital & Data."
+
+  - id: tudublin-abb
+    name: "ABB & Synge Street Scholarship"
+    institution: INST-ROI-TUDUBLIN
+    level: ug
+    amount: "not_stated"
+    ni: unclear
+    roi: conditional
+    decision: include
+    why: "For a sixth-year student at one Dublin school, Synge Street CBS. The page describes one award in 2023 and no later call."
+    evidence:
+      - source: SRC-TUDUBLIN-COMPUTING-SCHOL
+        locator: "ABB & Synge Street Scholarship"
+        quote: "In 2023 one 6th year student at Synge Street CBS was awarded the ABB & Synge Street Scholarship Award."
+
+  - id: tudublin-gold-medals
+    name: "Gold Medals, School of Business Technology, Retail and Supply Chain"
+    institution: INST-ROI-TUDUBLIN
+    level: ug_pg
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For the best results on each of 11 courses. No application, and the page mentions medals, not money. Given in November 2026."
+    evidence:
+      - source: SRC-TUDUBLIN-GOLD-MEDALS
+        locator: "News item"
+        quote: "This event celebrates the outstanding academic achievements, dedication and hard work of our students across the School of Business Technology, Retail and Supply Chain."
+
+  - id: tudublin-retail-research-prize
+    name: "Research Project Award, BSc in Retail and Services Management"
+    institution: INST-ROI-TUDUBLIN
+    level: ug
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For the best research project on one course. No application, and no money is mentioned. Given in November 2026."
+    evidence:
+      - source: SRC-TUDUBLIN-GOLD-MEDALS
+        locator: "News item"
+        quote: "Award for achieving first place in the Research Project on the Bachelor of Science in Retail and Services Management"
+
+  - id: tudublin-thea
+    name: "Théa Pharma First-Year Achievement Awards"
+    institution: INST-ROI-TUDUBLIN
+    level: ug
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "Six prizes for first-year Pharmacy Technician Studies students. No amount or way to apply is shown. Given in October 2026."
+    evidence:
+      - source: SRC-TUDUBLIN-THEA
+        locator: "News item"
+        quote: "The event celebrated the achievements and contributions of first-year Pharmacy Technician Studies students during the 2025–2026 academic year"
+
+  - id: tudublin-research-places
+    name: "Funded research degree places"
+    institution: INST-ROI-TUDUBLIN
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Some research projects come with a scholarship and fees paid. Each project has its own rules, and none was read."
+    evidence:
+      - source: SRC-TUDUBLIN-RESEARCH-FEES
+        locator: "Registration Fees"
+        quote: "For Funded Projects, normally a scholarship is provided to the student and registration fees and project costs are also paid by the funder."
+
+  - id: tudublin-insight
+    name: "Insight Scholarships (Google.org)"
+    institution: external
+    level: ug
+    amount: "€5,000 a year"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For students from underrepresented backgrounds on STEM degrees. The page is news from February 2025, with no dates or way to apply."
+    evidence:
+      - source: SRC-TUDUBLIN-INSIGHT
+        locator: "News item"
+        quote: "these scholarships support students from underrepresented backgrounds in pursuing STEM degrees at third-level institutions nationwide."
+
+  - id: tudublin-apprentice-bursary
+    name: "Access and Inclusion Apprenticeship Bursary (National Apprenticeship Office)"
+    institution: external
+    level: not_stated
+    amount: "Up to €3,000"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "For people who get a place on TU Dublin's Access to Apprenticeship programme, before an apprenticeship. The 2027 programme closed on 22 November 2026."
+    evidence:
+      - source: SRC-TUDUBLIN-APPRENTICE-ACCESS
+        locator: "Access and inclusion bursary"
+        quote: "Learners accepted onto the Access to Apprenticeship programmes will be eligible to apply for the bursary."
+      - source: SRC-TUDUBLIN-APPRENTICE-ACCESS
+        locator: "Access and inclusion bursary"
+        quote: "This bursary is supplied by the National Apprenticeship Office, and not TUDublin."
+
+  - id: tudublin-tusla
+    name: "Tusla Bursary Scheme"
+    institution: external
+    level: not_stated
+    amount: "Up to €5,000"
+    ni: unclear
+    roi: conditional
+    decision: include
+    why: "For people who spent at least 6 months in care in the Republic before turning 18. TU Dublin gives no dates; Tusla's own page hasn't been read."
+    evidence:
+      - source: SRC-TUDUBLIN-FIN-INFO
+        locator: "TUSLA Bursary Scheme for young people with care experience"
+        quote: "All applicants must have had care experience within the Republic of Ireland prior to their 18th birthday of at least 6 months."
+
+  - id: tudublin-svp
+    name: "St Vincent de Paul education grants"
+    institution: external
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Named only, with a link. Its own page hasn't been read."
+    evidence:
+      - source: SRC-TUDUBLIN-FIN-INFO
+        locator: "St Vincent de Paul (SVP) education grants"
+        quote: "Information on educational grants available from your local St Vincent de Paul office"
+
+  - id: tudublin-dublin-northwest
+    name: "Dublin Northwest Partnership small grants"
+    institution: external
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: conditional
+    decision: include
+    why: "Small grants for full-time students with a low income who live in the partnership's area of Dublin. No amount or dates; its own page hasn't been read."
+    evidence:
+      - source: SRC-TUDUBLIN-FIN-INFO
+        locator: "Dublin Northwest Partnership"
+        quote: "Support is available to students with low income (and from low-income families) from within the DNP catchment."
+
+  - id: tudublin-credit-union
+    name: "Credit union scholarships"
+    institution: external
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Named only. Each credit union has its own rules."
+    evidence:
+      - source: SRC-TUDUBLIN-FIN-INFO
+        locator: "Credit Union"
+        quote: "The credit union hold an annual scholarship competition for potential students"
+
+  - id: tudublin-goi-ies
+    name: "Government of Ireland International Education Scholarship"
+    institution: external
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Three places at TU Dublin for 2027. It's on the site's page for non-EU students, but that page doesn't say who can apply."
+    evidence:
+      - source: SRC-TUDUBLIN-INTL-SCHOL
+        locator: "Scholarships & Funding"
+        quote: "TU Dublin will offer three places under the Government of Ireland International Education Scholarship (GOI-IES) for the 2027 intake."
+
+  - id: tudublin-ireland-fellows
+    name: "Ireland Fellows Programme"
+    institution: external
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "An Irish Aid programme for a Masters in Ireland, listed on the site's page for non-EU students. The page doesn't say who can apply."
+    evidence:
+      - source: SRC-TUDUBLIN-INTL-SCHOL
+        locator: "Scholarships & Funding"
+        quote: "The Ireland Fellows Programme is an Irish Aid initiative that supports eligible applicants to undertake master’s study in Ireland."

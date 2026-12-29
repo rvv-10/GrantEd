@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TUD-ECF
+name: TU Dublin Exceptional Circumstances Fund
+organisation: ORG-TUDUBLIN
+jurisdiction: ROI
+category: hardship
+benefit_type: grant
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tudublin.ie/connect/tu-dublin-foundation/funding-priorities/creating-equal-opportunities/
+description: >-
+  Emergency money for TU Dublin students in extreme and immediate financial difficulty, when other
+  support isn't enough. Apprentices and international students can get it too.
+description_source:
+  source: SRC-TUDUBLIN-EQUAL-OPPS
+  locator: Exceptional Circumstances Fund
+  quote: "It is open to the entire student body, including our apprentices and international students, across all our campuses."

@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TUD-INTEL-TRAILBLAZHER
+name: Intel TrailblazHER Scholarships (TU Dublin)
+organisation: ORG-TUDUBLIN
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tudublin.ie/explore/about-the-university/equality-and-diversity/edi-initiatives-in-tu-dublin/trailblazher/scholarships--awards/
+description: >-
+  Two scholarships for women in the first year of a listed computing or engineering course at TU
+  Dublin: one undergraduate and one postgraduate.
+description_source:
+  source: SRC-TUDUBLIN-TRAILBLAZHER
+  locator: Intel TrailblazHER Scholarships
+  quote: "Two scholarships will be awarded through the 2026 call: one undergraduate and one postgraduate."

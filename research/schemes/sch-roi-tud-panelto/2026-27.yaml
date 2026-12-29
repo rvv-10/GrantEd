@@ -1,0 +1,104 @@
+# Panelto Scholarship (TU Dublin), academic year 2026/27. Drafted by Claude on 2026-12-29 (ADR
+# 0005). Closed when read. The last winner named is for 2025/26, and no date is given for 2026/27.
+# TU Dublin's page doesn't give the year's first and last day, so the dates are SUSI's. That is an
+# interpretation.
+
+scheme: SCH-ROI-TUD-PANELTO
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-SUSI-LATE
+  - SRC-TUDUBLIN-ARTS-SCHOL
+  - SRC-TUDUBLIN-SCHOL-FAQ
+
+application:
+  windows:
+    - applies_to: Everyone
+      opens: not_stated
+      closes: not_stated
+  closes_rule: >-
+    It was closed when we checked on 29 December 2026. The page doesn't say when it opens again.
+  closes_rule_source:
+    source: SRC-TUDUBLIN-ARTS-SCHOL
+    locator: Panelto Scholarship
+    quote: "*Applications are not currently open. Please contact jill.olone@tudublin.ie"
+  method: >-
+    The page has no form while it's closed. Email jill.olone@tudublin.ie to ask about the next
+    call.
+  method_source:
+    source: SRC-TUDUBLIN-ARTS-SCHOL
+    locator: Panelto Scholarship
+    quote: "*Applications are not currently open. Please contact jill.olone@tudublin.ie"
+  url: https://www.tudublin.ie/connect/tu-dublin-foundation/scholarships/all-scholarships/faculty-of-arts--humanities-scholarships/
+  required_documents: not_stated
+
+amounts:
+  - component: scholarship
+    amount: 3000
+    amount_type: exact
+    currency: EUR
+    benefit_type: scholarship
+    paid_to: student
+    frequency: per_academic_year
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    calculation_note: A year, until you finish, if you pass each year.
+    source: SRC-TUDUBLIN-ARTS-SCHOL
+    locator: Panelto Scholarship
+    quote: "The successful student will receive a scholarship of €3,000 per year, for the duration of their studies; providing they show proof of successfully progressing into each academic year."
+    paid_to_source:
+      source: SRC-TUDUBLIN-SCHOL-FAQ
+      locator: What is a scholarship?
+      quote: "Scholarship funds are disbursed directly to the recipient's bank account."
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_tudublin
+            plain_english: You study at TU Dublin.
+            field: college
+            operator: equals
+            value: tudublin
+            basis: official
+            source: SRC-TUDUBLIN-ARTS-SCHOL
+            locator: Introduction
+            quote: "These scholarships support creative and critical thinkers pursuing studies in the arts and humanities."
+        - condition:
+            id: first_year
+            plain_english: You're in the first year of your course.
+            field: is_first_year
+            operator: equals
+            value: true
+            basis: official
+            source: SRC-TUDUBLIN-ARTS-SCHOL
+            locator: Panelto Scholarship
+            quote: "The Panelto Scholarship is open to 1st Year students enrolled in Culinary Arts and Baking and Pastry Arts Management."
+        - manual:
+            id: on_a_listed_course
+            kind: check
+            plain_english: You're on Culinary Arts, or Baking and Pastry Arts Management.
+            basis: official
+            source: SRC-TUDUBLIN-ARTS-SCHOL
+            locator: Panelto Scholarship
+            quote: "The Panelto Scholarship is open to 1st Year students enrolled in Culinary Arts and Baking and Pastry Arts Management."
+        - manual:
+            id: tudublin_selects
+            kind: check
+            plain_english: TU Dublin chooses who gets it.
+            basis: official
+            source: SRC-TUDUBLIN-ARTS-SCHOL
+            locator: Panelto Scholarship
+            quote: "The successful student will receive a scholarship of €3,000 per year, for the duration of their studies"

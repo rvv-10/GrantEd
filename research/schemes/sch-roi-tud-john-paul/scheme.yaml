@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TUD-JOHN-PAUL
+name: John Paul Construction Award (TU Dublin)
+organisation: ORG-TUDUBLIN
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: false
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tudublin.ie/connect/tu-dublin-foundation/scholarships/all-scholarships/faculty-of-engineering-built-environment--apprenticeship-scholarships/
+description: >-
+  €1,000 for the second-year Quantity Surveying and Construction Economics student with the best
+  results at TU Dublin. There is no application.
+description_source:
+  source: SRC-TUDUBLIN-ENG-SCHOL
+  locator: John Paul Construction Awards
+  quote: "The John Paul Construction Award is open to 2nd year students in Quantity Surveying and Construction Economics."

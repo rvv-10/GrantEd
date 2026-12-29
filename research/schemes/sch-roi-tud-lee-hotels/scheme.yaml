@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TUD-LEE-HOTELS
+name: Lee Hotels Scholarship (TU Dublin)
+organisation: ORG-TUDUBLIN
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tudublin.ie/connect/tu-dublin-foundation/scholarships/all-scholarships/faculty-of-arts--humanities-scholarships/
+description: >-
+  €3,000 in second year and €3,000 in third year, for one BA Hospitality Management (TU745) student
+  at TU Dublin.
+description_source:
+  source: SRC-TUDUBLIN-ARTS-SCHOL
+  locator: Lee Hotels Scholarship
+  quote: "The Lee Hotels Scholarship is open to 2nd year students of TU745 BA Hospitality Management Level 7."

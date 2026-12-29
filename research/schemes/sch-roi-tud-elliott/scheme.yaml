@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TUD-ELLIOTT
+name: Noel Elliott Senior Scholarship (TU Dublin)
+organisation: ORG-TUDUBLIN
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tudublin.ie/connect/tu-dublin-foundation/scholarships/all-scholarships/faculty-of-engineering-built-environment--apprenticeship-scholarships/
+description: >-
+  €3,000 a year for construction management, quantity surveying or civil engineering students at TU
+  Dublin, until they finish their degree.
+description_source:
+  source: SRC-TUDUBLIN-ENG-SCHOL
+  locator: The Noel Elliott Senior Scholarship Programme
+  quote: "The Scholarship will be awarded to a TU Dublin student enrolled in the following programmes:"

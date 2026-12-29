@@ -1,0 +1,125 @@
+# Maria Wallace Foundation Scholarship (TU Dublin), academic year 2027/28. Drafted by Claude on
+# 2026-12-29 (ADR 0005). The Foundation's page says applications open in late 2026. The course page
+# says the scholarship starts again in 2027. The money is only for people starting in September
+# 2027, so this is a 2027/28 record. The dates come from the course page, which says September to
+# August. That is an interpretation.
+
+scheme: SCH-ROI-TUD-MARIA-WALLACE
+academic_year: 2027-28
+tax_year: not_applicable
+valid_from: 2027-09-01
+valid_to: 2028-08-31
+valid_source:
+  basis: interpretation
+  source: SRC-TUDUBLIN-FASHION-MSC
+  locator: Duration
+  quote: "The course runs for one year full-time September to August"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-TUDUBLIN-ARTS-SCHOL
+  - SRC-TUDUBLIN-FASHION-MSC
+  - SRC-TUDUBLIN-SCHOL-FAQ
+
+application:
+  windows:
+    - applies_to: Courses starting in September 2027
+      opens: not_stated
+      closes: not_stated
+  closes_rule: >-
+    No exact dates. One page says applications open in late 2026, and another says in 2027. Apply
+    once you have an offer on the course.
+  closes_rule_source:
+    source: SRC-TUDUBLIN-ARTS-SCHOL
+    locator: The Maria Wallace Foundation - MSc. in Fashion Buying & Management Scholarship
+    quote: "Applications for the scholarship for term starting September 2027 will open in late 2026"
+  method: >-
+    Get an offer on the course first. Then email the programme co-ordinator,
+    Aimee.hazeldine@tudublin.ie, with a personal statement of up to 1,000 words.
+  method_source:
+    source: SRC-TUDUBLIN-ARTS-SCHOL
+    locator: The Maria Wallace Foundation - MSc. in Fashion Buying & Management Scholarship
+    quote: "This should include a personal statement of no more than 1000 words, stating why you should be chosen."
+  url: https://www.tudublin.ie/connect/tu-dublin-foundation/scholarships/all-scholarships/faculty-of-arts--humanities-scholarships/
+  required_documents: not_stated
+
+amounts:
+  - component: scholarship
+    amount: 15000
+    amount_type: exact
+    currency: EUR
+    benefit_type: scholarship
+    paid_to: student
+    frequency: one_off
+    effective_from: 2027-09-01
+    effective_to: 2028-08-31
+    calculation_note: >-
+      In total, for the one-year course. It helps with fees and living costs. The amount is from
+      the call that closed in 2026.
+    source: SRC-TUDUBLIN-FASHION-MSC
+    locator: Scholarship Opportunity
+    quote: "The Scholarship includes a donation of €15,000 to help cover fees and allowance for living expenses during the student's time on the course."
+    paid_to_source:
+      source: SRC-TUDUBLIN-SCHOL-FAQ
+      locator: What is a scholarship?
+      quote: "Scholarship funds are disbursed directly to the recipient's bank account."
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_tudublin
+            plain_english: You study at TU Dublin.
+            field: college
+            operator: equals
+            value: tudublin
+            basis: official
+            source: SRC-TUDUBLIN-FASHION-MSC
+            locator: Scholarship Opportunity
+            quote: "The School of Business Technology, Retail, & Supply Chain are delighted to announce a new Scholarship in conjunction with the Maria Wallace Family."
+        - condition:
+            id: postgraduate
+            plain_english: You're a postgraduate.
+            field: study_level
+            operator: equals
+            value: postgraduate
+            basis: interpretation
+            source: SRC-TUDUBLIN-FASHION-MSC
+            locator: Scholarship Opportunity
+            quote: "This falls under our programme, MSc. Fashion Buying and Management offered within the Retail Discipline."
+            note: An MSc is a postgraduate course.
+        - manual:
+            id: has_an_offer
+            kind: check
+            plain_english: >-
+              You have an offer for the MSc in Fashion Buying and Management (TU317) starting in
+              September 2027.
+            basis: official
+            source: SRC-TUDUBLIN-ARTS-SCHOL
+            locator: >-
+              The Maria Wallace Foundation - MSc. in Fashion Buying & Management Scholarship
+            quote: "Submissions are only valid if an offer of acceptance on the course has been issued."
+        - manual:
+            id: could_not_afford_it
+            kind: check
+            plain_english: >-
+              You have exceptional potential, and couldn't afford the course without the
+              scholarship.
+            basis: official
+            source: SRC-TUDUBLIN-ARTS-SCHOL
+            locator: >-
+              The Maria Wallace Foundation - MSc. in Fashion Buying & Management Scholarship
+            quote: "The successful candidate for the scholarship must be someone who has exceptional potential to succeed but would not be in a financial position to complete the Masters without the support of the scholarship."
+        - manual:
+            id: family_and_trustee_choose
+            kind: check
+            plain_english: >-
+              You may be interviewed. The Wallace family and a trustee choose who gets it.
+            basis: official
+            source: SRC-TUDUBLIN-ARTS-SCHOL
+            locator: >-
+              The Maria Wallace Foundation - MSc. in Fashion Buying & Management Scholarship
+            quote: "A shortlist of potential applicants who match the criteria will be interviewed by the Wallace family and a trustee of the charity, for final approval."

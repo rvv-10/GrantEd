@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TUD-SIRUS
+name: Sirus Awards for Engineering (TU Dublin)
+organisation: ORG-TUDUBLIN
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tudublin.ie/connect/tu-dublin-foundation/scholarships/all-scholarships/faculty-of-engineering-built-environment--apprenticeship-scholarships/
+description: >-
+  €2,000 for each of three students who move into third year of Building Engineering (TU825) at TU
+  Dublin from one of three earlier courses.
+description_source:
+  source: SRC-TUDUBLIN-ENG-SCHOL
+  locator: Sirus Awards
+  quote: "The Award, managed by TU Dublin Foundation, will award three successful students with a once off payment of €2,000 each."

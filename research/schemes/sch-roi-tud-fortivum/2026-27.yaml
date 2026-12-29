@@ -1,0 +1,114 @@
+# Fortivum Scholarship (TU Dublin), academic year 2026/27. Drafted by Claude on 2026-12-29 (ADR
+# 0005). The page gives Electrical Services & Energy Management the code TU025, but TU802 and TU820
+# elsewhere. The rule names the course as well as the code. TU Dublin's page doesn't give the
+# year's first and last day, so the dates are SUSI's. That is an interpretation.
+
+scheme: SCH-ROI-TUD-FORTIVUM
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-SUSI-LATE
+  - SRC-TUDUBLIN-ENG-SCHOL
+  - SRC-TUDUBLIN-SCHOL-FAQ
+
+application:
+  windows:
+    - applies_to: 2026/27
+      opens: not_stated
+      closes: 2026-11-27
+      basis: official
+      source: SRC-TUDUBLIN-ENG-SCHOL
+      locator: Fortivum Scholarship Programme
+      quote: "Closing date: 27th November 2026 at 5pm."
+  method: Fill in the online form linked from the page.
+  method_source:
+    source: SRC-TUDUBLIN-ENG-SCHOL
+    locator: Fortivum Scholarship Programme
+    quote: "Applications are now open for the"
+  url: https://www.tudublin.ie/connect/tu-dublin-foundation/scholarships/all-scholarships/faculty-of-engineering-built-environment--apprenticeship-scholarships/
+  required_documents: not_stated
+
+amounts:
+  - component: scholarship
+    amount: 3000
+    amount_type: exact
+    currency: EUR
+    benefit_type: scholarship
+    paid_to: student
+    frequency: per_academic_year
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    calculation_note: A year, for four years, if you pass each year.
+    source: SRC-TUDUBLIN-ENG-SCHOL
+    locator: Fortivum Scholarship Programme
+    quote: "The successful student will receive a scholarship of €3,000 in their 1st, 2nd, 3rd and 4th year, providing they show proof of successfully progressing into each academic year. The awardee will also have the opportunity to build a professional relationship with Fortivum"
+    paid_to_source:
+      source: SRC-TUDUBLIN-SCHOL-FAQ
+      locator: What is a scholarship?
+      quote: "Scholarship funds are disbursed directly to the recipient's bank account."
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_tudublin
+            plain_english: You study at TU Dublin.
+            field: college
+            operator: equals
+            value: tudublin
+            basis: official
+            source: SRC-TUDUBLIN-ENG-SCHOL
+            locator: Fortivum Scholarship Programme
+            quote: "The scholarship is open to 1st year students on the below programmes:"
+        - condition:
+            id: undergraduate
+            plain_english: You're an undergraduate.
+            field: study_level
+            operator: equals
+            value: undergraduate
+            basis: interpretation
+            source: SRC-TUDUBLIN-ENG-SCHOL
+            locator: Fortivum Scholarship Programme
+            quote: "Building Engineering TU703"
+            note: Every course on the list is an undergraduate one.
+        - condition:
+            id: first_year
+            plain_english: You're in the first year of your course.
+            field: is_first_year
+            operator: equals
+            value: true
+            basis: official
+            source: SRC-TUDUBLIN-ENG-SCHOL
+            locator: Fortivum Scholarship Programme
+            quote: "The scholarship is open to 1st year students on the below programmes:"
+        - manual:
+            id: on_a_listed_course
+            kind: check
+            plain_english: >-
+              You're on Mechanical Engineering (TU805 or TU809), Building Engineering (TU703), or
+              Electrical Services and Energy Management (listed as TU025).
+            basis: official
+            source: SRC-TUDUBLIN-ENG-SCHOL
+            locator: Fortivum Scholarship Programme
+            quote: "Electrical Services & Energy Management TU025"
+        - manual:
+            id: tudublin_selects
+            kind: check
+            plain_english: >-
+              One student is chosen. You show your interest, passion and academic results.
+            basis: official
+            source: SRC-TUDUBLIN-ENG-SCHOL
+            locator: Fortivum Scholarship Programme
+            quote: "Students interested in applying for the Fortivum Scholarship will be asked to demonstrate their interest, passion and academic excellence in their field."

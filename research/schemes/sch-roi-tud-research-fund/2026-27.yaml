@@ -1,0 +1,101 @@
+# TU Dublin Graduate Research Student Assistance Fund, academic year 2026/27. Drafted by Claude on
+# 2026-12-29 (ADR 0005). Its full terms are in a Word file linked from the page. GrantEd's source
+# checker can't read Word files, so it isn't a source here. TU Dublin's page doesn't give the
+# year's first and last day, so the dates are SUSI's. That is an interpretation.
+
+scheme: SCH-ROI-TUD-RESEARCH-FUND
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-SUSI-LATE
+  - SRC-TUDUBLIN-RESEARCH-CURRENT
+
+application:
+  windows:
+    - applies_to: Everyone
+      opens: not_stated
+      closes: not_stated
+  method: Fill in the online form linked from the page, under Supports.
+  method_source:
+    source: SRC-TUDUBLIN-RESEARCH-CURRENT
+    locator: Supports
+    quote: "Submit application"
+  url: https://www.tudublin.ie/research-innovation/research/postgraduate-research/current-students-supervisors/
+  required_documents: >-
+    A monthly budget, using the spreadsheet linked from the page. GrantEd never asks for this.
+  required_documents_source:
+    source: SRC-TUDUBLIN-RESEARCH-CURRENT
+    locator: Supports
+    quote: "Budget details must be provided with each application using the Excel file"
+
+amounts: not_stated
+amounts_note: The page gives no amount. Read the terms linked from it for the yearly limit.
+amounts_source:
+  source: SRC-TUDUBLIN-RESEARCH-CURRENT
+  locator: Supports
+  quote: "View the Terms & Conditions of the TU Dublin Graduate Research Student Assistance Fund."
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_tudublin
+            plain_english: You study at TU Dublin.
+            field: college
+            operator: equals
+            value: tudublin
+            basis: official
+            source: SRC-TUDUBLIN-RESEARCH-CURRENT
+            locator: Supports
+            quote: "The fund is open to any full-time or part-time student currently registered for one of the four research degrees in TU Dublin ie Postgraduate Diploma by Research (PgDip (Res)), Master of Philosophy (MPhil), Doctor of Philosophy (PhD) or Doctor of Music (Performance) (DMus)."
+        - condition:
+            id: postgraduate
+            plain_english: You're a postgraduate.
+            field: study_level
+            operator: equals
+            value: postgraduate
+            basis: interpretation
+            source: SRC-TUDUBLIN-RESEARCH-CURRENT
+            locator: Supports
+            quote: "The fund is open to any full-time or part-time student currently registered for one of the four research degrees in TU Dublin ie Postgraduate Diploma by Research (PgDip (Res)), Master of Philosophy (MPhil), Doctor of Philosophy (PhD) or Doctor of Music (Performance) (DMus)."
+            note: All four research degrees are postgraduate.
+        - manual:
+            id: research_degree
+            kind: check
+            plain_english: >-
+              You're registered for a research degree: a Postgraduate Diploma by Research, MPhil,
+              PhD or Doctor of Music.
+            basis: official
+            source: SRC-TUDUBLIN-RESEARCH-CURRENT
+            locator: Supports
+            quote: "The fund is open to any full-time or part-time student currently registered for one of the four research degrees in TU Dublin ie Postgraduate Diploma by Research (PgDip (Res)), Master of Philosophy (MPhil), Doctor of Philosophy (PhD) or Doctor of Music (Performance) (DMus)."
+        - manual:
+            id: financial_difficulty
+            kind: check
+            plain_english: You're having financial difficulties, short-term or long-term.
+            basis: official
+            source: SRC-TUDUBLIN-RESEARCH-CURRENT
+            locator: Supports
+            quote: "provides financial support to research students who are experiencing short or long-term financial difficulties while registered on a research programme at TU Dublin."
+        - manual:
+            id: meets_terms
+            kind: check
+            plain_english: >-
+              You also meet the terms linked from the page, and TU Dublin agrees to your
+              application.
+            basis: official
+            source: SRC-TUDUBLIN-RESEARCH-CURRENT
+            locator: Supports
+            quote: "View the Terms & Conditions of the TU Dublin Graduate Research Student Assistance Fund."

@@ -1,0 +1,18 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TUD-HUAWEI
+name: Huawei Maths & Tech4Her Scholarship (TU Dublin)
+organisation: ORG-TUDUBLIN
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tudublin.ie/connect/tu-dublin-foundation/scholarships/all-scholarships/faculty-of-computing-digital--data-scholarships/
+description: "€3,000 each for women studying computing, digital or data courses at TU Dublin."
+description_source:
+  source: SRC-TUDUBLIN-COMPUTING-SCHOL
+  locator: Huawei Maths & Tech4Her Scholarship
+  quote: "The awards will recognise successful students with a financial award of €3,000 each"

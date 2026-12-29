@@ -1,0 +1,19 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TUD-ALUMNI-FEE
+name: TU Dublin graduate fee reduction (taught Masters)
+organisation: ORG-TUDUBLIN
+jurisdiction: ROI
+category: bursary
+benefit_type: fee_payment
+discretionary: false
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tudublin.ie/study/postgraduate/fees-funding-scholarships/
+description: >-
+  10% off the fees for a taught Masters at TU Dublin, if you already graduated from TU Dublin.
+description_source:
+  source: SRC-TUDUBLIN-PG-FEES
+  locator: TU Dublin graduates
+  quote: "As a TU Dublin graduate, you may be able to avail of a 10% reduction in fees for any of our Level 9 taught Masters programmes."

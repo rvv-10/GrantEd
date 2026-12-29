@@ -1,0 +1,143 @@
+# Intel TrailblazHER Scholarships (TU Dublin), academic year 2026/27. Drafted by Claude on
+# 2026-12-29 (ADR 0005). TU Dublin's page doesn't give the year's first and last day, so the dates
+# are SUSI's. That is an interpretation.
+
+scheme: SCH-ROI-TUD-INTEL-TRAILBLAZHER
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-SUSI-LATE
+  - SRC-TUDUBLIN-INTEL-CALL
+  - SRC-TUDUBLIN-TRAILBLAZHER
+
+application:
+  windows:
+    - applies_to: 2026 call
+      opens: 2026-10-21
+      closes: 2026-11-18
+      basis: official
+      source: SRC-TUDUBLIN-INTEL-CALL
+      locator: Application Form
+      quote: "Closing date for applications is 5pm (IST) 18TH November 2026."
+  opens_source:
+    source: SRC-TUDUBLIN-INTEL-CALL
+    locator: Key Dates
+    quote: "21st October 2026 Applications open"
+  method: >-
+    Fill in the online form linked from the page. It includes a personal statement of up to 500
+    words.
+  method_source:
+    source: SRC-TUDUBLIN-INTEL-CALL
+    locator: Application Form
+    quote: "A personal statement (max 500 words) explaining why you should receive the Intel TrailblazHER Scholarship forms part of the application."
+  url: https://www.tudublin.ie/explore/about-the-university/equality-and-diversity/edi-initiatives-in-tu-dublin/trailblazher/scholarships--awards/
+  required_documents: not_stated
+
+amounts:
+  - component: undergraduate
+    amount: 3000
+    amount_type: exact
+    currency: EUR
+    benefit_type: scholarship
+    paid_to: student
+    frequency: per_academic_year
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    calculation_note: A year, for up to three years.
+    source: SRC-TUDUBLIN-INTEL-CALL
+    locator: Value of Scholarship
+    quote: "a monetary award of €3,000 will be awarded per academic year up to a maximum of three years, subject to continued and satisfactory progression."
+    paid_to_source:
+      source: SRC-TUDUBLIN-INTEL-CALL
+      locator: Objectives
+      quote: "The financial award will be paid directly to each student"
+  - component: postgraduate
+    amount: 9000
+    amount_type: up_to
+    currency: EUR
+    benefit_type: scholarship
+    paid_to: student
+    frequency: one_off
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    calculation_note: In total for the whole course, not each year. It's spread over the course.
+    source: SRC-TUDUBLIN-INTEL-CALL
+    locator: Scholarship Payment Schedule
+    quote: "up to a maximum total value of €9,000 for the duration of the eligible postgraduate programme (up to a maximum of two years)."
+    paid_to_source:
+      source: SRC-TUDUBLIN-INTEL-CALL
+      locator: Objectives
+      quote: "The financial award will be paid directly to each student"
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_tudublin
+            plain_english: You study at TU Dublin.
+            field: college
+            operator: equals
+            value: tudublin
+            basis: official
+            source: SRC-TUDUBLIN-TRAILBLAZHER
+            locator: "Intel TrailblazHER Scholarships: Eligibility"
+            quote: "1) A registered undergraduate or postgraduate woman student at TU Dublin."
+        - condition:
+            id: is_a_woman
+            plain_english: You identify as female.
+            field: is_woman
+            operator: equals
+            value: true
+            basis: official
+            source: SRC-TUDUBLIN-INTEL-CALL
+            locator: Gender Identity, Expression and Intersectionality Disclosure
+            quote: "all people who identify as female and/or women."
+        - condition:
+            id: first_year
+            plain_english: You're in the first year of your course.
+            field: is_first_year
+            operator: equals
+            value: true
+            basis: official
+            source: SRC-TUDUBLIN-INTEL-CALL
+            locator: Eligibility Criteria, 2
+            quote: "Be enrolled in their first year of one of the following full-time programmes:"
+        - manual:
+            id: on_a_listed_course
+            kind: check
+            plain_english: >-
+              You're on one of the listed full-time courses in computing, data, electronic,
+              electrical or mechanical engineering. Check your course code against the list.
+            basis: official
+            source: SRC-TUDUBLIN-INTEL-CALL
+            locator: Eligibility Criteria, 2
+            quote: "Be enrolled in their first year of one of the following full-time programmes:"
+        - manual:
+            id: on_track
+            kind: check
+            plain_english: You're on track to pass your first semester exams.
+            basis: official
+            source: SRC-TUDUBLIN-INTEL-CALL
+            locator: Eligibility Criteria, 3
+            quote: "Be on track to successfully complete Semester 1 examinations and to progress to the next year of their programme"
+        - manual:
+            id: panel_selects
+            kind: check
+            plain_english: >-
+              A panel shortlists and interviews applicants, and its decision is final.
+            basis: official
+            source: SRC-TUDUBLIN-INTEL-CALL
+            locator: Evaluation Process
+            quote: "Decisions of the selection panel are final and not subject to appeals."

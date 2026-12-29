@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TUD-SCHNEIDER
+name: Schneider Electric Awards for Women in Engineering (TU Dublin)
+organisation: ORG-TUDUBLIN
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tudublin.ie/connect/tu-dublin-foundation/scholarships/all-scholarships/faculty-of-engineering-built-environment--apprenticeship-scholarships/
+description: >-
+  €3,250 for women in second year of Electrical and Electronic Engineering at TU Dublin, with the
+  chance of a paid summer placement.
+description_source:
+  source: SRC-TUDUBLIN-ENG-SCHOL
+  locator: Schneider Electric Ireland Scholarship
+  quote: "These awards recognise dedicated and motivated female students in Electrical and Electronic Engineering"
