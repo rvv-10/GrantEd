@@ -1,0 +1,52 @@
+# Security and privacy checklist
+
+Reviewed on 29 Dec 2026 (Day 34), on a local copy with made-up answers. "Tested" names the test that would fail if it stopped being true. "Checked" means looked at once, by hand. Nothing is deployed, so nothing here is about a live site, and this isn't legal advice.
+
+GrantEd has no accounts, sessions, passwords, payments or uploads. What's left to protect is the answers a student gives, the research, and whether the site stays up.
+
+## Answers aren't kept
+
+| Claim | How we know |
+| --- | --- |
+| No answer reaches a log or a database query | Tested (`test_evaluate_endpoint.py`, `test_questions_endpoint.py`). Checked: marked answers sent to both endpoints, correct and broken, with PostgreSQL logging every statement. None was in either log or in the database's files |
+| The API can't write to the database while answering | Tested: its transactions are read-only |
+| A refused request never repeats the answer | Tested. The reply can repeat the *name* of an unknown question, because that's what was wrong |
+| Nothing in cookies, browser storage or the address | Tested (`assessment.test.tsx`, and end to end) |
+| No IP address in a log | Tested on the running containers, after every end-to-end test. The API logs the handler, status and time only |
+| Skipping is always possible, and sensitive questions offer "Prefer not to say" | Tested end to end |
+
+While a request is answered, the answers are in the server's memory. That's still using personal data, even for a few milliseconds.
+
+## Attacks
+
+| Risk | What stops it | How we know |
+| --- | --- | --- |
+| SQL injection | SQLAlchemy builds every query. No query contains an answer | Tested, with hostile ids and values |
+| Script injection | React escapes text. The browser may run only GrantEd's own scripts (Content Security Policy) | The policy is tested on the containers |
+| A research link that runs code | Every link must start with `https://` | Tested. **Found and fixed in this review:** nothing checked it before, though every link was fine |
+| Running code through a rule | Rules are data. Operators come from a fixed list, with no `eval` | Tested |
+| Overload | 64 KB limit on a request, 20 errors at most in a reply, and a test that counts the work of the slowest request | Tested. **There's still no limit on how many requests one visitor can send** |
+| Unapproved schemes shown by mistake | Production refuses to start with the preview on. A public address refuses to start outside production | Tested |
+| A published record changed quietly | CI compares each one with `main` | Tested |
+| A hostile official page | The source checker never changes a record, and never repeats a page's words | Tested |
+
+## What GrantEd is built from
+
+- Every Python and npm package has a fixed version and a fingerprint. A weekly check looks for known holes: none on 29 Dec.
+- GitHub Actions are pinned to exact commits, get read-only access by default, and don't leave the token on disk.
+- No password, key or `.env` file was ever committed (checked: the whole history, with patterns for common keys).
+- The containers run with a read-only disk and almost no privileges. The database has no open port.
+
+## Still to do before launch
+
+| What | Who | When |
+| --- | --- | --- |
+| Limit the number of requests per visitor | Claude | With the hosting |
+| Send the browser rule that says "always use HTTPS" (HSTS) | Claude | With the domain name |
+| Give the API its own database user that can only read. Today it's the owner of the tables, held back by read-only transactions | Claude | With the hosting, which may remove the live database |
+| Check what the host itself logs, such as IP addresses, and put it in the privacy notice | Claude | With the hosting |
+| Try the checks above again on the live site | Claude | Day 28 |
+| Publish the privacy notice (draft in `privacy.md`) | Owner: a contact address and approval | Before launch |
+| Make `frontend` and `e2e` required checks, and stop administrators skipping them | Owner, in GitHub's settings | Now |
+| Turn on Dependabot alerts, secret scanning, push protection and private vulnerability reporting | Owner, in GitHub's settings | Now |
+| The legal questions in `privacy.md` | Owner, with someone qualified | Before launch |
