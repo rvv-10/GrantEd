@@ -1,0 +1,113 @@
+# DCU Fidelity Women in STEM Scholarship, academic year 2026/27. Drafted by Claude on 2026-12-29 (ADR
+# 0005). DCU doesn't give the year's first and last day, so the dates are SUSI's. That is an
+# interpretation. The page gives no year, but was updated in December 2026 and the fund runs for four
+# years from 2024.
+
+scheme: SCH-ROI-DCU-FIDELITY
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-DCU-FEC-AWARDS
+  - SRC-DCU-FIDELITY-NEWS
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: Everyone
+      opens: not_stated
+      closes: not_stated
+  method: not_stated
+  url: https://www.dcu.ie/engineeringandcomputing/scholarships-and-awards
+  required_documents: not_stated
+
+amounts: not_stated
+amounts_note: DCU doesn't say how much it is.
+amounts_source:
+  source: SRC-DCU-FEC-AWARDS
+  locator: Fidelity Women in STEM Scholarship
+  quote: "is providing a programme of scholarships designed to support and recognise women studying science, technology, engineering and mathematics."
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_dcu
+            plain_english: You study at Dublin City University (DCU).
+            field: college
+            operator: equals
+            value: dcu
+            basis: official
+            source: SRC-DCU-FEC-AWARDS
+            locator: Fidelity Women in STEM Scholarship
+            quote: "This scholarship supports women in second and third year pursuing an undergraduate degree"
+        - condition:
+            id: undergraduate
+            plain_english: You're an undergraduate.
+            field: study_level
+            operator: equals
+            value: undergraduate
+            basis: official
+            source: SRC-DCU-FEC-AWARDS
+            locator: Fidelity Women in STEM Scholarship
+            quote: "This scholarship supports women in second and third year pursuing an undergraduate degree"
+        - condition:
+            id: is_a_woman
+            plain_english: You identify as female.
+            field: is_woman
+            operator: equals
+            value: true
+            basis: official
+            source: SRC-DCU-FEC-AWARDS
+            locator: Fidelity Women in STEM Scholarship
+            quote: "This scholarship supports women in second and third year pursuing an undergraduate degree"
+        - condition:
+            id: past_first_year
+            plain_english: You're past first year.
+            field: is_first_year
+            operator: equals
+            value: false
+            basis: official
+            source: SRC-DCU-FEC-AWARDS
+            locator: Fidelity Women in STEM Scholarship
+            quote: "This scholarship supports women in second and third year pursuing an undergraduate degree"
+        - manual:
+            id: second_or_third_year
+            kind: check
+            plain_english: You're in second or third year.
+            basis: official
+            source: SRC-DCU-FEC-AWARDS
+            locator: Fidelity Women in STEM Scholarship
+            quote: "This scholarship supports women in second and third year pursuing an undergraduate degree"
+        - manual:
+            id: right_degree
+            kind: check
+            plain_english: >-
+              Your degree is Computer Science, Computing for Business, Data Science, or Data
+              Science and Artificial Intelligence.
+            basis: official
+            source: SRC-DCU-FEC-AWARDS
+            locator: Fidelity Women in STEM Scholarship
+            quote: "in Computer Science, Computing for Business, or Data Science/Data Science and Artificial Intelligence at DCU."
+        - manual:
+            id: ask_the_faculty
+            kind: check
+            plain_english: >-
+              DCU doesn't say how students are chosen or how to apply. Ask the Faculty of
+              Engineering and Computing.
+            basis: interpretation
+            source: SRC-DCU-FEC-AWARDS
+            locator: Fidelity Women in STEM Scholarship
+            quote: "is providing a programme of scholarships designed to support and recognise women studying science, technology, engineering and mathematics."
+            note: The page has nothing about choosing students or applying.

@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-DCU-FIDELITY
+name: DCU Fidelity Women in STEM Scholarship
+organisation: ORG-DCU
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.dcu.ie/engineeringandcomputing/scholarships-and-awards
+description: >-
+  For women in second or third year of a computing or data science degree at DCU. Fidelity
+  Investments pays for it.
+description_source:
+  source: SRC-DCU-FEC-AWARDS
+  locator: Fidelity Women in STEM Scholarship
+  quote: "is providing a programme of scholarships designed to support and recognise women studying science, technology, engineering and mathematics."

@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-DCU-SPORT
+name: DCU Sport Scholarship
+organisation: ORG-DCU
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.dcu.ie/sportscholarships
+description: >-
+  Money and support for talented athletes who study at DCU. It can include coaching, gym
+  membership and help with your studies.
+description_source:
+  source: SRC-DCU-SPORT
+  locator: DCU Sport Scholarship
+  quote: "Our Sport Scholarship Programme empowers talented athletes to reach their full potential"

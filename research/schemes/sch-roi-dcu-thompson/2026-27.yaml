@@ -1,0 +1,113 @@
+# DCU John Thompson Scholarship, academic year 2026/27. Drafted by Claude on 2026-12-29 (ADR 0005). DCU
+# doesn't give the year's first and last day, so the dates are SUSI's. That is an interpretation.
+
+scheme: SCH-ROI-DCU-THOMPSON
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-DCU-THOMPSON
+  - SRC-DCU-THOMPSON-NEWS
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: MSc in Digital Marketing
+      opens: not_stated
+      closes: not_stated
+  closes_rule: >-
+    DCU gives the closing date as 30 July, without a year. The 2026/27 scholarship has already
+    been awarded, so ask about the next one.
+  closes_rule_source:
+    source: SRC-DCU-THOMPSON-NEWS
+    locator: Opening paragraph
+    quote: "is delighted to announce Orna Garland as the recipient of the John Thompson Scholarship for the 2026/27 academic year."
+  method: Get your course offer first, then email your documents to businessscholarships@dcu.ie.
+  method_source:
+    source: SRC-DCU-THOMPSON
+    locator: How To Apply
+    quote: "Submissions should be made to the Group Head for Marketing at DCU Business School via email at businessscholarships@dcu.ie"
+  url: https://business.dcu.ie/scholarships/john-thompson-scholarship/
+  required_documents: >-
+    A CV, a statement of up to 250 words, and your transcript or proof of your degree.
+  required_documents_source:
+    source: SRC-DCU-THOMPSON
+    locator: How To Apply
+    quote: "A statement of motivation and suitability for the scholarship (maximum of 250 words)."
+
+amounts: not_stated
+amounts_note: All the fees for the course. DCU gives no figure on this page.
+amounts_source:
+  source: SRC-DCU-THOMPSON
+  locator: Opening paragraph
+  quote: "This scholarship will cover the fees of one MSc Digital Marketing Student."
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_dcu
+            plain_english: You study at Dublin City University (DCU).
+            field: college
+            operator: equals
+            value: dcu
+            basis: official
+            source: SRC-DCU-THOMPSON
+            locator: Entry Requirements / Eligibility
+            quote: "applicants must have applied to the MSc Digital Marketing programme here in DCU Business School."
+        - condition:
+            id: postgraduate
+            plain_english: You're a postgraduate.
+            field: study_level
+            operator: equals
+            value: postgraduate
+            basis: official
+            source: SRC-DCU-THOMPSON
+            locator: Overview
+            quote: "each year in DCU’s full-time MSc in Digital Marketing."
+        - condition:
+            id: full_time
+            plain_english: You study full-time.
+            field: study_mode
+            operator: equals
+            value: full_time
+            basis: official
+            source: SRC-DCU-THOMPSON
+            locator: Overview
+            quote: "each year in DCU’s full-time MSc in Digital Marketing."
+        - manual:
+            id: has_an_offer
+            kind: check
+            plain_english: >-
+              You have an offer for the MSc in Digital Marketing at DCU Business School.
+            basis: official
+            source: SRC-DCU-THOMPSON
+            locator: How To Apply
+            quote: "Once you receive an offer, you can apply for the John Thompson Scholarship"
+        - manual:
+            id: one_business_scholarship
+            kind: check
+            plain_english: You can hold only one DCU Business School scholarship at a time.
+            basis: official
+            source: SRC-DCU-THOMPSON
+            locator: How To Apply
+            quote: "Please note students cannot be awarded more than one DCU Business School scholarship at a time."
+        - manual:
+            id: dcu_selects
+            kind: check
+            plain_english: DCU chooses one student a year.
+            basis: official
+            source: SRC-DCU-THOMPSON
+            locator: Overview
+            quote: "This is a scholarship which covers full fees for one student (EU or non EU) each year"

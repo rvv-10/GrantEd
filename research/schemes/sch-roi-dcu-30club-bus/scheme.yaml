@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-DCU-30CLUB-BUS
+name: DCU Business School 30% Club Scholarship
+organisation: ORG-DCU
+jurisdiction: ROI
+category: scholarship
+benefit_type: fee_payment
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://business.dcu.ie/scholarships/30-club/
+description: >-
+  €10,000 off the fees for one woman who is starting a part-time postgraduate course at DCU
+  Business School.
+description_source:
+  source: SRC-DCU-30CLUB-BUS
+  locator: Overview
+  quote: "offering one talented female candidate the opportunity to further their career by studying a part-time postgraduate programme of their choice at DCU Business School."

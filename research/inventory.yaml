@@ -335,3 +335,227 @@ schemes:
       Recorded 22 Dec in research/schemes/sch-ni-qub-ufaf/ (2026-27 drafted, from the owner's saved
       copy). For ROI, EU and international students, and UK students no UK funding body has
       assessed. No amount published.
+
+  - id: SCH-ROI-DCU-REMISSION
+    name: DCU Remission of Fees (medical or pregnancy)
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: hardship
+    provider: Dublin City University
+    applies_to: current
+    discretionary: true
+    priority: 22
+    primary_source: SRC-DCU-REMISSION
+    triage_status: recorded
+    notes: >-
+      Drafted 29 Dec (2026-27). Repeat fees waived for medical reasons or pregnancy. Form for
+      2026/27 is up; no closing date.
+
+  - id: SCH-ROI-DCU-FIRSTYEAR
+    name: DCU Reduced Fees for First Year Students
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: hardship
+    provider: Dublin City University
+    applies_to: current
+    discretionary: false
+    priority: 23
+    primary_source: SRC-DCU-FEES-TRANSFER
+    triage_status: recorded
+    notes: >-
+      Drafted 29 Dec (2026-27). Lower fee for first years who change course. Closed on 25
+      September 2026. The rate isn't published.
+
+  - id: SCH-ROI-DCU-ACCOMMODATION
+    name: DCU Subsidised Accommodation Scheme (Access)
+    jurisdiction: ROI
+    benefit_type: service
+    category: accommodation
+    provider: Dublin City University
+    applies_to: prospective
+    discretionary: true
+    priority: 24
+    primary_source: SRC-DCU-ACCOM
+    triage_status: recorded
+    notes: >-
+      Drafted 29 Dec (2026-27). Free and half-price rooms for new first years, through ADER. For
+      2027 entry, closes on 21 May 2027.
+
+  - id: SCH-ROI-DCU-ACCESS
+    name: DCU Access Bursary
+    jurisdiction: ROI
+    benefit_type: grant
+    category: bursary
+    provider: Dublin City University
+    applies_to: current
+    discretionary: false
+    priority: 25
+    primary_source: SRC-DCU-ACCESS-SUPPORT
+    triage_status: recorded
+    notes: >-
+      Drafted 29 Dec (2026-27). For students who came in through an access route. No amount or
+      application given.
+
+  - id: SCH-ROI-DCU-SANCTUARY
+    name: DCU University of Sanctuary Scholarship
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Dublin City University
+    applies_to: prospective
+    discretionary: true
+    priority: 26
+    primary_source: SRC-DCU-SANCTUARY
+    triage_status: recorded
+    notes: >-
+      Drafted 29 Dec (2026-27). Taught master's only. Closed for 2026/27; 2027/28 opens in April
+      2027.
+
+  - id: SCH-ROI-DCU-MCALEESE-UG
+    name: DCU McAleese Scholarship (undergraduate)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Dublin City University
+    applies_to: current
+    discretionary: true
+    priority: 27
+    primary_source: SRC-DCU-MCALEESE
+    triage_status: recorded
+    notes: >-
+      Drafted 29 Dec (2026-27). For students from Northern Ireland who started in September 2026.
+      Closes on 6 January 2027. Different money and criteria from the postgraduate one, so it has
+      its own record.
+
+  - id: SCH-ROI-DCU-MCALEESE-PG
+    name: DCU McAleese Scholarship (postgraduate)
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: scholarship
+    provider: Dublin City University
+    applies_to: current
+    discretionary: true
+    priority: 28
+    primary_source: SRC-DCU-MCALEESE
+    triage_status: recorded
+    notes: >-
+      Drafted 29 Dec (2026-27). For students from Northern Ireland who started in September 2026.
+      Closes on 6 January 2027.
+
+  - id: SCH-ROI-DCU-SPORT
+    name: DCU Sport Scholarship
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Dublin City University
+    applies_to: both
+    discretionary: true
+    priority: 29
+    primary_source: SRC-DCU-SPORT
+    triage_status: recorded
+    notes: >-
+      Drafted 29 Dec (2026-27). One form for every sport. For 2027/28, opens on 1 February and
+      closes on 1 May 2027.
+
+  - id: SCH-ROI-DCU-ALUMNI
+    name: DCU 10% Masters Reduced Fee for Alumni
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: scholarship
+    provider: Dublin City University
+    applies_to: both
+    discretionary: false
+    priority: 30
+    primary_source: SRC-DCU-ALUMNI
+    triage_status: recorded
+    notes: >-
+      Drafted 29 Dec (2026-27). Automatic 10% off a taught master's for DCU graduates. Some dates
+      on the page are a year old.
+
+  - id: SCH-ROI-DCU-30CLUB-BUS
+    name: DCU Business School 30% Club Scholarship
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: scholarship
+    provider: Dublin City University
+    applies_to: prospective
+    discretionary: true
+    priority: 31
+    primary_source: SRC-DCU-30CLUB-BUS
+    triage_status: recorded
+    notes: Drafted 29 Dec (2026-27). For one woman on a part-time course. Closes on 21 August 2027.
+
+  - id: SCH-ROI-DCU-30CLUB-FEC
+    name: DCU Engineering and Computing 30% Club Scholarship
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: scholarship
+    provider: Dublin City University
+    applies_to: prospective
+    discretionary: true
+    priority: 32
+    primary_source: SRC-DCU-FEC-AWARDS
+    triage_status: recorded
+    notes: >-
+      Drafted 29 Dec (2026-27). For one woman on a part-time master's. The 2026 round closed on 19
+      June 2026.
+
+  - id: SCH-ROI-DCU-FIDELITY
+    name: DCU Fidelity Women in STEM Scholarship
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Dublin City University
+    applies_to: current
+    discretionary: true
+    priority: 33
+    primary_source: SRC-DCU-FEC-AWARDS
+    triage_status: recorded
+    notes: >-
+      Drafted 29 Dec (2026-27). For women in second and third year of three degrees. No amount,
+      date or way to apply given.
+
+  - id: SCH-ROI-DCU-EXCEL
+    name: DCU Business School Excel Scholarship
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: scholarship
+    provider: Dublin City University
+    applies_to: prospective
+    discretionary: false
+    priority: 34
+    primary_source: SRC-DCU-EXCEL
+    triage_status: recorded
+    notes: >-
+      Drafted 29 Dec (2026-27). Automatic, for graduates of other colleges with a first. The page
+      gives no year.
+
+  - id: SCH-ROI-DCU-THOMPSON
+    name: DCU John Thompson Scholarship
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: scholarship
+    provider: Dublin City University
+    applies_to: prospective
+    discretionary: true
+    priority: 35
+    primary_source: SRC-DCU-THOMPSON
+    triage_status: recorded
+    notes: >-
+      Drafted 29 Dec (2026-27). Full fees for one MSc in Digital Marketing student. The closing
+      date has no year.
+
+  - id: SCH-ROI-DCU-GPA
+    name: DCU Business School Gaelic Players Association Scholarship
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: scholarship
+    provider: Dublin City University
+    applies_to: prospective
+    discretionary: true
+    priority: 36
+    primary_source: SRC-DCU-GPA
+    triage_status: recorded
+    notes: >-
+      Drafted 29 Dec (2026-27). For Gaelic Players Association members. Closed on 14 August 2026,
+      though the page still says open.

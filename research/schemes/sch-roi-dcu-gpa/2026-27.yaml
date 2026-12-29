@@ -1,0 +1,112 @@
+# DCU Business School Gaelic Players Association Scholarship, academic year 2026/27. Drafted by Claude
+# on 2026-12-29 (ADR 0005). DCU doesn't give the year's first and last day, so the dates are SUSI's.
+# That is an interpretation.
+
+scheme: SCH-ROI-DCU-GPA
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-DCU-GPA
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: 2026 round
+      opens: not_stated
+      closes: 2026-08-14
+      basis: official
+      source: SRC-DCU-GPA
+      locator: Date Closes
+      quote: "Date Closes 14th August 2026"
+  closes_rule: >-
+    DCU's page still says "Open", but its own closing date has passed. Ask about the 2027 round.
+  closes_rule_source:
+    source: SRC-DCU-GPA
+    locator: Date Closes
+    quote: "Date Closes 14th August 2026 Application Status Open"
+  method: Get your course offer first, then use the scholarship form linked from DCU's page.
+  method_source:
+    source: SRC-DCU-GPA
+    locator: How To Apply
+    quote: "you must first apply to your programme of interest here and once you receive an offer you should apply to the scholarship using the link below."
+  url: https://business.dcu.ie/scholarships/gaelic-players-association-dcu-masters-scholarship-programme/
+  required_documents: not_stated
+
+amounts: not_stated
+amounts_note: >-
+  Full fees for two Executive MBA students, and part of the fees for two full-time master's
+  students. DCU gives no figures.
+amounts_source:
+  source: SRC-DCU-GPA
+  locator: Value
+  quote: "Full Scholarship – MBA and Partial Funding for Full-Time Masters Programmes"
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_dcu
+            plain_english: You study at Dublin City University (DCU).
+            field: college
+            operator: equals
+            value: dcu
+            basis: official
+            source: SRC-DCU-GPA
+            locator: Entry Requirements / Eligibility
+            quote: "must be applying to either a full-time masters programme or the Executive MBA here in DCU Business School."
+        - condition:
+            id: postgraduate
+            plain_english: You're a postgraduate.
+            field: study_level
+            operator: equals
+            value: postgraduate
+            basis: official
+            source: SRC-DCU-GPA
+            locator: Entry Requirements / Eligibility
+            quote: "must be applying to either a full-time masters programme or the Executive MBA here in DCU Business School."
+        - manual:
+            id: gpa_member
+            kind: check
+            plain_english: You're a member of the Gaelic Players Association.
+            basis: official
+            source: SRC-DCU-GPA
+            locator: Entry Requirements / Eligibility
+            quote: "To apply applicants must be a member of the Gaelic Players Association"
+        - manual:
+            id: right_course
+            kind: check
+            plain_english: >-
+              Your course is the Executive MBA or a full-time master's at DCU Business School, and
+              you have an offer.
+            basis: official
+            source: SRC-DCU-GPA
+            locator: Entry Requirements / Eligibility
+            quote: "must be applying to either a full-time masters programme or the Executive MBA here in DCU Business School."
+        - manual:
+            id: one_business_scholarship
+            kind: check
+            plain_english: You can hold only one DCU Business School scholarship at a time.
+            basis: official
+            source: SRC-DCU-GPA
+            locator: How To Apply
+            quote: "Please note students cannot be awarded more than one DCU Business School scholarship at a time."
+        - manual:
+            id: competitive
+            kind: check
+            plain_english: There are four scholarships, and applicants compete for them.
+            basis: official
+            source: SRC-DCU-GPA
+            locator: Opening paragraph
+            quote: "These scholarships are awarded to Gaelic Players Association members through a competitive process."

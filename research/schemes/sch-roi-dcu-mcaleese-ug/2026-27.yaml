@@ -1,0 +1,146 @@
+# DCU McAleese Scholarship (undergraduate), academic year 2026/27. Drafted by Claude on 2026-12-29 (ADR
+# 0005). DCU doesn't give the year's first and last day, so the dates are SUSI's. That is an
+# interpretation.
+
+scheme: SCH-ROI-DCU-MCALEESE-UG
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-DCU-MCALEESE
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: Undergraduates who joined DCU in September 2026
+      opens: 2026-12-15
+      closes: 2027-01-06
+      basis: official
+      source: SRC-DCU-MCALEESE
+      locator: Undergraduate Application
+      quote: "Applications Open: 15th December 2026 Applications Close: 6th January 2027"
+  opens_source:
+    source: SRC-DCU-MCALEESE
+    locator: Undergraduate Application
+    quote: "Applications Open: 15th December 2026"
+  closes_rule: >-
+    Send it before 6 January 2027. DCU says that applications received after that date won't be
+    processed.
+  closes_rule_source:
+    source: SRC-DCU-MCALEESE
+    locator: Entry Requirements/Eligibility (undergraduate)
+    quote: "Students should submit their online application form below before 6th January 2027, which includes a personal statement."
+  method: Fill in the online form on DCU's website, with a personal statement.
+  method_source:
+    source: SRC-DCU-MCALEESE
+    locator: Entry Requirements/Eligibility (undergraduate)
+    quote: "Students should submit their online application form below before 6th January 2027, which includes a personal statement."
+  url: https://www.dcu.ie/studentrecruitment/McAleese-Scholarship
+  required_documents: not_stated
+
+amounts:
+  - component: scholarship
+    amount: 1000
+    amount_type: exact
+    currency: EUR
+    benefit_type: scholarship
+    paid_to: student
+    frequency: one_off
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    calculation_note: Paid once, in mid-January 2027.
+    source: SRC-DCU-MCALEESE
+    locator: Undergraduate Application
+    quote: "The McAleese scholarship includes a cash award of €1,000."
+    paid_to_source:
+      source: SRC-DCU-MCALEESE
+      locator: Results (undergraduate)
+      quote: "The monetary award will be provided in mid January 2027."
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_dcu
+            plain_english: You study at Dublin City University (DCU).
+            field: college
+            operator: equals
+            value: dcu
+            basis: official
+            source: SRC-DCU-MCALEESE
+            locator: McAleese Scholarship now open
+            quote: "applicable to both Undergraduate and Postgraduate students who joined DCU in September 2026."
+        - condition:
+            id: undergraduate
+            plain_english: You're an undergraduate.
+            field: study_level
+            operator: equals
+            value: undergraduate
+            basis: official
+            source: SRC-DCU-MCALEESE
+            locator: Undergraduate Application
+            quote: "Undergraduate Application The McAleese scholarship includes a cash award of €1,000."
+        - condition:
+            id: home_in_ni
+            plain_english: Your permanent home is in Northern Ireland.
+            field: ordinary_residence
+            operator: equals
+            value: NI
+            basis: official
+            source: SRC-DCU-MCALEESE
+            locator: Entry Requirements/Eligibility (undergraduate)
+            quote: "Applicants should be a citizen of Northern Ireland with a permanent home address in Northern Ireland."
+        - manual:
+            id: citizen_of_ni
+            kind: check
+            plain_english: >-
+              DCU asks for "a citizen of Northern Ireland". It doesn't say what that means, so ask
+              if you aren't sure.
+            basis: official
+            source: SRC-DCU-MCALEESE
+            locator: Entry Requirements/Eligibility (undergraduate)
+            quote: "Applicants should be a citizen of Northern Ireland with a permanent home address in Northern Ireland."
+        - manual:
+            id: joined_in_2026
+            kind: check
+            plain_english: You joined DCU in September 2026.
+            basis: official
+            source: SRC-DCU-MCALEESE
+            locator: McAleese Scholarship now open
+            quote: "applicable to both Undergraduate and Postgraduate students who joined DCU in September 2026."
+        - manual:
+            id: through_cao_and_registered
+            kind: check
+            plain_english: >-
+              You got your place through the CAO, and you've registered and paid the fees due.
+            basis: official
+            source: SRC-DCU-MCALEESE
+            locator: How to Apply
+            quote: "Applicants must have completed the application process for a DCU course through the Central Applications Office"
+        - manual:
+            id: ambassador
+            kind: check
+            plain_english: You're ready to take part in events, marketing and social media for DCU.
+            basis: official
+            source: SRC-DCU-MCALEESE
+            locator: Entry Requirements/Eligibility (undergraduate)
+            quote: "McAleese Scholarship recipients must be prepared to engage with events, marketing, and social media as an ambassador for DCU"
+        - manual:
+            id: dcu_selects
+            kind: check
+            plain_english: DCU chooses two winners from their personal statements.
+            basis: official
+            source: SRC-DCU-MCALEESE
+            locator: How to Apply
+            quote: "McAleese Scholarship recipients will be selected based on their personal statement."

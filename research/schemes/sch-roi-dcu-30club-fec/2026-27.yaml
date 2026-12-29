@@ -1,0 +1,121 @@
+# DCU Engineering and Computing 30% Club Scholarship, academic year 2026/27. Drafted by Claude on
+# 2026-12-29 (ADR 0005). DCU doesn't give the year's first and last day, so the dates are SUSI's. That
+# is an interpretation.
+
+scheme: SCH-ROI-DCU-30CLUB-FEC
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-DCU-30CLUB-GUIDE
+  - SRC-DCU-FEC-AWARDS
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: Starting in September 2026
+      opens: not_stated
+      closes: 2026-06-19
+      basis: official
+      source: SRC-DCU-30CLUB-GUIDE
+      locator: Faculty of Engineering and Computing Masters
+      quote: "19 June, 2026"
+  method: Email a CV and a letter to mary.ohalloran@dcu.ie.
+  method_source:
+    source: SRC-DCU-FEC-AWARDS
+    locator: 30% Scholarship Club
+    quote: "Enquiries and applications for the 30% club scholarship in the DCU Faculty of Engineering and Computing can be directed to Mary O'Halloran-Proffitt, mary.ohalloran@dcu.ie."
+  url: https://www.dcu.ie/engineeringandcomputing/scholarships-and-awards
+  required_documents: A CV of up to 3 pages, and a letter of up to 750 words that names your course.
+  required_documents_source:
+    source: SRC-DCU-30CLUB-GUIDE
+    locator: Faculty of Engineering and Computing Masters
+    quote: "and work experience (the CV should be limited to 3 pages)"
+
+amounts: not_stated
+amounts_note: The full cost of the master's. DCU gives no figure.
+amounts_source:
+  source: SRC-DCU-FEC-AWARDS
+  locator: 30% Scholarship Club
+  quote: "This scholarship will cover the full cost of a master's programme"
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_dcu
+            plain_english: You study at Dublin City University (DCU).
+            field: college
+            operator: equals
+            value: dcu
+            basis: official
+            source: SRC-DCU-FEC-AWARDS
+            locator: 30% Scholarship Club
+            quote: "there will be one scholarship available for one of our masters programmes within the faculty for students studying on a part-time basis, starting in September 2026."
+        - condition:
+            id: postgraduate
+            plain_english: You're a postgraduate.
+            field: study_level
+            operator: equals
+            value: postgraduate
+            basis: official
+            source: SRC-DCU-FEC-AWARDS
+            locator: 30% Scholarship Club
+            quote: "there will be one scholarship available for one of our masters programmes within the faculty for students studying on a part-time basis, starting in September 2026."
+        - condition:
+            id: part_time
+            plain_english: You study part-time.
+            field: study_mode
+            operator: equals
+            value: part_time
+            basis: official
+            source: SRC-DCU-FEC-AWARDS
+            locator: 30% Scholarship Club
+            quote: "there will be one scholarship available for one of our masters programmes within the faculty for students studying on a part-time basis, starting in September 2026."
+        - condition:
+            id: is_a_woman
+            plain_english: You identify as female.
+            field: is_woman
+            operator: equals
+            value: true
+            basis: official
+            source: SRC-DCU-FEC-AWARDS
+            locator: 30% Scholarship Club
+            quote: "by offering a scholarship to an eligible female."
+        - manual:
+            id: right_masters
+            kind: check
+            plain_english: >-
+              Your course is the MSc in Computing, the MEng in Mechanical and Manufacturing
+              Engineering, or the MEng in Electronic and Computer Engineering.
+            basis: official
+            source: SRC-DCU-30CLUB-GUIDE
+            locator: Faculty of Engineering and Computing Masters
+            quote: "MSc in Computing (with Major options) MEng in Mechanical and Manufacturing Engineering (with Major options) MEng in Electronic and Computer Engineering (with Major options)"
+        - manual:
+            id: starts_in_2026
+            kind: check
+            plain_english: You start it in September 2026.
+            basis: official
+            source: SRC-DCU-FEC-AWARDS
+            locator: 30% Scholarship Club
+            quote: "starting in September 2026."
+        - manual:
+            id: dcu_selects
+            kind: check
+            plain_english: DCU chooses one person, from a CV and a letter.
+            basis: official
+            source: SRC-DCU-FEC-AWARDS
+            locator: 30% Scholarship Club
+            quote: "will be awarded on a competitive basis."

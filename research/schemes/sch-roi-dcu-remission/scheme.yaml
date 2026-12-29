@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-DCU-REMISSION
+name: DCU Remission of Fees (medical or pregnancy)
+organisation: ORG-DCU
+jurisdiction: ROI
+category: hardship
+benefit_type: fee_payment
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.dcu.ie/students/remission-fees-scheme-reduced-fees-first-year-students-scheme
+description: >-
+  DCU can waive the fees for repeating a year or semester if you had to defer because of illness
+  or pregnancy.
+description_source:
+  source: SRC-DCU-REMISSION
+  locator: Remission of Fees Scheme
+  quote: "Students who are repeating a year or semester on medical grounds or due to pregnancy may seek to have their repeat fees waived on medical or pregnancy grounds."

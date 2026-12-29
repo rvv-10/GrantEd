@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-DCU-ACCESS
+name: DCU Access Bursary
+organisation: ORG-DCU
+jurisdiction: ROI
+category: bursary
+benefit_type: grant
+discretionary: false
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.dcu.ie/access/post-entry-supports-access
+description: >-
+  A bursary for students who came to DCU through an access route for people from disadvantaged
+  backgrounds. You can ask for extra help too.
+description_source:
+  source: SRC-DCU-ACCESS-SUPPORT
+  locator: Financial
+  quote: "DCU Access Students receive a bursary and may apply for additional financial assistance based on their individual circumstances by speaking to their support officers."

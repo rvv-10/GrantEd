@@ -1,0 +1,134 @@
+# DCU Business School Excel Scholarship, academic year 2026/27. Drafted by Claude on 2026-12-29 (ADR
+# 0005). DCU doesn't give the year's first and last day, so the dates are SUSI's. That is an
+# interpretation. The page gives no year. It says the scheme is open.
+
+scheme: SCH-ROI-DCU-EXCEL
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-DCU-EXCEL
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: No application needed
+      opens: not_applicable
+      closes: not_applicable
+  method: Nothing to apply for. DCU takes it off your fees when it gets your transcript.
+  method_source:
+    source: SRC-DCU-EXCEL
+    locator: How To Apply
+    quote: "You will not be required to apply for this scholarship. The discount will automatically be applied to your fees when we receive your academic transcript."
+  url: https://business.dcu.ie/excel-scholarship-scheme/
+  required_documents: Your academic transcript, sent to DCU with your course application.
+  required_documents_source:
+    source: SRC-DCU-EXCEL
+    locator: How To Apply
+    quote: "The discount will automatically be applied to your fees when we receive your academic transcript."
+
+amounts:
+  - component: fee discount
+    amount: 1000
+    amount_type: exact
+    currency: EUR
+    benefit_type: fee_payment
+    paid_to: institution
+    frequency: one_off
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    calculation_note: >-
+      DCU doesn't say if it's repeated in a second year. If you don't finish the course, you owe
+      the full fees.
+    source: SRC-DCU-EXCEL
+    locator: Value
+    quote: "Application Status Open Value €1,000"
+    paid_to_source:
+      source: SRC-DCU-EXCEL
+      locator: How To Apply
+      quote: "The discount will automatically be applied to your fees when we receive your academic transcript."
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_dcu
+            plain_english: You study at Dublin City University (DCU).
+            field: college
+            operator: equals
+            value: dcu
+            basis: official
+            source: SRC-DCU-EXCEL
+            locator: Opening paragraph
+            quote: "are applying to a DCU Business School postgraduate degree."
+        - condition:
+            id: postgraduate
+            plain_english: You're a postgraduate.
+            field: study_level
+            operator: equals
+            value: postgraduate
+            basis: official
+            source: SRC-DCU-EXCEL
+            locator: Opening paragraph
+            quote: "are applying to a DCU Business School postgraduate degree."
+        - condition:
+            id: eu_fee_status
+            plain_english: DCU charges you EU fees, not international fees.
+            field: fee_status
+            operator: in
+            value: [free_fees, eu]
+            basis: official
+            source: SRC-DCU-EXCEL
+            locator: Entry Requirements / Eligibility
+            quote: "Subject to EU fees status"
+        - manual:
+            id: first_class_degree
+            kind: check
+            plain_english: You have a first class honours degree, or the equivalent.
+            basis: official
+            source: SRC-DCU-EXCEL
+            locator: Entry Requirements / Eligibility
+            quote: "First Class Honours or equivalent undergraduate."
+        - manual:
+            id: degree_from_elsewhere
+            kind: check
+            plain_english: Your degree is from another college, not DCU.
+            basis: official
+            source: SRC-DCU-EXCEL
+            locator: Overview
+            quote: "offer the Excel Scholarship Scheme to external graduates who have received a first honours degree in their undergraduate education."
+        - manual:
+            id: business_school_course
+            kind: check
+            plain_english: Your course is a DCU Business School postgraduate degree.
+            basis: official
+            source: SRC-DCU-EXCEL
+            locator: Opening paragraph
+            quote: "are applying to a DCU Business School postgraduate degree."
+        - manual:
+            id: ambassador
+            kind: check
+            plain_english: You agree to help promote your course, for example at events.
+            basis: official
+            source: SRC-DCU-EXCEL
+            locator: Entry Requirements / Eligibility
+            quote: "Scholarship recipients agree to become ambassadors of programme undertaking, activities agreed as reasonable and acceptable."
+        - manual:
+            id: one_business_scholarship
+            kind: check
+            plain_english: You can hold only one DCU Business School scholarship at a time.
+            basis: official
+            source: SRC-DCU-EXCEL
+            locator: How To Apply
+            quote: "Please note students cannot be awarded more than one DCU Business School scholarship at a time."

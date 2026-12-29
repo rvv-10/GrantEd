@@ -102,14 +102,15 @@ The owner asked for DCU, TU Dublin and Maynooth funding in v1.0, then approved a
 
 - [x] DCU, Maynooth and TU Dublin added as colleges, with the national funds each takes part in (29 Dec)
 - [x] The national schemes recorded, as four records: SUSI's fee and maintenance grants have different rules (29 Dec). None is verified
-- [ ] The three universities' own awards: screened and drafted by three agents, then reviewed by Claude
+- [ ] The three universities' own awards: screened and drafted by three agents, then every record reviewed by Claude against its quotes
+  - [x] DCU: 168 awards screened, 15 recorded (29 Dec). Most of the others are only a name on a list, so they're logged as needing evidence
 - [ ] Second read of every new page, at least 24 hours after the first, then verification
 
 ## Status by component
 
 | Component | Status |
 | --- | --- |
-| Research database | Implemented as Git registers and validated in CI: 125 sources, 20 version files (19 schemes), 21 schemes in the inventory. 15 version files are verified by Claude (ADR 0010). `SCH-ROI-RTC` 2027 waits for Revenue's 2027 claim page, and the four recorded on 29 Dec wait for their second read. Nothing is published |
+| Research database | Implemented as Git registers and validated in CI: 200 sources, 35 version files (34 schemes), 36 schemes in the inventory. 15 version files are verified by Claude (ADR 0010). `SCH-ROI-RTC` 2027 waits for Revenue's 2027 claim page, and everything recorded on 29 Dec waits for its second read. Nothing is published |
 | Data model | Implemented and tested (Days 9–10): 12 tables, two migrations that can be undone, and a loader that fills them from `research/` |
 | Eligibility engine | Implemented and tested (Day 11): rule models, operators, money bands and `evaluate`, checked against all 19 recorded rule trees, each with its own example students (Day 36) |
 | API | Implemented and tested: health check (Day 8), `POST /api/v1/eligibility/evaluate` (Day 12), `GET /api/v1/schemes` and `/schemes/{id}` (Day 13), `POST /api/v1/eligibility/questions` (Day 16), and `GET /api/v1/admin/review` (Days 31–32). Read-only, with no answer in any log or query |
