@@ -212,7 +212,7 @@ export interface components {
             landlord_relationship?: "none" | "parent" | "other_relative";
             /**
              * Landlord Is Housing Body
-             * @description Is your landlord a council, a housing association (Approved Housing Body) or another State body?
+             * @description Is your landlord a council, a housing association (Approved Housing Body), a Government Minister or the Office of Public Works? A university or college isn't one of these
              */
             landlord_is_housing_body?: boolean;
             /**

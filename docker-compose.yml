@@ -10,6 +10,8 @@ x-backend: &backend
     # Production refuses to start with the preview on, so forgetting to turn it off is safe.
     GRANTED_ENVIRONMENT: ${GRANTED_ENVIRONMENT:-development}
     GRANTED_PREVIEW_VERIFIED: ${GRANTED_PREVIEW_VERIFIED:-true}
+    # With a public address, the API refuses to start unless it's production with its own password.
+    GRANTED_SITE_ADDRESS: ${GRANTED_SITE_ADDRESS:-:80}
     GRANTED_DATABASE_URL: postgresql+psycopg://granted:${GRANTED_DB_PASSWORD:-local-only}@db:5432/granted
   read_only: true
   cap_drop: [ALL]

@@ -39,6 +39,37 @@ def test_production_refuses_to_start_with_a_preview(monkeypatch: pytest.MonkeyPa
         load_settings()
 
 
+@pytest.mark.parametrize("address", ["granted.example", "https://granted.example", "203.0.113.5"])
+def test_a_public_site_must_be_production(monkeypatch: pytest.MonkeyPatch, address: str) -> None:
+    """docker-compose.yml defaults to a preview, so forgetting a setting on a server is caught."""
+    monkeypatch.setenv("GRANTED_SITE_ADDRESS", address)
+    monkeypatch.setenv("GRANTED_ENVIRONMENT", "development")
+    with pytest.raises(ConfigurationError, match="GRANTED_SITE_ADDRESS: .* must be production"):
+        load_settings()
+    monkeypatch.setenv("GRANTED_ENVIRONMENT", "production")
+    assert load_settings().preview_verified is False
+
+
+@pytest.mark.parametrize("address", ["", ":80", "localhost", "http://localhost:8080"])
+def test_your_own_computer_can_be_development(
+    monkeypatch: pytest.MonkeyPatch, address: str
+) -> None:
+    monkeypatch.setenv("GRANTED_SITE_ADDRESS", address)
+    monkeypatch.setenv("GRANTED_ENVIRONMENT", "development")
+    assert load_settings().environment is Environment.DEVELOPMENT
+
+
+def test_production_refuses_the_password_everyone_can_read(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("GRANTED_DATABASE_URL", URL.replace("hunter2", "local-only"))
+    monkeypatch.setenv("GRANTED_ENVIRONMENT", "development")
+    load_settings()
+    monkeypatch.setenv("GRANTED_ENVIRONMENT", "production")
+    with pytest.raises(ConfigurationError, match="GRANTED_DATABASE_URL: .* anyone can read"):
+        load_settings()
+
+
 def test_printing_the_settings_hides_the_password(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("GRANTED_ENVIRONMENT", "test")
     assert "hunter2" not in repr(load_settings())

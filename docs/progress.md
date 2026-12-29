@@ -121,8 +121,6 @@ _None yet._
 
 ## Technical debt
 
-- The question about the landlord asks about "another State body". The law names only councils, housing associations, Government Ministers and the Office of Public Works, so a student in university-owned rooms could answer yes and be wrongly told no. The record is fixed (26 Dec). The question's wording, in `backend/app/profile/fields.py` and `docs/fields.md`, isn't yet, because the owner paused code changes during the design review. Fix it before launch.
-
 - The website has been tested with one screen reader, Orca on Linux. NVDA, VoiceOver, TalkBack and a real phone are still to do before launch (Week 6).
 
 - GrantEd doesn't record that Queen's is outside the Student Assistance Fund, so a Queen's student is told to check. HEA lists the colleges that take part, so it can be recorded with a source (next research PR).
@@ -137,6 +135,16 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-29 (landlord question and safety fixes)
+- **Owner decided:** the design is on hold, and all other work goes on. PR 55 merged
+- **Fixed:** the landlord question now names the four kinds of landlord in the law, so a student in university-owned rooms isn't wrongly told no
+- **Safety, each with a test:**
+  - The check that protects published records now reads the status as YAML. Writing `"published"` in quotes used to get past it
+  - With a public address, the API refuses to start unless it's in production. Before, a forgotten setting on a server meant a preview of unapproved schemes
+  - Production refuses the database password that's written in `docker-compose.yml`
+  - A bad request gets at most 20 errors back. A 61 KB one used to get 508 KB
+- **Learned:** why a check that searches text can be fooled where one that reads the format can't; why a safe default matters more than a reminder in a document
 
 ### 2026-12-27 (tuition fee relief verified)
 - **Checked:** the law behind the tuition fee relief (`SRC-ISB-TFR-2001`), more than 24 hours after the first read. Unchanged, and its quote is still there

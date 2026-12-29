@@ -88,7 +88,7 @@ _ALL = (
     ),
     yes_or_no(
         "landlord_is_housing_body",
-        "Is your landlord a council, a housing association (Approved Housing Body) or another State body?",
+        "Is your landlord a council, a housing association (Approved Housing Body), a Government Minister or the Office of Public Works? A university or college isn't one of these",
     ),
     yes_or_no(
         "receives_state_housing_support",
