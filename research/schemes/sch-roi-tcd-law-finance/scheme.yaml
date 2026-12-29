@@ -1,0 +1,18 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TCD-LAW-FINANCE
+name: MSc Law and Finance Scholarship (Trinity)
+organisation: ORG-TCD
+jurisdiction: ROI
+category: scholarship
+benefit_type: fee_payment
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tcd.ie/study/international/scholarships/postgraduate/lawandbusiness.php
+description: €5,000 off the fees for two new students on the MSc in Law and Finance.
+description_source:
+  source: SRC-TCD-LAW-FINANCE
+  locator: Opening section
+  quote: "The School of Law and Trinity Business School are delighted to offer two scholarships to students undertaking the MSc Law and Finance degree."

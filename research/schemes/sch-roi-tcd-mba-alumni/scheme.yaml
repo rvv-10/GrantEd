@@ -1,0 +1,18 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TCD-MBA-ALUMNI
+name: Trinity MBA Alumni Bursary
+organisation: ORG-TCD
+jurisdiction: ROI
+category: scholarship
+benefit_type: fee_payment
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tcd.ie/business/programmes/mba/full-time-mba/fees--scholarships/trinity-mba-alumni-bursuray/
+description: €5,000 off the fees, for four Trinity graduates starting the Trinity MBA.
+description_source:
+  source: SRC-TCD-MBA-ALUMNI
+  locator: Opening section
+  quote: "Four bursaries, valued at €5,000 are available for members of the Trinity Alumni community"

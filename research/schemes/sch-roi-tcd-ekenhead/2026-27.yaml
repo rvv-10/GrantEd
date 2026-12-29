@@ -1,0 +1,96 @@
+# Ekenhead Scholarship (Trinity), academic year 2026/27. Drafted by Claude on 2026-12-29 (ADR 0005).
+# The page doesn't give the year's first and last day, so the dates are SUSI's. That is an
+# interpretation.
+
+scheme: SCH-ROI-TCD-EKENHEAD
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-TCD-CAL-PRIZES
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: Students who took their first-year exams in 2026
+      opens: not_stated
+      closes: 2026-09-30
+      basis: interpretation
+      source: SRC-TCD-CAL-PRIZES
+      locator: Ekenhead Scholarship
+      quote: "not later than 30 September"
+      note: The Calendar gives the day and not the year.
+  method: Apply through the Senior Tutor.
+  method_source:
+    source: SRC-TCD-CAL-PRIZES
+    locator: Ekenhead Scholarship
+    quote: "Applications should be made in the first instance through the Senior Tutor"
+  url: https://www.tcd.ie/media/tcd/calendar/undergraduate-studies/prizes-and-other-awards.pdf
+  required_documents: not_stated
+
+amounts: not_stated
+amounts_note: Trinity doesn't publish the amount. It can last up to three years.
+amounts_source:
+  source: SRC-TCD-CAL-PRIZES
+  locator: Ekenhead Scholarship
+  quote: "The scholarship will be tenable for up to three years, renewable annually, subject to sufficient academic performance."
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_trinity
+            plain_english: You're studying at Trinity College Dublin, or you will be.
+            field: college
+            operator: equals
+            value: tcd
+            basis: official
+            source: SRC-TCD-CAL-PRIZES
+            locator: Ekenhead Scholarship
+            quote: "on the result of the Trinity joint honours Junior Fresh annual examination"
+        - condition:
+            id: undergraduate
+            plain_english: You're an undergraduate.
+            field: study_level
+            operator: equals
+            value: undergraduate
+            basis: interpretation
+            source: SRC-TCD-CAL-PRIZES
+            locator: Ekenhead Scholarship
+            quote: "on the result of the Trinity joint honours Junior Fresh annual examination"
+            note: Junior Fresh is the first year of an undergraduate degree.
+        - manual:
+            id: from_antrim
+            kind: check
+            plain_english: You're from County Antrim.
+            basis: official
+            source: SRC-TCD-CAL-PRIZES
+            locator: Ekenhead Scholarship
+            quote: "natives of the county of Antrim"
+        - manual:
+            id: joint_honours
+            kind: check
+            plain_english: You're doing Trinity Joint Honours, and did well in the first-year exams.
+            basis: official
+            source: SRC-TCD-CAL-PRIZES
+            locator: Ekenhead Scholarship
+            quote: "on the result of the Trinity joint honours Junior Fresh annual examination"
+        - manual:
+            id: limited_means
+            kind: check
+            plain_english: You don't have much money.
+            basis: official
+            source: SRC-TCD-CAL-PRIZES
+            locator: Ekenhead Scholarship
+            quote: "students of limited means"

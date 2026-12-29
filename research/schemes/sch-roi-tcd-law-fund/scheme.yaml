@@ -1,0 +1,18 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TCD-LAW-FUND
+name: Law Students' Quatercentenary Fund (Trinity)
+organisation: ORG-TCD
+jurisdiction: ROI
+category: hardship
+benefit_type: grant
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tcd.ie/media/tcd/calendar/undergraduate-studies/financial-assistance.pdf
+description: Help for Trinity law students who are short of money.
+description_source:
+  source: SRC-TCD-CAL-FINANCE
+  locator: Law, Law Students’ Quatercentenary Fund
+  quote: "The income is available to assist students studying law who may be in need of financial assistance."

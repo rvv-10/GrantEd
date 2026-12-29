@@ -4330,3 +4330,927 @@ sources:
         by: claude
         content_hash: sha256:d010bd39e21b16d89f6f53416f7aac6743ccbcf1552e7cf5d1a33520d8940ea6
     notes: "Prizes that a college puts students forward for. Students can't apply."
+
+  - id: SRC-TCD-BENEFACTIONS
+    title: "Benefactions (undergraduate bursaries)"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/seniortutor/undergraduate-students/financial-assistance/benefactions
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:ba3c7a1adbe8f59c37a64306fd2cf9520fe49296f463abb5e680e7a2ef9f6d34
+    notes: "Has the closing date for the 2026/27 bursaries. The older page about the same funds is out of date."
+
+  - id: SRC-TCD-BURSARIES
+    title: "Bursaries 2026/27 Applicant Guide"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/media/tcd/senior-tutor/docs/Bursaries-2026-27-Applicant-Guide-.pdf
+    source_type: pdf
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:9b50212c1c5a7a06373a88f20d012bb7e8335418adaab3a3977188901d697dd9
+    notes: "The rules for the 2026/27 undergraduate bursaries."
+
+  - id: SRC-TCD-UG-FINANCE
+    title: "Undergraduate Financial Assistance"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/seniortutor/undergraduate-students/financial-assistance/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:983f2d740e706c1845c0f4a50156cab51451f0850875ad67c858edee7dfde1a8
+    notes: "Who can apply, and the exception for HEAR and TAP students."
+
+  - id: SRC-TCD-PG-FINANCE
+    title: "Financial Assistance for Postgraduates"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/seniortutor/postgraduate-students/financial-assistance/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:75d9f9fb03f1304cd42f5b8c2334dcc3c741a9395ca66f109230a1b9c9f62aa2
+    notes: "Has the postgraduate dates for the Student Assistance Fund and the levy waiver."
+
+  - id: SRC-TCD-CAL-FINANCE
+    title: "Calendar 2026-27: Financial Assistance"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/media/tcd/calendar/undergraduate-studies/financial-assistance.pdf
+    source_type: pdf
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:438cfeed61affdf255aae9dfb1d5bf8bc6bfdb92af2a5eaa2fd16d6550cd1a47
+    notes: "The university's official rule book. Lists every hardship fund and named bursary."
+
+  - id: SRC-TCD-CAL-PRIZES
+    title: "Calendar 2026-27: Prizes and Other Awards"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/media/tcd/calendar/undergraduate-studies/prizes-and-other-awards.pdf
+    source_type: pdf
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:387974f9630e952e07ef4be71dee36f6217c7b671eb25c569852af2c609b08ef
+    notes: "The university's official rule book. Lists hundreds of prizes, most of them given automatically for exam results."
+
+  - id: SRC-TCD-CAL-ENTRANCE
+    title: "Calendar 2026-27: Entrance Awards"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/media/tcd/calendar/undergraduate-studies/entrance-awards.pdf
+    source_type: pdf
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:badd38733a5b4ac74c1611eedf1de59b601886b55760948485f3511cf64467c9
+    notes: "The university's official rule book on awards for new students."
+
+  - id: SRC-TCD-SAF-GUIDE
+    title: "Student Assistance Fund 2026-27 Applicant Guide"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/media/tcd/senior-tutor/pdfs/SAF-2026-27-Applicant-Guide.pdf
+    source_type: pdf
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:6bef3ad8c37c4dcf66c81f325a049d6db8ac9d91078d4fc4ca61448deb17bb11
+    notes: "Also explains when Trinity's own Hardship Fund is used."
+
+  - id: SRC-TCD-WAIVERS
+    title: "Student Levy Charge Waiver"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/seniortutor/undergraduate-students/financial-assistance/waivers
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:ac63accdde6648a22c8a9a20740a733fe50634999a30d394ab5e0d79163d138d
+    notes: "The undergraduate page. The postgraduate rules are on SRC-TCD-PG-FINANCE."
+
+  - id: SRC-TCD-ROOM-BURSARY
+    title: "Disabled Student Accommodation Bursary"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/disability/support-and-resources/application-for-rooms/disabled-student-accommodation-bursary/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:2ee9b7b6c883c41ce34e2c811e57313e2d01325e910e8fc484b4ad2461b79d33
+    notes: "The web page has newer income limits than the PDF version of it."
+
+  - id: SRC-TCD-TAP-SCHOL
+    title: "TAP Student Scholarship Fund"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/trinityaccess/student-supports/financial-assistance/student-scholarship-fund-/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:e4bdceebb906f2524fafbb87483b476f4d2c66d166f50577cb31d87bc4d25576
+    notes: "For new first-year TAP students."
+
+  - id: SRC-TCD-TAP-FINANCE
+    title: "Trinity Access Programmes: Financial Assistance"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/trinityaccess/student-supports/financial-assistance/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:18cda24e346fde64d3ef65a645e8099c70aced94cc47611c6999e147d0a88c75
+    notes: "Says who counts as a TAP student, and lists every kind of help TAP gives."
+
+  - id: SRC-TCD-LAIDLAW
+    title: "Laidlaw Trailblazers: Women in Leadership Programme"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/trinityaccess/student-supports/financial-assistance/laidlaw-trailblazer-scholarship/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:d5d5d71c82c7c1e3fc92ebfe68ada525b1639b1d94a4c4360f2016e29f69e2b3
+    notes: "Rules for 2026/27."
+
+  - id: SRC-TCD-TRAVELLER
+    title: "Financial supports for Traveller and Roma students"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/trinityaccess/student-supports/financial-assistance/financial-supports-for-traveller-and-roma-students/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:da061ff77eb244ea09ea647bfb5feddbbb560610487bb9f720ef294669acdf1b
+    notes: "Also has Trinity's closing date for student accommodation assistance."
+
+  - id: SRC-TCD-SANCTUARY
+    title: "University of Sanctuary Undergraduate Scholarships"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/study/undergraduate/scholarships-funding/university-of-sanctuary/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:53a15e5c2ec9675537d038445d9b4cf93a4c2dfc60f5a92d3f2bf1634f5cd467
+    notes: "The round for courses starting in September 2027."
+
+  - id: SRC-TCD-TITANIC
+    title: "Titanic Belfast - Trinity College Dublin Undergraduate Scholarship"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/study/undergraduate/scholarships-funding/irish-eu/Titanic%20Belfast.php
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:e764cab1041110e19cf13fbd77bd8ec2b8b3fd7a597cc45d8e2349095f60c5a7
+    notes: "For first-year students from Northern Ireland in 2026/27."
+
+  - id: SRC-TCD-SCHOL
+    title: "Foundation and Non-Foundation Scholarship"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/academicregistry/exams/scholarship/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:0d26c7aa9d31b21bef995b1ae8be5310696e0c255183f1c57a8c1f14f480d79d
+    notes: "Dates for the 2027 exams."
+
+  - id: SRC-TCD-SIZAR
+    title: "Sizarships"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/study/undergraduate/scholarships-funding/irish-eu/sizarship.php
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:049c394f76a478ea59f5173d901ab65db3608dcbcaf7aad08c9e308b5588154f
+    notes: "Short page. The Calendar has more."
+
+  - id: SRC-TCD-REID
+    title: "Reid Entrance Exhibition (Co. Kerry)"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/study/undergraduate/scholarships-funding/irish-eu/reid-entrance.php
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:e5ad18ef0d05ad4c21ce5d3698bdb4a6f69558adcac6029ad563cddc2558b887
+    notes: "Disagrees with the Calendar on the amount, and with the form on the closing date."
+
+  - id: SRC-TCD-REID-FORM
+    title: "Application Form for the Reid Entrance Exhibition 2026"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/study/assets/pdfs/reid-application-form.pdf
+    source_type: pdf
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:fa796147c1be9c222f21a30b38e8781e3ee2643ae63cdbf3b5a0169b2cb85c53
+    notes: "The rules students sign up to in 2026."
+
+  - id: SRC-TCD-ENTRANCE
+    title: "Entrance exhibitions"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/study/undergraduate/scholarships-funding/irish-eu/entrance-exhibitions.php
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:105a41f9b027dd578110ab6aa43a5d46a845a45c6d11ccfeed4bf215a6d10767
+    notes: "Automatic book prizes for new students."
+
+  - id: SRC-TCD-SPORT
+    title: "Trinity Sport Scholarships"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/sport/performance-sport/scholarships/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:e8cf85b884bf327aa6fe5bd275b04b0ac0f21eca184f349b98dc22187d8898bf
+    notes: "Sport, GAA and rowing scholarships for 2026/27."
+
+  - id: SRC-TCD-EU-EXCELLENCE
+    title: "European Excellence Postgraduate Scholarships"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/study/postgraduate/scholarships-funding/irish-eu/eu-excellence.php
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:f904f23f1802bd80703143b4defc21c230e1a41e7ee4e8a3542aece8c29beeb1
+    notes: "The round for 2026/27."
+
+  - id: SRC-TCD-E3
+    title: "E3 Scholarships"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/e3/education/scholarships/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:ad361cfeef84fc893255457e66538e985b25308fe91a3cfe28272509cb1a13a0
+    notes: "The rounds for courses starting in September 2027."
+
+  - id: SRC-TCD-MAXWELL
+    title: "Constantia Maxwell FAHSS Scholarship"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/creativearts/courses/pgt-scholarship/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:3a39950fce5cb22ba3378bda09b5f69255f7d5f8045936faa05e0443c7cbab00
+    notes: "The faculty's rules, on the School of Creative Arts site."
+
+  - id: SRC-TCD-LAW-PG
+    title: "LL.M. and MSc Scholarship Opportunities"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/law/programmes/postgraduate/taught-programmes/scholarship-opportunities-mscllm/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:c46854d86c14ec8e6b68be0f1e66e14fe82fa0d7cb2b8bdd4b1a3c91a0973481
+    notes: "The School of Law's page for 2026/27. Says 2027/28 is still to be confirmed."
+
+  - id: SRC-TCD-RELIGION-PG
+    title: "Religion, Theology and Peace Studies: Postgraduate Scholarship Opportunities"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/religion/postgraduate-scholarships/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:83eac3e480931fc9a963537bad07f57fdf868058b5bbf01cf5e336aa63031527
+    notes: "Has the religion school's own date for the Constantia Maxwell Scholarship."
+
+  - id: SRC-TCD-LAW-FINANCE
+    title: "MSc Law and Finance Scholarship"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/study/international/scholarships/postgraduate/lawandbusiness.php
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:43faab1bbc6e39b8fe615a1580fae0a8b9474acb11526a12042f0f9bbd6dafb5
+    notes: "The rules. The date is on SRC-TCD-LAW-PG."
+
+  - id: SRC-TCD-ECON-MSC
+    title: "MSc in Economics: Scholarships & Funding"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/economics/programmes/postgraduate/msc-in-economics/scholarships-and-funding/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:71f3557234b67950452ff6c1289ea5e38b1cc80ddf826d5511b77a0c3fce3742
+    notes: "Still shows the 2026 deadline."
+
+  - id: SRC-TCD-LOYOLA
+    title: "Loyola Institute: Scholarships Available for M.Phil. in Christian Theology"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/loyola-institute/scholarships/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:48941440c5a8d1ad84e0871513176402adb74cc40771260cb632d8e00014942a
+    notes: "All of the institute's awards for 2026/27."
+
+  - id: SRC-TCD-MBA-FEES
+    title: "Trinity MBA: Fees & Scholarships"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/business/programmes/mba/full-time-mba/fees--scholarships/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:76298538bebc52f6663cd4f43b0cb3fb1a80ad7981b6c634fb6f68d3f4c6064f
+    notes: "An overview. Gives an earlier closing date for the Merit Scholarship than its own page."
+
+  - id: SRC-TCD-MBA-MERIT
+    title: "Trinity MBA Merit Scholarship"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/business/programmes/mba/full-time-mba/fees--scholarships/the-trinity-mba-merit-scholarship/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:1196d5da8f9ee13fd9b280286eb6fccd6af8f6e39b573fa6c1318b36423cda74
+    notes: "For the MBA starting in 2027/28."
+
+  - id: SRC-TCD-MBA-30CLUB
+    title: "Trinity MBA 30% Club Scholarship for Women in Leadership"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/business/programmes/mba/full-time-mba/fees--scholarships/trinity-mba---30-club-scholarship/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:3c9f5b4cddd30b9d84642472aca82005e8b4316be830688178a649561fc0cb9b
+    notes: "For the MBA starting in 2027/28."
+
+  - id: SRC-TCD-MBA-MCDERMOTT
+    title: "The Dr. Séamus McDermott Entrepreneurial Scholarship"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/business/programmes/mba/full-time-mba/fees--scholarships/the-dr-seamus-mcdermott-entrepreneurial-scholarship/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:e19a2c0cbb03d534d15b1a7a88f173edb965c4c30b6a5698b2164f65ea58317b
+    notes: "For the MBA starting in 2027/28."
+
+  - id: SRC-TCD-MBA-IMPACT
+    title: "Trinity MBA Social Impact Scholarships"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/business/programmes/mba/full-time-mba/fees--scholarships/social-impact-scholarships/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:95dda64add36dce31e4ac3399895351e3009343044a9e799ba2957bfc8e04023
+    notes: "For the MBA starting in 2027/28."
+
+  - id: SRC-TCD-MBA-ALUMNI
+    title: "Trinity Alumni Bursary Scholarship"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/business/programmes/mba/full-time-mba/fees--scholarships/trinity-mba-alumni-bursuray/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:7c01196424a5b7eb10d59552d348df0445ba643f122acffa0810210654e290e2
+    notes: "Says Closed next to dates that are still to come."
+
+  - id: SRC-TCD-MBA-CUNNINGHAM
+    title: "The Tom Cunningham Trust & Trinity MBA Scholarship"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/business/programmes/mba/executive-mba/fees--scholarships/the-tom-cunningham-trust--trinity-mba-scholarship/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:fa2919ba86de25abad0e39c829e14bfe30233274710c864d2755e4617ab6c264
+    notes: "For the part-time MBA starting in 2027/28."
+
+  - id: SRC-TCD-STUDENT-AWARDS
+    title: "Co- and extra-curricular awards"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/students/reflection/awards/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:e6be3ddc57c861378095ea65a48955f7e078559023b06f5f4b8174664086e787
+    notes: "Lists the Minchin Bursary as open to students now."
+
+  - id: SRC-TCD-CAL-PG-AWARDS
+    title: "Calendar 2026-27, Part III: Postgraduate Awards and Travel Funds"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/media/tcd/calendar/graduate-studies-higher-degrees/section-XI.pdf
+    source_type: pdf
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:2752d8dbf8db8287e7a64c06713558b8e05bf2b75597c36e65a9e8f36b148b18
+    notes: "The university's official rule book. Lists 65 small postgraduate awards and the travel funds."
+
+  - id: SRC-TCD-KEY-CAPITAL
+    title: "Key Capital Scholarships"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/study/postgraduate/scholarships-funding/irish-eu/key-capital-scholarships/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:08209dd009a20b4a2a55d8fbe6758a3a8699f852fac9a390977da8c23e610e3a
+    notes: "Last updated in January 2024, with no date for a round."
+
+  - id: SRC-TCD-SANCTUARY-PHD
+    title: "Trinity Research Doctorate (Sanctuary) Award (PhD) 2026-27"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/study/postgraduate/scholarships-funding/research-doctorate-sanctuary/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:7fa7e042a83f70f305c313d5f6a689dd728b6ea358bf09aada4aa686f60c6392
+    notes: "PhD only."
+
+  - id: SRC-TCD-GLOBAL-EXCELLENCE
+    title: "Global Excellence Postgraduate Scholarships"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/study/international/scholarships/postgraduate/gexpg.php
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:787d5f92c32c14e35e6ddd7dc047de78aa2f6835b4dc06402e82275946ad0e91
+    notes: "Only for non-EU fees."
+
+  - id: SRC-TCD-SOCIAL-INTL
+    title: "Social Work and Social Policy: International Postgraduate Taught Scholarship"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/study/international/scholarships/postgraduate/socialwork.php
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:7c378f0e4d0427acbce83b6d2219412f9f0709014de65fab753ee29d7f04ab66
+    notes: "Only for non-EU students."
+
+  - id: SRC-TCD-AQ
+    title: "Trinity AQ Scholarships"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/study/international/scholarships/postgraduate/aq-scholarships/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:e7cdd699b9bab256b0c124c94c2f29ee10cb497e0ad144757eb1658aa8d4cf53
+    notes: "Closed since 2024/25, and only for the Global South."
+
+  - id: SRC-TCD-JEAN-MONNET
+    title: "Jean Monnet - School of Law Scholarships"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/study/international/scholarships/postgraduate/jean-monnet-law.php
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:e42f1e31d3cc67e83fba8ae1585774cbf63d609515d0ca5f2b2fc817d522abf4
+    notes: "Only for Jean Monnet scholars from Turkey."
+
+  - id: SRC-TCD-GSB
+    title: "Global Business: Scholarships and Prizes"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/business/programmes/undergraduate/global-and-sustainable-business/scholarships-and-prizes/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:78fba00ebfd5db9a7db608c5d9d8ffd6795d54abc0a32389a21f1f7304aedd48
+    notes: "Only for non-EU students."
+
+  - id: SRC-TCD-GOI
+    title: "Government of Ireland International Education Scholarships"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/study/international/scholarships/postgraduate/goi/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:a6c1c4ab708b9c85994c5acd5d5a3d30cd959de4dc6c4886a7bfac73501c8daa
+    notes: "National award. The 2027 call isn't out."
+
+  - id: SRC-TCD-EMPOWER
+    title: "Trinity EMPOWER Government of Ireland PhD Scholarships 2027"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/swsp/courses/postgraduate/structured-phd-programme/swsp-phd-fees-funding--scholarships/trinity-empower-government-of-ireland-phd-scholarships-2027/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:96c7861cf9c7e5b722da975f21b4687ea570902a87a07da4822035f5958852b0
+    notes: "PhD only. Closes on 29 January 2027."
+
+  - id: SRC-TCD-HISTORY-PG
+    title: "Histories and Humanities: Postgraduate Funding Opportunities"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/history/postgraduate/funding/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:1c671a60ffa0eb3f8aa004b4e73bbb5641e39fa66ef71be8e6146cee6b4edead
+    notes: "Mostly for research. The MPhil bursaries on it are from an old round."
+
+  - id: SRC-TCD-LAW-RESEARCH
+    title: "Law: Postgraduate Research Scholarship Opportunities"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/law/programmes/postgraduate/research-programmes/scholarship-opportunities/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:2ecfc93585e8b1ae52a420062c534c014481a0c624e0e184386d2db2afdbdccd
+    notes: "PhD only."
+
+  - id: SRC-TCD-ECON-PHD
+    title: "Economics PhD: Funding Opportunities"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/economics/programmes/postgraduate/phd-in-economics-/funding-opportunities/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:fe22f513b0b0409e6472fe17ea2b598c50a45b00e66898fec1c03a8f0b83d802
+    notes: "PhD only."
+
+  - id: SRC-TCD-EDUCATION-PHD
+    title: "Education: Research Awards and Scholarships"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/education/courses/doctoral/research-awards-and-scholarships/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:fb277d26de30eb93edae36825cb8f7baf4b82944ed2ad95d32a4da34e6e8b684
+    notes: "PhD only."
+
+  - id: SRC-TCD-BUSINESS-PHD
+    title: "Business doctoral programme: Scholarships"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/business/programmes/the-doctoral-programme/scholarships/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:705f5e1b4177221fe4b468436e492cc0a03194b5e1ea9e4d8c4b691d3e889d34
+    notes: "PhD only."
+
+  - id: SRC-TCD-HAMILTON
+    title: "The Hamilton Scholars"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/study/international/scholarships/postgraduate/hamiltonscholars.php
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:1e48f7fbe367d175c4900972a76629e7938d0b249305ef03e5430fa20e323b48
+    notes: "PhD only."
+
+  - id: SRC-TCD-GRATTAN
+    title: "The Grattan Scholars"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/study/postgraduate/scholarships-funding/irish-eu/the-grattan-scholars.php
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:aebc19992ce42aaa70f56bafde444b764742169bdf7ec12144bcdbf0e6948a40
+    notes: "PhD only."
+
+  - id: SRC-TCD-DILLON
+    title: "John Dillon Fellowship in Ancient Philosophy"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/study/postgraduate/scholarships-funding/irish-eu/johndillon.php
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:3c218632ac17c968ae39dad92334f98a70cdc535e316512c8daa260d2ea79696
+    notes: "PhD only."
+
+  - id: SRC-TCD-FLOOD
+    title: "Henry Flood Research Scholarship"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/study/postgraduate/scholarships-funding/irish-eu/henry-flood-research/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:4a3c000a1b382730c4dbc29fc63c4ad55b9fb17c0e745c9f40c6838b4511e628
+    notes: "PhD only. Still shows the 2024 round."
+
+  - id: SRC-TCD-USSHER
+    title: "The Rachel Thompson Ussher Fellowship"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/study/postgraduate/scholarships-funding/irish-eu/rachel-thompson-ussher-fellowship/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:85188ad6af32cbcdfcddcfbd66d07045b1b7c67a26d5e83af62baab4ae18f3f8
+    notes: "PhD only."
+
+  - id: SRC-TCD-MEDICINE-PG
+    title: "Medicine: Fellowships, Scholarships and Awards"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/medicine/education/postgraduate/fellowships-open-to-application/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:a64bbd912fa6aca065d390ecc594e9bc897bddf3be4473e5fdbdbfef13a614f3
+    notes: "For research, and for graduates in medicine."
+
+  - id: SRC-TCD-RACE
+    title: "Postgraduate Scholarships for MPhil in Race, Ethnicity and Conflict"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/study/postgraduate/scholarships-funding/irish-eu/race-ethnicity-conflict.php
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:de934565ecf94484ba9ca1edf2b5f61e9282533aa5cbb21a9493e8d0864f1a6f
+    notes: "Closed since 2024/25."
+
+  - id: SRC-TCD-WOMEN-COACHING
+    title: "Women in Sport coaching scholarships"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/sport/news--events/2026/inaugural-women-in-sport-coaching-scholarships-at-trinity-sport/
+    source_type: news
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:bd0c185fbe13a4f26404b4c1a5278c37340aa102addf6e6828b1ec1645563944
+    notes: "News about the 2026 round. No date for another."
+
+  - id: SRC-TCD-NAUGHTON
+    title: "Naughton Fellowship"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/e3/naughton-fellowship/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:ebe1d413ac75f72cc431cf98586006dd965c6dc9427635a1101e36ff1ed44675
+    notes: "Only for University of Notre Dame students."
+
+  - id: SRC-TCD-ISE
+    title: "ISE Trust"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/ise/ise-trust/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:3b86c26b7aa636fc226f07c9560688488a44d5a97455ec8b984e2c94304269a9
+    notes: "Says scholarships exist, with no rules."
+
+  - id: SRC-TCD-DISABILITY-FINANCE
+    title: "Financial Supports for Disabled Students"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/disability/support-and-resources/financial-supports-for-disabled-students/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:e356aefad7b3d769226be61a2f65b7631a2fb81ca8f26ee9ce09d3af94cee1e4
+    notes: "Overview of national, Trinity and outside help."
+
+  - id: SRC-TCD-FEES-GRANTS
+    title: "Grants and Other Financial Support"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/academicregistry/fees-and-payments/grants-and-other-financial-support/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:375f4176991f2ff1c7a361ccdfc8947e3fbe1199ba43cc1df29a45106f4243f3
+    notes: "SUSI, SFNI and other public funding, as Trinity handles it."
+
+  - id: SRC-TCD-NI-FINANCE
+    title: "Northern Ireland Student Finance"
+    organisation: ORG-TCD
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tcd.ie/study/undergraduate/scholarships-funding/irish-eu/NI-studentfinances.php
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:82b652c52d4ae7994cc944d88b4607461b1d47a44d20692298328914f5a479ea
+    notes: "Points to Student Finance NI."

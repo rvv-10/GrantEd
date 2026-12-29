@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TCD-BOLAND-BUDD
+name: Ann Boland and Ann Budd Scholarship (Trinity)
+organisation: ORG-TCD
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tcd.ie/media/tcd/calendar/undergraduate-studies/financial-assistance.pdf
+description: >-
+  €1,000 a year for a woman who comes in through the Trinity Access Programmes (TAP) to study
+  languages.
+description_source:
+  source: SRC-TCD-CAL-FINANCE
+  locator: Languages, Literatures and Cultural Studies, Ann Boland and Ann Budd Memorial Scholarship
+  quote: "will assist an outstanding female Trinity Access Programmes (TAP) student"

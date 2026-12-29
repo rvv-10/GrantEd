@@ -1,0 +1,122 @@
+# Foundation and Non-Foundation Scholarship (Trinity), academic year 2026/27. Drafted by Claude on
+# 2026-12-29 (ADR 0005). The page doesn't give the year's first and last day, so the dates are
+# SUSI's. That is an interpretation.
+
+scheme: SCH-ROI-TCD-FOUNDATION
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-TCD-SCHOL
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: Second-year students in 2026/27
+      opens: 2026-09-28
+      closes: 2026-10-14
+      basis: official
+      source: SRC-TCD-SCHOL
+      locator: Key Dates
+      quote: "28 September 2026 at 9am - 14 October 2026 at 5pm - submission of online applications"
+  method: >-
+    Apply online in the autumn of second year, then confirm in November that you'll sit the exams.
+    The exams are in January.
+  method_source:
+    source: SRC-TCD-SCHOL
+    locator: Key Dates
+    quote: "Candidates intending to present for these examinations must complete an online application form."
+  url: https://www.tcd.ie/academicregistry/exams/scholarship/
+  required_documents: not_stated
+
+amounts:
+  - component: yearly salary
+    amount: 253.95
+    amount_type: exact
+    currency: EUR
+    benefit_type: scholarship
+    paid_to: student
+    frequency: per_academic_year
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    calculation_note: >-
+      The salary is the small part. For five years you also get your fees or student contribution
+      paid, a free room for up to nine months a year, and free evening meals. If you pay non-EU
+      fees, they're cut by the EU amount.
+    source: SRC-TCD-SCHOL
+    locator: Entitlements for Scholars
+    quote: "Annual salary of €253.95"
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_trinity
+            plain_english: You're studying at Trinity College Dublin, or you will be.
+            field: college
+            operator: equals
+            value: tcd
+            basis: official
+            source: SRC-TCD-SCHOL
+            locator: Opening section
+            quote: "Students in their Senior Freshman year are eligible to take the Foundation Scholarship examinations."
+        - condition:
+            id: undergraduate
+            plain_english: You're an undergraduate.
+            field: study_level
+            operator: equals
+            value: undergraduate
+            basis: interpretation
+            source: SRC-TCD-SCHOL
+            locator: Opening section
+            quote: "Students in their Senior Freshman year are eligible to take the Foundation Scholarship examinations."
+            note: Senior Freshman is the second year of an undergraduate degree.
+        - condition:
+            id: past_first_year
+            plain_english: You're past the first year of your course.
+            field: is_first_year
+            operator: equals
+            value: false
+            basis: interpretation
+            source: SRC-TCD-SCHOL
+            locator: Opening section
+            quote: "Students in their Senior Freshman year are eligible to take the Foundation Scholarship examinations."
+            note: Senior Freshman is second year.
+        - manual:
+            id: second_year
+            kind: check
+            plain_english: >-
+              You're in second year. In rare cases you can put the exams off to third year.
+            basis: official
+            source: SRC-TCD-SCHOL
+            locator: Opening section
+            quote: "In exceptional circumstances students may defer them to the following year."
+        - manual:
+            id: not_associated_college
+            kind: check
+            plain_english: >-
+              Your course isn't at the Royal Irish Academy of Music, the Lir Academy or Marino
+              Institute of Education.
+            basis: official
+            source: SRC-TCD-SCHOL
+            locator: Opening section
+            quote: "are not eligible to apply to sit Foundation Scholarship examinations"
+        - manual:
+            id: exam_results
+            kind: check
+            plain_english: You do well enough in the scholarship exams.
+            basis: official
+            source: SRC-TCD-SCHOL
+            locator: Key Dates
+            quote: "26 April 2027 ( Trinity Monday ) at 10am - announcement of Election to Scholarship 2027"

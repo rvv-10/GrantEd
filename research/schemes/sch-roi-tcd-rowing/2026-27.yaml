@@ -1,0 +1,99 @@
+# Trinity Rowing Scholarship, academic year 2026/27. Drafted by Claude on 2026-12-29 (ADR 0005). The
+# page says undergraduate or postgraduate in one line and undergraduate in another, so postgraduates
+# get a check and not a no. The page doesn't give the year's first and last day, so the dates are
+# SUSI's. That is an interpretation.
+
+scheme: SCH-ROI-TCD-ROWING
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-TCD-SPORT
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: Students in 2026/27
+      opens: not_stated
+      closes: 2026-08-31
+      basis: interpretation
+      source: SRC-TCD-SPORT
+      locator: Trinity Rowing Scholarships
+      quote: "The closing date for applications is 31st of August."
+      note: The page is about 2026/27 and gives the day and not the year.
+  method: Apply on Trinity Sport's scholarship page.
+  method_source:
+    source: SRC-TCD-SPORT
+    locator: Trinity Rowing Scholarships
+    quote: "Applications can be submitted here"
+  url: https://www.tcd.ie/sport/performance-sport/scholarships/
+  required_documents: not_stated
+
+amounts: not_stated
+amounts_note: Trinity gives no figure. It includes some money, coaching, physiotherapy and kit.
+amounts_source:
+  source: SRC-TCD-SPORT
+  locator: Trinity Rowing Scholarships
+  quote: "Personalised supports to assist athletic and academic progression including Financial bursary"
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_trinity
+            plain_english: You're studying at Trinity College Dublin, or you will be.
+            field: college
+            operator: equals
+            value: tcd
+            basis: official
+            source: SRC-TCD-SPORT
+            locator: Trinity Rowing Scholarships
+            quote: "Open to applicants pursuing an undergraduate course in Trinity for the 2026/2027 academic year"
+        - any:
+            - condition:
+                id: undergraduate
+                plain_english: You're an undergraduate.
+                field: study_level
+                operator: equals
+                value: undergraduate
+                basis: official
+                source: SRC-TCD-SPORT
+                locator: Trinity Rowing Scholarships
+                quote: "Open to applicants pursuing an undergraduate course in Trinity for the 2026/2027 academic year"
+            - manual:
+                id: postgraduate_rower
+                kind: check
+                plain_english: >-
+                  You're a postgraduate, and Trinity Sport says you can apply. Its page says both
+                  that postgraduates can and that it's for undergraduates.
+                basis: official
+                source: SRC-TCD-SPORT
+                locator: Trinity Rowing Scholarships
+                quote: "while pursuing undergraduate or postgraduate academic study in Trinity College Dublin"
+        - manual:
+            id: rowing_level
+            kind: check
+            plain_english: You have competed in rowing at national or international level.
+            basis: official
+            source: SRC-TCD-SPORT
+            locator: Trinity Rowing Scholarships
+            quote: "evidenced by participation at national or international levels"
+        - manual:
+            id: represent_trinity
+            kind: check
+            plain_english: You'll row for Trinity.
+            basis: official
+            source: SRC-TCD-SPORT
+            locator: Trinity Rowing Scholarships
+            quote: "Applicants must be willing to represent Trinity in rowing competitions"

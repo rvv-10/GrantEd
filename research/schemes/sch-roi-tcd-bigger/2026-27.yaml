@@ -1,0 +1,90 @@
+# J. W. Bigger Memorial Scholarship in medicine (Trinity), academic year 2026/27. Drafted by Claude
+# on 2026-12-29 (ADR 0005). The page doesn't give the year's first and last day, so the dates are
+# SUSI's. That is an interpretation.
+
+scheme: SCH-ROI-TCD-BIGGER
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-TCD-CAL-FINANCE
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: Medical students in 2026/27
+      opens: not_stated
+      closes: 2026-10-22
+      basis: interpretation
+      source: SRC-TCD-CAL-FINANCE
+      locator: Medicine, J. W. Bigger Memorial Scholarship
+      quote: "A candidate must make application to the School Office before 23 October."
+      note: >-
+        The Calendar for 2026-27 gives the day and not the year. "Before 23 October" means 22
+        October at the latest.
+  method: Apply to the School of Medicine office.
+  method_source:
+    source: SRC-TCD-CAL-FINANCE
+    locator: Medicine, J. W. Bigger Memorial Scholarship
+    quote: "A candidate must make application to the School Office before 23 October."
+  url: https://www.tcd.ie/media/tcd/calendar/undergraduate-studies/financial-assistance.pdf
+  required_documents: not_stated
+
+amounts:
+  - component: scholarship
+    amount: 1269.74
+    amount_type: exact
+    currency: EUR
+    benefit_type: scholarship
+    paid_to: student
+    frequency: one_off
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    source: SRC-TCD-CAL-FINANCE
+    locator: Medicine, J. W. Bigger Memorial Scholarship
+    quote: "A candidate must make application to the School Office before 23 October. Value, €1,269.74."
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_trinity
+            plain_english: You're studying at Trinity College Dublin, or you will be.
+            field: college
+            operator: equals
+            value: tcd
+            basis: official
+            source: SRC-TCD-CAL-FINANCE
+            locator: Medicine, J. W. Bigger Memorial Scholarship
+            quote: "on the nomination of the School of Medicine committee"
+        - manual:
+            id: passed_second_medical_year
+            kind: check
+            plain_english: >-
+              You're studying medicine, and passed the second-year exam no more than two years into
+              the course.
+            basis: official
+            source: SRC-TCD-CAL-FINANCE
+            locator: Medicine, J. W. Bigger Memorial Scholarship
+            quote: "a medical student of not more than two years’ standing who has passed the second medical year examination"
+        - manual:
+            id: selection
+            kind: check
+            plain_english: >-
+              Trinity picks you, from your record and your finances. Students of Irish birth or
+              parentage who don't have much money come first.
+            basis: official
+            source: SRC-TCD-CAL-FINANCE
+            locator: Medicine, J. W. Bigger Memorial Scholarship
+            quote: "Preference is given to a candidate of Irish birth or parentage, whose financial means are limited."

@@ -1,0 +1,19 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TCD-MBA-CUNNINGHAM
+name: Tom Cunningham Trust Scholarship (Trinity MBA)
+organisation: ORG-TCD
+jurisdiction: ROI
+category: scholarship
+benefit_type: fee_payment
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tcd.ie/business/programmes/mba/executive-mba/fees--scholarships/the-tom-cunningham-trust--trinity-mba-scholarship/
+description: >-
+  €30,000 off the fees, for four people from the charity sector doing a part-time Trinity MBA.
+description_source:
+  source: SRC-TCD-MBA-CUNNINGHAM
+  locator: Opening section
+  quote: "The scholarships support talented professionals working in Ireland’s charity sector to pursue an MBA"

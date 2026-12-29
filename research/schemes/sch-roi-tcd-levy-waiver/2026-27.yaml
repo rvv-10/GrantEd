@@ -1,0 +1,86 @@
+# Student levy waiver (Trinity), academic year 2026/27. Drafted by Claude on 2026-12-29 (ADR 0005).
+# The page doesn't give the year's first and last day, so the dates are SUSI's. That is an
+# interpretation.
+
+scheme: SCH-ROI-TCD-LEVY-WAIVER
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-TCD-WAIVERS
+  - SRC-TCD-PG-FINANCE
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: Undergraduates
+      opens: not_stated
+      closes: not_stated
+    - applies_to: Postgraduates
+      opens: not_stated
+      closes: not_stated
+  closes_rule: >-
+    Undergraduates: the last day of Hilary Term. Postgraduates: 5pm on the last Friday of teaching
+    in semester 2.
+  closes_rule_source:
+    source: SRC-TCD-PG-FINANCE
+    locator: Student Levies & Charges (SLC) Waiver
+    quote: "The closing date for final receipt of application forms is 5pm on the last Friday of the semester 2 teaching weeks."
+  method: >-
+    Fill in the waiver form and email it with your documents in one file. Undergraduates write to
+    undergrad.support@tcd.ie. Postgraduates apply through the Postgraduate Advisory Service.
+  method_source:
+    source: SRC-TCD-WAIVERS
+    locator: Student Levy Charge (SLC) Waiver
+    quote: "An application must be completed and emailed to undergrad.support@tcd.ie with all the relevant supporting documentation scanned and emailed to the same address in one file only."
+  url: https://www.tcd.ie/seniortutor/undergraduate-students/financial-assistance/waivers
+  required_documents: >-
+    Proof of social welfare income, if you apply on that ground. GrantEd never asks for this.
+  required_documents_source:
+    source: SRC-TCD-WAIVERS
+    locator: Student Levy Charge (SLC) Waiver
+    quote: "Evidence of this must be provided to the college."
+
+amounts: not_stated
+amounts_note: >-
+  It covers the levies, not tuition fees or the student contribution. The page doesn't say how much
+  they are.
+amounts_source:
+  source: SRC-TCD-WAIVERS
+  locator: Student Levy Charge (SLC) Waiver
+  quote: "You are not able to claim for the previous year, only the current academic year."
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_trinity
+            plain_english: You're studying at Trinity College Dublin, or you will be.
+            field: college
+            operator: equals
+            value: tcd
+            basis: official
+            source: SRC-TCD-WAIVERS
+            locator: Student Levy Charge (SLC) Waiver
+            quote: "Students can apply for a waiver of their SLC for the current academic year."
+        - manual:
+            id: assistance_or_welfare
+            kind: check
+            plain_english: >-
+              Trinity has already approved you for financial assistance this year, or your
+              household's whole income is social welfare.
+            basis: official
+            source: SRC-TCD-WAIVERS
+            locator: Student Levy Charge (SLC) Waiver
+            quote: "Fees can only be waived in cases where the student has already been approved Financial Assistance for that year. Students whose whole household income is reliant on social welfare can also apply."

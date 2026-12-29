@@ -1,0 +1,18 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TCD-GWYNN-PRIZE
+name: Lucy Gwynn Prize (Trinity)
+organisation: ORG-TCD
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tcd.ie/media/tcd/calendar/undergraduate-studies/prizes-and-other-awards.pdf
+description: €1,207 for a third-year woman who has done very well in her course.
+description_source:
+  source: SRC-TCD-CAL-PRIZES
+  locator: Lucy Gwynn Prize
+  quote: "It is awarded annually in Michaelmas term to a Junior Sophister woman student for distinction in her College course."

@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TCD-TAP-SCHOLARSHIP
+name: TAP Student Scholarship Fund (Trinity)
+organisation: ORG-TCD
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tcd.ie/trinityaccess/student-supports/financial-assistance/student-scholarship-fund-/
+description: >-
+  About €1,000 to €5,000 a year for new first-year students who come in through the Trinity Access
+  Programmes (TAP).
+description_source:
+  source: SRC-TCD-TAP-SCHOL
+  locator: Opening section
+  quote: "This funding enables us to provide a number of scholarships for TAP students who meet specific criteria as detailed in the scholarship guidelines."

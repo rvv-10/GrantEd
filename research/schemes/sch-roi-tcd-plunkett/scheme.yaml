@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TCD-PLUNKETT
+name: Nóirín Plunkett Scholarship (Trinity)
+organisation: ORG-TCD
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tcd.ie/media/tcd/calendar/undergraduate-studies/financial-assistance.pdf
+description: >-
+  Up to €1,500 a year for women from the Republic of Ireland who come in through the Trinity Access
+  Programmes (TAP) and want to study computer science.
+description_source:
+  source: SRC-TCD-CAL-FINANCE
+  locator: Nóirín Plunkett Scholarship
+  quote: "Candidates will demonstrate their commitment to computer science"

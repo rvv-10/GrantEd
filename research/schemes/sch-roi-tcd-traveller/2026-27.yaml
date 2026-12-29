@@ -1,0 +1,80 @@
+# Gisele Schmidt Scholars Fund for Travellers (Trinity), academic year 2026/27. Drafted by Claude on
+# 2026-12-29 (ADR 0005). The page doesn't give the year's first and last day, so the dates are
+# SUSI's. That is an interpretation.
+
+scheme: SCH-ROI-TCD-TRAVELLER
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-TCD-CAL-PRIZES
+  - SRC-TCD-TRAVELLER
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: Students who started their course in 2026/27
+      opens: not_stated
+      closes: 2026-10-31
+      basis: official
+      source: SRC-TCD-CAL-PRIZES
+      locator: Gisele Schmidt Scholars Fund for Travellers
+      quote: "should contact the Trinity Access Programmes Office by the end of October during the year in which he/she begins their course of study in Trinity"
+  method: >-
+    Contact the Trinity Access Programmes (TAP) at tapundergraduates@tcd.ie by the end of October in
+    your first year.
+  method_source:
+    source: SRC-TCD-TRAVELLER
+    locator: Gisele Schmidt Scholars Fund
+    quote: "For more information about how to apply, please contact: tapundergraduates@tcd.ie"
+  url: https://www.tcd.ie/trinityaccess/student-supports/financial-assistance/financial-supports-for-traveller-and-roma-students/
+  required_documents: not_stated
+
+amounts:
+  - component: award
+    amount: 1500
+    amount_type: exact
+    currency: EUR
+    benefit_type: scholarship
+    paid_to: student
+    frequency: per_academic_year
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    calculation_note: Paid for each year of your course.
+    source: SRC-TCD-CAL-PRIZES
+    locator: Gisele Schmidt Scholars Fund for Travellers
+    quote: "One prize of €1,500 for each year of the student’s course will be awarded annually"
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_trinity
+            plain_english: You're studying at Trinity College Dublin, or you will be.
+            field: college
+            operator: equals
+            value: tcd
+            basis: official
+            source: SRC-TCD-CAL-PRIZES
+            locator: Gisele Schmidt Scholars Fund for Travellers
+            quote: "an undergraduate or postgraduate student from the Traveller community studying in Trinity College"
+        - manual:
+            id: traveller
+            kind: check
+            plain_english: You're from the Traveller community.
+            basis: official
+            source: SRC-TCD-CAL-PRIZES
+            locator: Gisele Schmidt Scholars Fund for Travellers
+            quote: "an undergraduate or postgraduate student from the Traveller community studying in Trinity College"
+            note: GrantEd never asks about ethnicity, so it's something to check yourself.

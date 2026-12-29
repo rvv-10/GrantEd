@@ -1,0 +1,18 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TCD-TITANIC
+name: Titanic Belfast – Trinity Undergraduate Scholarship
+organisation: ORG-TCD
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tcd.ie/study/undergraduate/scholarships-funding/irish-eu/Titanic%20Belfast.php
+description: €5,000 a year for a first-year student from Northern Ireland.
+description_source:
+  source: SRC-TCD-TITANIC
+  locator: Opening section
+  quote: "The scholarship aims to support and encourage students from Northern Ireland to join the Trinity community"

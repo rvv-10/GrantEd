@@ -1,0 +1,18 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TCD-GAA-GPA
+name: Trinity GAA/GPA Enhanced Sport Scholarship
+organisation: ORG-TCD
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tcd.ie/sport/performance-sport/scholarships/
+description: €5,000 for two postgraduates who are members of the Gaelic Players Association (GPA).
+description_source:
+  source: SRC-TCD-SPORT
+  locator: Trinity GAA/GPA Enhanced Sport Scholarship
+  quote: "Trinity have two Enhanced GAA scholarships open to postgraduate students"

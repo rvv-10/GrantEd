@@ -1,0 +1,18 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TCD-MBA-30CLUB
+name: Trinity MBA 30% Club Scholarship for Women in Leadership
+organisation: ORG-TCD
+jurisdiction: ROI
+category: scholarship
+benefit_type: fee_payment
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tcd.ie/business/programmes/mba/full-time-mba/fees--scholarships/trinity-mba---30-club-scholarship/
+description: €18,000 off the fees, for two women starting the Trinity MBA.
+description_source:
+  source: SRC-TCD-MBA-30CLUB
+  locator: Opening section
+  quote: "This scholarship recognises female candidates who demonstrate outstanding leadership potential"

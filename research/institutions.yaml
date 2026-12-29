@@ -367,16 +367,75 @@ institutions:
         Trinity is on this list. The sentence says "under statute or ... core public funding", so being
         listed doesn't strictly prove core public funding. The same reading as for UCD.
     checklist:
-      official_website: not_researched
-      student_finance_page: not_researched
-      access_office: not_researched
-      scholarships_and_bursaries: not_researched
-      hardship_support: not_researched
-      disability_support: not_researched
-      accommodation_support: not_researched
-      international_funding: not_researched
-      department_scholarships: not_researched
-      deadlines_and_application_links: not_researched
+      official_website:
+        url: https://www.tcd.ie/
+        source: SRC-TCD-UG-FINANCE
+        locator: Opening section
+        quote: "All undergraduate students can apply for financial assistance once they have completed registration."
+        note: Every Trinity page read is on this site.
+      student_finance_page:
+        url: https://www.tcd.ie/academicregistry/fees-and-payments/grants-and-other-financial-support/
+        source: SRC-TCD-FEES-GRANTS
+        locator: Irish Government Supports for Irish and EU students
+        quote: "Irish, EU, EEA, UK or Swiss national domiciled students can apply directly for a grant towards course fees here"
+        note: Covers SUSI and Student Finance NI. Help in a money crisis is on the hardship page.
+      access_office:
+        url: https://www.tcd.ie/trinityaccess/student-supports/financial-assistance/
+        source: SRC-TCD-TAP-FINANCE
+        locator: Opening section
+        quote: "Below are the different types of financial assistance which TAP students may be eligible for"
+        note: The Trinity Access Programmes (TAP).
+      scholarships_and_bursaries:
+        url: https://www.tcd.ie/seniortutor/undergraduate-students/financial-assistance/benefactions
+        source: SRC-TCD-BENEFACTIONS
+        locator: Opening section
+        quote: "There are a number of Benefactions/Bursaries/Prizes which you may be eligible to apply for."
+        note: >-
+          Undergraduate bursaries. The Calendar (SRC-TCD-CAL-PRIZES, SRC-TCD-CAL-ENTRANCE) lists the
+          scholarships and prizes.
+      hardship_support:
+        url: https://www.tcd.ie/seniortutor/undergraduate-students/financial-assistance/
+        source: SRC-TCD-UG-FINANCE
+        locator: Opening section
+        quote: "All undergraduate students can apply for financial assistance once they have completed registration."
+        note: Postgraduates have their own page (SRC-TCD-PG-FINANCE).
+      disability_support:
+        url: https://www.tcd.ie/disability/support-and-resources/financial-supports-for-disabled-students/
+        source: SRC-TCD-DISABILITY-FINANCE
+        locator: Opening section
+        quote: "This overview highlights the main options and directs you to further information."
+        note: Also lists the loans, laptop loans and childcare grants from the Students' Union.
+      accommodation_support:
+        url: https://www.tcd.ie/trinityaccess/student-supports/financial-assistance/financial-supports-for-traveller-and-roma-students/
+        source: SRC-TCD-TRAVELLER
+        locator: Student Accommodation Assistance
+        quote: "Applications close on the 16th of October 2026."
+        note: >-
+          National money, only for Traveller and Roma students and people who were in care. Disabled
+          students have their own bursary (SRC-TCD-ROOM-BURSARY). No other housing money was found.
+      international_funding:
+        url: https://www.tcd.ie/study/international/scholarships/postgraduate/gexpg.php
+        source: SRC-TCD-GLOBAL-EXCELLENCE
+        locator: Scholarship Eligibility
+        quote: "Applicants must have a non-EU fee status"
+        note: For taught postgraduates. Undergraduates have E3 (SRC-TCD-E3).
+      department_scholarships:
+        url: https://www.tcd.ie/law/programmes/postgraduate/taught-programmes/scholarship-opportunities-mscllm/
+        source: SRC-TCD-LAW-PG
+        locator: Opening section
+        quote: "Constantia Maxwell Scholarship (LL.M) MSc Law and Finance Scholarship"
+        note: >-
+          Business, engineering, economics and theology have awards too (SRC-TCD-MBA-FEES,
+          SRC-TCD-E3, SRC-TCD-ECON-MSC, SRC-TCD-LOYOLA).
+      deadlines_and_application_links:
+        url: https://www.tcd.ie/seniortutor/undergraduate-students/financial-assistance/benefactions
+        source: SRC-TCD-BENEFACTIONS
+        locator: Closing sentence
+        quote: "Applications close at midnight (Irish time) at the end of Monday 11 January 2027."
+        note: >-
+          There's no single list of dates. Still to come in 2027: undergraduate bursaries 11
+          January, religion and law funds 31 January, E3 postgraduate 1 February, 15 March and 1
+          May, Mackay Wilson Fund 31 May, Sanctuary 1 June, MBA 7 June to 31 July.
     participation:
       - scheme: SCH-ROI-SAF
         participates: true

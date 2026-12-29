@@ -1,0 +1,141 @@
+# University of Sanctuary Undergraduate Scholarship (Trinity), academic year 2026/27. Drafted by
+# Claude on 2026-12-29 (ADR 0005). The round that's open now is for a course starting in September
+# 2027. The page doesn't give the year's first and last day, so the dates are SUSI's. That is an
+# interpretation.
+
+scheme: SCH-ROI-TCD-SANCTUARY
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-TCD-SANCTUARY
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: Courses starting in September 2027
+      opens: not_stated
+      closes: 2027-06-01
+      basis: official
+      source: SRC-TCD-SANCTUARY
+      locator: Application Process
+      quote: "Applications are open until 1 June 2027 by 23:59 GMT"
+  method: >-
+    Apply for your course through the CAO first. You need your CAO number for the online scholarship
+    form.
+  method_source:
+    source: SRC-TCD-SANCTUARY
+    locator: Application Process
+    quote: "You will need your CAO application number to complete the scholarship application."
+  url: https://www.tcd.ie/study/undergraduate/scholarships-funding/university-of-sanctuary/
+  required_documents: >-
+    A personal statement and supporting documents. The page has a sample form. GrantEd never asks
+    for these.
+  required_documents_source:
+    source: SRC-TCD-SANCTUARY
+    locator: Application Process
+    quote: "Applicants will be asked to provide detailed personal information and supporting documents."
+
+amounts: not_stated
+amounts_note: >-
+  Trinity gives no figure. It covers tuition fees for the whole degree, a yearly payment in line
+  with the SUSI grant, a laptop and food on campus.
+amounts_source:
+  source: SRC-TCD-SANCTUARY
+  locator: Opening section
+  quote: "Annual stipend (aligned with the SUSI grant to help support living costs)"
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_trinity
+            plain_english: You're studying at Trinity College Dublin, or you will be.
+            field: college
+            operator: equals
+            value: tcd
+            basis: official
+            source: SRC-TCD-SANCTUARY
+            locator: Essential Criteria
+            quote: "Applicants must have applied for a place on a full-time, undergraduate, Honours Bachelor Degree (NFQ Level 8) at Trinity College Dublin through the CAO."
+        - condition:
+            id: undergraduate
+            plain_english: You're an undergraduate.
+            field: study_level
+            operator: equals
+            value: undergraduate
+            basis: official
+            source: SRC-TCD-SANCTUARY
+            locator: Essential Criteria
+            quote: "a full-time, undergraduate, Honours Bachelor Degree (NFQ Level 8) at Trinity College Dublin"
+        - condition:
+            id: full_time
+            plain_english: You're a full-time student.
+            field: study_mode
+            operator: equals
+            value: full_time
+            basis: official
+            source: SRC-TCD-SANCTUARY
+            locator: Essential Criteria
+            quote: "a full-time, undergraduate, Honours Bachelor Degree (NFQ Level 8) at Trinity College Dublin"
+        - condition:
+            id: nfq_level_8
+            plain_english: Your course is an honours degree (NFQ level 8).
+            field: course_nfq_level
+            operator: equals
+            value: 8
+            basis: official
+            source: SRC-TCD-SANCTUARY
+            locator: Essential Criteria
+            quote: "a full-time, undergraduate, Honours Bachelor Degree (NFQ Level 8) at Trinity College Dublin"
+        - condition:
+            id: first_year
+            plain_english: You're in, or about to start, the first year of your course.
+            field: is_first_year
+            operator: equals
+            value: true
+            basis: interpretation
+            source: SRC-TCD-SANCTUARY
+            locator: Essential Criteria
+            quote: "Applicants must be able to commence studies in the year of application."
+            note: It's for people who are about to start a course.
+        - manual:
+            id: protection_status
+            kind: check
+            plain_english: >-
+              You live in Ireland and are an international protection applicant, a refugee, or have
+              subsidiary protection or humanitarian leave to remain.
+            basis: official
+            source: SRC-TCD-SANCTUARY
+            locator: Opening section
+            quote: "including international protection applicants, those with refugee status, subsidiary protection, or humanitarian leave to remain"
+            note: GrantEd never asks for your status.
+        - manual:
+            id: school_or_further_education
+            kind: check
+            plain_english: >-
+              You finished the Leaving Certificate, or a full QQI level 5 or 6 award, in the last
+              two years.
+            basis: official
+            source: SRC-TCD-SANCTUARY
+            locator: Essential Criteria
+            quote: "Applicants must have completed the Irish Leaving Certificate examination or a QQI FET/FETAC level 5/6 major award within the last two years."
+        - manual:
+            id: no_state_fees
+            kind: check
+            plain_english: You can't get state help with fees, such as the Free Fees Initiative.
+            basis: official
+            source: SRC-TCD-SANCTUARY
+            locator: Essential Criteria
+            quote: "Applicants must not be eligible for state fee supports such as the Free Fees Initiative."

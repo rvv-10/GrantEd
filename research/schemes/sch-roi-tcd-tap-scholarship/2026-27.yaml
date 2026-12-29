@@ -1,0 +1,108 @@
+# TAP Student Scholarship Fund (Trinity), academic year 2026/27. Drafted by Claude on 2026-12-29
+# (ADR 0005). The page doesn't give the year's first and last day, so the dates are SUSI's. That is
+# an interpretation.
+
+scheme: SCH-ROI-TCD-TAP-SCHOLARSHIP
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-TCD-TAP-SCHOL
+  - SRC-TCD-TAP-FINANCE
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: New first-year TAP students in 2026/27
+      opens: not_stated
+      closes: 2026-10-04
+      basis: official
+      source: SRC-TCD-TAP-SCHOL
+      locator: Opening section
+      quote: "Closing date is October 4, 2026."
+  method: TAP sends the form to new first-year TAP students after orientation in September.
+  method_source:
+    source: SRC-TCD-TAP-SCHOL
+    locator: Opening section
+    quote: "Applications will open following the orientation programme in September and forms will be sent directly to incoming TAP Junior Fresh students."
+  url: https://www.tcd.ie/trinityaccess/student-supports/financial-assistance/student-scholarship-fund-/
+  required_documents: not_stated
+
+amounts:
+  - component: scholarship
+    amount: 5000
+    amount_type: up_to
+    currency: EUR
+    benefit_type: scholarship
+    paid_to: student
+    frequency: per_academic_year
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    calculation_note: From about €1,000 to €5,000. It depends on the scholarship.
+    source: SRC-TCD-TAP-SCHOL
+    locator: Opening section
+    quote: "Scholarships range from approximately €1,000 to €5,000 per annum"
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_trinity
+            plain_english: You're studying at Trinity College Dublin, or you will be.
+            field: college
+            operator: equals
+            value: tcd
+            basis: official
+            source: SRC-TCD-TAP-FINANCE
+            locator: Opening section
+            quote: "Trinity Access Programme students are those students who are currently enrolled in undergraduate courses"
+        - condition:
+            id: undergraduate
+            plain_english: You're an undergraduate.
+            field: study_level
+            operator: equals
+            value: undergraduate
+            basis: official
+            source: SRC-TCD-TAP-FINANCE
+            locator: Opening section
+            quote: "Trinity Access Programme students are those students who are currently enrolled in undergraduate courses"
+        - condition:
+            id: first_year
+            plain_english: You're in, or about to start, the first year of your course.
+            field: is_first_year
+            operator: equals
+            value: true
+            basis: official
+            source: SRC-TCD-TAP-SCHOL
+            locator: Opening section
+            quote: "TAP scholarship applications are only open for incoming first-year Junior Fresh students."
+        - manual:
+            id: tap_student
+            kind: check
+            plain_english: >-
+              You came to Trinity through its Access Programmes (TAP): HEAR, a TAP foundation
+              course, or an access course at a Dublin college of further education.
+            basis: official
+            source: SRC-TCD-TAP-FINANCE
+            locator: Opening section
+            quote: "Trinity Access Programme students are those students who are currently enrolled in undergraduate courses and who have entered Trinity through one of the following alternative admissions routes"
+        - manual:
+            id: scholarship_guidelines
+            kind: check
+            plain_english: >-
+              You meet the rules of one of the scholarships. TAP sends them with the form.
+            basis: official
+            source: SRC-TCD-TAP-SCHOL
+            locator: Opening section
+            quote: "scholarships for TAP students who meet specific criteria as detailed in the scholarship guidelines"

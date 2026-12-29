@@ -1,0 +1,115 @@
+# Nóirín Plunkett Scholarship (Trinity), academic year 2026/27. Drafted by Claude on 2026-12-29 (ADR
+# 0005). The page doesn't give the year's first and last day, so the dates are SUSI's. That is an
+# interpretation.
+
+scheme: SCH-ROI-TCD-PLUNKETT
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-TCD-CAL-FINANCE
+  - SRC-TCD-TAP-FINANCE
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: Students in 2026/27
+      opens: not_stated
+      closes: not_stated
+  method: not_stated
+  url: https://www.tcd.ie/media/tcd/calendar/undergraduate-studies/financial-assistance.pdf
+  required_documents: not_stated
+
+amounts:
+  - component: scholarship
+    amount: 1500
+    amount_type: up_to
+    currency: EUR
+    benefit_type: scholarship
+    paid_to: student
+    frequency: per_academic_year
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    source: SRC-TCD-CAL-FINANCE
+    locator: Nóirín Plunkett Scholarship
+    quote: "Value, up to €1,500 annually."
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_trinity
+            plain_english: You're studying at Trinity College Dublin, or you will be.
+            field: college
+            operator: equals
+            value: tcd
+            basis: official
+            source: SRC-TCD-CAL-FINANCE
+            locator: Nóirín Plunkett Scholarship
+            quote: "applying to Trinity through the Trinity Access Programmes (TAP)"
+        - condition:
+            id: undergraduate
+            plain_english: You're an undergraduate.
+            field: study_level
+            operator: equals
+            value: undergraduate
+            basis: official
+            source: SRC-TCD-CAL-FINANCE
+            locator: Nóirín Plunkett Scholarship
+            quote: "who face particular difficulties funding their undergraduate studies"
+        - condition:
+            id: woman
+            plain_english: You identify as female.
+            field: is_woman
+            operator: equals
+            value: true
+            basis: official
+            source: SRC-TCD-CAL-FINANCE
+            locator: Nóirín Plunkett Scholarship
+            quote: "is to be awarded to female students from the Republic of Ireland"
+            note: GrantEd asks this as an optional question.
+        - manual:
+            id: from_roi
+            kind: check
+            plain_english: You're from the Republic of Ireland.
+            basis: official
+            source: SRC-TCD-CAL-FINANCE
+            locator: Nóirín Plunkett Scholarship
+            quote: "is to be awarded to female students from the Republic of Ireland"
+        - manual:
+            id: tap_student
+            kind: check
+            plain_english: >-
+              You came to Trinity through its Access Programmes (TAP): HEAR, a TAP foundation
+              course, or an access course at a Dublin college of further education.
+            basis: official
+            source: SRC-TCD-TAP-FINANCE
+            locator: Opening section
+            quote: "Trinity Access Programme students are those students who are currently enrolled in undergraduate courses and who have entered Trinity through one of the following alternative admissions routes"
+        - manual:
+            id: financial_difficulty
+            kind: check
+            plain_english: You find it especially hard to pay for college.
+            basis: official
+            source: SRC-TCD-CAL-FINANCE
+            locator: Nóirín Plunkett Scholarship
+            quote: "who face particular difficulties funding their undergraduate studies"
+        - manual:
+            id: computer_science
+            kind: check
+            plain_english: You're committed to computer science and to life at Trinity.
+            basis: official
+            source: SRC-TCD-CAL-FINANCE
+            locator: Nóirín Plunkett Scholarship
+            quote: "Candidates will demonstrate their commitment to computer science and contribution (or aspiration to contribute) to the life and development of Trinity College."

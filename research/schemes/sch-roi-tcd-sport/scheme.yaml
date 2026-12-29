@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TCD-SPORT
+name: Trinity Sport Scholarship
+organisation: ORG-TCD
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tcd.ie/sport/performance-sport/scholarships/
+description: >-
+  Coaching, physiotherapy, sports science and possibly money, for students who compete at a high
+  level in any sport.
+description_source:
+  source: SRC-TCD-SPORT
+  locator: Scholarships & Athlete Support
+  quote: "Scholarships are open to all sports and are tenable for one year, however they may be renewed on an annual basis until a student graduates"

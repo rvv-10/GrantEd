@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TCD-TEMPLE
+name: Temple Scholarship for women in medicine (Trinity)
+organisation: ORG-TCD
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tcd.ie/media/tcd/calendar/undergraduate-studies/financial-assistance.pdf
+description: >-
+  About €2,000 a year for women studying medicine who come from Ireland or the UK and are in
+  financial difficulty.
+description_source:
+  source: SRC-TCD-CAL-FINANCE
+  locator: Medicine, Temple Scholarship
+  quote: "The scholarship is to financially support a female medical student(s) from Ireland or the UK who is in difficult financial circumstances to take up or continue their studies."

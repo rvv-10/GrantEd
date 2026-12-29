@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TCD-MBA-MCDERMOTT
+name: Dr Séamus McDermott Entrepreneurial Scholarship (Trinity MBA)
+organisation: ORG-TCD
+jurisdiction: ROI
+category: scholarship
+benefit_type: fee_payment
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tcd.ie/business/programmes/mba/full-time-mba/fees--scholarships/the-dr-seamus-mcdermott-entrepreneurial-scholarship/
+description: >-
+  €15,000 off the fees, for four entrepreneurs or small business owners in Ireland starting the
+  Trinity MBA.
+description_source:
+  source: SRC-TCD-MBA-MCDERMOTT
+  locator: Opening section
+  quote: "We are looking for proven entrepreneurs, social entrepreneurs and SME owners or managers who are resident in Ireland"

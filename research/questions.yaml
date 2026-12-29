@@ -308,3 +308,27 @@ questions:
         locator: "2.1.1"
         quote: "All applicants must demonstrate that they would qualify for the special rate of maintenance grant under the Student Grant Scheme (SUSI) and/or are in receipt of a Department of Social Protection (DSP) long-term means-tested social welfare payment"
         note: The SUSI special rate itself needs a long-term payment, so the two may mean the same thing in practice.
+
+  - id: Q-011
+    relates_to: SCH-ROI-TCD-REID
+    question: >-
+      Is the Reid Entrance Exhibition worth €9,000 or €6,000 a year, and does it close on 9 or 16
+      October? Trinity's own pages disagree.
+    why_it_matters: >-
+      A student from County Kerry could count on €3,000 a year that isn't there, or miss the date.
+    blocking: true
+    raised: 2026-12-29
+    status: open
+    findings:
+      - source: SRC-TCD-REID-FORM
+        locator: Exhibitions, 1
+        quote: "receive a salary of €9,000 per annum (the €9,000 award includes any applicable fee payments)"
+        note: The form for 2026. It gives 16 October 2026 as the closing date.
+      - source: SRC-TCD-REID
+        locator: Reid Entrance Exhibition (Co. Kerry)
+        quote: "receive a salary of €9,000 per annum"
+        note: The website, updated in September 2026. It gives 9 October.
+      - source: SRC-TCD-CAL-ENTRANCE
+        locator: Reid Entrance Exhibitions
+        quote: "receive a salary of €6,000 per annum (the €6,000 award includes any applicable fee payments)"
+        note: The Calendar for 2026-27, the university's official rule book.
