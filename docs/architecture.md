@@ -65,6 +65,7 @@ A test (`tests/unit/test_architecture.py`) reads every import and fails if a fil
 | `GET /api/v1/schemes/{scheme_id}` | One scheme: amounts, dates, rules in plain English and sources |
 | `POST /api/v1/eligibility/questions` | The questions still worth asking, given the answers so far |
 | `POST /api/v1/eligibility/evaluate` | Explained results for a set of answers |
+| `GET /api/v1/admin/review` | For the admin page: every record's status, published or not, and the official pages that changed. Caddy asks for a password |
 | `GET /api/v1/health` | Whether the process is up |
 
 A running API describes itself at `/docs`, where each request can be tried. The website's types are generated from the same description (`frontend/openapi.json`), so the two can't drift apart without CI noticing.
@@ -92,6 +93,12 @@ The cost is a request for each answer instead of one at the end. The alternative
 `GET /api/v1/schemes` says which colleges and study levels each scheme may fit. Nobody recorded that by hand: the engine judges each rule with only that one answer. If the rule is already FALSE, the scheme is ruled out. If it's UNKNOWN, it stays. So the filter can't disagree with the rules, and it never hides a scheme because something isn't known.
 
 The website does the filtering itself, so a student's college isn't sent to the API while they browse.
+
+## The admin page
+
+`/admin` shows what still needs a person: records that aren't verified, and official pages that changed. It's worked out from the tables, and nothing on it can be changed: that's done in `research/`, through a pull request (ADRs 0002 and 0007).
+
+Caddy asks for a password for the page and its data. It stays locked until someone sets one (`docs/deployment.md`). Only `app/review/` may read unpublished records, and only the admin route may use it, which a test checks.
 
 ## The containers
 

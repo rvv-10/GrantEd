@@ -16,6 +16,9 @@ export type Result = components['schemas']['Result']
 export type Reason = components['schemas']['Reason']
 export type Window = components['schemas']['Window']
 export type Amount = components['schemas']['Amount']
+export type Review = components['schemas']['Review']
+export type RecordStatus = components['schemas']['Record'] // `Record` is TypeScript's own word
+export type PageChange = components['schemas']['PageChange']
 
 /** Why a request failed, as far as a student needs to know. */
 export type Problem = 'unreachable' | 'unavailable' | 'not_found' | 'unexpected'
@@ -48,6 +51,11 @@ export function listQuestions(answers: Answers, signal: AbortSignal): Promise<Ne
 /** How these answers fit every scheme. Nothing is stored. */
 export function evaluate(answers: Answers, signal: AbortSignal): Promise<Assessment> {
   return request('/eligibility/evaluate', signal, answers)
+}
+
+/** For the admin page. Caddy asks for a password first. */
+export function readReview(signal: AbortSignal): Promise<Review> {
+  return request('/admin/review', signal)
 }
 
 /** `signal` stops the request when the student goes to another page before it finishes. */

@@ -4,7 +4,7 @@ Deployment files for one EC2 instance running Docker Compose. **Being filled in 
 
 ```
 infrastructure/
-├── caddy/      # Caddyfile: HTTPS (Let's Encrypt), reverse proxy to the API, static frontend, size limit, security headers; later, basic auth on /admin
+├── caddy/      # Caddyfile: HTTPS (Let's Encrypt), reverse proxy to the API, static frontend, size limit, security headers, password on /admin
 └── scripts/    # backup.sh (nightly pg_dump → S3), restore.sh (tested restore)
 ```
 

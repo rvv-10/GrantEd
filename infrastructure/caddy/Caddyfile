@@ -28,6 +28,14 @@
 		-Server
 	}
 
+	# The admin page shows records nobody has published, so it needs a password. The one below is
+	# random and was never kept, so the page stays locked until GRANTED_ADMIN_PASSWORD_HASH is set.
+	# How to set it is in docs/deployment.md.
+	@admin path /admin /admin/* /api/v1/admin /api/v1/admin/*
+	basic_auth @admin {
+		admin {$GRANTED_ADMIN_PASSWORD_HASH:$2a$10$0spidUREd87/1.Nz1NeRAeNfgd3N7vrNoR1NQhwfcjTLqjNFtbMb.}
+	}
+
 	handle /api/* {
 		# A full set of answers is about 2 KB. Without a limit, the API reads any size into memory.
 		request_body {

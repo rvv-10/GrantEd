@@ -7,7 +7,7 @@ from graphlib import TopologicalSorter
 from pathlib import Path
 
 APP = Path(__file__).resolve().parents[2] / "app"
-MODULES = {"assessment", "institutions", "profile", "schemes", "sources"}
+MODULES = {"assessment", "institutions", "profile", "review", "schemes", "sources"}
 WEB = {"fastapi", "starlette"}
 DATABASE = {"sqlalchemy", "psycopg", "alembic"}
 
@@ -82,8 +82,21 @@ def test_modules_never_depend_on_each_other_in_a_circle() -> None:
                 top, inside, *_ = [*name.split("."), ""]
                 if top == "app" and inside in MODULES - {module}:
                     needs[module].add(inside)
-    order = list(TopologicalSorter(needs).static_order())  # raises CycleError if there's a circle
-    assert order[-1] == "assessment"  # it ties the others together, so nothing depends on it
+    TopologicalSorter(needs).prepare()  # raises CycleError if there's a circle
+    # `assessment` ties the others together. `review` reads records nobody has published, so a
+    # student's request must never go through it.
+    used = set().union(*needs.values())
+    assert used.isdisjoint({"assessment", "review"})
+
+
+def test_only_the_admin_route_shows_unpublished_records() -> None:
+    users = {
+        str(path.relative_to(APP))
+        for path in APP.rglob("*.py")
+        if path.parent.name != "review"
+        and any(name.startswith("app.review") for name in imports(path.read_text("utf-8")))
+    }
+    assert users == {"api/v1/admin.py"}
 
 
 def test_the_check_itself_works() -> None:

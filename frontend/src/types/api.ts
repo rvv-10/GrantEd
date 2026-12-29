@@ -110,6 +110,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read Review
+         * @description Every record's status, published or not, and every official page that changed.
+         */
+        get: operations["read_review_api_v1_admin_review_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -395,6 +415,11 @@ export interface components {
          * @enum {string}
          */
         Category: "government_grant" | "government_loan" | "tax_relief" | "hardship" | "bursary" | "scholarship" | "disability" | "accommodation" | "charitable";
+        /**
+         * CheckChange
+         * @enum {string}
+         */
+        CheckChange: "none_to_facts" | "facts_changed" | "under_review";
         /** CheckedSource */
         CheckedSource: {
             /** Id */
@@ -409,6 +434,11 @@ export interface components {
              */
             last_checked_on: string | null;
         };
+        /**
+         * Checker
+         * @enum {string}
+         */
+        Checker: "claude" | "owner";
         /**
          * Choice
          * @description One possible answer. Send `value` back exactly as it is.
@@ -562,10 +592,40 @@ export interface components {
             unneeded: string[];
         };
         /**
+         * PageChange
+         * @description An official page that was different from the time before.
+         */
+        PageChange: {
+            /** Source Id */
+            source_id: string;
+            /** Title */
+            title: string;
+            /** Url */
+            url: string;
+            /**
+             * Checked On
+             * Format: date
+             */
+            checked_on: string;
+            /** Checked Before */
+            checked_before: string | null;
+            change: components["schemas"]["CheckChange"];
+            /**
+             * Schemes
+             * @description Ids of the schemes that cite it
+             */
+            schemes: string[];
+        };
+        /**
          * PaidTo
          * @enum {string}
          */
         PaidTo: "student" | "claimant" | "institution";
+        /**
+         * PublicationStatus
+         * @enum {string}
+         */
+        PublicationStatus: "unpublished" | "published" | "archived";
         /**
          * Question
          * @description A question that could still change a result. With no `choices`, the answer is a number.
@@ -635,6 +695,47 @@ export interface components {
              * @enum {string}
              */
             result: "TRUE" | "FALSE" | "UNKNOWN";
+        };
+        /**
+         * Record
+         * @description One scheme in one year, whatever its status.
+         */
+        Record: {
+            /** Scheme Id */
+            scheme_id: string;
+            /** Name */
+            name: string;
+            /** Provider */
+            provider: string;
+            /** Year */
+            year: string;
+            verification_status: components["schemas"]["VerificationStatus"];
+            publication_status: components["schemas"]["PublicationStatus"];
+            /** Verified On */
+            verified_on: string | null;
+            verified_by: components["schemas"]["Checker"] | null;
+            /** Published On */
+            published_on: string | null;
+            /**
+             * Sources
+             * @description How many official pages it cites
+             */
+            sources: number;
+            /**
+             * Oldest Check
+             * @description When its pages were last read, going by the one read longest ago
+             */
+            oldest_check: string | null;
+            /**
+             * Under Review
+             * @description Pages it cites that changed, and nobody has decided yet what that means
+             */
+            under_review: string[];
+            /**
+             * Needs Attention
+             * @description Not verified, or a page it cites is under review
+             */
+            needs_attention: boolean;
         };
         /**
          * RelationType
@@ -783,6 +884,19 @@ export interface components {
              */
             published: boolean;
         };
+        /** Review */
+        Review: {
+            /**
+             * Records
+             * @description Those that need attention first, then by name
+             */
+            records: components["schemas"]["Record"][];
+            /**
+             * Changes
+             * @description Newest first
+             */
+            changes: components["schemas"]["PageChange"][];
+        };
         /** Rule */
         Rule: {
             claimant: components["schemas"]["Claimant"];
@@ -868,6 +982,11 @@ export interface components {
             /** Context */
             ctx?: Record<string, never>;
         };
+        /**
+         * VerificationStatus
+         * @enum {string}
+         */
+        VerificationStatus: "researching" | "awaiting_verification" | "verified";
         /**
          * Version
          * @description One year of a scheme.
@@ -1119,6 +1238,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_review_api_v1_admin_review_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Review"];
                 };
             };
         };

@@ -13,7 +13,7 @@ backend/
 │   ├── sources/       # source register, check history, evidence
 │   ├── institutions/  # providers and scheme participation
 │   ├── assessment/    # stateless evaluation: profile → grouped, explained results
-│   └── review/        # empty: the read-only admin view isn't built yet
+│   └── review/        # read-only admin: which records need attention, and which pages changed
 ├── alembic/           # database migrations
 ├── scripts/           # validate, load and re-check the research; describe the API
 └── tests/
