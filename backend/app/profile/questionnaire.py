@@ -29,6 +29,7 @@ TOPICS: dict[str, tuple[str, ...]] = {
     ),
     "About you": (
         "lived_in_uk_ci_iom_3_years_before_course",
+        "lived_in_uk_eea_ch_3_years_before_course",
         "uk_immigration_status",
         "highest_qualification",
         "course_above_highest_award",
