@@ -59,11 +59,14 @@ jobs:
       - name: In staging, the whole site is locked
         run: |
           GRANTED_ENVIRONMENT=staging docker compose up --no-build --detach
+          # Wait until Caddy listens again. This also shows that the health check is open.
+          curl --fail --silent --show-error --retry 20 --retry-all-errors --retry-delay 1 http://localhost:8080/api/v1/health
           status() { curl --silent --output /dev/null --write-out '%{http_code}' "$@"; }
           for path in / /schemes /admin /assets/x.js /api/v1/schemes /api/v1/health/ /api/v1/health/../schemes; do
-            test "$(status --path-as-is "http://localhost:8080$path")" = 401 || { echo "$path is open"; exit 1; }
+            found=$(status --path-as-is "http://localhost:8080$path")
+            echo "$path $found"
+            test "$found" = 401
           done
-          test "$(status http://localhost:8080/api/v1/health)" = 200
           test "$(status --user "admin:$E2E_ADMIN_PASSWORD" http://localhost:8080/api/v1/schemes)" = 200
       - name: Show the containers' logs
         if: failure()
