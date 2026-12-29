@@ -16,11 +16,11 @@ The API uses the same list in `backend/app/profile/fields.py`, and a test fails 
 | Field | Type | Allowed values | Question | Used by |
 | --- | --- | --- | --- | --- |
 | `study_jurisdiction` | enum | `ROI`, `NI`, `GB`, `other` | Where is your college or university? | SCL, SF, SM, TFR student, TFR parent, TFL, NM, DSA, FSD, SPF, SPM, SAA, UV |
-| `study_level` | enum | `undergraduate`, `postgraduate` | What level is your course? | SCL, SF, SM, TFR student, TFR parent, DSA, SAF, 1916, FSD, CNF, TA, QB, SPF, SPM, UV |
-| `study_mode` | enum | `full_time`, `part_time` | Do you study full-time or part-time? | SCL, SF, SM, TFR student, TFR parent, TFL, NM, DSA, FSD, CNF, QB, SPF, SPM |
+| `study_level` | enum | `undergraduate`, `postgraduate` | What level is your course? | SCL, SF, SM, TFR student, TFR parent, DSA, SAF, 1916, FSD, CNF, TA, QB, SPF, SPM, UV, DCU |
+| `study_mode` | enum | `full_time`, `part_time` | Do you study full-time or part-time? | SCL, SF, SM, TFR student, TFR parent, TFL, NM, DSA, FSD, CNF, QB, SPF, SPM, DCU |
 | `course_qualification` | enum | `first_degree`, `foundation_degree`, `cert_he`, `dip_he`, `hnc`, `hnd`, `pgce_or_ite`, `graduate_entry_medicine`, `other` | What will your course lead to? | SCL, TFL, NM, DSA, QB, UV |
 | `institution_publicly_funded` | boolean | `true`, `false` | Not asked. Filled in from `institutions` when the student picks their college | SCL, SM, TFR student, TFR parent, NM, DSA, FSD |
-| `ordinary_residence` | enum | `ROI`, `NI`, `GB`, `other` | Where do you normally live, when you're not away studying? | SCL, TFL, NM, DSA, QB, UFAF, SAA |
+| `ordinary_residence` | enum | `ROI`, `NI`, `GB`, `other` | Where do you normally live, when you're not away studying? | SCL, TFL, NM, DSA, QB, UFAF, SAA, DCU |
 | `lived_in_uk_ci_iom_3_years_before_course` | boolean | `true`, `false` | Did you live in the UK, the Channel Islands or the Isle of Man for the 3 years before your course started? | SCL, TFL, NM, DSA |
 | `rent_payer` | enum | `student`, `parent`, `other`, `nobody` | Who pays your rent? | RTC student, RTC parent |
 | `rental_property_in_state` | boolean | `true`, `false` | Is the home you rent in the Republic of Ireland? | RTC student, RTC parent |
@@ -36,11 +36,11 @@ The API uses the same list in `backend/app/profile/fields.py`, and a test fails 
 | `dependent_children` | integer | 0 to 20 | How many dependent children are in your household? | SF, SM, 1916, TA, SPF, SPM |
 | `other_household_students` | integer | 0 to 20 | How many other people in your household are in full-time college or further education (or an approved part-time course) this year? | SF, SM, 1916, TA, SPF, SPM |
 | `household_income_eur` | money | `EUR` | What was your household's total income before tax in the year the scheme looks at (2025, for 2026/27)? | SF, SM, 1916, CNF, TA, SPF, SPM |
-| `citizenship` | enum | `irish`, `uk`, `eu_eea_swiss`, `other` | What's your citizenship? If you have more than one, pick the first that applies | SF, SCL, SM, TFL, NM, DSA, FSD, SPF, SPM, UV |
+| `citizenship` | enum | `irish`, `uk`, `eu_eea_swiss`, `other` | What's your citizenship? If you have more than one, pick the first that applies | SF, SCL, SM, TFL, NM, DSA, FSD, SPF, SPM, UV, DCU |
 | `residence_last_5_years` | enum | `roi`, `uk_eu_eea_swiss`, `other` | In the 5 years before your course, where did you live for at least 3 of them? Pick the first one that's true | SF, SM, 1916, FSD, CNF, TA, SPF, SPM, UV |
 | `course_on_susi_approved_list` | boolean | `true`, `false` | Are your course and college on SUSI's approved list? | SF, SM, SPF, SPM |
 | `course_above_highest_award` | boolean | `true`, `false` | Will your course give you a higher qualification than any you already have? | SF, SM, SAF, SPF, SPM |
-| `is_repeating` | boolean | `true`, `false` | Are you repeating any part of your course this year? | SF, SM, TA, SPF, SPM |
+| `is_repeating` | boolean | `true`, `false` | Are you repeating any part of your course this year? | SF, SM, TA, SPF, SPM, DCU |
 | `uk_immigration_status` | enum | `settled`, `pre_settled`, `other`, `none` | Do you have settled or pre-settled status in the UK? | SCL, TFL, NM, DSA |
 | `highest_qualification` | enum | `none_from_college`, `below_degree`, `ordinary_degree`, `honours_degree`, `postgraduate` | What's the highest college or university qualification you already have? | SCL, TFR student, TFR parent, TFL, NM, TA, UV |
 | `course_length_years` | integer | 0 to 10 | How many years does your course last? Round down, so 18 months is 1 | SM, TFR student, TFR parent, SAF, 1916, FSD, SPF, SPM, SAA |
@@ -52,19 +52,19 @@ The API uses the same list in `backend/app/profile/fields.py`, and a test fails 
 | `has_disability_affecting_study` | boolean | `true`, `false` | Do you have a disability, long-term health condition, mental-health condition or learning difficulty that affects your studies? You can skip this | DSA, FSD |
 | `college_in_saf` | boolean | `true`, `false` | Not asked. Filled in from `institutions` when the student picks their college | SAF |
 | `course_nfq_level` | integer | 1 to 10 | What level is your course on the National Framework of Qualifications (NFQ)? An honours degree is 8 | SF, SM, SAF, 1916, FSD, SPF, SPM, SAA |
-| `fee_status` | enum | `free_fees`, `eu`, `international` | What kind of tuition fees are you charged? | SAF, CNF, SAA |
+| `fee_status` | enum | `free_fees`, `eu`, `international` | What kind of tuition fees are you charged? | SAF, CNF, SAA, DCU |
 | `college_in_1916` | boolean | `true`, `false` | Not asked. Filled in from `institutions` when the student picks their college | 1916 |
 | `first_time_in_higher_education` | boolean | `true`, `false` | Is your current course your first time in higher education? | SF, SM, 1916, TA |
 | `household_long_term_welfare_payment` | boolean | `true`, `false` | Did you or anyone in your household get a long-term social welfare payment in the year the scheme looks at (2025, for 2026/27)? | 1916 |
 | `college_in_fsd` | boolean | `true`, `false` | Not asked. Filled in from `institutions` when the student picks their college | FSD |
-| `college` | enum | `dcu`, `maynooth`, `qub`, `tudublin`, `ucd`, `other` | Which college or university are you at, or starting at? | CNF, TA, QB, UFAF, SAA |
-| `is_first_year` | boolean | `true`, `false` | Are you starting, or in, the first year of your course? | SF, SM, CNF, TA, UV |
-| `is_woman` | boolean | `true`, `false` | Do you identify as female? You can skip this | TA |
-| `age_on_1_january_of_entry_year` | integer | 0 to 120 | How old were you on 1 January of the year you started this course? | TA, UV |
+| `college` | enum | `dcu`, `maynooth`, `qub`, `tudublin`, `ucd`, `other` | Which college or university are you at, or starting at? | CNF, TA, QB, UFAF, SAA, DCU |
+| `is_first_year` | boolean | `true`, `false` | Are you starting, or in, the first year of your course? | SF, SM, CNF, TA, UV, DCU |
+| `is_woman` | boolean | `true`, `false` | Do you identify as female? You can skip this | TA, DCU |
+| `age_on_1_january_of_entry_year` | integer | 0 to 120 | How old were you on 1 January of the year you started this course? | TA, UV, DCU |
 | `assessed_by_uk_funding_body` | boolean | `true`, `false` | Has a UK funding body, such as Student Finance NI, assessed you for student finance this year? | UFAF |
 | `studies_by_distance_learning` | boolean | `true`, `false` | Do you study by distance learning? | UFAF |
 
-RTC = Rent Tax Credit. SCL = SFNI Student Contribution Loan. SF = SUSI fee grant. SM = SUSI maintenance grant. TFR = tuition fee tax relief. TFL = SFNI Tuition Fee Loan. NM = SFNI Maintenance Loan and Grant. DSA = Disabled Students' Allowance (NI). SAF = Student Assistance Fund. 1916 = 1916 Bursary. FSD = Fund for Students with Disabilities. CNF = UCD Cothrom na Féinne. TA = UCD Think Again. QB = Queen's Bursary. UFAF = University Financial Assistance Fund (QUB). SPF = SUSI postgraduate fee grant. SPM = SUSI postgraduate maintenance grant. SAA = Student Accommodation Assistance. UV = Uversity.
+RTC = Rent Tax Credit. SCL = SFNI Student Contribution Loan. SF = SUSI fee grant. SM = SUSI maintenance grant. TFR = tuition fee tax relief. TFL = SFNI Tuition Fee Loan. NM = SFNI Maintenance Loan and Grant. DSA = Disabled Students' Allowance (NI). SAF = Student Assistance Fund. 1916 = 1916 Bursary. FSD = Fund for Students with Disabilities. CNF = UCD Cothrom na Féinne. TA = UCD Think Again. QB = Queen's Bursary. UFAF = University Financial Assistance Fund (QUB). SPF = SUSI postgraduate fee grant. SPM = SUSI postgraduate maintenance grant. SAA = Student Accommodation Assistance. UV = Uversity. DCU, MU and TUD = at least one of the awards of Dublin City University, Maynooth University or TU Dublin.
 
 ## Design notes
 

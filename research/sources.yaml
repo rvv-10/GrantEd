@@ -2058,3 +2058,1053 @@ sources:
         by: claude
         content_hash: sha256:562e373566d0437f5120f24b2a08fb0accb77ded1bc527b5f5a68353bbf041c0
     notes: "Added 29 Dec. The national fund as DCU runs it. Closed on 16 October 2026."
+
+  - id: SRC-DCU-REMISSION
+    title: "Remission of Fees Scheme | Reduced Fees for First Year Students Scheme"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/students/remission-fees-scheme-reduced-fees-first-year-students-scheme
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:b328fe7f8094fb537a549d2fc8deeb6de057505026f57716459c27c805cddfb3
+    notes: "Two schemes on one page: repeat fees waived on medical or pregnancy grounds, and a reduced fee for first years who change course."
+
+  - id: SRC-DCU-FEES-REPEAT
+    title: "Fees - Repeat / Deferred / Medical Remission of Fees"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/fees/fees-repeat-deferred-medical-remission-fees
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:b27f81bbb1d8071d29161954f413ffe43c459b714fef8f1b8124b8645a1b2136
+    notes: "Repeat fee rates for 2026/27, and when medical remission can be asked for."
+
+  - id: SRC-DCU-FEES-TRANSFER
+    title: "First Year Internal Transfer Fees"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/fees/first-year-internal-transfer-fees
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:b8e20173e47b6a276123e6fdb3500e33411429932b0895b288815dc07491e939
+    notes: "The application form and closing date for the reduced first-year fee, 2026/27. The rate itself isn't given."
+
+  - id: SRC-DCU-FINANCE
+    title: "Financial Assistance Service"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/students/student-financial-assistance-service
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:98ad3a7aac58eb7cd2aa1ffddc9ae37506dfdfe2d4b90ccd64bb1e979db9a546
+    notes: "Hub for the Student Assistance Fund, the accommodation fund, the 1916 Bursary, fee remission and scholarships."
+
+  - id: SRC-DCU-SAF
+    title: "Student Assistance Fund (SAF) & Student Placement Support (SPS)"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/students/safsps
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:e82449781f5831c3c3f482d4b9c44f327ae95ffdf9a3c3f54e0c6e12d2fb7898
+    notes: "DCU's page for the national fund, and for the placement support pilot in 2026/27. Closed when read."
+
+  - id: SRC-DCU-SAF-ELIGIBLE
+    title: "Student Assistance Fund & Student Placement Support: Am I eligible?"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/students/safsps/am-i-eligible
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:28888622fb20b194526340469f34f787ec5299e998173b932f654641ad84ecbf
+    notes: "Adds conditions for Student Placement Support."
+
+  - id: SRC-DCU-SAF-FAQ
+    title: "Student Assistance Fund & Student Placement Support: Got a query?"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/students/safsps/got-a-query
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:0ef3d489b27e75c2b848333d7fec07a390585e6dffb531b5dd34ec8891f0fe3f
+    notes: "Says Student Placement Support is only a pilot."
+
+  - id: SRC-DCU-SAF-WHEN
+    title: "Student Assistance Fund & Student Placement Support: When can I apply?"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/students/safsps/when-can-i-apply
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:9fa48788507b4b39db2aa3f68dabceb62e298ec40d2120d867da9882b84baa86
+    notes: "Application periods for 2026/27. Another DCU page gives a different length for the first one."
+
+  - id: SRC-DCU-ISEF
+    title: "International Student Emergency Fund"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/students/international-student-emergency-fund
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:8f21c76308a06ea7845b3cfc07505256544ddd7eaf4a1c3ee14319f7ef3b9ef6
+    notes: "For non-EU students only."
+
+  - id: SRC-DCU-1916
+    title: "1916 Bursary Fund"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/widening-participation/1916-bursary-fund
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:dd22d2c0bd279aaa86c00b59debe03b04387106e129914b74d26a4fdffd8a5bf
+    notes: "DCU's page for the national bursary, 2026/27. Closed when read."
+
+  - id: SRC-DCU-ACCOM
+    title: "DCU Access Service - Subsidised On Campus Accommodation Scheme"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/students/dcu-access-service-subsidised-campus-accommodation-scheme
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:14c051fbefce058c5561b42d735f4680bffd820183830b85a48a482d663de07c
+    notes: "Free and half-price rooms for new first years. The page gives no year."
+
+  - id: SRC-DCU-ADER
+    title: "Access DCU Entry Route (ADER) - Opens February 2027"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/access/access-dcu-entry-route-ader-2026
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:b804b936df8d9b08b10d3803f47739bd25b6d13a543094b4d874f59b4356447d
+    notes: "Criteria and closing dates for students starting in 2027. The address still says 2026."
+
+  - id: SRC-DCU-HEAR
+    title: "HEAR | Access"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/access/hear-access
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:51af2640826266a1b707b714022469bf81d6b6432f29cd34d38f41e5fc59eee1
+    notes: "DCU's page for the national access route, which ADER shares its criteria with. Dates are for 2026 entry."
+
+  - id: SRC-DCU-ACCESS
+    title: "DCU Access Service"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/access
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:b706ea043c00af3c51b6859efc2bc3f832c720cf5f98dc665250616d1b3eef5f
+    notes: "Home page of the access office."
+
+  - id: SRC-DCU-ACCESS-SUPPORT
+    title: "Post-Entry Supports | Access"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/access/post-entry-supports-access
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:119bdbf59c3174dab26ad53a132daa1564086fa9115177900bec127bb14c08ee
+    notes: "Says Access students get a bursary. Gives no amount."
+
+  - id: SRC-DCU-ATTW
+    title: "DCU Access to the Workplace"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/access-to-the-workplace
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:a83243df9d6f39a741d327890e10e5c3404650d190684a38513dca94da66bbd0
+    notes: "Paid summer internships for Access students and neurodivergent students."
+
+  - id: SRC-DCU-WIDENING
+    title: "DCU Widening Participation"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/widening-participation
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:8e49d8e627d992722a8d7a29c88df7580be5085a5cb7bb30042a33fa41436fc2
+    notes: "Names the KickStart Scholarship Fund. Its own page asks for a DCU login, so it couldn't be read."
+
+  - id: SRC-DCU-DISABILITY
+    title: "Disability and Learning Support Service"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/disability
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:16b8a36ec76ebffbc8eb3221b56fa2e9e1ee92461243e5664f77312876a0eda9
+    notes: "Home page, with contact details."
+
+  - id: SRC-DCU-DISABILITY-FAQ
+    title: "Frequently Asked Questions (FAQs) | DLSS"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/disability/frequently-asked-questions-faqs-dlss
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:5c2a2f863ef97de8804a0c6ae752ec97cfef7af52e543181a4cc8abf5c6f9376
+    notes: "Says support is paid for through the Fund for Students with Disabilities."
+
+  - id: SRC-DCU-SANCTUARY
+    title: "DCU University of Sanctuary Scholarships 2026/27"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/sanctuary/dcu-university-sanctuary-scholarships
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:7257bdb770dcc0fee92beb0ec0f176e3be9354b425fe7f7b139027169a1db904
+    notes: "Postgraduate only. Closed for 2026/27. The closing month and the results month contradict each other."
+
+  - id: SRC-DCU-MCALEESE
+    title: "McAleese Scholarship for students from Northern Ireland"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/studentrecruitment/McAleese-Scholarship
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:1be76177621d1f7d13e4eeac291a7fb936e661c7a7d70f5f1391d6d404c9eef5
+    notes: "Undergraduate and postgraduate awards for September 2026 entrants."
+
+  - id: SRC-DCU-SPORT
+    title: "DCU Sport Scholarships"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/sportscholarships
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:ffa66edd8b8a5155d5446ff41d2bafab9bf7eacd1b7815af424b5aac66664b2d
+    notes: "Criteria for each sport, and dates for 2027/28."
+
+  - id: SRC-DCU-ALUMNI
+    title: "10% Masters Reduced Fee Scheme for DCU Alumni"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/alumni/reduced-masters-programme-fees
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:778a975db10814aced3211f66282b71ab893266180f7c94979420fc5ef91ee50
+    notes: "Updated for 2026/27, but some dates on the page are a year old."
+
+  - id: SRC-DCU-SCHOL
+    title: "Scholarships"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/scholarships
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:cb5b783655aaf31b4ff7894e147df4b16a003a4a9b5dd8baa483d868e9657ed6
+    notes: "Overview page for all of DCU's scholarships."
+
+  - id: SRC-DCU-30CLUB-BUS
+    title: "30% Club Female Executive Scholarship, DCU Business School"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://business.dcu.ie/scholarships/30-club/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:01c4517732ffa0a07055497cf360f093fe9e8d8df8b51f08772fa063f7ca391b
+    notes: "The round that closes in August 2027."
+
+  - id: SRC-DCU-30CLUB-GUIDE
+    title: "30% Club Executive Education Scholarship Programme Guide 2026"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/sites/default/files/inline-files/30-club-ireland-executive-education-programme-2026-brochure.pdf
+    source_type: pdf
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:956a179f9417c6db18f98d066586b55b399c9ceecb7d974bcc933250bc24f77a
+    notes: "Published by the 30% Club and hosted by DCU. Has both DCU scholarships, with 2026 closing dates."
+
+  - id: SRC-DCU-FEC-AWARDS
+    title: "Scholarships and Awards, Faculty of Engineering and Computing"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/engineeringandcomputing/scholarships-and-awards
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:18e2d8be4479c7f82357bbeaec5ceac823523bb4efe07c525780e6775caaea75
+    notes: "Fidelity, 30% Club, Tony Moynihan, Rory O'Connor and Gaelic Players awards. The Gaelic Players part is for 2022/23."
+
+  - id: SRC-DCU-FIDELITY-NEWS
+    title: "Fidelity Investments Ireland and DCU announce new scholarship fund (news, 25 September 2024)"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/engineeringandcomputing/news/2024/sep/fidelity-investments-ireland-and-dcu-announce-new-scholarship
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:9e7d1922e24f4fca6141fc8c123b5c7670b2ec044cec9519b4eec13ce39ab970
+    notes: "Background to the Fidelity scholarships."
+
+  - id: SRC-DCU-EXCEL
+    title: "Excel Scholarship Scheme, DCU Business School"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://business.dcu.ie/excel-scholarship-scheme/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:d0477105c2bdab0e2d8c5b3a9b189cb9c412f62c2dfa5f4d3b3ea1c1fd155d5e
+    notes: "The page gives no year."
+
+  - id: SRC-DCU-THOMPSON
+    title: "John Thompson Scholarship, DCU Business School"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://business.dcu.ie/scholarships/john-thompson-scholarship/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:db845605492d4b9db55b3e4aed42d2e48ed9b8e4e2c0797e66d73734718b1401
+    notes: "Gives a closing date without a year."
+
+  - id: SRC-DCU-THOMPSON-NEWS
+    title: "Orna Garland announced as John Thompson Scholarship recipient 2026/27 (news)"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://business.dcu.ie/dcu-business-school-announces-orna-garland-as-john-thompson-scholarship-recipient-2026-27/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:c07da0f58a1cd7d2aeda803afa9f7b9ebb3ef31ce3c393f32d63be3a9be34d4b
+    notes: "Shows that the 2026/27 scholarship has been awarded."
+
+  - id: SRC-DCU-GPA
+    title: "Gaelic Players Association / DCU Masters Scholarship Programme"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://business.dcu.ie/scholarships/gaelic-players-association-dcu-masters-scholarship-programme/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:f2495c9d7b87fe4a6a9e5964e83d969b36db0bc2c53ca844c10ba62be05196f5
+    notes: "The 2026 round. The page still says open, after its own closing date."
+
+  - id: SRC-DCU-GPA-2021
+    title: "DCU GPA scholarship opportunities 2021 (news)"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://business.dcu.ie/dcu_gpa-scholarship-opportunities-2021/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:8cac5c66ea94328c780ce5a63c389ecd470c1ca76b517baa2b6b4fba54c21565
+    notes: "Old: 2021."
+
+  - id: SRC-DCU-BUS-PHD
+    title: "PhD Scholarships, DCU Business School"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://business.dcu.ie/phd-scholarships/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:b1080349945bcc1f44c136e41372d8a2a31c72749a3c3c2076ea4225c309c41d
+    notes: "Old: the 2022 call. Also names other scholarships, without criteria."
+
+  - id: SRC-DCU-BUS-PHD-WPS
+    title: "Work Psychology Strategy PhD Scholarship 2025, DCU Business School"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://business.dcu.ie/scholarships/dcu-business-school-phd-scholarship/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:6138bf391776e6527f93162b6f078c806d6fae8eb10be23c4fcf6246b8e43166
+    notes: "Old: closed in January 2025."
+
+  - id: SRC-DCU-BUS-IRC
+    title: "Irish Research Council Enterprise Partnership Scheme Scholarship (news)"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://business.dcu.ie/irish-research-council-enterprise-partnership-scheme-scholarship-awarded-dcubs-phd-student/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:abefccf28f429ecbc88e202d707fdefc86db84cd8b64930c28366f7934d00c50
+    notes: "Old news about one student."
+
+  - id: SRC-DCU-FRANK-ROCK
+    title: "Frank Rock Medal (news)"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://business.dcu.ie/frank-rock-medal/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:b9985fc816681385f562f20edb14afb733843bad42995bb02ff3225d5c2fee26
+    notes: "The 2022 medal."
+
+  - id: SRC-DCU-MBA-AWARDS
+    title: "MBA Awards 2017 (news)"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://business.dcu.ie/awards-mba/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:44450c86f3ab6605cd8386afc450649da7e6c071b75be60c5cba3f6913e9d829
+    notes: "Old: 2017."
+
+  - id: SRC-DCU-MIAB
+    title: "MSc in International Accounting and Business"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://business.dcu.ie/course/msc-in-international-accounting-and-business/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:8057e2d61be70a95cda354901531ce9ec6d6ab7f514648cc65a07531a5a90eba
+    notes: "Names the ACCA prize."
+
+  - id: SRC-DCU-SCHOL-LIST
+    title: "Full list of Scholarships, Awards and Prizes"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/scholarships/full-list-scholarships-awards-and-prizes
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:06879b435b743d6d3b870a87f3d6e9a1b682b549eba2fb9eb51ecea10404cdef
+    notes: "Names only. Most links go to other sites."
+
+  - id: SRC-DCU-SCHOL-PG
+    title: "Postgraduate Scholarships, Awards & Prizes"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/scholarships/postgraduate-scholarships-awards-prizes
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:0eac65a82a29b9fd897b93ebca4b37708e35c066dd6b581c714c243cf59fe6cf
+    notes: "Names only."
+
+  - id: SRC-DCU-SCHOL-EDI
+    title: "Equality, Diversity & Inclusion Scholarships"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/scholarships/equality-diversity-inclusion-scholarships
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:cfee0345766791695f20cc5515e3bc7e2342515e06ce76efecee10f25a61cf63
+    notes: "Names only. Most are run by the DCU Educational Trust, on another site."
+
+  - id: SRC-DCU-SCHOL-INTL
+    title: "Scholarships for International Students"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/scholarships/international-scholarships
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:b56c6eadf995c1251c78fb65a315ca2887ef1e3b65727a82fa75911bd6131c60
+    notes: "Names only."
+
+  - id: SRC-DCU-SCHOL-NONEU
+    title: "DCU International Scholarships for Non-EU Students 2027-28"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/global/international-faculty-scholarshipsbursaries
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:01005e4afb6cffd9bb1d7688e9e9fe89b7a812552eea2b4e95f7942261fbe5d1
+    notes: "Merit and faculty fee reductions for non-EU students."
+
+  - id: SRC-DCU-PG-FUNDING
+    title: "Postgraduate Funding"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/postgrad-funding
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:4216aa0593e3f2de2071b30b393c84d02e5ea8ee1a7fb4cbef28f95bd29146da
+    notes: "A general list. Several closing dates are from 2023."
+
+  - id: SRC-DCU-MATURE-FINANCE
+    title: "Mature Students Support: Student Finance"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/mature-students/student-finance
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:5299a478e46834e98d94c1b7bcb50cd3985dea422fe055fd60b7aaa1d12c1831
+    notes: "Lists other people's schemes too, with rough dates."
+
+  - id: SRC-DCU-IOE-AWARDS
+    title: "Merit Awards at DCU Institute of Education"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/instituteofeducation/merit-awards-dcu-institute-education
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:3fb013e7fc50e5b0d7113771f84e7adc2eb11e0060da02189dd1a90f81c0e20f
+    notes: "Awards to graduating students, with the 2026 winners."
+
+  - id: SRC-DCU-KILLEEN
+    title: "The John Killeen Award, School of English"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/english/awards
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:43805156582d6688d8f30f8c1c7ad8d14f0f31c87bfa335e6050259267709e2b
+    notes: "Says who the award is named after."
+
+  - id: SRC-DCU-RECOGNITION
+    title: "The DCU Student Recognition Framework"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/ovpaa/dcu-student-recognition-framework-0
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:b8fa195b56fa35dcf57c0b92cc29c02d487b461080fa3e695451ffbfcbc3a4c1
+    notes: "Dean's Honours List and Chancellor's Medal. No money."
+
+  - id: SRC-DCU-LIYSF
+    title: "London International Youth Science Forum"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/LIYSF
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:87d3e87cd2f03c10c326048773c45d1b9ebdafdb4af7ae17ba02cbcd161b557c
+    notes: "The 2026 round."
+
+  - id: SRC-DCU-SCI-INTERN
+    title: "Faculty of Science and Health Undergraduate Summer Research Internship"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/science-and-health/ugsri
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:b058c172f560f7c014bd8970a6a11a35b46983e94eec2c9b08a6a117f8f7de8b
+    notes: "Lists calls up to 2026."
+
+  - id: SRC-DCU-ORLA-BENSON
+    title: "2023/2024 recipient of the Orla Benson Postgraduate Scholarship (news)"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/science-and-health/news/2023/dec/20232024-recipient-orla-benson-postgraduate-scholarship-grace
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:d72cb6ab1fbc4acf4806b10d7d77d4117e0347a2e0902c347f220e2ca8915eea
+    notes: "Old: December 2023."
+
+  - id: SRC-DCU-SCOTT
+    title: "The Scott Scholarship in Law in Association with Arthur Cox"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/lawandgovernment/news/2024/jun/scott-scholarship-law-association-arthur-cox
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:0dbcbd760e0407d2b0f3caaa83acc2a95cdf8a71b4c71b029da0661950ec0377
+    notes: "Old: the 2024 call."
+
+  - id: SRC-DCU-GUERIN
+    title: "Two DCU journalism students awarded 2023 Veronica Guerin Washington Scholarships (news)"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/commsteam/news/2023/apr/two-dcu-journalism-students-awarded-2023-veronica-guerin-washington
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:108e4905dee216129fd28eb55395007a6412592b73c26623298b937e5ea6232f
+    notes: "Old: March 2023."
+
+  - id: SRC-DCU-GARDA
+    title: "DCU and Garda Síochána College sign Memorandum of Understanding (news)"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/commsteam/news/2023/dec/dcu-and-garda-siochana-college-sign-memorandum-understanding
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:ebfe0e8e641ed1e82690aa7cd273c025fc8896608da4a740b49fb82b02392103
+    notes: "Old: November 2023."
+
+  - id: SRC-DCU-GOOGLE
+    title: "DCU students receive Generation Google Scholarships (news)"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/engineeringandcomputing/news/2024/nov/dcu-faculty-engineering-and-computing-students-receive
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:361e177a4e68c271a99693bfb22f91c4bd926dc8700c654869911028dd323a0f
+    notes: "Old: November 2024."
+
+  - id: SRC-DCU-NAUGHTON
+    title: "Naughton Fellowships"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/engineeringandcomputing/naughton-fellowships
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:8d7d8c5875dced2e75a178119e23d0ecc816963957612f0a9f52bd2390ded817
+    notes: "Exchange with the University of Notre Dame."
+
+  - id: SRC-DCU-GRAD-STUDIES
+    title: "Scholarships & Opportunities, Graduate Studies Office"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/graduatestudies/scholarships-opportunities
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:9b0205909541936438c1772578399e57b0b5adc58feb66b9c8e602f0d2c289b0
+    notes: "Research students. Says no taught master's scholarship is advertised."
+
+  - id: SRC-DCU-CARD-FEE
+    title: "Research Student Fees and Stipends"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/graduatestudies/research-student-fees-and-stipends
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:0e8c973c64cd636137aae5ef01fb9716f38f5bd6b0f649b6001667c3a345e94a
+    notes: "The reduced fee for research students who are finishing, 2026/27."
+
+  - id: SRC-DCU-IRC-GOI
+    title: "Government of Ireland Postgraduate Scholarship 2025, DCU Graduate Studies Office"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/2024%20IRC%20GOIPG
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:4648be523dc27bda89374b8581d51dab35aeac66233a2b4c1e41a5e0a835e35f
+    notes: "Old: closed in October 2024."
+
+  - id: SRC-DCU-EMPOWER
+    title: "DCU Empower Programme"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/empower-signup
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:7ef4568ac48271606711dc44f8f9d34c233ca1b50887cb27a20ce19fc2cf6179
+    notes: "PhD funding from September 2027."
+
+  - id: SRC-DCU-SCI-ACCOM
+    title: "Faculty of Science and Health Postgraduate Research Accommodation Scholarship 2026/27"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/science-and-health/faculty-science-and-health-postgraduate-research-accommodation-scholarship
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:af01ca6930feeb812251933e04e5e6b077a232756dd618ef94db40b31408679b
+    notes: "For new PhD students. Closed in May 2026."
+
+  - id: SRC-DCU-RES-SCHOL
+    title: "Graduate Research - Postgraduate Scholarships"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/research/graduate-research-postgraduate-scholarships
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:52ededb233f1c0e50b42a237aef768db25970997699d898be9d8dafed83cf15a
+    notes: "Old: 2011/12."
+
+  - id: SRC-DCU-HSS-PHD
+    title: "PhD Scholarships, Faculty of Humanities and Social Sciences"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/humanities-and-social-sciences/phd-scholarships
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:495befc6aad2363ca90aa6fd1c2bb730f13530e4e023081d2494beba5b692c3b
+    notes: "PhD funding and a journal publication scheme."
+
+  - id: SRC-DCU-SALIS-PHD
+    title: "SALIS PhD Scholarship Call 2026"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/salis/salis-phd-scholarship-call-2026
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:63750b1a0ba59443a46b7cf5f05f10459642ed6e3f1364e97a88b2e5a278b0ca
+    notes: "Closed."
+
+  - id: SRC-DCU-COMMS-PHD
+    title: "PhD Scholarship Call 2026, School of Communications"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/communications/phd-scholarship-call-2026-school-communications-dcu
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:13c657d52fbb92abca483332b7427dbdcd920eda34537dc6607eba29c5926bbf
+    notes: "Closed."
+
+  - id: SRC-DCU-HISTORY-PHD
+    title: "PhD Scholarship in History and Geography 2026"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/historygeography/phd-scholarship-opportunity
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:6e11550d8d5adb974e493c036d656fd687d47a8dd9009aa22eb05edc770711f2
+    notes: "Closed."
+
+  - id: SRC-DCU-ENGLISH-PHD
+    title: "Doctoral Research Scholarships 2026-2027, School of English"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/english/doctoral-research-scholarships-2026-2027
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:a57c5d57ccb07befc903ce948e91b1a63ca238103e71d74313c0842f33da1e66
+    notes: "Closed."
+
+  - id: SRC-DCU-EDD
+    title: "Doctor of Education"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/courses/postgraduate/institute-education/doctor-education
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:5c2df5f27091500f9c6d696420d64d0ed4fa7945da99dab2a35a1df14582d5ad
+    notes: "Says there's no scholarship funding for the part-time course."
+
+  - id: SRC-DCU-STUDY-ABROAD
+    title: "Study Abroad Programme"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/placement/study-abroad-programme
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:7fcae6c74fec900d3d0a12a154f75e70f658498db4d2ee2dae0d45c7f7e3a451
+    notes: "For students coming to DCU from elsewhere."
+
+  - id: SRC-DCU-CLADDAGH
+    title: "Claddagh Scholarship"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/global/claddagh-scholarship
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:8f5c24706a208be4bc84c82a4b6877b9896107d05e96c7b98d958b381040fc9a
+    notes: "For students normally resident in China."
+
+  - id: SRC-DCU-FIDERH
+    title: "FIDERH Funding for Mexican Students"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/global/fiderh-funding-mexican-students
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:e28c524696f31facdb9b43e889a2754a5cc71fa2403df2fb529d9287ccbb9a86
+    notes: "For Mexican nationals."
+
+  - id: SRC-DCU-WEMAKE
+    title: "Funding Opportunities for Indian Students"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/global/wemakescholars
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:1778326da91b14680aa7ad1d3bc6fb1c40eb387c18fc64f72bb848b4993c9d3c
+    notes: "For Indian students."
+
+  - id: SRC-DCU-GOI-IES
+    title: "Government of Ireland International Education Scholarship at DCU"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/global/GOI-Scholarship
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:eb6223772460553c921f2ffb7aa94c1b0ac7d0b49824f4c34c157426b3c2a7f5
+    notes: "For non-EU/EEA students."
+
+  - id: SRC-DCU-IDEA
+    title: "Irish Diaspora Education Alliance (IDEA) Scholarship"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/global/irish-diaspora-education-alliance-idea-scholarship
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:0a1c7e5991101aa0170b46175bb03aa4d819a6952abf120d2dd63aa94a9b3f14
+    notes: "For United States nationals."

@@ -1,0 +1,18 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-DCU-THOMPSON
+name: DCU John Thompson Scholarship
+organisation: ORG-DCU
+jurisdiction: ROI
+category: scholarship
+benefit_type: fee_payment
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://business.dcu.ie/scholarships/john-thompson-scholarship/
+description: Pays all the fees for one student a year on DCU's full-time MSc in Digital Marketing.
+description_source:
+  source: SRC-DCU-THOMPSON
+  locator: Overview
+  quote: "This is a scholarship which covers full fees for one student (EU or non EU) each year in DCU’s full-time MSc in Digital Marketing."

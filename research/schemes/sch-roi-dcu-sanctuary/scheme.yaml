@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-DCU-SANCTUARY
+name: DCU University of Sanctuary Scholarship
+organisation: ORG-DCU
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.dcu.ie/sanctuary/dcu-university-sanctuary-scholarships
+description: >-
+  Pays all your fees and a yearly stipend for a taught master's. For people seeking protection,
+  and for some refugees and people with permission to remain.
+description_source:
+  source: SRC-DCU-SANCTUARY
+  locator: What does the scholarship cover?
+  quote: "The scholarship covers A full fee waiver An annual stipend."

@@ -1,0 +1,97 @@
+# DCU Access Bursary, academic year 2026/27. Drafted by Claude on 2026-12-29 (ADR 0005). DCU doesn't
+# give the year's first and last day, so the dates are SUSI's. That is an interpretation.
+
+scheme: SCH-ROI-DCU-ACCESS
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-DCU-ACCESS-SUPPORT
+  - SRC-DCU-SAF-FAQ
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: Everyone
+      opens: not_stated
+      closes: not_stated
+  closes_rule: >-
+    DCU doesn't describe a separate application. The entry routes have their own closing dates,
+    before you start.
+  closes_rule_source:
+    source: SRC-DCU-ACCESS-SUPPORT
+    locator: Financial
+    quote: "DCU Access Students receive a bursary"
+  method: Talk to your Access support officer.
+  method_source:
+    source: SRC-DCU-ACCESS-SUPPORT
+    locator: Financial
+    quote: "may apply for additional financial assistance based on their individual circumstances by speaking to their support officers."
+  url: https://www.dcu.ie/access/post-entry-supports-access
+  required_documents: not_stated
+  other_funding_note: >-
+    You can still apply for the Student Assistance Fund. DCU counts the bursary as income when it
+    assesses you.
+  other_funding_note_source:
+    source: SRC-DCU-SAF-FAQ
+    locator: I am in receipt of an Access scholarship / 1916 Bursary
+    quote: "receiving an Access scholarship or any other financial assistance (e.g. the 1916 Bursary) does not exclude you from applying. All income will be taken into account when assessing your application however."
+
+amounts: not_stated
+amounts_note: DCU doesn't say how much the bursary is.
+amounts_source:
+  source: SRC-DCU-ACCESS-SUPPORT
+  locator: Financial
+  quote: "DCU Access Students receive a bursary"
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_dcu
+            plain_english: You study at Dublin City University (DCU).
+            field: college
+            operator: equals
+            value: dcu
+            basis: official
+            source: SRC-DCU-ACCESS-SUPPORT
+            locator: Financial
+            quote: "DCU Access Students receive a bursary"
+        - condition:
+            id: undergraduate
+            plain_english: You're an undergraduate.
+            field: study_level
+            operator: equals
+            value: undergraduate
+            basis: interpretation
+            source: SRC-DCU-ACCESS-SUPPORT
+            locator: First-Year Orientation Programme
+            quote: "The programme aims to prepare students for undergraduate life"
+            note: >-
+              The access routes lead to undergraduate places. DCU's separate Access Postgraduate
+              Scholarship is closed.
+        - manual:
+            id: came_through_access_route
+            kind: check
+            plain_english: >-
+              You came to DCU through HEAR or the Access DCU Entry Route (ADER). If you came
+              through a mature or further education route, ask the Access Service.
+            basis: interpretation
+            source: SRC-DCU-ACCESS-SUPPORT
+            locator: First-Year Orientation Programme
+            quote: "Students who enter DCU through HEAR or ADER must attend an orientation programme"
+            note: >-
+              DCU says "Access Students" get the bursary, and describes this page as for students
+              who came through HEAR. Since 2025 its Access Service also supports mature and
+              further education students, but the page doesn't say they get it.

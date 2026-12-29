@@ -249,16 +249,81 @@ institutions:
         DCU is on this list. The sentence says "under statute or ... core public funding", so being
         listed doesn't strictly prove core public funding. The same reading as for UCD.
     checklist:
-      official_website: not_researched
-      student_finance_page: not_researched
-      access_office: not_researched
-      scholarships_and_bursaries: not_researched
-      hardship_support: not_researched
-      disability_support: not_researched
-      accommodation_support: not_researched
-      international_funding: not_researched
-      department_scholarships: not_researched
-      deadlines_and_application_links: not_researched
+      official_website:
+        url: https://www.dcu.ie/
+        source: SRC-DCU-ACCESS
+        locator: Page title; address from the page's own address
+        quote: "DCU's Access Service"
+        note: The page is on www.dcu.ie.
+      student_finance_page:
+        url: https://www.dcu.ie/students/student-financial-assistance-service
+        source: SRC-DCU-FINANCE
+        locator: Opening paragraph
+        quote: "Be sure to review the supports available and reach out to us if you need to."
+        note: >-
+          DCU calls it the Student Financial Assistance Service. Fees are handled by a separate
+          Fees Office (www.dcu.ie/fees).
+      access_office:
+        url: https://www.dcu.ie/access
+        source: SRC-DCU-ACCESS
+        locator: Welcome
+        quote: "DCU upholds a strong tradition of promoting equal access to higher education for students from underrepresented groups."
+        note: >-
+          Contact is access@dcu.ie. Mature students and disabled students have their own services.
+      scholarships_and_bursaries:
+        url: https://www.dcu.ie/scholarships
+        source: SRC-DCU-SCHOL
+        locator: Opening section
+        quote: "Over 4,000 DCU students every year benefit from scholarships, awards and prizes"
+        note: >-
+          The full list (SRC-DCU-SCHOL-LIST) names more than 120 awards. Most have no page with
+          criteria. Each one is screened in award_screening.yaml.
+      hardship_support:
+        url: https://www.dcu.ie/students/safsps
+        source: SRC-DCU-SAF
+        locator: Opening paragraph
+        quote: "providing financial support to students who are experiencing short or long-term financial difficulties while attending higher education."
+        note: >-
+          DCU's route into the national Student Assistance Fund. Closed when read (29 Dec). DCU
+          can also waive repeat fees after illness or pregnancy (SCH-ROI-DCU-REMISSION).
+      disability_support:
+        url: https://www.dcu.ie/disability
+        source: SRC-DCU-DISABILITY-FAQ
+        locator: What financial support is available?
+        quote: "The DLSS does not provide financial assistance to students, however, we do fund supports for students through the Fund for Students with Disabilities."
+        note: The Disability and Learning Support Service. Contact is disability.service@dcu.ie.
+      accommodation_support:
+        url: https://www.dcu.ie/students/dcu-access-service-subsidised-campus-accommodation-scheme
+        source: SRC-DCU-ACCOM
+        locator: What is the DCU Subsidised Accommodation Scheme
+        quote: "DCU offer a small number of en suite rooms free of charge and at 50% discount in the on-campus student residences to new first year students living outside the commuting distance of DCU."
+        note: >-
+          Recorded as SCH-ROI-DCU-ACCOMMODATION. DCU also runs the national fund for Traveller,
+          Roma and care-experienced students (see participation).
+      international_funding:
+        url: https://www.dcu.ie/global/international-faculty-scholarshipsbursaries
+        source: SRC-DCU-SCHOL-NONEU
+        locator: DCU Merit Scholarship for Non-EU Students
+        quote: "DCU offers partial merit-based scholarships to some non-EU students."
+        note: >-
+          For students who pay non-EU fees. There's also an emergency fund for non-EU students
+          (SRC-DCU-ISEF).
+      department_scholarships:
+        url: https://www.dcu.ie/engineeringandcomputing/scholarships-and-awards
+        source: SRC-DCU-FEC-AWARDS
+        locator: Fidelity Women in STEM Scholarship
+        quote: "This scholarship supports women in second and third year pursuing an undergraduate degree"
+        note: >-
+          One example. DCU Business School has four recorded awards, and the Institute of
+          Education gives merit awards for marks (SRC-DCU-IOE-AWARDS).
+      deadlines_and_application_links:
+        url: https://www.dcu.ie/studentrecruitment/McAleese-Scholarship
+        source: SRC-DCU-MCALEESE
+        locator: Undergraduate Application
+        quote: "Applications Open: 15th December 2026 Applications Close: 6th January 2027"
+        note: >-
+          There's no single page of dates. Others for 2027: sport 1 February to 1 May, subsidised
+          rooms 21 May, 30% Club at the Business School 21 August. Sanctuary opens in April.
     participation:
       - scheme: SCH-ROI-SAF
         participates: true
@@ -277,9 +342,16 @@ institutions:
         quote: "(DCU, MU, DkIT, TUS Midlands)"
       - scheme: SCH-ROI-SAA
         participates: true
-        source: SRC-UCD-SAA
-        locator: Is the Student Accommodation Assistance available in my college?
-        quote: "Technological University Dublin Dublin City University Maynooth University Trinity College Dublin"
+        source: SRC-DCU-SAA
+        locator: Opening section
+        quote: "funding is being provided by the Department of Further and Higher Education, Research, Innovation and Science to assist students who are Traveller, Roma or Care Experienced with the cost of accommodation"
+        note: >-
+          DCU's own page for the national fund, with DCU's application form. It closed on 16
+          October 2026.
+    notes: >-
+      Filled in on 29 Dec from DCU's website, which allows automatic visits. Every checklist item
+      is filled; nothing is verified yet. The KickStart Scholarship pages ask for a DCU login, so
+      they weren't read.
 
   - id: INST-ROI-TUDUBLIN
     organisation: ORG-TUDUBLIN

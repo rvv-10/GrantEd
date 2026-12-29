@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-DCU-ACCOMMODATION
+name: DCU Subsidised Accommodation Scheme (Access)
+organisation: ORG-DCU
+jurisdiction: ROI
+category: accommodation
+benefit_type: service
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.dcu.ie/students/dcu-access-service-subsidised-campus-accommodation-scheme
+description: >-
+  A small number of free and half-price campus rooms for new first years from low-income families
+  who live too far away to commute.
+description_source:
+  source: SRC-DCU-ACCOM
+  locator: What is the DCU Subsidised Accommodation Scheme
+  quote: "DCU offer a small number of en suite rooms free of charge and at 50% discount in the on-campus student residences to new first year students living outside the commuting distance of DCU."

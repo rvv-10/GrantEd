@@ -1,0 +1,187 @@
+# DCU Subsidised Accommodation Scheme (Access), academic year 2026/27. Drafted by Claude on 2026-12-29
+# (ADR 0005). DCU doesn't give the year's first and last day, so the dates are SUSI's. That is an
+# interpretation. The dates are for students starting in 2027, who apply during 2026/27.
+
+scheme: SCH-ROI-DCU-ACCOMMODATION
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-DCU-ACCOM
+  - SRC-DCU-ADER
+  - SRC-DCU-HEAR
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: Starting first year at DCU in 2027
+      opens: not_stated
+      closes: 2027-05-21
+      basis: official
+      source: SRC-DCU-ADER
+      locator: Supporting Documents
+      quote: "The deadline for ADER applications is Friday, 21st May 2027."
+  opens_source:
+    source: SRC-DCU-ADER
+    locator: Applications 2027
+    quote: "Applications 2027 - Open Febrary 2027 - TBC"
+  closes_rule: >-
+    Applications open in February 2027, on a day DCU hasn't set yet. Upload your documents by 4
+    June 2027.
+  closes_rule_source:
+    source: SRC-DCU-ADER
+    locator: Supporting Documents
+    quote: "The deadline for ADER applications is Friday, 21st May 2027. All supporting documents must be uploaded by Friday, 4th June 2027."
+  method: Apply through ADER on DCU's website, and also apply for a campus room in the usual way.
+  method_source:
+    source: SRC-DCU-ADER
+    locator: Accommodation Scholarships
+    quote: "As well as applying for the subsidised accommodation, you will need to complete the online application for DCU campus accommodation"
+  url: https://www.dcu.ie/students/dcu-access-service-subsidised-campus-accommodation-scheme
+  required_documents: >-
+    Proof of your parents' or guardians' income and social welfare payments for 2025. Send these
+    to DCU only; GrantEd never asks for them.
+  required_documents_source:
+    source: SRC-DCU-ADER
+    locator: Supporting Documents
+    quote: "Please submit your parent(s)/guardian(s) Statement of Liability if you are employed, or a Self-Assessment/Chapter 4 if you are self-employed for 2025."
+  apply_early_note: >-
+    DCU's pages give two times to apply for the campus room itself: February to March, or by a
+    date in June 2027 that isn't set yet. Apply early to be safe.
+
+amounts: not_stated
+amounts_note: >-
+  The room is free, or half price, for first year only. DCU gives no value in euro. You still pay
+  the refundable deposit and the utilities charge.
+amounts_source:
+  source: SRC-DCU-ACCOM
+  locator: What is the DCU Subsidised Accommodation Scheme
+  quote: "the room on campus is guaranteed for the first year of the student's studies only. Accommodation scholars will be liable for the refundable room deposit and the utilities charge."
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_dcu
+            plain_english: You study at Dublin City University (DCU).
+            field: college
+            operator: equals
+            value: dcu
+            basis: official
+            source: SRC-DCU-ACCOM
+            locator: How do I qualify?
+            quote: "Be a first time first year undergraduate studying at DCU"
+        - condition:
+            id: undergraduate
+            plain_english: You're an undergraduate.
+            field: study_level
+            operator: equals
+            value: undergraduate
+            basis: official
+            source: SRC-DCU-ACCOM
+            locator: How do I qualify?
+            quote: "Be a first time first year undergraduate studying at DCU"
+        - condition:
+            id: first_year
+            plain_english: You're starting first year.
+            field: is_first_year
+            operator: equals
+            value: true
+            basis: official
+            source: SRC-DCU-ACCOM
+            locator: How do I qualify?
+            quote: "Be a first time first year undergraduate studying at DCU"
+        - manual:
+            id: new_in_2027
+            kind: check
+            plain_english: >-
+              You're starting first year for the first time in 2027, and didn't defer a place from
+              2026. Applications for 2026 are closed.
+            basis: official
+            source: SRC-DCU-ADER
+            locator: How are Access DCU Entry Route applications assessed?
+            quote: "Students who have deferred their place from the previous year are not eligible to apply for ADER."
+        - condition:
+            id: under_23
+            plain_english: You're under 23 on 1 January of the year you start.
+            field: age_on_1_january_of_entry_year
+            operator: less_than
+            value: 23
+            basis: official
+            source: SRC-DCU-ADER
+            locator: How are Access DCU Entry Route applications assessed?
+            quote: "Be under 23 on the 1st of January 2027"
+        - manual:
+            id: meets_ader
+            kind: check
+            plain_english: >-
+              You apply through the Access DCU Entry Route (ADER). Your parents' or guardians'
+              2025 income must be under its limit, and you need enough of its other signs of
+              disadvantage.
+            basis: official
+            source: SRC-DCU-ADER
+            locator: How are Access DCU Entry Route applications assessed?
+            quote: "You must meet Indicator 1, the income limit, plus a minimum criteria score of 2.5 to be eligible for ADER."
+            note: >-
+              DCU doesn't give the income limit on this page. It says the criteria are the same as
+              HEAR's.
+        - manual:
+            id: lives_in_roi
+            kind: check
+            plain_english: >-
+              You live in the Republic of Ireland. If you live in Northern Ireland, ask DCU.
+            basis: interpretation
+            source: SRC-DCU-HEAR
+            locator: Who qualifies as an Access student?
+            quote: "HEAR is for school leavers under the age of 23 as of 1 January 2026 who are resident in the Republic of Ireland."
+            note: >-
+              This is HEAR's rule. ADER's page says its criteria are the same as HEAR's, but
+              doesn't repeat this one.
+        - manual:
+            id: beyond_commuting_distance
+            kind: check
+            plain_english: You live too far from DCU to commute.
+            basis: official
+            source: SRC-DCU-ACCOM
+            locator: How do I qualify?
+            quote: "Live beyond commuting distance to DCU"
+            note: DCU doesn't say what distance counts.
+        - manual:
+            id: school_in_ireland
+            kind: check
+            plain_english: >-
+              You went to a secondary school in Ireland and finished the Leaving Certificate.
+            basis: official
+            source: SRC-DCU-ACCOM
+            locator: How do I qualify?
+            quote: "Attended a Secondary school in Ireland Completed the Leaving Certificate Examination"
+        - manual:
+            id: full_points
+            kind: check
+            plain_english: You get the full CAO points for your course, with no points reduction.
+            basis: official
+            source: SRC-DCU-ADER
+            locator: Accommodation Scholarships
+            quote: "you must achieve the necessary points for your course choice; that is, no points reduction has been granted."
+        - manual:
+            id: limited_rooms
+            kind: check
+            plain_english: >-
+              There are few rooms, so not everyone who qualifies gets one. Students who can show
+              difficult circumstances, such as family estrangement, get priority. So do Traveller
+              and Roma students.
+            basis: official
+            source: SRC-DCU-ADER
+            locator: Accommodation Scholarships
+            quote: "Limited accommodation scholarships are available, and not all eligible applicants will receive one."

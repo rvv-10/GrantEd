@@ -17,7 +17,10 @@
 #
 # Coverage: the QUB pages the owner saved on 22 Dec. NOT covered: QUB's Funding and Scholarships
 # Finder, which lists many more awards. So a missing award hasn't been checked, not excluded.
-
+#
+# DCU (29 Dec): every award named on DCU's scholarship lists and funding pages. Most of those lists
+# give only a name and link to other sites (such as the DCU Educational Trust), which weren't read.
+# Those awards are needs_evidence.
 awards:
   - id: qub-student-support-fund
     name: "Student Support Fund (DfE)"
@@ -626,3 +629,2553 @@ awards:
       - source: SRC-QUB-SCHOL-OPPS
         locator: "The Higginson Leadership Award"
         quote: "The Higginson Leadership Award is currently under review."
+
+  - id: dcu-remission
+    name: "Remission of Fees (medical or pregnancy)"
+    institution: INST-ROI-DCU
+    level: ug_pg
+    amount: "Repeat fees waived"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: >-
+      Recorded as SCH-ROI-DCU-REMISSION. No closing date is given, and the page names no
+      residence or fee-status rule.
+    evidence:
+      - source: SRC-DCU-REMISSION
+        locator: "Remission of Fees Scheme"
+        quote: "Students who are repeating a year or semester on medical grounds or due to pregnancy may seek to have their repeat fees waived on medical or pregnancy grounds."
+
+  - id: dcu-first-year-reduced-fees
+    name: "Reduced Fees for First Year Students (internal transfer or CAO re-entry)"
+    institution: INST-ROI-DCU
+    level: ug
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: >-
+      Recorded as SCH-ROI-DCU-FIRSTYEAR. Closed on 25 September 2026. The reduced rate isn't
+      published.
+    evidence:
+      - source: SRC-DCU-FEES-TRANSFER
+        locator: "Closing Date"
+        quote: "Closing Date: 25th September 2026(No applications will be accepted after this date)"
+
+  - id: dcu-subsidised-accommodation
+    name: "Subsidised On Campus Accommodation Scheme (100% and 50%)"
+    institution: INST-ROI-DCU
+    level: ug
+    amount: "Free room, or half price"
+    ni: unclear
+    roi: conditional
+    decision: include
+    why: >-
+      Recorded as SCH-ROI-DCU-ACCOMMODATION. For 2027 entry, applications open in February 2027
+      and close on 21 May 2027. HEAR, whose criteria it shares, asks for residence in the
+      Republic, so an NI student should ask DCU.
+    evidence:
+      - source: SRC-DCU-ACCOM
+        locator: "What is the DCU Subsidised Accommodation Scheme"
+        quote: "DCU offer a small number of en suite rooms free of charge and at 50% discount in the on-campus student residences to new first year students living outside the commuting distance of DCU."
+      - source: SRC-DCU-HEAR
+        locator: "Who qualifies as an Access student?"
+        quote: "HEAR is for school leavers under the age of 23 as of 1 January 2026 who are resident in the Republic of Ireland."
+
+  - id: dcu-access-bursary
+    name: "DCU Access Scheme Funding (Access student bursary)"
+    institution: INST-ROI-DCU
+    level: ug
+    amount: "not_stated"
+    ni: unclear
+    roi: conditional
+    decision: include
+    why: >-
+      Recorded as SCH-ROI-DCU-ACCESS. For students who came in through an access route. HEAR
+      asks for residence in the Republic. No amount or date is given.
+    evidence:
+      - source: SRC-DCU-ACCESS-SUPPORT
+        locator: "Financial"
+        quote: "DCU Access Students receive a bursary and may apply for additional financial assistance based on their individual circumstances by speaking to their support officers."
+
+  - id: dcu-sanctuary
+    name: "University of Sanctuary (PG), and its fees award"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "Full fee waiver and a stipend"
+    ni: conditional
+    roi: conditional
+    decision: include
+    why: >-
+      Recorded as SCH-ROI-DCU-SANCTUARY. For people in international protection, or refugees and
+      people with permission to remain who can't get Free Fees or SUSI. Closed for 2026/27;
+      opens in April 2027.
+    evidence:
+      - source: SRC-DCU-SANCTUARY
+        locator: "Scholarship eligibility"
+        quote: "Applicants with refugee status or Permission to Remain who are not eligible for state support, i.e. Free Fees Initiative or Student Universal Support Ireland (SUSI) grant"
+
+  - id: dcu-mcaleese
+    name: "McAleese Scholarship"
+    institution: INST-ROI-DCU
+    level: ug_pg
+    amount: "€1,000 (ug); €2,000 off fees (pg)"
+    ni: stated
+    roi: excluded
+    decision: include
+    why: >-
+      Recorded as SCH-ROI-DCU-MCALEESE-UG and -PG. Open now: closes on 6 January 2027. DCU
+      doesn't explain what it means by a citizen of Northern Ireland.
+    evidence:
+      - source: SRC-DCU-MCALEESE
+        locator: "Entry Requirements/Eligibility (undergraduate)"
+        quote: "Applicants should be a citizen of Northern Ireland with a permanent home address in Northern Ireland."
+
+  - id: dcu-sport
+    name: "DCU Sport General Scholarships"
+    institution: INST-ROI-DCU
+    level: ug_pg
+    amount: "Up to €4,000"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: >-
+      Recorded as SCH-ROI-DCU-SPORT. Closed for 2026/27. For 2027/28 it opens on 1 February and
+      closes on 1 May 2027.
+    evidence:
+      - source: SRC-DCU-SPORT
+        locator: "Criteria"
+        quote: "Applications will be considered from both current DCU students and prospective students studying or applying to undergraduate or postgraduate programmes."
+
+  - id: dcu-alumni-masters
+    name: "DCU Masters Reduced Fees (10% for alumni)"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "10% of the course fee"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "Recorded as SCH-ROI-DCU-ALUMNI. Automatic for DCU graduates on a taught master's."
+    evidence:
+      - source: SRC-DCU-ALUMNI
+        locator: "Summary of Reduced Fee Scheme"
+        quote: "Eligible students must be a DCU graduate."
+
+  - id: dcu-30club-business
+    name: "30% Club Business School"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "€10,000 off fees"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: >-
+      Recorded as SCH-ROI-DCU-30CLUB-BUS. For one woman studying part-time. Closes on 21 August
+      2027.
+    evidence:
+      - source: SRC-DCU-30CLUB-BUS
+        locator: "Entry Requirements / Eligibility"
+        quote: "The successful candidate must be female and applying to a part-time postgraduate programme here in DCU Business School"
+
+  - id: dcu-30club-engineering
+    name: "30% Club Faculty of Engineering & Computing"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "Full cost of the master's"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: >-
+      Recorded as SCH-ROI-DCU-30CLUB-FEC. The 2026 round closed on 19 June 2026. No 2027 date is
+      given.
+    evidence:
+      - source: SRC-DCU-30CLUB-GUIDE
+        locator: "Faculty of Engineering and Computing Masters"
+        quote: "19 June, 2026"
+      - source: SRC-DCU-FEC-AWARDS
+        locator: "30% Scholarship Club"
+        quote: "This scholarship will cover the full cost of a master's programme and will be awarded on a competitive basis."
+
+  - id: dcu-fidelity
+    name: "Fidelity Women in STEM Scholarship"
+    institution: INST-ROI-DCU
+    level: ug
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: >-
+      Recorded as SCH-ROI-DCU-FIDELITY. For women in second and third year. No amount, date or
+      way to apply is given.
+    evidence:
+      - source: SRC-DCU-FEC-AWARDS
+        locator: "Fidelity Women in STEM Scholarship"
+        quote: "This scholarship supports women in second and third year pursuing an undergraduate degree"
+
+  - id: dcu-excel
+    name: "Excel Scholarship Scheme"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "€1,000"
+    ni: conditional
+    roi: conditional
+    decision: include
+    why: >-
+      Recorded as SCH-ROI-DCU-EXCEL. Automatic, for graduates of other colleges with a first.
+      Needs EU fee status, so an NI or ROI student who is charged international fees can't get
+      it. No year is given.
+    evidence:
+      - source: SRC-DCU-EXCEL
+        locator: "Entry Requirements / Eligibility"
+        quote: "Subject to EU fees status"
+
+  - id: dcu-john-thompson
+    name: "John Thompson Memorial Scholarship"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "Full fees (1 award)"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: >-
+      Recorded as SCH-ROI-DCU-THOMPSON. The page says it closes on 30 July, with no year. The
+      2026/27 award has been made.
+    evidence:
+      - source: SRC-DCU-THOMPSON
+        locator: "Overview"
+        quote: "This is a scholarship which covers full fees for one student (EU or non EU) each year in DCU’s full-time MSc in Digital Marketing."
+
+  - id: dcu-gpa-business
+    name: "GPA DCU Masters Scholarship Programme"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "Full or part of the fees (4 awards)"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: >-
+      Recorded as SCH-ROI-DCU-GPA. For Gaelic Players Association members. Closed on 14 August
+      2026, though the page still says open.
+    evidence:
+      - source: SRC-DCU-GPA
+        locator: "Entry Requirements / Eligibility"
+        quote: "To apply applicants must be a member of the Gaelic Players Association"
+
+  - id: dcu-1916
+    name: "1916 Bursary"
+    institution: INST-ROI-DCU
+    level: ug
+    amount: "€5,000 or €2,000 a year"
+    ni: unclear
+    roi: conditional
+    decision: include
+    why: >-
+      A national scheme, already recorded as SCH-ROI-1916. DCU says it's closed for 2026/27.
+      DCU's page doesn't settle it for NI students.
+    evidence:
+      - source: SRC-DCU-1916
+        locator: "1916 Bursary Fund"
+        quote: "The 1916 Bursary application process is closed for 2026/27"
+
+  - id: dcu-accommodation-assistance
+    name: "Student Accommodation Assistance (Government)"
+    institution: INST-ROI-DCU
+    level: ug_pg
+    amount: "not_stated"
+    ni: conditional
+    roi: conditional
+    decision: include
+    why: >-
+      A national scheme (SCH-ROI-SAA). For Traveller, Roma and care-experienced students. Closed
+      on 16 October 2026.
+    evidence:
+      - source: SRC-DCU-SAA
+        locator: "Opening section"
+        quote: "The fund closes for applications on Friday 16th October 2026."
+
+  - id: dcu-placement-support
+    name: "Student Placement Support (SPS)"
+    institution: INST-ROI-DCU
+    level: ug_pg
+    amount: "not_stated"
+    ni: conditional
+    roi: conditional
+    decision: include
+    why: >-
+      A pilot for 2026/27, applied for with the Student Assistance Fund. The first round is
+      closed, and a second opens in February 2027 for students who haven't applied. Not
+      recorded, because it's a pilot that may not run again.
+    evidence:
+      - source: SRC-DCU-SAF-WHEN
+        locator: "When can I apply?"
+        quote: "February 2027: Applications will be open again for two weeks to students who have not applied previously"
+      - source: SRC-DCU-SAF-ELIGIBLE
+        locator: "Programme Requirements"
+        quote: "The placement must be unpaid for the duration."
+      - source: SRC-DCU-SAF-FAQ
+        locator: "Student Placement Support"
+        quote: "may not be available after 2026/27"
+
+  - id: dcu-liysf
+    name: "London International Youth Science Forum"
+    institution: INST-ROI-DCU
+    level: ug
+    amount: "Place, flights and insurance paid"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: >-
+      For first years in Science and Health. The 2026 round closed on 27 March 2026. It pays for
+      an event and not for study, so it isn't recorded. No 2027 call yet.
+    evidence:
+      - source: SRC-DCU-LIYSF
+        locator: "Conditions of application"
+        quote: "Candidates must be first year, third-level students engaged in a course of full-time study in the Faculty of Science and Health."
+
+  - id: dcu-science-summer-research
+    name: "Undergraduate Summer Research Internship, Science and Health"
+    institution: INST-ROI-DCU
+    level: ug
+    amount: "Up to €4,245 before tax"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: >-
+      A paid summer project, usually after third or fourth year. The last call shown is 2026,
+      without a closing date.
+    evidence:
+      - source: SRC-DCU-SCI-INTERN
+        locator: "Opening paragraphs"
+        quote: "Applications are invited from undergraduate students studying science and health related disciplines in DCU and other higher education institutions for our Undergraduate Summer Research Internship Programme."
+
+  - id: dcu-access-to-the-workplace
+    name: "DCU Access to the Workplace"
+    institution: INST-ROI-DCU
+    level: ug_pg
+    amount: "Paid internship (€5,100 on average in 2026)"
+    ni: conditional
+    roi: conditional
+    decision: include
+    why: "A paid summer job and not a grant, for DCU Access students and neurodivergent students."
+    evidence:
+      - source: SRC-DCU-ATTW
+        locator: "Opening paragraph"
+        quote: "provides professional summer internships for DCU Access students from socio-economically disadvantaged backgrounds, and for neurodivergent students."
+
+  - id: dcu-naughton-reu
+    name: "Naughton Fellowships: Research Experience for Undergraduates"
+    institution: INST-ROI-DCU
+    level: ug
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: >-
+      About 10 weeks at the University of Notre Dame. The Science and Health page has an
+      internal date of 15 January 2027, but that's for project proposals. Notre Dame's own page
+      couldn't be read.
+    evidence:
+      - source: SRC-DCU-NAUGHTON
+        locator: "Research Experience for Undergraduate Students"
+        quote: "Undergraduates from Dublin City University, Trinity College Dublin, University College Cork, University College Dublin can apply to this programme which lasts approximately 10 weeks over summer."
+
+  - id: dcu-asti
+    name: "ASTI Award"
+    institution: INST-ROI-DCU
+    level: ug
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: >-
+      Given automatically to a graduating student for marks. No application, and no money is
+      mentioned.
+    evidence:
+      - source: SRC-DCU-IOE-AWARDS
+        locator: "Undergraduate Merit Awards"
+        quote: "The ASTI Award is presented to the students with the highest grade in final year Professional Placement"
+
+  - id: dcu-brian-ruane
+    name: "Brian Ruane Award"
+    institution: INST-ROI-DCU
+    level: ug
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: >-
+      Given automatically to a graduating student for marks. No application, and no money is
+      mentioned.
+    evidence:
+      - source: SRC-DCU-IOE-AWARDS
+        locator: "Undergraduate Merit Awards"
+        quote: "It is awarded to the student with the highest marks in the Research Module of the Bachelor of Education (BEd) programme."
+
+  - id: dcu-carlisle-blake
+    name: "Carlisle and Blake Award"
+    institution: INST-ROI-DCU
+    level: ug
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: >-
+      Given automatically to a graduating student for marks. No application, and no money is
+      mentioned.
+    evidence:
+      - source: SRC-DCU-IOE-AWARDS
+        locator: "Undergraduate Merit Awards"
+        quote: "is awarded to the student achieving the highest marks in the core Education and Professional Placement modules of the Bachelor of Education (BEd)."
+
+  - id: dcu-joe-dunne
+    name: "Joe Dunne Medal"
+    institution: INST-ROI-DCU
+    level: ug
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: >-
+      Given automatically to a graduating student for marks. No application, and no money is
+      mentioned.
+    evidence:
+      - source: SRC-DCU-IOE-AWARDS
+        locator: "Undergraduate Merit Awards"
+        quote: "The Joe Dunne Medal is given to the student receiving the highest marks overall in the subject of Human Development in the BA Joint Honours in Humanities."
+
+  - id: dcu-klotz
+    name: "Fred Klotz Memorial Award"
+    institution: INST-ROI-DCU
+    level: ug
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: >-
+      Given automatically to a graduating student for marks. No application, and no money is
+      mentioned.
+    evidence:
+      - source: SRC-DCU-IOE-AWARDS
+        locator: "Undergraduate Merit Awards"
+        quote: "is presented to a student from the BEd who achieves the highest mark in Mathematics Education and/or Digital Learning in their final year."
+
+  - id: dcu-vere-foster-bed
+    name: "INTO Vere Foster Award (BEd)"
+    institution: INST-ROI-DCU
+    level: ug
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: >-
+      Given automatically to a graduating student for marks. No application, and no money is
+      mentioned.
+    evidence:
+      - source: SRC-DCU-IOE-AWARDS
+        locator: "Undergraduate Merit Awards"
+        quote: "over the course of the Bachelor of Education (BEd) programme."
+
+  - id: dcu-vincentian
+    name: "Vincentian Award"
+    institution: INST-ROI-DCU
+    level: ug
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: >-
+      Given automatically to a graduating student for marks. No application, and no money is
+      mentioned.
+    evidence:
+      - source: SRC-DCU-IOE-AWARDS
+        locator: "Undergraduate Merit Awards"
+        quote: "It is presented to the top student in the Certificate in Religious Studies."
+
+  - id: dcu-catherine-mahon
+    name: "Catherine Mahon Award"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: >-
+      Given automatically to a graduating student for marks. No application, and no money is
+      mentioned.
+    evidence:
+      - source: SRC-DCU-IOE-AWARDS
+        locator: "Postgraduate Merit Awards"
+        quote: "is awarded to the student who obtains the highest combined mark on core and specialist modules on the Professional Master of Education (Primary) programme."
+
+  - id: dcu-john-smith
+    name: "John Smith Award"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: >-
+      Given automatically to a graduating student for marks. No application, and no money is
+      mentioned.
+    evidence:
+      - source: SRC-DCU-IOE-AWARDS
+        locator: "Postgraduate Merit Awards"
+        quote: "It is awarded to the student with the highest marks in the Research Module on the Professional Master of Education (Primary) programme."
+
+  - id: dcu-mark-morgan
+    name: "Mark Morgan Medal"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: >-
+      Given automatically to a graduating student for marks. No application, and no money is
+      mentioned.
+    evidence:
+      - source: SRC-DCU-IOE-AWARDS
+        locator: "Postgraduate Merit Awards"
+        quote: "The Mark Morgan Medal is awarded to the student who achieves the highest overall grade on the Master of Education programme."
+
+  - id: dcu-tui
+    name: "TUI Award"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: >-
+      Given automatically to a graduating student for marks. No application, and no money is
+      mentioned.
+    evidence:
+      - source: SRC-DCU-IOE-AWARDS
+        locator: "Postgraduate Merit Awards"
+        quote: "The TUI Award is presented to the student with the highest overall mark for the Professional Master of Education programme."
+
+  - id: dcu-vere-foster-pme
+    name: "INTO Vere Foster Award (PME)"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: >-
+      Given automatically to a graduating student for marks. No application, and no money is
+      mentioned.
+    evidence:
+      - source: SRC-DCU-IOE-AWARDS
+        locator: "Postgraduate Merit Awards"
+        quote: "over the course of the Professional Master of Education programme."
+
+  - id: dcu-ilsa
+    name: "Irish Learning Support Association Award"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Listed under previous awards. The page shows no winner after 2023, so it may have ended."
+    evidence:
+      - source: SRC-DCU-IOE-AWARDS
+        locator: "Descriptions of Previous Awards"
+        quote: "The student in the Graduate Diploma in Inclusive Education, Learning Support and Special Education with the highest mark in the reflective inquiry module."
+
+  - id: dcu-iatse
+    name: "IATSE Award"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Listed under previous awards. The page shows no winner after 2019, so it may have ended."
+    evidence:
+      - source: SRC-DCU-IOE-AWARDS
+        locator: "Descriptions of Previous Awards"
+        quote: "The student who achieved the highest overall marks on the Graduate Diploma in Inclusive Education, Learning Support and Special Education."
+
+  - id: dcu-john-oconnor
+    name: "The John O'Connor Award for Excellence in Business Studies Teaching"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Listed under previous awards. The page shows no winner after 2019, so it may have ended."
+    evidence:
+      - source: SRC-DCU-IOE-AWARDS
+        locator: "Descriptions of Previous Awards"
+        quote: "Award for Excellence in Business Studies Teaching on the PME."
+
+  - id: dcu-raymond-topley
+    name: "Raymond Topley Award"
+    institution: INST-ROI-DCU
+    level: ug
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Listed under previous awards. The page shows no winner after 2019, so it may have ended."
+    evidence:
+      - source: SRC-DCU-IOE-AWARDS
+        locator: "Descriptions of Previous Awards"
+        quote: "award is for the top student in the BEd Religious Studies specialism."
+
+  - id: dcu-st-vincent-de-paul
+    name: "St. Vincent de Paul Award"
+    institution: INST-ROI-DCU
+    level: ug
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Listed under previous awards. The page shows no winner after 2017, so it may have ended."
+    evidence:
+      - source: SRC-DCU-IOE-AWARDS
+        locator: "Descriptions of Previous Awards"
+        quote: "award for the top student in the Certificate in Religious Studies associated with the BEd."
+
+  - id: dcu-deans-list
+    name: "Dean's Honours List Pin"
+    institution: INST-ROI-DCU
+    level: ug_pg
+    amount: "A pin, no money"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "Automatic for the top 5% of a graduating class with first class honours."
+    evidence:
+      - source: SRC-DCU-RECOGNITION
+        locator: "Dean's Honours List"
+        quote: "The ‘top performing students’ are considered to be those in the top 5% based on precision mark."
+
+  - id: dcu-chancellors-medal
+    name: "Chancellor's Medal"
+    institution: INST-ROI-DCU
+    level: ug_pg
+    amount: "A medal, no money"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "For graduates on the Dean's Honours List who also did a lot outside their studies."
+    evidence:
+      - source: SRC-DCU-RECOGNITION
+        locator: "The Chancellor's Medal"
+        quote: "is awarded at the discretion of the University to an outstanding graduating student who has achieved excellence in both the academic and extracurricular spheres."
+
+  - id: dcu-acca-prize
+    name: "ACCA Prize for best overall result on MSc in International Accounting and Business"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "Automatic for the top student. The course page mentions it, without an amount."
+    evidence:
+      - source: SRC-DCU-MIAB
+        locator: "Overview"
+        quote: "The Top placed student will receive a prize from ACCA on graduation."
+
+  - id: dcu-tony-moynihan
+    name: "Tony Moynihan award"
+    institution: INST-ROI-DCU
+    level: ug
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      For the best final-year computing project. The last winner listed is from 2022, so it may
+      have ended.
+    evidence:
+      - source: SRC-DCU-FEC-AWARDS
+        locator: "Tony Moynihan award"
+        quote: "is an annual award given to the best undergraduate final-year project in Computing."
+
+  - id: dcu-rory-oconnor
+    name: "Rory O'Connor Award"
+    institution: INST-ROI-DCU
+    level: ug
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      For the best final-year mark in computing. The last winner listed is from 2022, so it may
+      have ended.
+    evidence:
+      - source: SRC-DCU-FEC-AWARDS
+        locator: "Rory O'Connor Award"
+        quote: "with the highest overall mark in their final year undergraduate computing degree."
+
+  - id: dcu-killeen-medal
+    name: "The Killeen medal"
+    institution: INST-ROI-DCU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "The page says it's given each year for excellence in English, but not to whom or how."
+    evidence:
+      - source: SRC-DCU-KILLEEN
+        locator: "The John Killeen Award"
+        quote: "initiated the John Killeen Medal, which is awarded annually for excellence in English."
+
+  - id: dcu-frank-rock
+    name: "Frank Rock Medal Award (previously Pearse Walsh Medal)"
+    institution: INST-ROI-DCU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Only news of the 2022 winner was found. No criteria."
+    evidence:
+      - source: SRC-DCU-FRANK-ROCK
+        locator: "News story"
+        quote: "The Frank Rock Medal is sponsored by Harvest to honour the contribution of Frank Rock."
+
+  - id: dcu-ray-pierce
+    name: "Pierce Memorial Student of the Year for MBA"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Only news of the 2017 winner was found. No criteria."
+    evidence:
+      - source: SRC-DCU-MBA-AWARDS
+        locator: "News story"
+        quote: "also received the Irish Rail ‘Ray Pierce Memorial’ Award."
+
+  - id: dcu-gpa-engineering
+    name: "Gaelic Players Association Masters Scholarship, Faculty of Engineering and Computing"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "€3,000"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      For association members, but the page is old: it still promises a closing date for
+      2022/23.
+    evidence:
+      - source: SRC-DCU-FEC-AWARDS
+        locator: "Gaelic Players Association Masters Scholarship"
+        quote: "The deadline for this scholarship for 2022/23 will be announced shortly"
+
+  - id: dcu-gpa-women
+    name: "GPA Women's Masters Scholarship"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      The newest page found is news from 2021, when it was merged with the main association
+      scholarship.
+    evidence:
+      - source: SRC-DCU-GPA-2021
+        locator: "News story"
+        quote: "have now merged and enhanced existing agreements."
+
+  - id: dcu-sport-gaelic-postgraduate
+    name: "Paddy J Wright Memorial Scholarship and other Gaelic games scholarships for postgraduates"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "The sport page says to email the Head of Gaelic Games. It gives no criteria or amount."
+    evidence:
+      - source: SRC-DCU-SPORT
+        locator: "Gaelic games"
+        quote: "Paddy J Wright memorial scholarship. If interested in applying for a post graduate scholarship please contact the Head of Gaelic Games"
+
+  - id: dcu-sport-golf
+    name: "DCU golf scholarship"
+    institution: INST-ROI-DCU
+    level: ug_pg
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "Part of the DCU Sport Scholarships, with the same form. Covered by SCH-ROI-DCU-SPORT."
+    evidence:
+      - source: SRC-DCU-SPORT
+        locator: "Golf"
+        quote: "this scholarship supports the academic and sporting success of a talented student golfer at undergraduate or postgraduate level."
+
+  - id: dcu-kickstart
+    name: "KickStart Scholarship Fund"
+    institution: INST-ROI-DCU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Closed for 2025/26. Its own page asks for a DCU login, so who it's for couldn't be read."
+    evidence:
+      - source: SRC-DCU-WIDENING
+        locator: "KickStart"
+        quote: "The KickStart Scholarship Fund is closed for 2025/26."
+
+  - id: dcu-access-postgraduate
+    name: "Access Postgraduate Scholarship"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "DCU says it's closed, and the page it links to no longer exists."
+    evidence:
+      - source: SRC-DCU-ACCESS
+        locator: "Access Quicklinks"
+        quote: "Access Postgraduate Scholarship - Closed"
+
+  - id: dcu-veronica-guerin
+    name: "Veronica Guerin Memorial Scholarship"
+    institution: INST-ROI-DCU
+    level: ug
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      The newest page found is from March 2023: a work placement in Washington for two
+      journalism students. No later call was found.
+    evidence:
+      - source: SRC-DCU-GUERIN
+        locator: "News story"
+        quote: "the scholarship will allow two DCU journalism students to complete their work experience placements in the United States."
+
+  - id: dcu-garda
+    name: "DCU Garda Síochána Scholarship"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "The only page found is news from 2023, about fee discounts for some Garda College staff."
+    evidence:
+      - source: SRC-DCU-GARDA
+        locator: "News story"
+        quote: "tuition fee discounts offered to a number of Garda College staff on DCU Postgraduate programmes."
+
+  - id: dcu-scott
+    name: "The Scott Scholarship in Law in association with Arthur Cox"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "€12,000 in 2024"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "For the LLM. The only call found closed on 4 July 2024, so a new one isn't confirmed."
+    evidence:
+      - source: SRC-DCU-SCOTT
+        locator: "How to apply"
+        quote: "Please submit CV and personal statement (by 4 July 2024)"
+
+  - id: dcu-orla-benson
+    name: "Orla Benson Memorial Scholarship"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      For biotechnology. The only page found is news about the 2023/24 winner, a research
+      student.
+    evidence:
+      - source: SRC-DCU-ORLA-BENSON
+        locator: "News story"
+        quote: "is awarded to a student demonstrating outstanding potential in the field of Biotechnology."
+
+  - id: dcu-generation-google
+    name: "Generation Google Scholarship"
+    institution: external
+    level: ug
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      Google runs it. DCU's news is about the 2024 winners. DCU's lists also name a Google
+      Insights Scholarship.
+    evidence:
+      - source: SRC-DCU-GOOGLE
+        locator: "News story"
+        quote: "the Generation Google Scholarship for women in computer science in Ireland"
+
+  - id: dcu-google-insights
+    name: "Google Insights Scholarship"
+    institution: external
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      DCU gives one line: an under-represented background and an eligible course. The scheme's
+      own page wasn't read.
+    evidence:
+      - source: SRC-DCU-MATURE-FINANCE
+        locator: "The Google Insight Scholarship Programme"
+        quote: "applicants must be from an under-represented background and studying eligible courses in DCU"
+
+  - id: dcu-dublin-port
+    name: "Dublin Port Scholarship"
+    institution: external
+    level: ug
+    amount: "not_stated"
+    ni: excluded
+    roi: conditional
+    decision: include
+    why: >-
+      For people who have lived in the Dublin Port area for five years. Usually opens in early
+      August and closes in early September. Dublin Port's own page wasn't read.
+    evidence:
+      - source: SRC-DCU-MATURE-FINANCE
+        locator: "The Dublin Port Scholarship"
+        quote: "Have lived in the Port area of Dublin for a minimum of five years"
+
+  - id: dcu-uversity
+    name: "Uversity Higher Education Scholarships"
+    institution: external
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      Already in the inventory as SCH-ROI-UVERSITY. DCU expects 2027/28 applications to open on
+      1 February 2027.
+    evidence:
+      - source: SRC-DCU-MATURE-FINANCE
+        locator: "Uversity"
+        quote: "Applications for the next academic year (2027/28) are typically expected to open on February 1, 2027"
+
+  - id: dcu-svp
+    name: "Saint Vincent de Paul Education Grant"
+    institution: external
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      DCU says it usually opens in mid-August and closes in late September or early October. The
+      criteria weren't read.
+    evidence:
+      - source: SRC-DCU-MATURE-FINANCE
+        locator: "Saint Vincent De Paul Education Grant"
+        quote: "SVP bursary awards are dependent on the availability of funds"
+
+  - id: dcu-credit-unions
+    name: "Credit Union Bursaries and Scholarships"
+    institution: external
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Each credit union has its own rules, so there's no single scheme to check."
+    evidence:
+      - source: SRC-DCU-MATURE-FINANCE
+        locator: "The Credit Union Bursaries and Scholarships"
+        quote: "The amounts and types of sponsorships differ in each credit union."
+
+  - id: dcu-lyra-mckee
+    name: "Press Council of Ireland Lyra McKee Bursary"
+    institution: external
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "For a master's in journalism. The closing date DCU shows is 12 July 2023, so it's old."
+    evidence:
+      - source: SRC-DCU-PG-FUNDING
+        locator: "Press Council of Ireland Lyra McKee Bursary"
+        quote: "The deadline for applications is the 12th of July 2023."
+
+  - id: dcu-naughton-esteem
+    name: "Naughton Fellowship: ESTEEM master's at Notre Dame"
+    institution: external
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: conditional
+    decision: include
+    why: >-
+      A year in the United States at the University of Notre Dame, so not support for studying
+      at DCU. Notre Dame's own page couldn't be read.
+    evidence:
+      - source: SRC-DCU-NAUGHTON
+        locator: "ESTEEM Programme for Masters Students"
+        quote: "Irish undergraduates and Master’s students can attend the University of Notre Dame on the fellowship"
+
+  - id: dcu-empower
+    name: "DCU Empower Programme - Futures Scholars and Futures Fellows"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "€25,000 a year and fees"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "PhD only, so not recorded. For a September 2027 start. Closes on 4 February 2027."
+    evidence:
+      - source: SRC-DCU-EMPOWER
+        locator: "What funding is available"
+        quote: "Each scholarship will provide funding for full tuition fees (EU or non-EU), a stipend of €25,000 pa"
+
+  - id: dcu-salis-phd
+    name: "SALIS PhD Scholarship"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "PhD only. Closed on 12 February 2026."
+    evidence:
+      - source: SRC-DCU-SALIS-PHD
+        locator: "Key Dates"
+        quote: "Deadline of Application: Thursday, 12th February 2026"
+
+  - id: dcu-communications-phd
+    name: "PhD full-time Bursaries School of Communications"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "€25,000 a year and fees"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "PhD only. Closed on 13 March 2026."
+    evidence:
+      - source: SRC-DCU-COMMS-PHD
+        locator: "Funding"
+        quote: "Funding amount: €25,000 pa plus fee waiver"
+
+  - id: dcu-history-geography-phd
+    name: "PhD Scholarship in History and Geography"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "€25,000 a year and fees"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "PhD only. Closed on 26 February 2026."
+    evidence:
+      - source: SRC-DCU-HISTORY-PHD
+        locator: "Opening paragraphs"
+        quote: "The successful candidate will receive a stipend of €25,000 per annum and a tuition fee waiver (EU or non-EU) for up to four years"
+
+  - id: dcu-english-phd
+    name: "Doctoral Research Scholarships, School of English"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "€25,000 a year and fees"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "PhD only. Closed on 10 April 2026."
+    evidence:
+      - source: SRC-DCU-ENGLISH-PHD
+        locator: "Closing date"
+        quote: "Closing date for final applications: April 10th 2026"
+
+  - id: dcu-hss-phd
+    name: "PhD (Humanities & Social Sciences) Bursaries"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "PhD only. DCU invites applications for 2027, and each school sets its own terms."
+    evidence:
+      - source: SRC-DCU-HSS-PHD
+        locator: "School-Specific PhD Scholarships 2027"
+        quote: "The Faculty is also pleased to invite applications for PhD scholarships in each School in the Faculty."
+
+  - id: dcu-hss-journal
+    name: "Journal Publication Scheme, Humanities and Social Sciences"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "Usually up to €1,000"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "Research students in their third year or later only."
+    evidence:
+      - source: SRC-DCU-HSS-PHD
+        locator: "Funding Schemes"
+        quote: "The scheme is available to research students in their 3rd or later year in the Faculty of Humanities and Social Sciences, DCU."
+
+  - id: dcu-conference-grant
+    name: "PG Research Travel Fund (Conference Presentation Grant)"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "Up to €500"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "Research students only."
+    evidence:
+      - source: SRC-DCU-GRAD-STUDIES
+        locator: "Postgraduate Research Conference Presentation Grant"
+        quote: "Each postgraduate research student, full-time or part-time, can apply in the period of their registration for the €500 Postgraduate Research Conference Presentation Grant."
+
+  - id: dcu-science-research-accommodation
+    name: "Science and Health Postgraduate Research Accommodation Scholarship"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "A campus room for 2026/27"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "New PhD students only. Closed on 15 May 2026."
+    evidence:
+      - source: SRC-DCU-SCI-ACCOM
+        locator: "Opening paragraphs"
+        quote: "are open only to students who will be commencing the first year of their PhD studies at DCU in September/October 2026."
+
+  - id: dcu-card-fee
+    name: "Card Fee for research students"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "A €150 fee in place of full fees"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: "Research students who are about to submit a thesis. The form's closing date has passed."
+    evidence:
+      - source: SRC-DCU-CARD-FEE
+        locator: "Payment of €150"
+        quote: "The €150 for the Card Fee, where the student is to pay themselves, is to be paid by Thursday 30th July 2026"
+
+  - id: dcu-business-phd
+    name: "Business School PhD Scholarships"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "€22,000 a year in 2025"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "PhD only. The newest call found closed in January 2025."
+    evidence:
+      - source: SRC-DCU-BUS-PHD-WPS
+        locator: "Submission Dates"
+        quote: "Applications must be received, in full, by 12 mid-day GMT on Thursday 2nd January 2025."
+
+  - id: dcu-engineering-phd
+    name: "PhD and master's by research, Faculty of Engineering and Computing"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Research students only. DCU says none are available now."
+    evidence:
+      - source: SRC-DCU-FEC-AWARDS
+        locator: "Faculty Research Scholarships"
+        quote: "at present, there are no scholarships available."
+
+  - id: dcu-enterprise-ireland
+    name: "Enterprise Ireland Promotional Scholarship"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "The list links to old news about one PhD student, which doesn't describe this award."
+    evidence:
+      - source: SRC-DCU-BUS-IRC
+        locator: "News story"
+        quote: "has been awarded the prestigious Irish Research Council Enterprise Partnership Scheme Scholarship."
+
+  - id: dcu-goi-research
+    name: "Government of Ireland Postgraduate Scholarship (Irish Research Council)"
+    institution: external
+    level: pg
+    amount: "€22,000 a year in 2025"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "A national research award. DCU's page is for the 2025 call, which closed in October 2024."
+    evidence:
+      - source: SRC-DCU-IRC-GOI
+        locator: "Deadlines"
+        quote: "Deadline for applications -Thursday 10th October 2024"
+
+  - id: dcu-pg-accommodation
+    name: "PG Accommodation Scholarships"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      DCU says the faculty gives details when it opens. The only page with terms is from
+      2011/12, for research students.
+    evidence:
+      - source: SRC-DCU-SCHOL-PG
+        locator: "List of awards"
+        quote: "PG Accommodation Scholarships (Information is provided by the Faculty when the scholarship is open)"
+      - source: SRC-DCU-RES-SCHOL
+        locator: "Postgraduate Accommodation Scholarships"
+        quote: "students commencing the first year of their Masters or PhD programme by full-time research at DCU in academic year 2011/12."
+
+  - id: dcu-edd-bursaries
+    name: "Doctor of Education Religious Education Bursaries"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: exclude
+    why: >-
+      The course page says there's no scholarship funding for this part-time course, although
+      the list still names the bursaries.
+    evidence:
+      - source: SRC-DCU-EDD
+        locator: "Entry Requirements"
+        quote: "Please note that scholarship funding is not available for this part-time programme."
+
+  - id: dcu-isef
+    name: "International Student Emergency Fund"
+    institution: INST-ROI-DCU
+    level: ug_pg
+    amount: "not_stated"
+    ni: excluded
+    roi: excluded
+    decision: exclude
+    why: "For non-EU students only."
+    evidence:
+      - source: SRC-DCU-ISEF
+        locator: "Opening paragraph"
+        quote: "Non-EU students who have had a significant change in their life circumstances within the last three months, which has left them in financial crisis, can apply for the fund."
+
+  - id: dcu-international-merit
+    name: "DCU International Merit Scholarships"
+    institution: INST-ROI-DCU
+    level: ug_pg
+    amount: "not_stated"
+    ni: excluded
+    roi: excluded
+    decision: exclude
+    why: "For students who pay non-EU fees."
+    evidence:
+      - source: SRC-DCU-SCHOL-NONEU
+        locator: "DCU Merit Scholarship for Non-EU Students"
+        quote: "DCU offers partial merit-based scholarships to some non-EU students."
+
+  - id: dcu-hss-international
+    name: "Humanities and Social Sciences International Scholarship"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "€2,000 off fees"
+    ni: excluded
+    roi: excluded
+    decision: exclude
+    why: "For students who pay non-EU fees."
+    evidence:
+      - source: SRC-DCU-SCHOL-NONEU
+        locator: "DCU Humanities and Social Sciences International Scholarship"
+        quote: "available for high achieving Non-EU applicants that have received an offer to study on a postgraduate programme in the Faculty of Humanities and Social Sciences."
+
+  - id: dcu-fec-international
+    name: "FEC International Scholarship"
+    institution: INST-ROI-DCU
+    level: ug_pg
+    amount: "not_stated"
+    ni: excluded
+    roi: excluded
+    decision: exclude
+    why: "For students who pay non-EU fees."
+    evidence:
+      - source: SRC-DCU-SCHOL-NONEU
+        locator: "Engineering and Computing International Scholarship"
+        quote: "This scholarship is available to Non-EU applicants who have received an offer to study on a Masters or Bachelor programme in the Faculty of Engineering and Computing."
+
+  - id: dcu-business-international
+    name: "Business School International Scholarship"
+    institution: INST-ROI-DCU
+    level: ug_pg
+    amount: "not_stated"
+    ni: excluded
+    roi: excluded
+    decision: exclude
+    why: "For students who pay non-EU fees."
+    evidence:
+      - source: SRC-DCU-SCHOL-NONEU
+        locator: "Business School International Scholarship"
+        quote: "This scholarship is available to Non-EU applicants who have received an offer to study on a Masters or Bachelor programme in the DCU Business School."
+
+  - id: dcu-claddagh
+    name: "Claddagh Scholarship"
+    institution: INST-ROI-DCU
+    level: ug_pg
+    amount: "€2,000 to €7,000"
+    ni: excluded
+    roi: excluded
+    decision: exclude
+    why: "For students from China."
+    evidence:
+      - source: SRC-DCU-CLADDAGH
+        locator: "Who can apply"
+        quote: "Applicants who are normally resident in China, who have non-EU status and will pay non-EU tuition fees."
+
+  - id: dcu-fiderh
+    name: "FIDERH Funding for Mexican Students"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "€2,000 off fees"
+    ni: excluded
+    roi: excluded
+    decision: exclude
+    why: "For Mexican nationals."
+    evidence:
+      - source: SRC-DCU-FIDERH
+        locator: "Eligibility"
+        quote: "Be a Mexican national."
+
+  - id: dcu-indian-students
+    name: "Funding Opportunities for Indian Students"
+    institution: INST-ROI-DCU
+    level: ug_pg
+    amount: "not_stated"
+    ni: excluded
+    roi: excluded
+    decision: exclude
+    why: "A loan and scholarship finder for students from India."
+    evidence:
+      - source: SRC-DCU-WEMAKE
+        locator: "Student loans"
+        quote: "Indian students can directly start their education loan process"
+
+  - id: dcu-goi-ies
+    name: "Government of Ireland International Education Scholarship (GOI-IES)"
+    institution: external
+    level: pg
+    amount: "Fees and €10,000"
+    ni: excluded
+    roi: excluded
+    decision: exclude
+    why: "For non-EU/EEA students."
+    evidence:
+      - source: SRC-DCU-GOI-IES
+        locator: "Scholarship Policy Overview for DCU"
+        quote: "Who can apply Non-EU/EEA students"
+
+  - id: dcu-idea
+    name: "Irish Diaspora Education Alliance (IDEA) Scholarship"
+    institution: INST-ROI-DCU
+    level: ug_pg
+    amount: "15% or 20% off fees"
+    ni: excluded
+    roi: excluded
+    decision: exclude
+    why: "For United States nationals. Closes on 1 July 2027."
+    evidence:
+      - source: SRC-DCU-IDEA
+        locator: "Who can apply"
+        quote: "Who can apply United States of America Nationals"
+
+  - id: dcu-brazil
+    name: "Postgraduate DCU Brazilian Ambassadors Scholarship"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "€5,000 off fees"
+    ni: excluded
+    roi: excluded
+    decision: exclude
+    why: "For Brazilian citizens living in Brazil. Closed on 31 May 2026."
+    evidence:
+      - source: SRC-DCU-PG-FUNDING
+        locator: "Postgraduate DCU Brazilian Ambassadors Scholarship"
+        quote: "Brazilian Citizens currently residing in Brazil"
+
+  - id: dcu-fulbright
+    name: "Fulbright Taught Master's Programme Award"
+    institution: external
+    level: pg
+    amount: "not_stated"
+    ni: excluded
+    roi: excluded
+    decision: exclude
+    why: "The awards DCU describes are for United States citizens."
+    evidence:
+      - source: SRC-DCU-PG-FUNDING
+        locator: "Fulbright Awards"
+        quote: "The Fulbright Awards provide grants for U.S. citizens to research, study, or lecture in Ireland."
+
+  - id: dcu-icos-fellowships
+    name: "ICOS (Irish Aid) Fellowships"
+    institution: external
+    level: pg
+    amount: "not_stated"
+    ni: excluded
+    roi: excluded
+    decision: exclude
+    why: "For students from developing countries."
+    evidence:
+      - source: SRC-DCU-PG-FUNDING
+        locator: "Ireland Fellows Programme"
+        quote: "The Irish Government offers a number of fellowship programmes to students from developing countries"
+
+  - id: dcu-usa-study-abroad
+    name: "DCU USA Study Abroad 'Semester' and Masters Scholarships"
+    institution: INST-ROI-DCU
+    level: ug_pg
+    amount: "not_stated"
+    ni: excluded
+    roi: excluded
+    decision: exclude
+    why: "For students from the United States."
+    evidence:
+      - source: SRC-DCU-STUDY-ABROAD
+        locator: "Fees"
+        quote: "US students may be eligible to apply for scholarships/US funding."
+
+  - id: dcu-us-federal-aid
+    name: "Federal Aid for US Students"
+    institution: external
+    level: ug_pg
+    amount: "not_stated"
+    ni: excluded
+    roi: excluded
+    decision: exclude
+    why: "Loans for students from the United States."
+    evidence:
+      - source: SRC-DCU-SCHOL-INTL
+        locator: "Funding Opportunities"
+        quote: "Funding Opportunities Federal Aid for US Students"
+
+  - id: dcu-aidan-mcdonnell-memorial-scholarship
+    name: "Aidan McDonnell Memorial Scholarship"
+    institution: INST-ROI-DCU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      Name only on DCU's pages. The details are on another site that couldn't be read, or
+      nowhere we found.
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "Aidan McDonnell Memorial Scholarship"
+
+  - id: dcu-charles-j-haughey-memorial-scholarship
+    name: "Charles J Haughey Memorial Scholarship"
+    institution: INST-ROI-DCU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      Name only on DCU's pages. The details are on another site that couldn't be read, or
+      nowhere we found.
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "Charles J Haughey Memorial Scholarship"
+
+  - id: dcu-endowed-alumni-scholarship
+    name: "Endowed Alumni Scholarship"
+    institution: INST-ROI-DCU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      Name only on DCU's pages. The details are on another site that couldn't be read, or
+      nowhere we found.
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "Endowed Alumni Scholarship"
+
+  - id: dcu-endowed-colm-and-paula-delves-scholarship
+    name: "Endowed Colm and Paula Delves Scholarship"
+    institution: INST-ROI-DCU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      Name only on DCU's pages. The details are on another site that couldn't be read, or
+      nowhere we found.
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "Endowed Colm and Paula Delves Scholarship"
+
+  - id: dcu-the-endowed-colm-and-paula-delves-access-scholarship
+    name: "The endowed Colm and Paula Delves Access Scholarship"
+    institution: INST-ROI-DCU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      Name only on DCU's pages. The details are on another site that couldn't be read, or
+      nowhere we found.
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "The endowed Colm and Paula Delves Access Scholarship"
+
+  - id: dcu-endowed-deloitte-scholarship
+    name: "Endowed Deloitte Scholarship"
+    institution: INST-ROI-DCU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      Name only on DCU's pages. The details are on another site that couldn't be read, or
+      nowhere we found.
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "Endowed Deloitte Scholarship"
+
+  - id: dcu-endowed-frank-keane-bmw-scholarship
+    name: "Endowed Frank Keane BMW Scholarship"
+    institution: INST-ROI-DCU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      Name only on DCU's pages. The details are on another site that couldn't be read, or
+      nowhere we found.
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "Endowed Frank Keane BMW Scholarship"
+
+  - id: dcu-endowed-gerard-mcdonnell-memorial-scholarship-fund
+    name: "Endowed Gerard McDonnell Memorial Scholarship Fund"
+    institution: INST-ROI-DCU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      Name only on DCU's pages. The details are on another site that couldn't be read, or
+      nowhere we found.
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "Endowed Gerard McDonnell Memorial Scholarship Fund"
+
+  - id: dcu-endowed-irish-public-bodies-scholarships
+    name: "Endowed Irish Public Bodies Scholarships"
+    institution: INST-ROI-DCU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      Name only on DCU's pages. The details are on another site that couldn't be read, or
+      nowhere we found.
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "Endowed Irish Public Bodies Scholarships"
+
+  - id: dcu-endowed-leo-mohan-access-scholarship
+    name: "Endowed Leo Mohan Access Scholarship"
+    institution: INST-ROI-DCU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      Name only on DCU's pages. The details are on another site that couldn't be read, or
+      nowhere we found.
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "Endowed Leo Mohan Access Scholarship"
+
+  - id: dcu-endowed-marianna-odwyer-access-scholarship
+    name: "Endowed Marianna O'Dwyer Access Scholarship"
+    institution: INST-ROI-DCU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      Name only on DCU's pages. The details are on another site that couldn't be read, or
+      nowhere we found.
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "Endowed Marianna O'Dwyer Access Scholarship"
+
+  - id: dcu-endowed-paul-kerley-access-scholarship
+    name: "Endowed Paul Kerley Access Scholarship"
+    institution: INST-ROI-DCU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      Name only on DCU's pages. The details are on another site that couldn't be read, or
+      nowhere we found.
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "Endowed Paul Kerley Access Scholarship"
+
+  - id: dcu-endowed-ulster-bank-scholarship
+    name: "Endowed Ulster Bank Scholarship"
+    institution: INST-ROI-DCU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      Name only on DCU's pages. The details are on another site that couldn't be read, or
+      nowhere we found.
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "Endowed Ulster Bank Scholarship"
+
+  - id: dcu-feargal-quinn-memorial-scholarship
+    name: "Feargal Quinn Memorial Scholarship"
+    institution: INST-ROI-DCU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      Name only on DCU's pages. The details are on another site that couldn't be read, or
+      nowhere we found.
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "Feargal Quinn Memorial Scholarship"
+
+  - id: dcu-frank-durkan-memorial-scholarship
+    name: "Frank Durkan Memorial Scholarship"
+    institution: INST-ROI-DCU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      Name only on DCU's pages. The details are on another site that couldn't be read, or
+      nowhere we found.
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "Frank Durkan Memorial Scholarship"
+
+  - id: dcu-ger-mcdonnell-memorial-scholarship
+    name: "Ger McDonnell Memorial Scholarship"
+    institution: INST-ROI-DCU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      Name only on DCU's pages. The details are on another site that couldn't be read, or
+      nowhere we found.
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "Ger McDonnell Memorial Scholarship"
+
+  - id: dcu-joseph-anthony-lynch-memorial-scholarship
+    name: "Joseph Anthony Lynch Memorial Scholarship"
+    institution: INST-ROI-DCU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      Name only on DCU's pages. The details are on another site that couldn't be read, or
+      nowhere we found.
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "Joseph Anthony Lynch Memorial Scholarship"
+
+  - id: dcu-maureen-o-farrell-memorial-scholarship
+    name: "Maureen O Farrell Memorial Scholarship"
+    institution: INST-ROI-DCU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      Name only on DCU's pages. The details are on another site that couldn't be read, or
+      nowhere we found.
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "Maureen O Farrell Memorial Scholarship"
+
+  - id: dcu-teresa-twohill-memorial-scholarship
+    name: "Teresa Twohill Memorial Scholarship"
+    institution: INST-ROI-DCU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      Name only on DCU's pages. The details are on another site that couldn't be read, or
+      nowhere we found.
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "Teresa Twohill Memorial Scholarship"
+
+  - id: dcu-tj-odriscoll-memorial-scholarship
+    name: "TJ O'Driscoll Memorial Scholarship"
+    institution: INST-ROI-DCU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      Name only on DCU's pages. The details are on another site that couldn't be read, or
+      nowhere we found.
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "TJ O'Driscoll Memorial Scholarship"
+
+  - id: dcu-volkswagen-stephen-moran-memorial-scholarship
+    name: "Volkswagen Stephen Moran Memorial Scholarship"
+    institution: INST-ROI-DCU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      Name only on DCU's pages. The details are on another site that couldn't be read, or
+      nowhere we found.
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "Volkswagen Stephen Moran Memorial Scholarship"
+
+  - id: dcu-paddy-moriarty-memorial-scholarship
+    name: "Paddy Moriarty Memorial Scholarship"
+    institution: INST-ROI-DCU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      Name only on DCU's pages. The details are on another site that couldn't be read, or
+      nowhere we found.
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "Paddy Moriarty Memorial Scholarship"
+
+  - id: dcu-pj-hough-mar-lydon-memorial-scholarship
+    name: "PJ Hough & Mar Lydon Memorial Scholarship"
+    institution: INST-ROI-DCU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      Name only on DCU's pages. The details are on another site that couldn't be read, or
+      nowhere we found.
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "PJ Hough & Mar Lydon Memorial Scholarship"
+
+  - id: dcu-ray-comiskey-memorial-scholarship
+    name: "Ray Comiskey Memorial Scholarship"
+    institution: INST-ROI-DCU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      Name only on DCU's pages. The details are on another site that couldn't be read, or
+      nowhere we found.
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "Ray Comiskey Memorial Scholarship"
+
+  - id: dcu-dr-tim-mahony-memorial-scholarships
+    name: "Dr Tim Mahony Memorial Scholarships"
+    institution: INST-ROI-DCU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      Name only on DCU's pages. The details are on another site that couldn't be read, or
+      nowhere we found.
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "Dr Tim Mahony Memorial Scholarships"
+
+  - id: dcu-the-pino-harris-endowed-access-scholarship
+    name: "The Pino Harris Endowed Access Scholarship"
+    institution: INST-ROI-DCU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      Name only on DCU's pages. The details are on another site that couldn't be read, or
+      nowhere we found.
+    evidence:
+      - source: SRC-DCU-SCHOL-EDI
+        locator: "Equality, Diversity & Inclusion Scholarships"
+        quote: "The Pino Harris Endowed Access Scholarship"
+
+  - id: dcu-colm-delves-memorial-scholarship
+    name: "Colm Delves Memorial Scholarship"
+    institution: INST-ROI-DCU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      Name only on DCU's pages. The details are on another site that couldn't be read, or
+      nowhere we found.
+    evidence:
+      - source: SRC-DCU-SCHOL-EDI
+        locator: "Equality, Diversity & Inclusion Scholarships"
+        quote: "Colm Delves Memorial Scholarship"
+
+  - id: dcu-endowed-larry-and-pauline-quinn-access-scholarship
+    name: "Endowed Larry and Pauline Quinn Access Scholarship"
+    institution: INST-ROI-DCU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      Name only on DCU's pages. The details are on another site that couldn't be read, or
+      nowhere we found.
+    evidence:
+      - source: SRC-DCU-SCHOL-EDI
+        locator: "Equality, Diversity & Inclusion Scholarships"
+        quote: "Endowed Larry and Pauline Quinn Access Scholarship"
+
+  - id: dcu-endowed-rhona-oconnor-access-scholarship
+    name: "Endowed Rhona O’Connor Access Scholarship"
+    institution: INST-ROI-DCU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      Name only on DCU's pages. The details are on another site that couldn't be read, or
+      nowhere we found.
+    evidence:
+      - source: SRC-DCU-SCHOL-EDI
+        locator: "Equality, Diversity & Inclusion Scholarships"
+        quote: "Endowed Rhona O’Connor Access Scholarship"
+
+  - id: dcu-endowed-stephen-moran-memorial-access-music-scholarship-fund
+    name: "Endowed Stephen Moran Memorial Access Music Scholarship Fund"
+    institution: INST-ROI-DCU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      Name only on DCU's pages. The details are on another site that couldn't be read, or
+      nowhere we found.
+    evidence:
+      - source: SRC-DCU-SCHOL-EDI
+        locator: "Equality, Diversity & Inclusion Scholarships"
+        quote: "Endowed Stephen Moran Memorial Access Music Scholarship Fund"
+
+  - id: dcu-the-oisin-hoy-travel-bursary
+    name: "The Oisín Hoy Travel Bursary"
+    institution: INST-ROI-DCU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      Name only on DCU's pages. The details are on another site that couldn't be read, or
+      nowhere we found.
+    evidence:
+      - source: SRC-DCU-SCHOL-EDI
+        locator: "Equality, Diversity & Inclusion Scholarships"
+        quote: "The Oisín Hoy Travel Bursary"
+
+  - id: dcu-alumni-scholarship-scheme-dcubs
+    name: "Alumni Scholarship Scheme DCUBS"
+    institution: INST-ROI-DCU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      Name only. It may be the 10% alumni reduction (SCH-ROI-DCU-ALUMNI), but the list doesn't
+      say.
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "Alumni Scholarship Scheme DCUBS"
+
+  - id: dcu-alumni-scholarship-scheme-fec
+    name: "Alumni Scholarship Scheme FEC"
+    institution: INST-ROI-DCU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      Name only. It may be the 10% alumni reduction (SCH-ROI-DCU-ALUMNI), but the list doesn't
+      say.
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "Alumni Scholarship Scheme FEC"
+
+  - id: dcu-alumni-scholarship-scheme-fsh
+    name: "Alumni Scholarship Scheme FSH"
+    institution: INST-ROI-DCU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      Name only. It may be the 10% alumni reduction (SCH-ROI-DCU-ALUMNI), but the list doesn't
+      say.
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "Alumni Scholarship Scheme FSH"
+
+  - id: dcu-alumni-scholarship-scheme-hss
+    name: "Alumni Scholarship Scheme HSS"
+    institution: INST-ROI-DCU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      Name only. It may be the 10% alumni reduction (SCH-ROI-DCU-ALUMNI), but the list doesn't
+      say.
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "Alumni Scholarship Scheme HSS"
+
+  - id: dcu-alumni-scholarship-scheme-ioe
+    name: "Alumni Scholarship Scheme IOE"
+    institution: INST-ROI-DCU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      Name only. It may be the 10% alumni reduction (SCH-ROI-DCU-ALUMNI), but the list doesn't
+      say.
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "Alumni Scholarship Scheme IOE"
+
+  - id: dcu-arts-bursary
+    name: "Arts Bursary"
+    institution: INST-ROI-DCU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Name only. No current DCU page with criteria was found."
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "Arts Bursary"
+
+  - id: dcu-business-school-best-digital-presentation
+    name: "Business School Best Digital Presentation"
+    institution: INST-ROI-DCU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Name only. No current DCU page with criteria was found."
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "Business School Best Digital Presentation"
+
+  - id: dcu-business-school-doctoral-colloquium-awards
+    name: "Business School Doctoral Colloquium Awards"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Name only. No current DCU page with criteria was found."
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "Business School Doctoral Colloquium Awards"
+
+  - id: dcu-business-school-merit-scholarship
+    name: "Business School Merit Scholarship"
+    institution: INST-ROI-DCU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Name only. No current DCU page with criteria was found."
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "Business School Merit Scholarship"
+
+  - id: dcu-clinton-scholarships
+    name: "Clinton Scholarships"
+    institution: INST-ROI-DCU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Name only. No current DCU page with criteria was found."
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "Clinton Scholarships"
+
+  - id: dcu-crh-post-graduate-scholarships
+    name: "CRH Post Graduate Scholarships"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Name only. No current DCU page with criteria was found."
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "CRH Post Graduate Scholarships"
+
+  - id: dcu-dcu-intel-ug-scholarships
+    name: "DCU Intel UG Scholarships"
+    institution: INST-ROI-DCU
+    level: ug
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Name only. No current DCU page with criteria was found."
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "DCU Intel UG Scholarships"
+
+  - id: dcu-dcu-pg-intel-scholarships
+    name: "DCU PG Intel Scholarships"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Name only. No current DCU page with criteria was found."
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "DCU PG Intel Scholarships"
+
+  - id: dcu-dr-seamus-mcdermott-entrepreneurial-scholarship
+    name: "Dr. Seamus McDermott Entrepreneurial Scholarship"
+    institution: INST-ROI-DCU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Name only. No current DCU page with criteria was found."
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "Dr. Seamus McDermott Entrepreneurial Scholarship"
+
+  - id: dcu-fec-merit-scholarship
+    name: "FEC Merit Scholarship"
+    institution: INST-ROI-DCU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Name only. No current DCU page with criteria was found."
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "FEC Merit Scholarship"
+
+  - id: dcu-geoffrey-obryne-white-iaa-scholarship
+    name: "Geoffrey O'Bryne White IAA Scholarship"
+    institution: INST-ROI-DCU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Name only. No current DCU page with criteria was found."
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "Geoffrey O'Bryne White IAA Scholarship"
+
+  - id: dcu-istat-aviation-scholarship
+    name: "ISTAT Aviation Scholarship"
+    institution: INST-ROI-DCU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Name only. No current DCU page with criteria was found."
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "ISTAT Aviation Scholarship"
+
+  - id: dcu-ma-in-chaplaincy-bursaries-ft
+    name: "MA in Chaplaincy Bursaries (FT)"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Name only. No current DCU page with criteria was found."
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "MA in Chaplaincy Bursaries (FT)"
+
+  - id: dcu-ma-in-theology-world-religions-scholarship
+    name: "MA in Theology & World Religions Scholarship"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Name only. No current DCU page with criteria was found."
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "MA in Theology & World Religions Scholarship"
+
+  - id: dcu-naughton-m-ed-stem-scholars-50-fee
+    name: "Naughton M Ed STEM Scholars 50% fee"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Name only. No current DCU page with criteria was found."
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "Naughton M Ed STEM Scholars 50% fee"
+
+  - id: dcu-naughton-m-ed-stem-scholars-full-fee
+    name: "Naughton M Ed STEM Scholars full fee"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Name only. No current DCU page with criteria was found."
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "Naughton M Ed STEM Scholars full fee"
+
+  - id: dcu-outstanding-graduate-researcher-award
+    name: "Outstanding Graduate Researcher Award"
+    institution: INST-ROI-DCU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Name only. No current DCU page with criteria was found."
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "Outstanding Graduate Researcher Award"
+
+  - id: dcu-paul-kerley-autism-and-inclusion-m-ed-scholarships
+    name: "Paul Kerley - Autism and Inclusion M.Ed Scholarships"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Name only. No current DCU page with criteria was found."
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "Paul Kerley - Autism and Inclusion M.Ed Scholarships"
+
+  - id: dcu-susan-and-harry-hartford-access-phd-scholarship
+    name: "Susan and Harry Hartford Access PhD Scholarship"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Name only. No current DCU page with criteria was found."
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "Susan and Harry Hartford Access PhD Scholarship"
+
+  - id: dcu-mater-dei-centre-for-catholic-education-catholic-education-p
+    name: "Mater Dei Centre for Catholic Education- Catholic Education PhD Scholarships"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Name only. No current DCU page with criteria was found."
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "Mater Dei Centre for Catholic Education- Catholic Education PhD Scholarships"
+
+  - id: dcu-michael-jordan-fellowship
+    name: "Michael Jordan Fellowship"
+    institution: INST-ROI-DCU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Name only. No current DCU page with criteria was found."
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "Michael Jordan Fellowship"
+
+  - id: dcu-victory-scholarships
+    name: "Victory Scholarships"
+    institution: INST-ROI-DCU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Name only. No current DCU page with criteria was found."
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "Victory Scholarships"
+
+  - id: dcu-cipd-prize-for-best-dissertation-on-msc-in-work-organisation
+    name: "CIPD Prize for Best Dissertation on MSc in Work & Organisational Behaviour"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      Name only. It sounds like a prize for marks, but no page says who can get it or how much
+      it is.
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "CIPD Prize for Best Dissertation on MSc in Work & Organisational Behaviour"
+
+  - id: dcu-innocap-prize-for-top-student-on-bsc-global-business-canada
+    name: "INNOCAP Prize for Top Student on BSc Global Business (Canada)"
+    institution: INST-ROI-DCU
+    level: ug
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      Name only. It sounds like a prize for marks, but no page says who can get it or how much
+      it is.
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "INNOCAP Prize for Top Student on BSc Global Business (Canada)"
+
+  - id: dcu-irish-tax-institute-prize-for-1st-in-tax-on-msc-in-accountin
+    name: "Irish Tax Institute Prize for 1st in Tax on MSc in Accounting (Cash prize)"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      Name only. It sounds like a prize for marks, but no page says who can get it or how much
+      it is.
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "Irish Tax Institute Prize for 1st in Tax on MSc in Accounting (Cash prize)"
+
+  - id: dcu-james-downey-memorial-prize
+    name: "James Downey Memorial Prize"
+    institution: INST-ROI-DCU
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      Name only. It sounds like a prize for marks, but no page says who can get it or how much
+      it is.
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "James Downey Memorial Prize"
+
+  - id: dcu-pme-the-ioe-pme-student-of-the-year-award
+    name: "PME - The IoE PME Student of the Year Award"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      Name only. It sounds like a prize for marks, but no page says who can get it or how much
+      it is.
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "PME - The IoE PME Student of the Year Award"
+
+  - id: dcu-teagasc-prize-for-programme-informal-learning-leader-of-the
+    name: "Teagasc Prize for Programme Informal Learning Leader of the Year on Graduate Certificate in Strategic Leadership"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      Name only. It sounds like a prize for marks, but no page says who can get it or how much
+      it is.
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "Teagasc Prize for Programme Informal Learning Leader of the Year on Graduate Certificate in Strategic Leadership"
+
+  - id: dcu-teagasc-prize-for-top-student-on-graduate-certificate-in-str
+    name: "Teagasc Prize for Top Student on Graduate Certificate in Strategic Leadership"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      Name only. It sounds like a prize for marks, but no page says who can get it or how much
+      it is.
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "Teagasc Prize for Top Student on Graduate Certificate in Strategic Leadership"
+
+  - id: dcu-vhi-prize-for-top-dissertation-grade-in-their-cohort-in-msc
+    name: "VHI Prize for top dissertation grade in their cohort in MSc in Work and Organisational Psychology/Behaviour"
+    institution: INST-ROI-DCU
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      Name only. It sounds like a prize for marks, but no page says who can get it or how much
+      it is.
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "VHI Prize for top dissertation grade in their cohort in MSc in Work and Organisational Psychology/Behaviour"
+
+  - id: dcu-beauchamps-summer-internship
+    name: "Beauchamps Summer internship"
+    institution: external
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Name only. Another organisation runs it, and its site couldn't be read."
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "Beauchamps Summer internship"
+
+  - id: dcu-flynn-odriscoll-summer-internship
+    name: "Flynn O'Driscoll Summer internship"
+    institution: external
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Name only. Another organisation runs it, and its site couldn't be read."
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "Flynn O'Driscoll Summer internship"
+
+  - id: dcu-george-moore-scholars
+    name: "George Moore Scholars"
+    institution: external
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Name only. Another organisation runs it, and its site couldn't be read."
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "George Moore Scholars"
+
+  - id: dcu-goldman-sachs-stem
+    name: "Goldman Sachs STEM"
+    institution: external
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Name only. Another organisation runs it, and its site couldn't be read."
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "Goldman Sachs STEM"
+
+  - id: dcu-naughton-scholarship
+    name: "Naughton Scholarship"
+    institution: external
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Name only. Another organisation runs it, and its site couldn't be read."
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "Naughton Scholarship"
+
+  - id: dcu-schwarzman-scholars
+    name: "Schwarzman Scholars"
+    institution: external
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Name only. Another organisation runs it, and its site couldn't be read."
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "Schwarzman Scholars"
+
+  - id: dcu-us-ireland-alliance-scholarship
+    name: "US-Ireland Alliance Scholarship"
+    institution: external
+    level: not_stated
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: "Name only. Another organisation runs it, and its site couldn't be read."
+    evidence:
+      - source: SRC-DCU-SCHOL-LIST
+        locator: "Full list of Scholarships, Awards and Prizes"
+        quote: "US-Ireland Alliance Scholarship"

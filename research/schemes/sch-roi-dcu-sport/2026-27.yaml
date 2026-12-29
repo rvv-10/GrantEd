@@ -1,0 +1,145 @@
+# DCU Sport Scholarship, academic year 2026/27. Drafted by Claude on 2026-12-29 (ADR 0005). DCU doesn't
+# give the year's first and last day, so the dates are SUSI's. That is an interpretation. The dates are
+# for 2027/28, which students apply for during 2026/27.
+
+scheme: SCH-ROI-DCU-SPORT
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-DCU-SPORT
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: Studying at DCU in 2027/28
+      opens: 2027-02-01
+      closes: 2027-05-01
+      basis: official
+      source: SRC-DCU-SPORT
+      locator: How can I apply?
+      quote: "Applications for the 2027-2028 academic year will open on the 1st of February 2027 and the closing date for receipt of applications is the 1st of May 2027 at 5 pm."
+  opens_source:
+    source: SRC-DCU-SPORT
+    locator: How can I apply?
+    quote: "Applications for the 2027-2028 academic year will open on the 1st of February 2027"
+  closes_rule: Closes at 5pm. Applications for 2026/27 are closed.
+  closes_rule_source:
+    source: SRC-DCU-SPORT
+    locator: How can I apply?
+    quote: "Applications for programmes for the 2026-2027 academic year are now closed."
+  method: >-
+    Fill in one online form on DCU's website. The same form asks if you want lower CAO points as
+    an athlete.
+  method_source:
+    source: SRC-DCU-SPORT
+    locator: How can I apply?
+    quote: "There is one application form for CAO Points Concession and Sport Scholarships."
+  url: https://www.dcu.ie/sportscholarships
+  required_documents: Contact details for two referees, and a personal statement.
+  required_documents_source:
+    source: SRC-DCU-SPORT
+    locator: Who should I list as a referee?
+    quote: "You need to provide the contact details for two referees."
+  late_applications: DCU doesn't accept late applications, but you can apply again each year.
+  late_applications_source:
+    source: SRC-DCU-SPORT
+    locator: I have missed the application deadline can I still apply?
+    quote: "Late applications past the deadline will not be accepted."
+
+amounts:
+  - component: bursary
+    amount: 4000
+    amount_type: up_to
+    currency: EUR
+    benefit_type: scholarship
+    paid_to: student
+    frequency: per_academic_year
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    calculation_note: Depends on the grade of scholarship you get. Offered one year at a time.
+    source: SRC-DCU-SPORT
+    locator: Benefits
+    quote: "Financial bursary up to €4,000"
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_dcu
+            plain_english: You study at Dublin City University (DCU).
+            field: college
+            operator: equals
+            value: dcu
+            basis: official
+            source: SRC-DCU-SPORT
+            locator: Criteria
+            quote: "Applications will be considered from both current DCU students and prospective students studying or applying to undergraduate or postgraduate programmes."
+        - manual:
+            id: meets_sport_standard
+            kind: check
+            plain_english: >-
+              You compete at the level DCU sets for your sport. For example, minor county level in
+              Gaelic games, or junior international in athletics.
+            basis: official
+            source: SRC-DCU-SPORT
+            locator: Criteria
+            quote: "DCU Sport Scholarships are available across a range of sports, each with specific eligibility criteria."
+        - manual:
+            id: sport_is_recognised
+            kind: check
+            plain_english: Sport Ireland recognises your sport, and DCU has a club for it.
+            basis: official
+            source: SRC-DCU-SPORT
+            locator: Criteria
+            quote: "Only sports recognised by Sport Ireland are eligible for consideration."
+        - manual:
+            id: campus_based
+            kind: check
+            plain_english: >-
+              You study on campus. Courses that are only online or by distance learning don't
+              count.
+            basis: official
+            source: SRC-DCU-SPORT
+            locator: Criteria
+            quote: "Students enrolled solely in online or distance-learning programmes are not eligible to apply."
+        - manual:
+            id: place_or_progress
+            kind: check
+            plain_english: >-
+              You have a place at DCU. If you're already there, you must be passing your year and
+              keep up a satisfactory standard.
+            basis: official
+            source: SRC-DCU-SPORT
+            locator: Criteria
+            quote: "Current students must show academic progression and maintain a satisfactory academic standard throughout the duration of their course."
+        - manual:
+            id: commits_to_club
+            kind: check
+            plain_english: >-
+              You take part in the DCU club for your sport and help to run or promote it.
+            basis: official
+            source: SRC-DCU-SPORT
+            locator: Criteria
+            quote: "Maintain an appropriate level of commitment to the DCU sports club in your sport"
+        - manual:
+            id: dcu_selects
+            kind: check
+            plain_english: >-
+              DCU chooses, after interviews in early September. Meeting the standard doesn't
+              guarantee a scholarship.
+            basis: official
+            source: SRC-DCU-SPORT
+            locator: When will I know the outcome of my application?
+            quote: "Shortlisted applicants will then be invited to attend Sport Scholarship interviews, which will be held in early September."

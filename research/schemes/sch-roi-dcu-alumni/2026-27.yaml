@@ -1,0 +1,138 @@
+# DCU 10% Masters Reduced Fee for Alumni, academic year 2026/27. Drafted by Claude on 2026-12-29 (ADR
+# 0005). DCU doesn't give the year's first and last day, so the dates are SUSI's. That is an
+# interpretation.
+
+scheme: SCH-ROI-DCU-ALUMNI
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-DCU-ALUMNI
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: No application needed
+      opens: not_applicable
+      closes: not_applicable
+  closes_rule: >-
+    DCU emails students in December 2026. If you think you qualify and haven't heard, email
+    alumni@dcu.ie soon, because there's an appeals deadline that the page doesn't give.
+  closes_rule_source:
+    source: SRC-DCU-ALUMNI
+    locator: Frequently Asked Questions
+    quote: "Applications received after the appeals deadline will not be considered for the reduced fee."
+  method: Nothing to apply for. Give your old DCU student number when you apply for the master's.
+  method_source:
+    source: SRC-DCU-ALUMNI
+    locator: How do I apply?
+    quote: "You do not have to apply for the 10% Masters Reduced Fee."
+  url: https://www.dcu.ie/alumni/reduced-masters-programme-fees
+  required_documents: not_stated
+
+amounts: not_stated
+amounts_note: >-
+  10% of this year's course fee, taken off your second semester payment. If you've already paid
+  everything, you get a refund.
+amounts_source:
+  source: SRC-DCU-ALUMNI
+  locator: Summary of Reduced Fee Scheme
+  quote: "The 10% discount of the total course fee in the current year will be applied in full to the 2nd Semester payment."
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_dcu
+            plain_english: You study at Dublin City University (DCU).
+            field: college
+            operator: equals
+            value: dcu
+            basis: official
+            source: SRC-DCU-ALUMNI
+            locator: What can I study?
+            quote: "It can be applied to any full-time or part-time taught Masters programme at DCU."
+        - condition:
+            id: postgraduate
+            plain_english: You're a postgraduate.
+            field: study_level
+            operator: equals
+            value: postgraduate
+            basis: official
+            source: SRC-DCU-ALUMNI
+            locator: What can I study?
+            quote: "It can be applied to any full-time or part-time taught Masters programme at DCU."
+        - condition:
+            id: not_repeating
+            plain_english: You aren't repeating.
+            field: is_repeating
+            operator: equals
+            value: false
+            basis: official
+            source: SRC-DCU-ALUMNI
+            locator: Summary of Reduced Fee Scheme
+            quote: "The Discount does not apply to repeat students."
+        - manual:
+            id: dcu_graduate
+            kind: check
+            plain_english: >-
+              You graduated from DCU. Certificates and diplomas count, unless you're going
+              straight on from one to the master's. So do awards from St Patrick's College, Mater
+              Dei and the Church of Ireland College of Education.
+            basis: official
+            source: SRC-DCU-ALUMNI
+            locator: Summary of Reduced Fee Scheme
+            quote: "Eligible students must be a DCU graduate."
+        - manual:
+            id: taught_masters
+            kind: check
+            plain_english: >-
+              Your course is a full taught master's. Certificates, diplomas, research degrees and
+              the fifth year of an integrated master's don't count.
+            basis: official
+            source: SRC-DCU-ALUMNI
+            locator: Frequently Asked Questions
+            quote: "it may only be applied to a full-time or part-time taught Masters programme."
+        - manual:
+            id: right_year
+            kind: check
+            plain_english: >-
+              You started year 1 in 2026/27, or in January 2026. Or you're in year 2, and started
+              and finished year 1 in 2025/26.
+            basis: official
+            source: SRC-DCU-ALUMNI
+            locator: Summary of Reduced Fee Scheme
+            quote: "The 10% reduction is also applied to second year students who both commenced and completed the first year of their Masters in the 2025/26 academic year."
+            note: >-
+              DCU says it will contact students who started in January 2026, too. A question lower
+              on the page still says 2024/25 for year 2 students. The other three mentions say
+              2025/26.
+        - manual:
+            id: employer_not_paying_all
+            kind: check
+            plain_english: Your employer isn't paying all your fees.
+            basis: official
+            source: SRC-DCU-ALUMNI
+            locator: Summary of Reduced Fee Scheme
+            quote: "If your employer sponsors your full fees, no reduction is applied"
+        - manual:
+            id: no_other_dcu_discount
+            kind: check
+            plain_english: >-
+              You can't add it to another award, scholarship or discount. DCU applies the one
+              worth most.
+            basis: official
+            source: SRC-DCU-ALUMNI
+            locator: Summary of Reduced Fee Scheme
+            quote: "The Discount cannot be used in combination with another award, scholarship or discount"

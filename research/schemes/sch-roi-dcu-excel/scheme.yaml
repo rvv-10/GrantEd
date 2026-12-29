@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-DCU-EXCEL
+name: DCU Business School Excel Scholarship
+organisation: ORG-DCU
+jurisdiction: ROI
+category: scholarship
+benefit_type: fee_payment
+discretionary: false
+year_basis: academic_year
+claimants: [student]
+official_url: https://business.dcu.ie/excel-scholarship-scheme/
+description: >-
+  €1,000 off a DCU Business School postgraduate course, if you got a first class honours degree at
+  another college.
+description_source:
+  source: SRC-DCU-EXCEL
+  locator: Opening paragraph
+  quote: "offer the Excel Scholarship Scheme to external graduates who have received a first honours degree and are applying to a DCU Business School postgraduate degree."
