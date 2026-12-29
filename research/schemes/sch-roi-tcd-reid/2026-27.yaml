@@ -1,0 +1,146 @@
+# Reid Entrance Exhibition (Trinity), academic year 2026/27. Drafted by Claude on 2026-12-29 (ADR
+# 0005). Trinity's own pages disagree. The website and the 2026 form say €9,000 a year. The Calendar
+# for 2026-27 says €6,000. The website gives 9 October as the closing date and the form gives 16
+# October. The record uses the form, because it's the one for 2026. The page doesn't give the year's
+# first and last day, so the dates are SUSI's. That is an interpretation.
+
+scheme: SCH-ROI-TCD-REID
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: [Q-011]
+
+sources:
+  - SRC-TCD-REID-FORM
+  - SRC-TCD-REID
+  - SRC-TCD-CAL-ENTRANCE
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: First-year students in 2026/27
+      opens: not_stated
+      closes: 2026-10-16
+      basis: official
+      source: SRC-TCD-REID-FORM
+      locator: Applying, 1
+      quote: "Applications will be accepted up to 16 October 2026"
+  closes_rule: >-
+    The form for 2026 says 16 October. The website says 9 October, so apply by then to be safe.
+  closes_rule_source:
+    source: SRC-TCD-REID
+    locator: Reid Entrance Exhibition (Co. Kerry)
+    quote: "The application deadline is 9 October of the intended year of entry"
+  method: Fill in the form and send it with proof of income.
+  method_source:
+    source: SRC-TCD-REID-FORM
+    locator: Applying, 1
+    quote: "must be accompanied by complete financial documentation"
+  url: https://www.tcd.ie/study/undergraduate/scholarships-funding/irish-eu/reid-entrance.php
+  required_documents: >-
+    A P60 or a Revenue statement for 2025. Letters from accountants don't count. GrantEd never asks
+    for these.
+  required_documents_source:
+    source: SRC-TCD-REID-FORM
+    locator: Applying, 1
+    quote: "Statements from accountants are not acceptable."
+
+amounts:
+  - component: yearly salary
+    amount: 9000
+    amount_type: up_to
+    currency: EUR
+    benefit_type: scholarship
+    paid_to: student
+    frequency: per_academic_year
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    calculation_note: >-
+      Paid for two years, and maybe two more. It includes any fees Trinity pays for you. The
+      Calendar for 2026-27 says €6,000, so ask Trinity which is right.
+    source: SRC-TCD-REID-FORM
+    locator: Exhibitions, 1
+    quote: "receive a salary of €9,000 per annum (the €9,000 award includes any applicable fee payments)"
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_trinity
+            plain_english: You're studying at Trinity College Dublin, or you will be.
+            field: college
+            operator: equals
+            value: tcd
+            basis: official
+            source: SRC-TCD-REID-FORM
+            locator: Eligibility, 2
+            quote: "Applicants must have accepted a place on the first year of a course at Trinity College Dublin"
+        - condition:
+            id: undergraduate
+            plain_english: You're an undergraduate.
+            field: study_level
+            operator: equals
+            value: undergraduate
+            basis: interpretation
+            source: SRC-TCD-REID-FORM
+            locator: Eligibility, 2
+            quote: "Applicants must have accepted a place on the first year of a course at Trinity College Dublin, and may not be graduates of any other university."
+            note: It's an entrance award given on school exam results, for people with no degree.
+        - condition:
+            id: first_year
+            plain_english: You're in, or about to start, the first year of your course.
+            field: is_first_year
+            operator: equals
+            value: true
+            basis: official
+            source: SRC-TCD-REID-FORM
+            locator: Eligibility, 2
+            quote: "Applicants must have accepted a place on the first year of a course at Trinity College Dublin"
+        - manual:
+            id: from_kerry
+            kind: check
+            plain_english: >-
+              You're from County Kerry. If too few people apply, someone who moved there and went to
+              school there may be considered.
+            basis: official
+            source: SRC-TCD-REID-FORM
+            locator: Eligibility, 1
+            quote: "may be considered if there are an insufficient number of applicants from Co. Kerry"
+        - manual:
+            id: limited_means
+            kind: check
+            plain_english: >-
+              Your family's income before tax in 2025 was €74,760 or less, or €82,147.50 or less
+              with 4 or more dependent children.
+            basis: official
+            source: SRC-TCD-REID-FORM
+            locator: Eligibility, 1
+            quote: "Applicants whose gross family income exceeds €74,760 (or €82,147.50 if there are 4 or more dependent children) are not eligible for this exhibition."
+        - manual:
+            id: age
+            kind: check
+            plain_english: You hadn't turned 19 before 1 May of the year you apply.
+            basis: official
+            source: SRC-TCD-REID
+            locator: Reid Entrance Exhibition (Co. Kerry)
+            quote: "have completed their nineteenth year before 1 May of the year in which they compete"
+            note: >-
+              The 2026 form says 1 May 2025, which looks like a slip. Ask Academic Registry if your
+              birthday is close to it.
+        - manual:
+            id: no_degree
+            kind: check
+            plain_english: You don't already have a university degree.
+            basis: official
+            source: SRC-TCD-REID
+            locator: Reid Entrance Exhibition (Co. Kerry)
+            quote: "are graduates of any chartered university"

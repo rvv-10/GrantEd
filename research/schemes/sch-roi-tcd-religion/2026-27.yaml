@@ -1,0 +1,96 @@
+# Bradshaw and Downes Exhibitions for religion students (Trinity), academic year 2026/27. Drafted by
+# Claude on 2026-12-29 (ADR 0005). The page doesn't give the year's first and last day, so the dates
+# are SUSI's. That is an interpretation.
+
+scheme: SCH-ROI-TCD-RELIGION
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-TCD-CAL-FINANCE
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: Religion students in 2026/27
+      opens: not_stated
+      closes: 2027-01-31
+      basis: interpretation
+      source: SRC-TCD-CAL-FINANCE
+      locator: Religion, Bradshaw Exhibition
+      quote: "using the financial assistance application form no later than 31 January"
+      note: The Calendar for 2026-27 gives the day and not the year.
+  method: Write to the Senior Tutor, using the financial assistance form.
+  method_source:
+    source: SRC-TCD-CAL-FINANCE
+    locator: Religion, Bradshaw Exhibition
+    quote: "Application should be made in writing to the Senior Tutor using the financial assistance application form no later than 31 January."
+  url: https://www.tcd.ie/media/tcd/calendar/undergraduate-studies/financial-assistance.pdf
+  required_documents: not_stated
+
+amounts:
+  - component: Bradshaw Exhibition
+    amount: 1100
+    amount_type: exact
+    currency: EUR
+    benefit_type: grant
+    paid_to: student
+    frequency: one_off
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    source: SRC-TCD-CAL-FINANCE
+    locator: Religion, Bradshaw Exhibition
+    quote: "no later than 31 January. Value, €1,100."
+  - component: Downes Exhibition
+    amount: 2000
+    amount_type: exact
+    currency: EUR
+    benefit_type: grant
+    paid_to: student
+    frequency: one_off
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    source: SRC-TCD-CAL-FINANCE
+    locator: Religion, Downes Exhibition
+    quote: "no later than 31 January. Value, €2,000."
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_trinity
+            plain_english: You're studying at Trinity College Dublin, or you will be.
+            field: college
+            operator: equals
+            value: tcd
+            basis: official
+            source: SRC-TCD-CAL-FINANCE
+            locator: Religion, Bradshaw Exhibition
+            quote: "It is awarded by the School of Religion, Theology, and Peace Studies, in consultation with the Financial Assistance Committee"
+        - manual:
+            id: religion_student
+            kind: check
+            plain_english: You're studying religion at Trinity.
+            basis: official
+            source: SRC-TCD-CAL-FINANCE
+            locator: Religion, Downes Exhibition
+            quote: "a student of narrow means pursuing the course in religion"
+        - manual:
+            id: narrow_means
+            kind: check
+            plain_english: You don't have much money.
+            basis: official
+            source: SRC-TCD-CAL-FINANCE
+            locator: Religion, Downes Exhibition
+            quote: "a student of narrow means pursuing the course in religion"

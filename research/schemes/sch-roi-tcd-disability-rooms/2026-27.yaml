@@ -1,0 +1,111 @@
+# Disabled Student Accommodation Bursary (Trinity), academic year 2026/27. Drafted by Claude on
+# 2026-12-29 (ADR 0005). The page lists two income tests and doesn't say how the second one works,
+# so income is a check and never a no. The page doesn't give the year's first and last day, so the
+# dates are SUSI's. That is an interpretation.
+
+scheme: SCH-ROI-TCD-DISABILITY-ROOMS
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-TCD-ROOM-BURSARY
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: Students with a room for 2026/27
+      opens: not_stated
+      closes: not_stated
+  closes_rule: The disAbility Service emails students when it opens. No closing date is published.
+  closes_rule_source:
+    source: SRC-TCD-ROOM-BURSARY
+    locator: Opening section
+    quote: "Students will be informed when the Bursary opens via email."
+  method: >-
+    Register with the disAbility Service. If you've been offered a room in Trinity's accommodation,
+    they email you an invitation to apply online.
+  method_source:
+    source: SRC-TCD-ROOM-BURSARY
+    locator: Opening section
+    quote: "Disabled students who are registered with the disAbility Service and who have been offered a room in Trinity Accommodation (on campus or Trinity Hall) will be invited to apply for a means-tested Bursary."
+  url: https://www.tcd.ie/disability/support-and-resources/application-for-rooms/disabled-student-accommodation-bursary/
+  required_documents: >-
+    Three months of bank statements, and your SUSI letter or your family's proof of income for 2025.
+    GrantEd never asks for these.
+  required_documents_source:
+    source: SRC-TCD-ROOM-BURSARY
+    locator: Supporting Documentation Guidelines
+    quote: "Bank statements for the last 3 months for all accounts in your name"
+
+amounts: not_stated
+amounts_note: >-
+  Trinity doesn't publish the amount. It's a contribution to your rent for the full year.
+amounts_source:
+  source: SRC-TCD-ROOM-BURSARY
+  locator: Eligibility Criteria
+  quote: "the Bursary is a contribution towards your accommodations for the full academic year"
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_trinity
+            plain_english: You're studying at Trinity College Dublin, or you will be.
+            field: college
+            operator: equals
+            value: tcd
+            basis: official
+            source: SRC-TCD-ROOM-BURSARY
+            locator: Eligibility Criteria
+            quote: "You must have accepted an offer of campus accommodation (including Trinity Hall)"
+        - condition:
+            id: disability
+            plain_english: >-
+              You have a disability, long-term health condition, mental-health condition or learning
+              difficulty that affects your studies.
+            field: has_disability_affecting_study
+            operator: equals
+            value: true
+            basis: interpretation
+            source: SRC-TCD-ROOM-BURSARY
+            locator: Eligibility Criteria
+            quote: "You must be registered with the disAbility Service"
+            note: GrantEd only asks yes or no, never which condition.
+        - manual:
+            id: registered
+            kind: check
+            plain_english: You're registered with Trinity's disAbility Service.
+            basis: official
+            source: SRC-TCD-ROOM-BURSARY
+            locator: Eligibility Criteria
+            quote: "You must be registered with the disAbility Service"
+        - manual:
+            id: room
+            kind: check
+            plain_english: You've accepted a room on campus or in Trinity Hall.
+            basis: official
+            source: SRC-TCD-ROOM-BURSARY
+            locator: Eligibility Criteria
+            quote: "You must have accepted an offer of campus accommodation (including Trinity Hall)"
+        - manual:
+            id: financial_need
+            kind: check
+            plain_english: >-
+              You're in financial need. The income limit is €40,343 with fewer than 4 dependent
+              children at home, €43,093 with 4 to 7 and €45,723 with 8 or more. Trinity also looks
+              at SUSI's special rate and the yearly cost of a disability.
+            basis: official
+            source: SRC-TCD-ROOM-BURSARY
+            locator: Eligibility Criteria
+            quote: "Less than 4 dependent children in the household €40,343 Between 4 and 7 dependent children in the household €43,093 8 or more dependent children in the household €45,723"

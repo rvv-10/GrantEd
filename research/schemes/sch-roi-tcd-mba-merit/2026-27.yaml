@@ -1,0 +1,118 @@
+# Trinity MBA Merit Scholarship, academic year 2026/27. Drafted by Claude on 2026-12-29 (ADR 0005).
+# Trinity's overview page says it closes on 30 June 2027 and this page says 31 July, so the record
+# uses the earlier date. The round that's open now is for an MBA that starts in September 2027.
+# Every scholarship page ends with the same terms, headed Merit Scholarship. The page doesn't give
+# the year's first and last day, so the dates are SUSI's. That is an interpretation.
+
+scheme: SCH-ROI-TCD-MBA-MERIT
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-TCD-MBA-MERIT
+  - SRC-TCD-MBA-FEES
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: The MBA starting in 2027/28
+      opens: 2026-11-01
+      closes: 2027-06-30
+      basis: official
+      source: SRC-TCD-MBA-FEES
+      locator: Trinity MBA Merit Scholarship
+      quote: "Date Opens 1st November 2026 Date Closes 30th June 2027"
+  closes_rule: >-
+    One page says it closes on 31 July 2027 and another says 30 June 2027. Apply by 30 June to be
+    safe.
+  closes_rule_source:
+    source: SRC-TCD-MBA-MERIT
+    locator: Key dates
+    quote: "Close Date 31st July 2027"
+  method: >-
+    Fill in the 'Finance and Scholarship' section of the online application for the MBA. Places are
+    given as people apply, so early is better.
+  method_source:
+    source: SRC-TCD-MBA-MERIT
+    locator: How to Apply
+    quote: "complete the ‘Finance and Scholarship’ section of the online MBA application"
+  url: https://www.tcd.ie/business/programmes/mba/full-time-mba/fees--scholarships/the-trinity-mba-merit-scholarship/
+  required_documents: not_stated
+
+amounts:
+  - component: scholarship
+    amount: 10000
+    amount_type: up_to
+    currency: EUR
+    benefit_type: fee_payment
+    paid_to: institution
+    frequency: one_off
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    calculation_note: >-
+      From €8,000 to €10,000. The average is €8,000. Taken off your MBA fees for 2027/28.
+    source: SRC-TCD-MBA-FEES
+    locator: Trinity MBA Merit Scholarship
+    quote: "Value €8,000 - €10,000"
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_trinity
+            plain_english: You're studying at Trinity College Dublin, or you will be.
+            field: college
+            operator: equals
+            value: tcd
+            basis: official
+            source: SRC-TCD-MBA-MERIT
+            locator: Terms and Conditions, Eligible Programmes
+            quote: "The scholarship is open to successful applicants who have secured admission to one of the following Trinity Business School programmes: Full-time MBA Executive MBA Flexible Executive MBA"
+        - condition:
+            id: postgraduate
+            plain_english: You're a postgraduate.
+            field: study_level
+            operator: equals
+            value: postgraduate
+            basis: interpretation
+            source: SRC-TCD-MBA-MERIT
+            locator: Terms and Conditions, Eligible Programmes
+            quote: "The scholarship is open to successful applicants who have secured admission to one of the following Trinity Business School programmes: Full-time MBA Executive MBA Flexible Executive MBA"
+            note: An MBA is a master's degree.
+        - condition:
+            id: first_year
+            plain_english: You're in, or about to start, the first year of your course.
+            field: is_first_year
+            operator: equals
+            value: true
+            basis: official
+            source: SRC-TCD-MBA-MERIT
+            locator: Terms and Conditions, Eligibility of Incoming Students
+            quote: "Scholarships are awarded exclusively to incoming students before the commencement of their MBA programme."
+        - manual:
+            id: mba_place
+            kind: check
+            plain_english: You're applying for the Trinity MBA, and get a place.
+            basis: official
+            source: SRC-TCD-MBA-MERIT
+            locator: Terms and Conditions, Eligible Programmes
+            quote: "The scholarship is open to successful applicants who have secured admission to one of the following Trinity Business School programmes: Full-time MBA Executive MBA Flexible Executive MBA"
+        - manual:
+            id: no_other_scholarship
+            kind: check
+            plain_english: You don't hold another scholarship towards your MBA fees.
+            basis: official
+            source: SRC-TCD-MBA-MERIT
+            locator: Terms and Conditions, Restriction on Combining Scholarships
+            quote: "Recipients may not hold this scholarship concurrently with another TCD scholarship awarded towards MBA tuition fees."

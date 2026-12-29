@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TCD-E3
+name: E3 Balanced Solutions Postgraduate Scholarship (Trinity)
+organisation: ORG-TCD
+jurisdiction: ROI
+category: scholarship
+benefit_type: fee_payment
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tcd.ie/e3/education/scholarships/
+description: >-
+  €2,000 to €5,000 off the fees of a full-time taught master's in engineering, computer science,
+  natural sciences or energy.
+description_source:
+  source: SRC-TCD-E3
+  locator: Postgraduate E3 Balanced Solutions for a Better World Scholarship
+  quote: "applied as a reduction to the tuition fees of a full-time programme"

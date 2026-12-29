@@ -1339,3 +1339,555 @@ schemes:
     triage_status: recorded
     notes: >-
       Recorded 29 Dec (2026-27). Three named scholarships in one record, because DCU Access handles them together.
+
+  - id: SCH-ROI-TCD-BURSARIES
+    name: Undergraduate bursaries (Trinity)
+    jurisdiction: ROI
+    benefit_type: grant
+    category: bursary
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 97
+    primary_source: SRC-TCD-BURSARIES
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec (2026-27). Four funds in one record, because one form covers them. The
+      Calendar gives older closing dates (31 October) for some; the 2026/27 guide is newer.
+
+  - id: SCH-ROI-TCD-HARDSHIP
+    name: Student Hardship Fund (Trinity)
+    jurisdiction: ROI
+    benefit_type: grant
+    category: hardship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 98
+    primary_source: SRC-TCD-CAL-FINANCE
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27). Same application as the Student Assistance Fund (SCH-ROI-SAF).
+
+  - id: SCH-ROI-TCD-LEVY-WAIVER
+    name: Student levy waiver (Trinity)
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: hardship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: false
+    priority: 99
+    primary_source: SRC-TCD-WAIVERS
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-DISABILITY-ROOMS
+    name: Disabled Student Accommodation Bursary (Trinity)
+    jurisdiction: ROI
+    benefit_type: grant
+    category: accommodation
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 100
+    primary_source: SRC-TCD-ROOM-BURSARY
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-TAP-SCHOLARSHIP
+    name: TAP Student Scholarship Fund (Trinity)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 101
+    primary_source: SRC-TCD-TAP-SCHOL
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-LAIDLAW
+    name: "Laidlaw Trailblazers: Women in Leadership (Trinity)"
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 102
+    primary_source: SRC-TCD-LAIDLAW
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-TRAVELLER
+    name: Gisele Schmidt Scholars Fund for Travellers (Trinity)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 103
+    primary_source: SRC-TCD-CAL-PRIZES
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-SANCTUARY
+    name: University of Sanctuary Undergraduate Scholarship (Trinity)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: prospective
+    discretionary: true
+    priority: 104
+    primary_source: SRC-TCD-SANCTUARY
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-TITANIC
+    name: Titanic Belfast – Trinity Undergraduate Scholarship
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 105
+    primary_source: SRC-TCD-TITANIC
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-FOUNDATION
+    name: Foundation and Non-Foundation Scholarship (Trinity)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 106
+    primary_source: SRC-TCD-SCHOL
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-SIZARSHIP
+    name: Sizarship (Trinity)
+    jurisdiction: ROI
+    benefit_type: service
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 107
+    primary_source: SRC-TCD-SIZAR
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-REID
+    name: Reid Entrance Exhibition (Trinity)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 108
+    primary_source: SRC-TCD-REID-FORM
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec (2026-27). Trinity's own pages disagree on the amount and the closing date
+      (Q-011).
+
+  - id: SCH-ROI-TCD-KINSELLA
+    name: Kinsella Scholarship for engineering students (Trinity)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 109
+    primary_source: SRC-TCD-CAL-PRIZES
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-EKENHEAD
+    name: Ekenhead Scholarship (Trinity)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 110
+    primary_source: SRC-TCD-CAL-PRIZES
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-GWYNN-PRIZE
+    name: Lucy Gwynn Prize (Trinity)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 111
+    primary_source: SRC-TCD-CAL-PRIZES
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-RELIGION
+    name: Bradshaw and Downes Exhibitions for religion students (Trinity)
+    jurisdiction: ROI
+    benefit_type: grant
+    category: bursary
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 112
+    primary_source: SRC-TCD-CAL-FINANCE
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27). Two awards with the same form, date and rules.
+
+  - id: SCH-ROI-TCD-LAW-FUND
+    name: Law Students' Quatercentenary Fund (Trinity)
+    jurisdiction: ROI
+    benefit_type: grant
+    category: hardship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 113
+    primary_source: SRC-TCD-CAL-FINANCE
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-BEGLEY
+    name: Begley Studentships in medicine (Trinity)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 114
+    primary_source: SRC-TCD-CAL-FINANCE
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-BIGGER
+    name: J. W. Bigger Memorial Scholarship in medicine (Trinity)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 115
+    primary_source: SRC-TCD-CAL-FINANCE
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-TEMPLE
+    name: Temple Scholarship for women in medicine (Trinity)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 116
+    primary_source: SRC-TCD-CAL-FINANCE
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-PLUNKETT
+    name: Nóirín Plunkett Scholarship (Trinity)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 117
+    primary_source: SRC-TCD-CAL-FINANCE
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-BOLAND-BUDD
+    name: Ann Boland and Ann Budd Scholarship (Trinity)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 118
+    primary_source: SRC-TCD-CAL-FINANCE
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-SKEFFINGTON
+    name: Owen Sheehy Skeffington Maintenance Grant for French (Trinity)
+    jurisdiction: ROI
+    benefit_type: grant
+    category: bursary
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 119
+    primary_source: SRC-TCD-CAL-FINANCE
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-SPORT
+    name: Trinity Sport Scholarship
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 120
+    primary_source: SRC-TCD-SPORT
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-GAA-FOOTBALL
+    name: Trinity GAA Football Scholarship
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 121
+    primary_source: SRC-TCD-SPORT
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-GAA-GPA
+    name: Trinity GAA/GPA Enhanced Sport Scholarship
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 122
+    primary_source: SRC-TCD-SPORT
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-ROWING
+    name: Trinity Rowing Scholarship
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 123
+    primary_source: SRC-TCD-SPORT
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-EUROPEAN
+    name: European Excellence Postgraduate Scholarship (Trinity)
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 124
+    primary_source: SRC-TCD-EU-EXCELLENCE
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-E3
+    name: E3 Balanced Solutions Postgraduate Scholarship (Trinity)
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: prospective
+    discretionary: true
+    priority: 125
+    primary_source: SRC-TCD-E3
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-MAXWELL
+    name: Constantia Maxwell Scholarship (Trinity)
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 126
+    primary_source: SRC-TCD-MAXWELL
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-LAW-FINANCE
+    name: MSc Law and Finance Scholarship (Trinity)
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 127
+    primary_source: SRC-TCD-LAW-FINANCE
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-ECONOMICS
+    name: MSc in Economics Scholarship (Trinity)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 128
+    primary_source: SRC-TCD-ECON-MSC
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-CLANCY
+    name: Bridget Clancy Scholarship in theology (Trinity)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 129
+    primary_source: SRC-TCD-LOYOLA
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-LOYOLA
+    name: Loyola Institute scholarships in Christian Theology (Trinity)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 130
+    primary_source: SRC-TCD-LOYOLA
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec (2026-27). Five awards on one page, in one record. The forms are Word files
+      and were not read.
+
+  - id: SCH-ROI-TCD-MBA-MERIT
+    name: Trinity MBA Merit Scholarship
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: prospective
+    discretionary: true
+    priority: 131
+    primary_source: SRC-TCD-MBA-MERIT
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-MBA-30CLUB
+    name: Trinity MBA 30% Club Scholarship for Women in Leadership
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: prospective
+    discretionary: true
+    priority: 132
+    primary_source: SRC-TCD-MBA-30CLUB
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-MBA-MCDERMOTT
+    name: Dr Séamus McDermott Entrepreneurial Scholarship (Trinity MBA)
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: prospective
+    discretionary: true
+    priority: 133
+    primary_source: SRC-TCD-MBA-MCDERMOTT
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-MBA-IMPACT
+    name: Trinity MBA Social Impact Scholarship
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: prospective
+    discretionary: true
+    priority: 134
+    primary_source: SRC-TCD-MBA-IMPACT
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-MBA-ALUMNI
+    name: Trinity MBA Alumni Bursary
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: prospective
+    discretionary: true
+    priority: 135
+    primary_source: SRC-TCD-MBA-ALUMNI
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-MBA-CUNNINGHAM
+    name: Tom Cunningham Trust Scholarship (Trinity MBA)
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: prospective
+    discretionary: true
+    priority: 136
+    primary_source: SRC-TCD-MBA-CUNNINGHAM
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-MINCHIN
+    name: Minchin Bursary (Trinity)
+    jurisdiction: ROI
+    benefit_type: grant
+    category: bursary
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 137
+    primary_source: SRC-TCD-CAL-FINANCE
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-MACKAY-WILSON
+    name: Mackay Wilson Fund (Trinity)
+    jurisdiction: ROI
+    benefit_type: grant
+    category: bursary
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 138
+    primary_source: SRC-TCD-CAL-FINANCE
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).

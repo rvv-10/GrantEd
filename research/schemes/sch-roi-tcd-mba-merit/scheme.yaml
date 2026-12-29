@@ -1,0 +1,18 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TCD-MBA-MERIT
+name: Trinity MBA Merit Scholarship
+organisation: ORG-TCD
+jurisdiction: ROI
+category: scholarship
+benefit_type: fee_payment
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tcd.ie/business/programmes/mba/full-time-mba/fees--scholarships/the-trinity-mba-merit-scholarship/
+description: €8,000 to €10,000 off the fees, for strong applicants to the Trinity MBA.
+description_source:
+  source: SRC-TCD-MBA-MERIT
+  locator: Opening section
+  quote: "celebrates candidates whose professional success, personal achievements and leadership potential distinguish them"

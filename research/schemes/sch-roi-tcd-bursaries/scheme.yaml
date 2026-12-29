@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TCD-BURSARIES
+name: Undergraduate bursaries (Trinity)
+organisation: ORG-TCD
+jurisdiction: ROI
+category: bursary
+benefit_type: grant
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tcd.ie/seniortutor/undergraduate-students/financial-assistance/benefactions
+description: >-
+  One form for Trinity's bursaries for undergraduates who are short of money. Some are for certain
+  courses, for later years or for student parents. One is for anyone else who needs it.
+description_source:
+  source: SRC-TCD-BURSARIES
+  locator: "1 The bursaries"
+  quote: "Money to help undergraduate students in financial need. One application covers several funds."

@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TCD-KINSELLA
+name: Kinsella Scholarship for engineering students (Trinity)
+organisation: ORG-TCD
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tcd.ie/media/tcd/calendar/undergraduate-studies/prizes-and-other-awards.pdf
+description: >-
+  €6,000 a year for the rest of your degree, for second-year engineering students who did well in
+  first year.
+description_source:
+  source: SRC-TCD-CAL-PRIZES
+  locator: Eric and Barbara Kinsella Scholarships
+  quote: "established these scholarships to support talented engineering students to reach their full potential while studying at Trinity College Dublin"

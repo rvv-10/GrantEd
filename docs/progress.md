@@ -102,7 +102,7 @@ The deployment days wait for the owner, so these came forward.
 The owner asked for DCU, TU Dublin and Maynooth funding in v1.0, then approved a plan that starts with this research. Trinity joined it later the same day. Design and security come after it. Claude read the go-ahead as covering three more national schemes that the plan offered: SUSI's postgraduate grant, the accommodation fund for Traveller, Roma and care-experienced students, and Uversity.
 
 - [x] DCU, Maynooth and TU Dublin added as colleges, with the national funds each takes part in (29 Dec)
-- [x] The national schemes recorded, as four records: SUSI's fee and maintenance grants have different rules (29 Dec). None is verified
+- [x] The national schemes recorded, as four records: SUSI's fee and maintenance grants have different rules (29 Dec). Only Uversity is verified
 - [ ] The three universities' own awards: screened and drafted by three agents, then every record reviewed by Claude against its quotes
   - [x] DCU: 168 awards screened, 15 recorded (29 Dec). Most of the others are only a name on a list, so they're logged as needing evidence
   - [x] Maynooth: 114 awards screened, 27 recorded (29 Dec)
@@ -111,17 +111,17 @@ The owner asked for DCU, TU Dublin and Maynooth funding in v1.0, then approved a
 - [x] The DCU Educational Trust's and NUI's own sites read (29 Dec): 32 awards that were only a name are now explained, and 3 more schemes recorded. DCU's list is down from 103 awards needing evidence to 73
 - [ ] Trinity College Dublin, added by the owner on 29 Dec, with the same process as the other three:
   - [x] Added as a college, with the four national funds it takes part in (29 Dec)
-  - [ ] Its funding pages read, and every award screened
-  - [ ] Records for the awards where Trinity publishes who can apply, and its 10-item checklist
+  - [x] Its funding pages and its Calendar read, and 93 entries screened (29 Dec). Two of them group about 365 small prizes and postgraduate awards
+  - [x] 42 awards recorded, and the 10-item checklist filled (29 Dec). None is verified
 - [ ] Second read of every new page, at least 24 hours after the first, then verification
 
 ## Status by component
 
 | Component | Status |
 | --- | --- |
-| Research database | Implemented as Git registers and validated in CI: 287 sources, 89 version files (88 schemes), 90 schemes in the inventory. 16 version files are verified by Claude (ADR 0010). `SCH-ROI-RTC` 2027 waits for Revenue's 2027 claim page, and everything else recorded on 29 Dec waits for its second read. Nothing is published |
+| Research database | Implemented as Git registers and validated in CI: 353 sources, 131 version files (130 schemes), 132 schemes in the inventory. 16 version files are verified by Claude (ADR 0010). `SCH-ROI-RTC` 2027 waits for Revenue's 2027 claim page, and everything else recorded on 29 Dec waits for its second read. Nothing is published |
 | Data model | Implemented and tested (Days 9–10): 12 tables, two migrations that can be undone, and a loader that fills them from `research/` |
-| Eligibility engine | Implemented and tested (Day 11): rule models, operators, money bands and `evaluate`, checked against all 19 recorded rule trees, each with its own example students (Day 36) |
+| Eligibility engine | Implemented and tested (Day 11): rule models, operators, money bands and `evaluate`, checked against all 134 recorded rule trees, each with its own example students (Day 36) |
 | API | Implemented and tested: health check (Day 8), `POST /api/v1/eligibility/evaluate` (Day 12), `GET /api/v1/schemes` and `/schemes/{id}` (Day 13), `POST /api/v1/eligibility/questions` (Day 16), and `GET /api/v1/admin/review` (Days 31–32). Read-only, with no answer in any log or query |
 | Frontend | Home page and error pages (Day 15), the questionnaire (Day 16), the results, with reasons, deadlines, amounts and sources (Days 17–18), and the schemes, with search, filters and a page each (Day 19). Reviewed for phones, keyboard and screen readers (Day 20). Implemented and tested, also end to end in a real browser (Day 21) |
 | Source checker | Implemented and tested, and run once by hand against the 94 pages it can read (29 Dec). The first run on GitHub opened [issue 61](https://github.com/rvv-10/GrantEd/issues/61), with the same three pages |
@@ -129,7 +129,7 @@ The owner asked for DCU, TU Dublin and Maynooth funding in v1.0, then approved a
 
 ## Open research questions
 
-The only copy is `research/questions.yaml` (ADR 0005). All are resolved.
+The only copy is `research/questions.yaml` (ADR 0005). One is open: Q-011, how much Trinity's Reid Entrance Exhibition is worth.
 
 ## Waiting for the owner
 
@@ -166,6 +166,17 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-29 (Trinity College Dublin)
+- **Owner decided:** Trinity joins the college research, with the same process as the other three. They also made `frontend` and `e2e` required checks on `main`
+- **Screened:** 93 entries: 67 are open to students from the Republic or Northern Ireland, 18 need evidence and 8 are only for others. **Recorded:** 42 awards, from hardship funds to MBA scholarships (drafted, not verified). 66 new official pages
+- **For students from Northern Ireland:** the Titanic Belfast scholarship is only for them, and the Ekenhead scholarship is only for County Antrim
+- **Decided:** hundreds of exam prizes share one entry, because nobody applies for them. PhD awards are screened and not recorded, as at the other colleges
+- **Decided:** Trinity calls its income limits "guides, not hard barriers", so its bursaries never give a no because of income
+- **Found:** Trinity's own pages disagree with each other. The Reid award is €9,000 on one page and €6,000 on another (Q-011, open). For the MBA scholarship with two closing dates, the record uses the earlier one
+- **Learned:** why a rule book isn't always the newest source; why a limit that the college calls a guide can't be a firm no
+- **Closing soon:** Trinity's undergraduate bursaries, 11 January 2027
+- **Next task:** 30 Dec, from 15:45 UTC: the second reads, SFNI's fees-only pages first. Trinity's come last, late that evening
 
 ### 2026-12-29 (three universities and four national schemes)
 - **Owner decided:** DCU, TU Dublin and Maynooth join v1.0, and research comes before design and security

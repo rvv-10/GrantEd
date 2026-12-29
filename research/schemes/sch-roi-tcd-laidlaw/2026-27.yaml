@@ -1,0 +1,131 @@
+# Laidlaw Trailblazers: Women in Leadership (Trinity), academic year 2026/27. Drafted by Claude on
+# 2026-12-29 (ADR 0005). The page doesn't give the year's first and last day, so the dates are
+# SUSI's. That is an interpretation.
+
+scheme: SCH-ROI-TCD-LAIDLAW
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-TCD-LAIDLAW
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: First-year students in 2026/27
+      opens: not_stated
+      closes: not_stated
+  closes_rule: It opened in September 2026 and closed in October 2026. The page gives no days.
+  closes_rule_source:
+    source: SRC-TCD-LAIDLAW
+    locator: How do I apply?
+    quote: "will close in October 2026"
+  method: Email TAPundergraduates@tcd.ie to ask how to apply.
+  method_source:
+    source: SRC-TCD-LAIDLAW
+    locator: How do I apply?
+    quote: "Applicants who meet the necessary criteria will be assessed by a Trinity Access Programmes staff panel."
+  url: https://www.tcd.ie/trinityaccess/student-supports/financial-assistance/laidlaw-trailblazer-scholarship/
+  required_documents: not_stated
+
+amounts:
+  - component: scholarship
+    amount: 2500
+    amount_type: exact
+    currency: EUR
+    benefit_type: scholarship
+    paid_to: student
+    frequency: per_academic_year
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    calculation_note: Paid each year for the length of your course.
+    source: SRC-TCD-LAIDLAW
+    locator: Opening section
+    quote: "Chosen students will receive €2,500 each academic year for the length of their course/degree."
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_trinity
+            plain_english: You're studying at Trinity College Dublin, or you will be.
+            field: college
+            operator: equals
+            value: tcd
+            basis: official
+            source: SRC-TCD-LAIDLAW
+            locator: Eligibility Criteria
+            quote: "you must identify as female and be a registered student at Trinity College Dublin"
+        - condition:
+            id: undergraduate
+            plain_english: You're an undergraduate.
+            field: study_level
+            operator: equals
+            value: undergraduate
+            basis: interpretation
+            source: SRC-TCD-LAIDLAW
+            locator: Eligibility Criteria
+            quote: "Students will be selected from STEM / Business / Law / Arts undergraduate courses and the Foundation Course."
+            note: >-
+              The Trinity Access foundation course counts too. GrantEd treats it as undergraduate.
+        - condition:
+            id: first_year
+            plain_english: You're in, or about to start, the first year of your course.
+            field: is_first_year
+            operator: equals
+            value: true
+            basis: official
+            source: SRC-TCD-LAIDLAW
+            locator: Eligibility Criteria
+            quote: "1st year– Mature students 1st year – HEAR (school leaver) students 1st year – Graduate of Further Education & Training Colleges"
+        - condition:
+            id: woman
+            plain_english: You identify as female.
+            field: is_woman
+            operator: equals
+            value: true
+            basis: official
+            source: SRC-TCD-LAIDLAW
+            locator: Eligibility Criteria
+            quote: "To be eligible for this programme you must identify as female"
+            note: GrantEd asks this as an optional question.
+        - manual:
+            id: entry_route
+            kind: check
+            plain_english: >-
+              You're a mature student, you came in through HEAR, or you came from a further
+              education (FET) college.
+            basis: official
+            source: SRC-TCD-LAIDLAW
+            locator: Eligibility Criteria
+            quote: "1st year– Mature students 1st year – HEAR (school leaver) students 1st year – Graduate of Further Education & Training Colleges"
+        - manual:
+            id: under_represented
+            kind: check
+            plain_english: >-
+              You're from a social or economic background that's under-represented in college.
+            basis: official
+            source: SRC-TCD-LAIDLAW
+            locator: Eligibility Criteria
+            quote: "Applicants must come from socio economic groups which are under-represented in higher education"
+        - manual:
+            id: course
+            kind: check
+            plain_english: >-
+              Your course is in science, technology, engineering, maths, business, law or arts, or
+              is the Foundation Course. Health sciences don't count.
+            basis: official
+            source: SRC-TCD-LAIDLAW
+            locator: Eligibility Criteria
+            quote: "Students will be selected from STEM / Business / Law / Arts undergraduate courses and the Foundation Course. Health Science subjects are excluded."

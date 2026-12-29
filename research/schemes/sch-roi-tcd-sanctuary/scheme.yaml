@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TCD-SANCTUARY
+name: University of Sanctuary Undergraduate Scholarship (Trinity)
+organisation: ORG-TCD
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tcd.ie/study/undergraduate/scholarships-funding/university-of-sanctuary/
+description: >-
+  Fees, a yearly payment, a laptop and food on campus, for people in the international protection
+  system who start a degree at Trinity.
+description_source:
+  source: SRC-TCD-SANCTUARY
+  locator: Opening section
+  quote: "supports students currently in Ireland in the Irish International Protection system who have completed the Irish Leaving Certificate or a further education qualification"

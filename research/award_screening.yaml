@@ -20,6 +20,10 @@
 #
 # DCU (29 Dec): every award named on DCU's scholarship lists and funding pages. Some lists give only a
 # name, so those awards are needs_evidence unless the DCU Educational Trust's page explains them.
+#
+# Trinity (29 Dec): every award on its funding pages and in the three parts of its Calendar that list
+# awards. Prizes for exam results, old hardship funds and small postgraduate awards are grouped, one
+# entry for each kind, because nobody applies to them one by one.
 awards:
   - id: qub-student-support-fund
     name: "Student Support Fund (DfE)"
@@ -5681,3 +5685,1360 @@ awards:
       - source: SRC-NUI-PRIZES
         locator: "Graduate Prizes"
         quote: "All of these awards are nomination-based; students cannot apply directly for these awards."
+
+  - id: tcd-bursaries
+    name: "Undergraduate bursaries"
+    institution: INST-ROI-TCD
+    level: ug
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: >-
+      Recorded as SCH-ROI-TCD-BURSARIES. Lennox, Purser, Jackie Akerele and SAF bursaries, on one
+      form. No residence or nationality rule is given.
+    evidence:
+      - source: SRC-TCD-BURSARIES
+        locator: "2 Who should apply"
+        quote: "You are a Trinity undergraduate and costs are hard to meet."
+
+  - id: tcd-hardship
+    name: "Student Hardship Fund"
+    institution: INST-ROI-TCD
+    level: ug_pg
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: >-
+      Recorded as SCH-ROI-TCD-HARDSHIP. Also covers the older named funds that the same committee
+      gives out.
+    evidence:
+      - source: SRC-TCD-CAL-FINANCE
+        locator: "Student Hardship Fund"
+        quote: "A fund supported by College from which the Financial Assistance Committee can assist any student having a financial crisis."
+
+  - id: tcd-levy-waiver
+    name: "Student levy waiver"
+    institution: INST-ROI-TCD
+    level: ug_pg
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: Recorded as SCH-ROI-TCD-LEVY-WAIVER. No residence or nationality rule is given.
+    evidence:
+      - source: SRC-TCD-WAIVERS
+        locator: "Student Levy Charge (SLC) Waiver"
+        quote: "Students can apply for a waiver of their SLC for the current academic year."
+
+  - id: tcd-disability-rooms
+    name: "Disabled Student Accommodation Bursary"
+    institution: INST-ROI-TCD
+    level: ug_pg
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: Recorded as SCH-ROI-TCD-DISABILITY-ROOMS. No residence or nationality rule is given.
+    evidence:
+      - source: SRC-TCD-ROOM-BURSARY
+        locator: "Eligibility Criteria"
+        quote: "You must have accepted an offer of campus accommodation (including Trinity Hall)"
+
+  - id: tcd-tap-scholarship
+    name: "TAP Student Scholarship Fund"
+    institution: INST-ROI-TCD
+    level: ug
+    amount: "€1,000 to €5,000 a year"
+    ni: conditional
+    roi: open_to_all
+    decision: include
+    why: >-
+      Recorded as SCH-ROI-TCD-TAP-SCHOLARSHIP. Only for TAP students. HEAR, the main way in, is an
+      Irish school-leaver scheme.
+    evidence:
+      - source: SRC-TCD-TAP-FINANCE
+        locator: "Opening section"
+        quote: "Trinity Access Programme students are those students who are currently enrolled in undergraduate courses"
+
+  - id: tcd-laidlaw
+    name: "Laidlaw Trailblazers: Women in Leadership"
+    institution: INST-ROI-TCD
+    level: ug
+    amount: "€2,500 a year"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: Recorded as SCH-ROI-TCD-LAIDLAW. No residence or nationality rule is given.
+    evidence:
+      - source: SRC-TCD-LAIDLAW
+        locator: "Eligibility Criteria"
+        quote: "you must identify as female and be a registered student at Trinity College Dublin"
+
+  - id: tcd-traveller
+    name: "Gisele Schmidt Scholars Fund for Travellers"
+    institution: INST-ROI-TCD
+    level: ug_pg
+    amount: "€1,500 a year"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: Recorded as SCH-ROI-TCD-TRAVELLER. No residence or nationality rule is given.
+    evidence:
+      - source: SRC-TCD-CAL-PRIZES
+        locator: "Gisele Schmidt Scholars Fund for Travellers"
+        quote: "an undergraduate or postgraduate student from the Traveller community studying in Trinity College"
+
+  - id: tcd-sanctuary
+    name: "University of Sanctuary Undergraduate Scholarship"
+    institution: INST-ROI-TCD
+    level: ug
+    amount: "fees, a stipend and a laptop"
+    ni: excluded
+    roi: conditional
+    decision: include
+    why: >-
+      Recorded as SCH-ROI-TCD-SANCTUARY. Only for people in the Republic's international protection
+      system.
+    evidence:
+      - source: SRC-TCD-SANCTUARY
+        locator: "Opening section"
+        quote: "supports students currently in Ireland in the Irish International Protection system"
+
+  - id: tcd-titanic
+    name: "Titanic Belfast – Trinity Undergraduate Scholarship"
+    institution: INST-ROI-TCD
+    level: ug
+    amount: "€5,000 a year"
+    ni: stated
+    roi: excluded
+    decision: include
+    why: Recorded as SCH-ROI-TCD-TITANIC. Only for students from Northern Ireland.
+    evidence:
+      - source: SRC-TCD-TITANIC
+        locator: "Scholarship Eligibility"
+        quote: "Applicants must have been ‘ordinarily resident’ in Northern Ireland prior to commencing their degree."
+
+  - id: tcd-foundation
+    name: "Foundation and Non-Foundation Scholarship"
+    institution: INST-ROI-TCD
+    level: ug
+    amount: "fees, a room, meals and €253.95 a year"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: Recorded as SCH-ROI-TCD-FOUNDATION. No residence or nationality rule is given.
+    evidence:
+      - source: SRC-TCD-SCHOL
+        locator: "Opening section"
+        quote: "Students in their Senior Freshman year are eligible to take the Foundation Scholarship examinations."
+
+  - id: tcd-sizarship
+    name: "Sizarship"
+    institution: INST-ROI-TCD
+    level: ug
+    amount: "free evening meals"
+    ni: stated
+    roi: stated
+    decision: include
+    why: Recorded as SCH-ROI-TCD-SIZARSHIP. Entrance Exhibitions name schools in Northern Ireland.
+    evidence:
+      - source: SRC-TCD-CAL-ENTRANCE
+        locator: "Entrance Exhibitions"
+        quote: "Students admitted on the basis of public examination results while attending secondary schools in Northern Ireland"
+
+  - id: tcd-reid
+    name: "Reid Entrance Exhibition"
+    institution: INST-ROI-TCD
+    level: ug
+    amount: "€9,000 a year (the Calendar says €6,000)"
+    ni: excluded
+    roi: conditional
+    decision: include
+    why: Recorded as SCH-ROI-TCD-REID. Only for people from County Kerry.
+    evidence:
+      - source: SRC-TCD-REID
+        locator: "Reid Entrance Exhibition (Co. Kerry)"
+        quote: "open only to students of limited means and who are natives of County Kerry"
+
+  - id: tcd-kinsella
+    name: "Kinsella Scholarship for engineering students"
+    institution: INST-ROI-TCD
+    level: ug
+    amount: "€6,000 a year"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: Recorded as SCH-ROI-TCD-KINSELLA. No residence or nationality rule is given.
+    evidence:
+      - source: SRC-TCD-CAL-PRIZES
+        locator: "Eric and Barbara Kinsella Scholarships"
+        quote: "talented engineering students to reach their full potential while studying at Trinity College Dublin"
+
+  - id: tcd-ekenhead
+    name: "Ekenhead Scholarship"
+    institution: INST-ROI-TCD
+    level: ug
+    amount: "not_stated"
+    ni: conditional
+    roi: excluded
+    decision: include
+    why: Recorded as SCH-ROI-TCD-EKENHEAD. Only for people from County Antrim.
+    evidence:
+      - source: SRC-TCD-CAL-PRIZES
+        locator: "Ekenhead Scholarship"
+        quote: "The award is open to students of limited means, academic merit, natives of the county of Antrim"
+
+  - id: tcd-gwynn-prize
+    name: "Lucy Gwynn Prize"
+    institution: INST-ROI-TCD
+    level: ug
+    amount: "€1,207, once"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: Recorded as SCH-ROI-TCD-GWYNN-PRIZE. No residence or nationality rule is given.
+    evidence:
+      - source: SRC-TCD-CAL-PRIZES
+        locator: "Lucy Gwynn Prize"
+        quote: "a Junior Sophister woman student for distinction in her College course"
+
+  - id: tcd-religion
+    name: "Bradshaw and Downes Exhibitions for religion students"
+    institution: INST-ROI-TCD
+    level: ug_pg
+    amount: "€1,100 and €2,000"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: Recorded as SCH-ROI-TCD-RELIGION. No residence or nationality rule is given.
+    evidence:
+      - source: SRC-TCD-CAL-FINANCE
+        locator: "Religion, Bradshaw Exhibition"
+        quote: "It is awarded by the School of Religion, Theology, and Peace Studies, in consultation with the Financial Assistance Committee"
+
+  - id: tcd-law-fund
+    name: "Law Students' Quatercentenary Fund"
+    institution: INST-ROI-TCD
+    level: ug_pg
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: Recorded as SCH-ROI-TCD-LAW-FUND. No residence or nationality rule is given.
+    evidence:
+      - source: SRC-TCD-CAL-FINANCE
+        locator: "Law, Law Students’ Quatercentenary Fund"
+        quote: "The award will be made by the Law School in consultation with the Senior Tutor’s Office."
+
+  - id: tcd-begley
+    name: "Begley Studentships in medicine"
+    institution: INST-ROI-TCD
+    level: ug
+    amount: "€3,809.21 a year for 3 years"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: Recorded as SCH-ROI-TCD-BEGLEY. No residence or nationality rule is given.
+    evidence:
+      - source: SRC-TCD-CAL-FINANCE
+        locator: "Medicine, Begley Studentships"
+        quote: "on the recommendation of the School of Medicine committee"
+
+  - id: tcd-bigger
+    name: "J. W. Bigger Memorial Scholarship in medicine"
+    institution: INST-ROI-TCD
+    level: ug
+    amount: "€1,269.74, once"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: Recorded as SCH-ROI-TCD-BIGGER. Students of Irish birth or parentage come first.
+    evidence:
+      - source: SRC-TCD-CAL-FINANCE
+        locator: "Medicine, J. W. Bigger Memorial Scholarship"
+        quote: "on the nomination of the School of Medicine committee"
+
+  - id: tcd-temple
+    name: "Temple Scholarship for women in medicine"
+    institution: INST-ROI-TCD
+    level: ug
+    amount: "about €2,000"
+    ni: stated
+    roi: stated
+    decision: include
+    why: Recorded as SCH-ROI-TCD-TEMPLE. "From Ireland or the UK" takes in both.
+    evidence:
+      - source: SRC-TCD-CAL-FINANCE
+        locator: "Medicine, Temple Scholarship"
+        quote: "a female medical student(s) from Ireland or the UK"
+
+  - id: tcd-plunkett
+    name: "Nóirín Plunkett Scholarship"
+    institution: INST-ROI-TCD
+    level: ug
+    amount: "up to €1,500 a year"
+    ni: excluded
+    roi: conditional
+    decision: include
+    why: Recorded as SCH-ROI-TCD-PLUNKETT. Only for women from the Republic of Ireland.
+    evidence:
+      - source: SRC-TCD-CAL-FINANCE
+        locator: "Nóirín Plunkett Scholarship"
+        quote: "is to be awarded to female students from the Republic of Ireland"
+
+  - id: tcd-boland-budd
+    name: "Ann Boland and Ann Budd Scholarship"
+    institution: INST-ROI-TCD
+    level: ug
+    amount: "€1,000 a year"
+    ni: conditional
+    roi: open_to_all
+    decision: include
+    why: Recorded as SCH-ROI-TCD-BOLAND-BUDD. Only for TAP students.
+    evidence:
+      - source: SRC-TCD-CAL-FINANCE
+        locator: "Languages, Literatures and Cultural Studies, Ann Boland and Ann Budd Memorial Scholarship"
+        quote: "to pursue a four year course in the School of Languages, Literatures and Cultural Studies"
+
+  - id: tcd-skeffington
+    name: "Owen Sheehy Skeffington Maintenance Grant for French"
+    institution: INST-ROI-TCD
+    level: ug
+    amount: "about €2,000"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: Recorded as SCH-ROI-TCD-SKEFFINGTON. No residence or nationality rule is given.
+    evidence:
+      - source: SRC-TCD-CAL-FINANCE
+        locator: "French, Owen Sheehy Skeffington Memorial Awards"
+        quote: "The maintenance grant will be awarded to a Senior Fresh or Junior Sophister student of French in Trinity College"
+
+  - id: tcd-sport
+    name: "Trinity Sport Scholarship"
+    institution: INST-ROI-TCD
+    level: ug_pg
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: Recorded as SCH-ROI-TCD-SPORT. No residence or nationality rule is given.
+    evidence:
+      - source: SRC-TCD-SPORT
+        locator: "Criteria"
+        quote: "All applicants must satisfy the normal entry requirements of the University and have been offered a place on a course in Trinity."
+
+  - id: tcd-gaa-football
+    name: "Trinity GAA Football Scholarship"
+    institution: INST-ROI-TCD
+    level: ug
+    amount: "€10,000 a year"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: Recorded as SCH-ROI-TCD-GAA-FOOTBALL. No residence or nationality rule is given.
+    evidence:
+      - source: SRC-TCD-SPORT
+        locator: "Trinity GAA Football Scholarship"
+        quote: "who are pursuing an undergraduate course in Trinity for the 2026/2027 academic year"
+
+  - id: tcd-gaa-gpa
+    name: "Trinity GAA/GPA Enhanced Sport Scholarship"
+    institution: INST-ROI-TCD
+    level: pg
+    amount: "€5,000"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: Recorded as SCH-ROI-TCD-GAA-GPA. No residence or nationality rule is given.
+    evidence:
+      - source: SRC-TCD-SPORT
+        locator: "Trinity GAA/GPA Enhanced Sport Scholarship"
+        quote: "Be pursuing a postgraduate course at Trinity."
+
+  - id: tcd-rowing
+    name: "Trinity Rowing Scholarship"
+    institution: INST-ROI-TCD
+    level: ug_pg
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: Recorded as SCH-ROI-TCD-ROWING. No residence or nationality rule is given.
+    evidence:
+      - source: SRC-TCD-SPORT
+        locator: "Trinity Rowing Scholarships"
+        quote: "Open to applicants pursuing an undergraduate course in Trinity for the 2026/2027 academic year"
+
+  - id: tcd-european
+    name: "European Excellence Postgraduate Scholarship"
+    institution: INST-ROI-TCD
+    level: pg
+    amount: "€2,000"
+    ni: conditional
+    roi: stated
+    decision: include
+    why: >-
+      Recorded as SCH-ROI-TCD-EUROPEAN. Needs EU fees. A student from Northern Ireland has to check
+      their fee status.
+    evidence:
+      - source: SRC-TCD-EU-EXCELLENCE
+        locator: "Scholarship Eligibility"
+        quote: "Applicants must have an EU fee status"
+
+  - id: tcd-e3
+    name: "E3 Balanced Solutions Postgraduate Scholarship"
+    institution: INST-ROI-TCD
+    level: pg
+    amount: "€2,000 to €5,000"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: Recorded as SCH-ROI-TCD-E3. The undergraduate version is only for non-EU fees.
+    evidence:
+      - source: SRC-TCD-E3
+        locator: "Scholarships"
+        quote: "Students with an offer from an E3 undergraduate or postgraduate programme may wish to apply for one of our scholarships."
+
+  - id: tcd-maxwell
+    name: "Constantia Maxwell Scholarship"
+    institution: INST-ROI-TCD
+    level: pg
+    amount: "€3,000"
+    ni: stated
+    roi: stated
+    decision: include
+    why: Recorded as SCH-ROI-TCD-MAXWELL. "EU and Non-EU" takes in both.
+    evidence:
+      - source: SRC-TCD-MAXWELL
+        locator: "Eligibility"
+        quote: "This scholarship is available to new entrants (EU and Non-EU) to any of our taught M.Phil. courses, for admission in 2026/27."
+
+  - id: tcd-law-finance
+    name: "MSc Law and Finance Scholarship"
+    institution: INST-ROI-TCD
+    level: pg
+    amount: "€5,000"
+    ni: stated
+    roi: stated
+    decision: include
+    why: Recorded as SCH-ROI-TCD-LAW-FINANCE. "EU and Non-EU" takes in both.
+    evidence:
+      - source: SRC-TCD-LAW-FINANCE
+        locator: "Eligibility"
+        quote: "This scholarship is available to new entrants (EU and Non-EU) to MSc Law and Finance degree programme."
+
+  - id: tcd-economics
+    name: "MSc in Economics Scholarship"
+    institution: INST-ROI-TCD
+    level: pg
+    amount: "€500 to €1,000"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: Recorded as SCH-ROI-TCD-ECONOMICS. No residence or nationality rule is given.
+    evidence:
+      - source: SRC-TCD-ECON-MSC
+        locator: "How to Apply"
+        quote: "Scholarships are open only to those registered as full-time MSc students at Trinity College Dublin."
+
+  - id: tcd-clancy
+    name: "Bridget Clancy Scholarship in theology"
+    institution: INST-ROI-TCD
+    level: pg
+    amount: "€15,000"
+    ni: conditional
+    roi: stated
+    decision: include
+    why: >-
+      Recorded as SCH-ROI-TCD-CLANCY. Needs Irish nationality, which many students from Northern
+      Ireland have.
+    evidence:
+      - source: SRC-TCD-LOYOLA
+        locator: "The Bridget Clancy Scholarship"
+        quote: "This scholarship is for women who are Irish nationals."
+
+  - id: tcd-loyola
+    name: "Loyola Institute scholarships in Christian Theology"
+    institution: INST-ROI-TCD
+    level: pg
+    amount: "€1,000 to €10,160"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: Recorded as SCH-ROI-TCD-LOYOLA. No residence or nationality rule is given.
+    evidence:
+      - source: SRC-TCD-LOYOLA
+        locator: "Loyola Trust Scholarships"
+        quote: "one must separately submit an application for the M.Phil. in Christian Theology, using the central Trinity College application system"
+
+  - id: tcd-mba-merit
+    name: "Trinity MBA Merit Scholarship"
+    institution: INST-ROI-TCD
+    level: pg
+    amount: "€8,000 to €10,000"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: Recorded as SCH-ROI-TCD-MBA-MERIT. No residence or nationality rule is given.
+    evidence:
+      - source: SRC-TCD-MBA-MERIT
+        locator: "Terms and Conditions, Eligible Programmes"
+        quote: "The scholarship is open to successful applicants who have secured admission to one of the following Trinity Business School programmes: Full-time MBA Executive MBA Flexible Executive MBA"
+
+  - id: tcd-mba-30club
+    name: "Trinity MBA 30% Club Scholarship for Women in Leadership"
+    institution: INST-ROI-TCD
+    level: pg
+    amount: "€18,000"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: Recorded as SCH-ROI-TCD-MBA-30CLUB. No residence or nationality rule is given.
+    evidence:
+      - source: SRC-TCD-MBA-30CLUB
+        locator: "Terms and Conditions, Eligible Programmes"
+        quote: "The scholarship is open to successful applicants who have secured admission to one of the following Trinity Business School programmes: Full-time MBA Executive MBA Flexible Executive MBA"
+
+  - id: tcd-mba-impact
+    name: "Trinity MBA Social Impact Scholarship"
+    institution: INST-ROI-TCD
+    level: pg
+    amount: "€10,000"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: Recorded as SCH-ROI-TCD-MBA-IMPACT. No residence or nationality rule is given.
+    evidence:
+      - source: SRC-TCD-MBA-IMPACT
+        locator: "Terms and Conditions, Eligible Programmes"
+        quote: "The scholarship is open to successful applicants who have secured admission to one of the following Trinity Business School programmes: Full-time MBA Executive MBA Flexible Executive MBA"
+
+  - id: tcd-mba-alumni
+    name: "Trinity MBA Alumni Bursary"
+    institution: INST-ROI-TCD
+    level: pg
+    amount: "€5,000"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: Recorded as SCH-ROI-TCD-MBA-ALUMNI. No residence or nationality rule is given.
+    evidence:
+      - source: SRC-TCD-MBA-ALUMNI
+        locator: "Terms and Conditions, Eligible Programmes"
+        quote: "The scholarship is open to successful applicants who have secured admission to one of the following Trinity Business School programmes: Full-time MBA Executive MBA Flexible Executive MBA"
+
+  - id: tcd-mba-cunningham
+    name: "Tom Cunningham Trust Scholarship (Trinity MBA)"
+    institution: INST-ROI-TCD
+    level: pg
+    amount: "€30,000"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: Recorded as SCH-ROI-TCD-MBA-CUNNINGHAM. No residence or nationality rule is given.
+    evidence:
+      - source: SRC-TCD-MBA-CUNNINGHAM
+        locator: "Terms and Conditions, Eligible Programmes"
+        quote: "The scholarship is open to successful applicants who have secured admission to one of the following Trinity Business School programmes: Full-time MBA Executive MBA Flexible Executive MBA"
+
+  - id: tcd-mba-mcdermott
+    name: "Dr Séamus McDermott Entrepreneurial Scholarship (Trinity MBA)"
+    institution: INST-ROI-TCD
+    level: pg
+    amount: "€15,000"
+    ni: unclear
+    roi: stated
+    decision: include
+    why: >-
+      Recorded as SCH-ROI-TCD-MBA-MCDERMOTT. "Resident in Ireland". The page doesn't say if that
+      takes in Northern Ireland.
+    evidence:
+      - source: SRC-TCD-MBA-MCDERMOTT
+        locator: "Opening section"
+        quote: "who are resident in Ireland and whose work is having a positive impact on the Irish economy or society"
+
+  - id: tcd-minchin
+    name: "Minchin Bursary"
+    institution: INST-ROI-TCD
+    level: ug
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: Recorded as SCH-ROI-TCD-MINCHIN. No residence or nationality rule is given.
+    evidence:
+      - source: SRC-TCD-CAL-FINANCE
+        locator: "Minchin Bursary"
+        quote: "Undergraduate students of the College (except those reading mathematics and/or physics) are eligible to apply for the bursary"
+
+  - id: tcd-mackay-wilson
+    name: "Mackay Wilson Fund"
+    institution: INST-ROI-TCD
+    level: ug_pg
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: Recorded as SCH-ROI-TCD-MACKAY-WILSON. No residence or nationality rule is given.
+    evidence:
+      - source: SRC-TCD-CAL-FINANCE
+        locator: "Mackay Wilson Fund"
+        quote: "A student may not receive a grant from this fund until she has completed the first year of her course in the University."
+
+  - id: tcd-entrance-exhibitions
+    name: "Entrance Exhibitions"
+    institution: INST-ROI-TCD
+    level: ug
+    amount: "a €150 book prize"
+    ni: stated
+    roi: stated
+    decision: include
+    why: >-
+      Given automatically for the best school exam results. Nobody can apply, so there is no record.
+    evidence:
+      - source: SRC-TCD-CAL-ENTRANCE
+        locator: "Entrance Exhibitions"
+        quote: "Students admitted on the basis of public examination results while attending secondary schools in Northern Ireland"
+      - source: SRC-TCD-ENTRANCE
+        locator: "Entrance exhibitions"
+        quote: "Entrance exhibitions are automatically awarded to Junior Freshmen (first year) new entrants"
+
+  - id: tcd-exam-prizes
+    name: "Prizes for exam results in the Calendar (about 300)"
+    institution: INST-ROI-TCD
+    level: ug
+    amount: "mostly under €1,000"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: >-
+      One entry for hundreds of small prizes. Nearly all go to the best marks in one subject, with
+      no form. The ones with a form and clear rules have their own entries.
+    evidence:
+      - source: SRC-TCD-CAL-PRIZES
+        locator: "Opening paragraph"
+        quote: "All the awards stated are subject to the proviso that sufficient merit must be shown."
+
+  - id: tcd-named-hardship-funds
+    name: "Older named hardship funds (about 15)"
+    institution: INST-ROI-TCD
+    level: ug
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: >-
+      Hudson, Boston, Crowe, Culverwell, Cotter, Digby, Field, Montgomery, Salmon, Span, Stearne,
+      Taverners' Cricket, Atkins, Worrall and others. Trinity's committee picks the fund from one
+      application, so SCH-ROI-TCD-HARDSHIP covers them.
+    evidence:
+      - source: SRC-TCD-CAL-FINANCE
+        locator: "I General information for applicants, 2"
+        quote: "will oversee from which fund each maintenance award is made"
+
+  - id: tcd-lucy-gwynn-fund
+    name: "Lucy Gwynn Fund"
+    institution: INST-ROI-TCD
+    level: ug
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: For second-year women in need. Paid through the same application as SCH-ROI-TCD-HARDSHIP.
+    evidence:
+      - source: SRC-TCD-CAL-FINANCE
+        locator: "Lucy Gwynn Fund"
+        quote: "for the benefit of Senior Fresh women students in need of financial help"
+
+  - id: tcd-purser-loan
+    name: "Frederick Purser Graduates' Fund"
+    institution: INST-ROI-TCD
+    level: pg
+    amount: "a loan of up to €1,200 at 1%"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: A loan to people leaving Trinity to start a career, so it isn't student support.
+    evidence:
+      - source: SRC-TCD-CAL-FINANCE
+        locator: "Frederick Purser Graduates' Fund"
+        quote: "to lend at nominal interest to graduates leaving the College"
+
+  - id: tcd-placement-bursary
+    name: "Students' Union Placement Bursary"
+    institution: INST-ROI-TCD
+    level: ug
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: needs_evidence
+    why: >-
+      For the costs of a compulsory placement. The Calendar gives no amount, date or income rule,
+      and the form wasn't found.
+    evidence:
+      - source: SRC-TCD-CAL-FINANCE
+        locator: "Students' Union Placement Bursary"
+        quote: "will assist students with costs associated with attending compulsory placement"
+
+  - id: tcd-schol-study-fund
+    name: "Foundation Scholarship Examinations Study Fund"
+    institution: INST-ROI-TCD
+    level: ug
+    amount: "€500"
+    ni: conditional
+    roi: open_to_all
+    decision: include
+    why: >-
+      For TAP students about to sit the scholarship exams. TAP emails those who can apply in
+      October, so there is no record.
+    evidence:
+      - source: SRC-TCD-CAL-FINANCE
+        locator: "Foundation Scholarship Examinations Study Fund"
+        quote: "supports Senior Fresh Trinity Access Programmes (TAP) students planning to sit the foundation scholarship examinations"
+
+  - id: tcd-beaton
+    name: "Albert E. Beaton III Scholarship"
+    institution: INST-ROI-TCD
+    level: ug
+    amount: "about €2,000 a year"
+    ni: conditional
+    roi: open_to_all
+    decision: needs_evidence
+    why: >-
+      For students in financial need, picked by TAP. The Calendar says it "will" be set up and gives
+      no date.
+    evidence:
+      - source: SRC-TCD-CAL-FINANCE
+        locator: "Albert E. Beaton, III Scholarship"
+        quote: "would be selected through an application process administered by the Trinity Access Programmes (TAP)"
+
+  - id: tcd-byrne
+    name: "Professor John G. Byrne Scholarship"
+    institution: INST-ROI-TCD
+    level: ug
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: >-
+      For under-represented students starting computer science. TAP runs it, and gives no amount,
+      date or rules.
+    evidence:
+      - source: SRC-TCD-CAL-FINANCE
+        locator: "Professor John G. Byrne Scholarship"
+        quote: "awarded annually to students from under-represented communities to attend Trinity"
+
+  - id: tcd-bennett
+    name: "John Bennett Fund"
+    institution: INST-ROI-TCD
+    level: ug
+    amount: "€750 a year"
+    ni: excluded
+    roi: conditional
+    decision: include
+    why: >-
+      Only for past pupils of the High School, Dublin. The school picks the student, so there is no
+      record.
+    evidence:
+      - source: SRC-TCD-CAL-FINANCE
+        locator: "John Bennett Fund"
+        quote: "must have been a pupil of the High School continuously for three years prior to entering the College"
+
+  - id: tcd-mcguckian
+    name: "Geraldine McGuckian Award for Mature Students"
+    institution: INST-ROI-TCD
+    level: ug_pg
+    amount: "€700 (classics) and €600 (religion)"
+    ni: open_to_all
+    roi: open_to_all
+    decision: needs_evidence
+    why: >-
+      For mature students of classics or religion. The Calendar doesn't say how to apply or by when.
+    evidence:
+      - source: SRC-TCD-CAL-FINANCE
+        locator: "Geraldine McGuckian Award for Mature Students"
+        quote: "to assist one or more deserving and merited mature student(s) at either undergraduate or postgraduate level"
+
+  - id: tcd-merle-hanna
+    name: "Merle Hanna Award in Chemistry"
+    institution: INST-ROI-TCD
+    level: ug_pg
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: >-
+      For chemistry students with a special need. The Head of School puts students forward. Nobody
+      can apply, so there is no record.
+    evidence:
+      - source: SRC-TCD-CAL-FINANCE
+        locator: "Merle Hanna Award in Chemistry"
+        quote: "The award is made on the nomination of the Head of the School of Chemistry."
+
+  - id: tcd-heffernan
+    name: "Heffernan Bursary"
+    institution: INST-ROI-TCD
+    level: pg
+    amount: "€4,000 a year"
+    ni: open_to_all
+    roi: open_to_all
+    decision: needs_evidence
+    why: >-
+      For people in need of money who want to become better secondary teachers. No date or way to
+      apply is given.
+    evidence:
+      - source: SRC-TCD-CAL-FINANCE
+        locator: "Heffernan Bursary"
+        quote: "being in need of financial assistance to enable them to undertake a course of study"
+
+  - id: tcd-rose-deegan
+    name: "Rose Deegan Fund"
+    institution: INST-ROI-TCD
+    level: ug
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: needs_evidence
+    why: >-
+      For genetics students in their last two years who are in financial difficulty. The Head of
+      Genetics decides, and no way to apply is given.
+    evidence:
+      - source: SRC-TCD-CAL-FINANCE
+        locator: "Rose Deegan Fund"
+        quote: "for the benefit of Sophister students of genetics facing financial difficulties"
+
+  - id: tcd-mcilwaine
+    name: "Carol McIlwaine Fund"
+    institution: INST-ROI-TCD
+    level: ug
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: needs_evidence
+    why: For social work students in need, in their last two years. No amount or date is given.
+    evidence:
+      - source: SRC-TCD-CAL-FINANCE
+        locator: "Carol McIlwaine Fund"
+        quote: "The income is available to assist needy students preparing for a professional qualification in social work in their Sophister years."
+
+  - id: tcd-medical-small
+    name: "Other small medical funds"
+    institution: INST-ROI-TCD
+    level: ug
+    amount: "€147 to €2,000"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: >-
+      Collins, Dowling, Glenny, Balch and O'Sullivan, and the exchange with Beirut. They pay for
+      trips abroad or are very small, so there is no record.
+    evidence:
+      - source: SRC-TCD-CAL-FINANCE
+        locator: "Medicine, John Rupert Collins Memorial Fund"
+        quote: "to help medical students who might otherwise have difficulty in meeting the cost of their education"
+
+  - id: tcd-small-entrance-awards
+    name: "Other entrance awards tied to a school or subject"
+    institution: INST-ROI-TCD
+    level: ug
+    amount: "€500 to €1,016"
+    ni: conditional
+    roi: conditional
+    decision: include
+    why: >-
+      Small old awards for pupils of certain schools or for one subject, in the Calendar. Too narrow
+      for a record.
+    evidence:
+      - source: SRC-TCD-CAL-ENTRANCE
+        locator: "Reid entrance exhibitions, paragraph before"
+        quote: "Value, €508 a year for two years."
+
+  - id: tcd-travel-awards
+    name: "Undergraduate travel awards"
+    institution: INST-ROI-TCD
+    level: ug
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: >-
+      Travel for study, such as the Canadian Studies Travel Scholarship. Not help with living costs
+      or fees, so there is no record.
+    evidence:
+      - source: SRC-TCD-CAL-PRIZES
+        locator: "Canadian Studies Travel Scholarship"
+        quote: "It is open to both undergraduates and to postgraduates of Trinity College."
+
+  - id: tcd-women-coaching
+    name: "Women in Sport coaching scholarships"
+    institution: INST-ROI-TCD
+    level: ug_pg
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: needs_evidence
+    why: Pays for a coaching course. The 2026 round is over and no date is given for another.
+    evidence:
+      - source: SRC-TCD-WOMEN-COACHING
+        locator: "News item of 9 April 2026"
+        quote: "The scholarships are open to current Trinity students to support them to obtain a Level 1 or Level 2 sports coaching qualification"
+
+  - id: tcd-pg-emergency
+    name: "Emergency Financial Assistance Scheme for postgraduates"
+    institution: INST-ROI-TCD
+    level: pg
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: needs_evidence
+    why: >-
+      The Calendar lists it for students past first year. The Postgraduate Advisory Service's page
+      doesn't mention it, so it may have been replaced by the Student Assistance Fund.
+    evidence:
+      - source: SRC-TCD-CAL-PG-AWARDS
+        locator: "Emergency Financial Assistance Scheme, 5"
+        quote: "Only students in, or about to enter their second or subsequent years on the register will be eligible."
+
+  - id: tcd-pg-calendar-awards
+    name: "Postgraduate awards of limited application (65)"
+    institution: INST-ROI-TCD
+    level: pg
+    amount: "€100 to €25,000"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: >-
+      One entry for 65 awards. Nearly all are for research degrees, travel or the best marks on a
+      course. The MBA ones have their own entries.
+    evidence:
+      - source: SRC-TCD-CAL-PG-AWARDS
+        locator: "Postgraduate Scholarships of Limited Application"
+        quote: "The scholarships listed below are awarded by the respective disciplines as listed."
+
+  - id: tcd-glynn
+    name: "Glynn Bursary"
+    institution: INST-ROI-TCD
+    level: pg
+    amount: "up to €1,000"
+    ni: open_to_all
+    roi: open_to_all
+    decision: needs_evidence
+    why: For research conferences, and sometimes for hardship. The Calendar gives no date.
+    evidence:
+      - source: SRC-TCD-CAL-PG-AWARDS
+        locator: "The Glynn Bursary, 20"
+        quote: "In exceptional circumstances, the fund will be used to assist students who are experiencing financial hardship."
+
+  - id: tcd-aisling-carroll
+    name: "Aisling Carroll Scholarship"
+    institution: INST-ROI-TCD
+    level: pg
+    amount: "€5,000"
+    ni: open_to_all
+    roi: open_to_all
+    decision: needs_evidence
+    why: >-
+      For one student on the MPhil in Music and Media Technology. No date or way to apply is given.
+    evidence:
+      - source: SRC-TCD-CAL-PG-AWARDS
+        locator: "The Aisling Carroll Scholarship, 53"
+        quote: "a candidate who is deemed a valuable addition to the M.Phil in Music and Media Technology"
+
+  - id: tcd-toss-maher
+    name: "Dr Thomas (Toss) Maher Scholarship for Addiction Recovery"
+    institution: INST-ROI-TCD
+    level: pg
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: needs_evidence
+    why: A new award with no course, amount or date given.
+    evidence:
+      - source: SRC-TCD-CAL-PG-AWARDS
+        locator: "The Dr Thomas (Toss Maher) Scholarship for Addiction Recovery, 21"
+        quote: "The scholarship seeks to support students whose aspirations align with strengthening recovery oriented and socially inclusive services in Ireland."
+
+  - id: tcd-fcca
+    name: "Trinity MBA & FCCA Pathway"
+    institution: INST-ROI-TCD
+    level: pg
+    amount: "€5,000 (six)"
+    ni: open_to_all
+    roi: open_to_all
+    decision: needs_evidence
+    why: >-
+      For members of the accountants' body ACCA. It's in the Calendar but not on the MBA's
+      scholarship page.
+    evidence:
+      - source: SRC-TCD-CAL-PG-AWARDS
+        locator: "Trinity MBA & FCCA Pathway, 41"
+        quote: "qualifies such members for one of six rolling bursaries each valued at €5,000"
+
+  - id: tcd-key-capital
+    name: "Key Capital Scholarship"
+    institution: INST-ROI-TCD
+    level: pg
+    amount: "€10,000"
+    ni: open_to_all
+    roi: open_to_all
+    decision: needs_evidence
+    why: >-
+      For the MPhil in Literary Translation. The page hasn't changed since January 2024 and shows no
+      round for 2026/27 or later.
+    evidence:
+      - source: SRC-TCD-KEY-CAPITAL
+        locator: "Key Capital Scholarships"
+        quote: "is not in receipt of any other external financial support"
+
+  - id: tcd-history-mphil
+    name: "MPhil bursaries in Histories and Humanities"
+    institution: INST-ROI-TCD
+    level: pg
+    amount: "€1,000"
+    ni: open_to_all
+    roi: open_to_all
+    decision: needs_evidence
+    why: The page is for 2026-27, but its MPhil bursaries are from an older round.
+    evidence:
+      - source: SRC-TCD-HISTORY-PG
+        locator: "M.Phil. funding opportunities"
+        quote: "also offers one bursary of 1000 euro, to be deducted from the course fees, for each of its eight M.Phil. programmes"
+
+  - id: tcd-race
+    name: "MPhil in Race, Ethnicity and Conflict scholarships"
+    institution: INST-ROI-TCD
+    level: pg
+    amount: "€1,000"
+    ni: conditional
+    roi: stated
+    decision: needs_evidence
+    why: For EU applicants. Closed since 2024/25.
+    evidence:
+      - source: SRC-TCD-RACE
+        locator: "Opening section"
+        quote: "Applications for 2024/25 are now closed."
+
+  - id: tcd-ise
+    name: "ISE Trust scholarships"
+    institution: INST-ROI-TCD
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: Named, with no rules.
+    evidence:
+      - source: SRC-TCD-ISE
+        locator: "Trust Scholarships and Prizes"
+        quote: "The Trust supports student life in ISE through the provision of scholarships"
+
+  - id: tcd-empower
+    name: "Trinity EMPOWER Government of Ireland PhD Scholarships"
+    institution: INST-ROI-TCD
+    level: pg
+    amount: "€25,000 a year and fees"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: PhD only. GrantEd's records stop at taught courses for now.
+    evidence:
+      - source: SRC-TCD-EMPOWER
+        locator: "Opening section"
+        quote: "are open to prospective PhD students and eligible current first-year PhD students"
+
+  - id: tcd-trda
+    name: "Trinity Research Doctorate Awards"
+    institution: INST-ROI-TCD
+    level: pg
+    amount: "€25,000 a year and fees"
+    ni: stated
+    roi: stated
+    decision: include
+    why: PhD only. GrantEd's records stop at taught courses for now.
+    evidence:
+      - source: SRC-TCD-CAL-PG-AWARDS
+        locator: "Section XI, 2"
+        quote: "provide an annual stipend of €25,000 and a full tuition fee waiver to both EU and nonEU fee paying students"
+
+  - id: tcd-sanctuary-phd
+    name: "Trinity Research Doctorate (Sanctuary) Award"
+    institution: INST-ROI-TCD
+    level: pg
+    amount: "€25,000 a year and fees"
+    ni: excluded
+    roi: conditional
+    decision: include
+    why: PhD only. GrantEd's records stop at taught courses for now.
+    evidence:
+      - source: SRC-TCD-SANCTUARY-PHD
+        locator: "Eligibility"
+        quote: "Applicants must be residing in the Republic of Ireland."
+
+  - id: tcd-law-phd
+    name: "School of Law research awards"
+    institution: INST-ROI-TCD
+    level: pg
+    amount: "€25,000 a year and fees"
+    ni: stated
+    roi: stated
+    decision: include
+    why: PhD only. GrantEd's records stop at taught courses for now.
+    evidence:
+      - source: SRC-TCD-LAW-RESEARCH
+        locator: "Trinity Postgraduate Research Award"
+        quote: "Open only to new entrants to the full-time research doctorate register (EU and non-EU)."
+
+  - id: tcd-economics-phd
+    name: "Economics PhD scholarships"
+    institution: INST-ROI-TCD
+    level: pg
+    amount: "€20,000 a year or more"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: PhD only. GrantEd's records stop at taught courses for now.
+    evidence:
+      - source: SRC-TCD-ECON-PHD
+        locator: "Departmental Scholarships"
+        quote: "The Department awards a number of fully funded PhD scholarships each year."
+
+  - id: tcd-education-phd
+    name: "School of Education doctoral award"
+    institution: INST-ROI-TCD
+    level: pg
+    amount: "not_stated"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: PhD only. GrantEd's records stop at taught courses for now.
+    evidence:
+      - source: SRC-TCD-EDUCATION-PHD
+        locator: "The School of Education's Trinity Research Doctorate Award"
+        quote: "invites applications from prospective new full-time students"
+
+  - id: tcd-business-phd
+    name: "Trinity Business School doctoral awards"
+    institution: INST-ROI-TCD
+    level: pg
+    amount: "not_stated"
+    ni: stated
+    roi: stated
+    decision: include
+    why: PhD only. GrantEd's records stop at taught courses for now.
+    evidence:
+      - source: SRC-TCD-BUSINESS-PHD
+        locator: "Trinity College Dublin Research Awards and Funding"
+        quote: "The Studentship fully covers EU and non-EU fees"
+
+  - id: tcd-hamilton
+    name: "Hamilton Scholars (maths)"
+    institution: INST-ROI-TCD
+    level: pg
+    amount: "not_stated"
+    ni: stated
+    roi: stated
+    decision: include
+    why: PhD only. GrantEd's records stop at taught courses for now.
+    evidence:
+      - source: SRC-TCD-HAMILTON
+        locator: "Opening section"
+        quote: "PhD students of outstanding talent, from Ireland and internationally"
+
+  - id: tcd-grattan
+    name: "Grattan Scholars"
+    institution: INST-ROI-TCD
+    level: pg
+    amount: "not_stated"
+    ni: stated
+    roi: stated
+    decision: include
+    why: PhD only. GrantEd's records stop at taught courses for now.
+    evidence:
+      - source: SRC-TCD-GRATTAN
+        locator: "Opening section"
+        quote: "Ph.D. students of outstanding talent, from Ireland and abroad"
+
+  - id: tcd-dillon
+    name: "John Dillon Fellowship in Ancient Philosophy"
+    institution: INST-ROI-TCD
+    level: pg
+    amount: "€13,500 and fees"
+    ni: stated
+    roi: stated
+    decision: include
+    why: PhD only. GrantEd's records stop at taught courses for now.
+    evidence:
+      - source: SRC-TCD-DILLON
+        locator: "Who can apply"
+        quote: "New and continuing students, EU and non-EU, whose thesis topic is in the field of ancient philosophy."
+
+  - id: tcd-flood
+    name: "Henry Flood Research Scholarship"
+    institution: INST-ROI-TCD
+    level: pg
+    amount: "€8,000 a year and EU fees"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: PhD only. GrantEd's records stop at taught courses for now.
+    evidence:
+      - source: SRC-TCD-FLOOD
+        locator: "Who can apply"
+        quote: "for the purpose of Ph.D. research in the area of Irish Folk and Language studies to a graduate on the books of the University"
+
+  - id: tcd-ussher
+    name: "Rachel Thompson Ussher Fellowship"
+    institution: INST-ROI-TCD
+    level: pg
+    amount: "€13,000 a year and fees"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: PhD only. GrantEd's records stop at taught courses for now.
+    evidence:
+      - source: SRC-TCD-USSHER
+        locator: "Who can apply"
+        quote: "a candidate wishing to pursue a Ph.D. in the area of Modern Languages"
+
+  - id: tcd-medicine-research
+    name: "School of Medicine research awards"
+    institution: INST-ROI-TCD
+    level: pg
+    amount: "€2,000 to €25,000"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: For research degrees and for doctors, not taught courses, so there is no record.
+    evidence:
+      - source: SRC-TCD-MEDICINE-PG
+        locator: "Opening section"
+        quote: "offer additional funding resources to postgraduate students and alumni to support your research"
+
+  - id: tcd-global-excellence
+    name: "Global Excellence Postgraduate Scholarships"
+    institution: INST-ROI-TCD
+    level: pg
+    amount: "€2,000 to €5,000"
+    ni: excluded
+    roi: excluded
+    decision: exclude
+    why: Only for students who pay non-EU fees.
+    evidence:
+      - source: SRC-TCD-GLOBAL-EXCELLENCE
+        locator: "Scholarship Eligibility"
+        quote: "Applicants must have a non-EU fee status"
+
+  - id: tcd-e3-undergraduate
+    name: "E3 Balanced Solutions Undergraduate Scholarship"
+    institution: INST-ROI-TCD
+    level: ug
+    amount: "€2,000 to €5,000"
+    ni: excluded
+    roi: excluded
+    decision: exclude
+    why: Only for students who pay non-EU fees.
+    evidence:
+      - source: SRC-TCD-E3
+        locator: "Undergraduate, Who can apply"
+        quote: "Applicants who have non-EU status and will pay tuition fees at the non-EU rate"
+
+  - id: tcd-social-international
+    name: "Social Work and Social Policy International Scholarship"
+    institution: INST-ROI-TCD
+    level: pg
+    amount: "€3,000"
+    ni: excluded
+    roi: excluded
+    decision: exclude
+    why: Only for students who pay non-EU fees.
+    evidence:
+      - source: SRC-TCD-SOCIAL-INTL
+        locator: "Who can apply"
+        quote: "New Non-EU applicants to a postgraduate taught programme"
+
+  - id: tcd-global-business
+    name: "Global and Sustainable Business Scholarship"
+    institution: INST-ROI-TCD
+    level: ug
+    amount: "€5,000"
+    ni: excluded
+    roi: excluded
+    decision: exclude
+    why: Only for students who pay non-EU fees.
+    evidence:
+      - source: SRC-TCD-GSB
+        locator: "Global and Sustainable Business Programme Scholarship"
+        quote: "Open to non-EU students applying for first year entry"
+
+  - id: tcd-aq
+    name: "Trinity AQ Scholarships"
+    institution: INST-ROI-TCD
+    level: pg
+    amount: "not_stated"
+    ni: excluded
+    roi: excluded
+    decision: exclude
+    why: Only for students from the Global South.
+    evidence:
+      - source: SRC-TCD-AQ
+        locator: "Opening section"
+        quote: "outstanding students from the Global South"
+
+  - id: tcd-jean-monnet
+    name: "Jean Monnet School of Law Scholarships"
+    institution: INST-ROI-TCD
+    level: pg
+    amount: "a top-up on €20,000"
+    ni: excluded
+    roi: excluded
+    decision: exclude
+    why: Only for scholars from Turkey.
+    evidence:
+      - source: SRC-TCD-JEAN-MONNET
+        locator: "Opening section"
+        quote: "The scholarship applies to the Jean Monnet Scholars from Turkey"
+
+  - id: tcd-loyola-african-women
+    name: "Littlejohn and Leclercq Scholarship (theology)"
+    institution: INST-ROI-TCD
+    level: pg
+    amount: "fees"
+    ni: excluded
+    roi: excluded
+    decision: exclude
+    why: Only for women who live in Africa.
+    evidence:
+      - source: SRC-TCD-LOYOLA
+        locator: "Sisters Angèle-Marie Littlejohn and Bibiane Leclercq Scholarship"
+        quote: "Women who are nationals of an African country and are currently living in Africa."
+
+  - id: tcd-naughton
+    name: "Naughton Fellowship (Notre Dame to Trinity)"
+    institution: external
+    level: pg
+    amount: "not_stated"
+    ni: excluded
+    roi: excluded
+    decision: exclude
+    why: Only for graduates of the University of Notre Dame in the USA.
+    evidence:
+      - source: SRC-TCD-NAUGHTON
+        locator: "The Naughton Fellowship at Trinity College Dublin"
+        quote: "enables outstanding University of Notre Dame undergraduates to pursue a STEM-focused master’s degree in Ireland"
+
+  - id: tcd-goi
+    name: "Government of Ireland International Education Scholarship"
+    institution: external
+    level: pg
+    amount: "not_stated"
+    ni: unclear
+    roi: unclear
+    decision: needs_evidence
+    why: For international students. The 2027 call isn't out, and each part has its own rules.
+    evidence:
+      - source: SRC-TCD-GOI
+        locator: "Opening section"
+        quote: "supports high-calibre international students who wish to study at National Framework of Qualifications (NFQ) levels 9 or 10"

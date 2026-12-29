@@ -1,0 +1,98 @@
+# Mackay Wilson Fund (Trinity), academic year 2026/27. Drafted by Claude on 2026-12-29 (ADR 0005).
+# The page doesn't give the year's first and last day, so the dates are SUSI's. That is an
+# interpretation.
+
+scheme: SCH-ROI-TCD-MACKAY-WILSON
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-TCD-CAL-FINANCE
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: Students in Trinity Hall in 2026/27
+      opens: not_stated
+      closes: 2027-05-31
+      basis: interpretation
+      source: SRC-TCD-CAL-FINANCE
+      locator: Mackay Wilson Fund
+      quote: "Application in the first instance should be made through the Senior Tutor not later than 31 May."
+      note: The Calendar for 2026-27 gives the day and not the year.
+  method: Apply through the Senior Tutor, with a recommendation from your own tutor.
+  method_source:
+    source: SRC-TCD-CAL-FINANCE
+    locator: Mackay Wilson Fund
+    quote: "Applications must be supported by a recommendation from the applicant’s tutor."
+  url: https://www.tcd.ie/media/tcd/calendar/undergraduate-studies/financial-assistance.pdf
+  required_documents: not_stated
+
+amounts: not_stated
+amounts_note: Trinity doesn't publish the amount. It's paid for one year.
+amounts_source:
+  source: SRC-TCD-CAL-FINANCE
+  locator: Mackay Wilson Fund
+  quote: "Grants are made to one student of good character each year, and for one year only."
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_trinity
+            plain_english: You're studying at Trinity College Dublin, or you will be.
+            field: college
+            operator: equals
+            value: tcd
+            basis: official
+            source: SRC-TCD-CAL-FINANCE
+            locator: Mackay Wilson Fund
+            quote: "A student may not receive a grant from this fund until she has completed the first year of her course in the University."
+        - condition:
+            id: past_first_year
+            plain_english: You're past the first year of your course.
+            field: is_first_year
+            operator: equals
+            value: false
+            basis: official
+            source: SRC-TCD-CAL-FINANCE
+            locator: Mackay Wilson Fund
+            quote: "A student may not receive a grant from this fund until she has completed the first year of her course in the University."
+        - condition:
+            id: woman
+            plain_english: You identify as female.
+            field: is_woman
+            operator: equals
+            value: true
+            basis: official
+            source: SRC-TCD-CAL-FINANCE
+            locator: Mackay Wilson Fund
+            quote: "for the benefit of women students of limited means resident at Trinity Hall"
+            note: GrantEd asks this as an optional question.
+        - manual:
+            id: trinity_hall
+            kind: check
+            plain_english: You live in Trinity Hall.
+            basis: official
+            source: SRC-TCD-CAL-FINANCE
+            locator: Mackay Wilson Fund
+            quote: "for the benefit of women students of limited means resident at Trinity Hall"
+        - manual:
+            id: limited_means
+            kind: check
+            plain_english: You don't have much money.
+            basis: official
+            source: SRC-TCD-CAL-FINANCE
+            locator: Mackay Wilson Fund
+            quote: "for the benefit of women students of limited means resident at Trinity Hall"

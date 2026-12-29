@@ -1,0 +1,133 @@
+# Bridget Clancy Scholarship in theology (Trinity), academic year 2026/27. Drafted by Claude on
+# 2026-12-29 (ADR 0005). The page doesn't give the year's first and last day, so the dates are
+# SUSI's. That is an interpretation.
+
+scheme: SCH-ROI-TCD-CLANCY
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-TCD-LOYOLA
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: The MPhil that started in 2026/27
+      opens: not_stated
+      closes: 2026-06-10
+      basis: official
+      source: SRC-TCD-LOYOLA
+      locator: The Bridget Clancy Scholarship
+      quote: "Closing date for scholarship applications is Wednesday, 10 th June 2026."
+  method: >-
+    Apply for the MPhil, and email a CV, two references and a statement to loyola@tcd.ie. There may
+    be an interview.
+  method_source:
+    source: SRC-TCD-LOYOLA
+    locator: The Bridget Clancy Scholarship
+    quote: "Scholarship applications to be sent by email to loyola@tcd.ie"
+  url: https://www.tcd.ie/loyola-institute/scholarships/
+  required_documents: not_stated
+
+amounts:
+  - component: scholarship
+    amount: 15000
+    amount_type: exact
+    currency: EUR
+    benefit_type: scholarship
+    paid_to: student
+    frequency: one_off
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    calculation_note: >-
+      It covers your fees and leaves some money to live on. Part-time students get half each year.
+    source: SRC-TCD-LOYOLA
+    locator: The Bridget Clancy Scholarship
+    quote: "a scholarship of €15,000 (this will cover fees and offer a stipend)"
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_trinity
+            plain_english: You're studying at Trinity College Dublin, or you will be.
+            field: college
+            operator: equals
+            value: tcd
+            basis: official
+            source: SRC-TCD-LOYOLA
+            locator: The Bridget Clancy Scholarship
+            quote: "an M.Phil. in Christian Theology at the Loyola Institute, TCD"
+        - condition:
+            id: postgraduate
+            plain_english: You're a postgraduate.
+            field: study_level
+            operator: equals
+            value: postgraduate
+            basis: interpretation
+            source: SRC-TCD-LOYOLA
+            locator: The Bridget Clancy Scholarship
+            quote: "an M.Phil. in Christian Theology at the Loyola Institute, TCD"
+            note: An MPhil is a postgraduate degree.
+        - condition:
+            id: first_year
+            plain_english: You're in, or about to start, the first year of your course.
+            field: is_first_year
+            operator: equals
+            value: true
+            basis: interpretation
+            source: SRC-TCD-LOYOLA
+            locator: The Bridget Clancy Scholarship
+            quote: "Applicant must take up the scholarship in the academic year 2026/2027."
+            note: You apply for it along with the course.
+        - condition:
+            id: woman
+            plain_english: You identify as female.
+            field: is_woman
+            operator: equals
+            value: true
+            basis: official
+            source: SRC-TCD-LOYOLA
+            locator: The Bridget Clancy Scholarship
+            quote: "This scholarship is for women who are Irish nationals."
+            note: GrantEd asks this as an optional question.
+        - condition:
+            id: irish
+            plain_english: You're an Irish citizen.
+            field: citizenship
+            operator: equals
+            value: irish
+            basis: official
+            source: SRC-TCD-LOYOLA
+            locator: The Bridget Clancy Scholarship
+            quote: "This scholarship is for women who are Irish nationals."
+        - manual:
+            id: course
+            kind: check
+            plain_english: >-
+              You can get a place on the MPhil in Christian Theology. Full-time and part-time both
+              count.
+            basis: official
+            source: SRC-TCD-LOYOLA
+            locator: The Bridget Clancy Scholarship
+            quote: "Both full-time and part-time applicants to the M.Phil. in Christian Theology will be eligible."
+        - manual:
+            id: near_trinity
+            kind: check
+            plain_english: >-
+              You'll live near enough to Trinity to take a full part in the Loyola Institute.
+            basis: official
+            source: SRC-TCD-LOYOLA
+            locator: The Bridget Clancy Scholarship
+            quote: "Recipients must reside in sufficient proximity to Trinity College Dublin"

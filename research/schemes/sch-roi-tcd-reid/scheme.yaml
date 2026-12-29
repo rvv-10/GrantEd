@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TCD-REID
+name: Reid Entrance Exhibition (Trinity)
+organisation: ORG-TCD
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tcd.ie/study/undergraduate/scholarships-funding/irish-eu/reid-entrance.php
+description: >-
+  A yearly payment, a laptop and free evening meals for up to five first-year students from County
+  Kerry who don't have much money.
+description_source:
+  source: SRC-TCD-REID
+  locator: Reid Entrance Exhibition (Co. Kerry)
+  quote: "The awards, which do not exceed five in number, are open only to students of limited means and who are natives of County Kerry."

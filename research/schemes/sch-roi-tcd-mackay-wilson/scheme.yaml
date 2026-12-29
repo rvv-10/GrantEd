@@ -1,0 +1,18 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TCD-MACKAY-WILSON
+name: Mackay Wilson Fund (Trinity)
+organisation: ORG-TCD
+jurisdiction: ROI
+category: bursary
+benefit_type: grant
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tcd.ie/media/tcd/calendar/undergraduate-studies/financial-assistance.pdf
+description: A grant for one woman a year who lives in Trinity Hall and doesn't have much money.
+description_source:
+  source: SRC-TCD-CAL-FINANCE
+  locator: Mackay Wilson Fund
+  quote: "for the benefit of women students of limited means resident at Trinity Hall"

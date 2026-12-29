@@ -1,0 +1,19 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TCD-EUROPEAN
+name: European Excellence Postgraduate Scholarship (Trinity)
+organisation: ORG-TCD
+jurisdiction: ROI
+category: scholarship
+benefit_type: fee_payment
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tcd.ie/study/postgraduate/scholarships-funding/irish-eu/eu-excellence.php
+description: >-
+  €2,000 off the fees of a full-time taught postgraduate course, for new students who pay EU fees.
+description_source:
+  source: SRC-TCD-EU-EXCELLENCE
+  locator: Opening section
+  quote: "are awarded to exceptional EU students who have received a course offer for a full-time postgraduate taught programme at Trinity College Dublin"

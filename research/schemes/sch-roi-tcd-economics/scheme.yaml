@@ -1,0 +1,18 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TCD-ECONOMICS
+name: MSc in Economics Scholarship (Trinity)
+organisation: ORG-TCD
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tcd.ie/economics/programmes/postgraduate/msc-in-economics/scholarships-and-funding/
+description: €500 to €1,000 for strong applicants to Trinity's MSc in Economics.
+description_source:
+  source: SRC-TCD-ECON-MSC
+  locator: Opening section
+  quote: "A small number of scholarships are available each year to support outstanding candidates pursuing the MSc in Economics at Trinity."

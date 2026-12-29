@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TCD-SKEFFINGTON
+name: Owen Sheehy Skeffington Maintenance Grant for French (Trinity)
+organisation: ORG-TCD
+jurisdiction: ROI
+category: bursary
+benefit_type: grant
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tcd.ie/media/tcd/calendar/undergraduate-studies/financial-assistance.pdf
+description: >-
+  About €2,000 in 2027 for a second or third-year student of French who shows promise and needs the
+  money.
+description_source:
+  source: SRC-TCD-CAL-FINANCE
+  locator: French, Owen Sheehy Skeffington Memorial Awards
+  quote: "criteria for the award being a combination of academic promise and financial need"
