@@ -69,6 +69,8 @@ jobs:
           docker compose down --volumes
           for image in granted-api granted-web; do docker tag "$image" "ghcr.io/rvv-10/$image:ci"; done
           export GRANTED_VERSION=ci GRANTED_STATE=$RUNNER_TEMP GRANTED_CONF=$RUNNER_TEMP/granted.conf
+          # Some of GitHub's machines run a program of their own on 127.0.0.2:443, so ask only for this one
+          export GRANTED_BIND=127.0.0.1:
           cat > "$GRANTED_CONF" << CONF
           GRANTED_ENVIRONMENT=staging
           GRANTED_PREVIEW_VERIFIED=true
