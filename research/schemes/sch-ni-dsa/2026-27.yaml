@@ -25,6 +25,10 @@ verification:
       decision: >-
         The postgraduate page gives £27,500 without naming the year. It's SFNI's current
         page, so the figure is used for 2026/27.
+    - about: [private_college_in_the_uk, designated_private_course]
+      decision: >-
+        SFNI lists two kinds of college: public in the UK or the Republic, or private in the UK. So
+        this exception is offered only to students in the UK. Corrected on 29 Dec, on the same page.
 publication_status: unpublished
 questions: []
 
@@ -178,16 +182,27 @@ rules:
                             source: SRC-SFNI-DSA-WHO
                             locator: Place of study
                             quote: "a publicly funded institution based in the UK or Republic of Ireland"
-                    - manual:
-                        id: designated_private_course
-                        kind: exception
-                        plain_english: >-
-                          A private UK college can count, if your course has 'specific designation'
-                          from the Department for the Economy.
-                        basis: official
-                        source: SRC-SFNI-DSA-WHO
-                        locator: Place of study
-                        quote: "a privately funded institution based in the UK that runs individual courses which attract public (Student Finance NI) funding."
+                    - all:
+                        - condition:
+                            id: private_college_in_the_uk
+                            plain_english: You study in Northern Ireland or Great Britain.
+                            field: study_jurisdiction
+                            operator: in
+                            value: [NI, GB]
+                            basis: official
+                            source: SRC-SFNI-DSA-WHO
+                            locator: Place of study
+                            quote: "a privately funded institution based in the UK that runs individual courses which attract public (Student Finance NI) funding."
+                        - manual:
+                            id: designated_private_course
+                            kind: exception
+                            plain_english: >-
+                              A private UK college can count, if your course has 'specific designation'
+                              from the Department for the Economy.
+                            basis: official
+                            source: SRC-SFNI-DSA-WHO
+                            locator: Place of study
+                            quote: "a privately funded institution based in the UK that runs individual courses which attract public (Student Finance NI) funding."
             - all:
                 - condition:
                     id: part_time
