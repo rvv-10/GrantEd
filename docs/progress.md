@@ -136,6 +136,12 @@ _None right now. The owner's 25 Dec decision to hand verification to Claude is A
 
 ## Session log
 
+### 2026-12-29 (a faster "next question")
+- **Fixed:** asking for the next question took about 130 ms with every answer given, because each earlier answer meant judging every rule again. It now judges only the rules that read that answer, and takes about 40 ms, no slower than the results. A few people can no longer stall the site as easily
+- **Checked:** the new way and the obvious one give the same list for 660 made-up students, 60 of them in a test. Another test counts the work instead of timing it, so a slow computer can't make it fail
+- **Still to do:** a limit on how many requests one visitor can send. It belongs in the hosting, so it waits for that decision
+- **Learned:** why remembering what an answer can affect beats making the whole check faster; why a test should count work, not seconds
+
 ### 2026-12-29 (landlord question and safety fixes)
 - **Owner decided:** the design is on hold, and all other work goes on. PR 55 merged
 - **Fixed:** the landlord question now names the four kinds of landlord in the law, so a student in university-owned rooms isn't wrongly told no

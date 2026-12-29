@@ -85,6 +85,35 @@ def evaluate(profile: Profile, rule: Node, as_of: date) -> Evaluation:
     )
 
 
+def open_fields(profile: Profile, rule: Node) -> set[str]:
+    """`evaluate(...).unanswered` without the explanations, for when that's all we need."""
+    return set(_missing(_judge(rule, profile)))
+
+
+def _missing(judged: _Judged) -> Iterator[str]:
+    """Only through UNKNOWN nodes: a settled node has nothing under it that could still matter."""
+    if judged.result is Truth.UNKNOWN:
+        yield from judged.missing
+        for child in judged.children:
+            yield from _missing(child)
+
+
+def fields_used(rule: Node) -> set[str]:
+    """Every field this rule reads. No other answer can change how it comes out."""
+    match rule:
+        case AllNode():
+            return set().union(*map(fields_used, rule.all))
+        case AnyNode():
+            return set().union(*map(fields_used, rule.any))
+        case NotNode():
+            return fields_used(rule.child)
+        case ConditionNode():
+            increase = rule.condition.increase
+            return {rule.condition.field} | ({increase.for_each} if increase else set())
+        case _:
+            return set()
+
+
 def _judge(node: Node, profile: Profile, exceptions: Truth = Truth.UNKNOWN) -> _Judged:
     """Work upwards from the leaves. Every node is judged, even once the result is settled.
 
