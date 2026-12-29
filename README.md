@@ -15,6 +15,7 @@ In development. Planned end of v1.0: 14 February 2027.
 | Eligibility engine | Implemented and tested against every recorded rule |
 | API | Implemented and tested: browse the schemes, get the next question, or send answers and get explained results |
 | Website | Implemented and tested: a home page, the questionnaire, explained results, and a searchable list with a page for each scheme. Checked by keyboard and with one screen reader, and tested end to end in a real browser |
+| Source checker | Implemented and tested. Reads the official pages again every day, and lists what changed in a GitHub issue |
 | Deployment | Containers implemented and tested. Not deployed yet |
 
 Designed ≠ implemented ≠ tested ≠ verified ≠ deployed. Day-to-day detail is in [docs/progress.md](docs/progress.md).
@@ -130,5 +131,7 @@ export GRANTED_TEST_DATABASE_URL=$GRANTED_DATABASE_URL
 
 - [Architecture](docs/architecture.md) and [decisions](docs/decisions/README.md)
 - [Eligibility engine](docs/eligibility-engine.md), [database](docs/database.md) and [question fields](docs/fields.md)
+- [Security and privacy](docs/security-and-privacy.md), with the evidence for each claim
+- [Interview questions](docs/interview.md), with short answers
 - [Research data and its rules](research/README.md)
 - [Repository structure](docs/repository-structure.md)

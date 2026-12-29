@@ -1,0 +1,61 @@
+# Interview questions, with short answers
+
+Each answer says what was decided, why, and where to look. Say it in your own words, and open the file if they want more.
+
+## GrantEd in 30 seconds
+
+Students in Ireland can get grants, loans, tax credits and hardship funds, but the rules are spread over dozens of official sites. GrantEd asks a few questions, then shows which schemes may fit, why, and the official words behind each rule. It covers 15 schemes in the Republic and Northern Ireland. Python, FastAPI, PostgreSQL and React, as one app.
+
+## The engine
+
+**How does it decide?** Each scheme's rules are a tree of conditions, stored as data. A plain Python function walks the tree and gives TRUE, FALSE or UNKNOWN, with a reason for every condition. The same answers always give the same result. → `docs/eligibility-engine.md`
+
+**Why not let an AI decide?** A wrong answer could cost someone money, and an AI can't show that it applied the rule. Here, each result can be traced to an official quote and tested.
+
+**What happens when a student skips a question?** The answer is UNKNOWN, never a yes or a no. With two values we'd have to guess. With three, "one failed condition settles it" and "we need one more answer" both come from the logic itself. → `backend/app/eligibility/truth.py`
+
+**How does it choose the next question?** It judges the rules with the answers so far and asks only what could still change a result. Someone who doesn't rent never hears about landlords, and no code says so.
+
+**How do you know the rules are right?** Three ways. Every fact has a quote from an official page, read twice, at least a day apart. Every rule has made-up students whose results were worked out from those quotes. Then a test gets each requirement slightly wrong, over 500 ways, and fails if no student notices. Writing those students found three rules that offered an exception to people it couldn't help. → `backend/tests/unit/eligibility/test_example_students.py`
+
+## Choices and what they cost
+
+| Question | Answer | The cost |
+| --- | --- | --- |
+| Why FastAPI? | Pydantic checks every request, and the API's description comes from the same types, so the website's types can be generated | Smaller toolbox than Django: no admin or accounts out of the box |
+| Why PostgreSQL? | The rules between facts are enforced by the database: no overlapping amounts, no fact without a source. Rule trees fit in JSONB | One more thing to run. For 15 schemes a file could do, but wouldn't refuse bad data |
+| Why one app, not microservices? | One person and one release. Modules have borders, and a test fails if code crosses them | Can't scale or release one part alone. Nothing needs that |
+| Why is the data in Git, not only in a database? | Every change is reviewed, dated and can be undone. The database is a copy that can be rebuilt in seconds | A change needs a pull request, so it isn't instant |
+| Why no Redis or queue? | The only background job is a daily check, and GitHub runs it | If students ever wait on slow work, this changes (ADR 0003) |
+| Why no accounts? | They cost about two weeks and mean storing sensitive answers, and the idea works without them (ADR 0001) | Nobody can save their results |
+
+## Privacy and security
+
+**How is personal data protected?** It isn't kept. Answers live in the browser tab and in one request. The API reads the database in read-only transactions, no query contains an answer, and logs hold only the handler, status and time. Tests check it, and CI searches the running containers' logs for a marked answer. → `docs/security-and-privacy.md`
+
+**Is that enough for GDPR?** No. Using an answer for a second still counts, and disability is sensitive. There's a draft notice and five questions for someone qualified. → `docs/privacy.md`
+
+## Keeping it true
+
+**What if an official page changes?** A script reads the pages every day. It checks that each quote is still there, and lists what changed in one GitHub issue. It never edits a record: a person or Claude reads the page first.
+
+**What did AI do here?** Claude wrote most of the code, and researched and checked the schemes. I set the scope, made the decisions in the ADRs, and am the only one who can publish. The site tells students that an AI does the checking. *(Say this first, before they ask.)*
+
+## Good stories
+
+- **The slow request.** Asking for the next question took 130 ms, because every rule was judged again after each answer. Now only the rules that read that answer are judged: 40 ms. A test compares the fast way with the obvious way, and another counts the work, not the seconds.
+- **The honest "no".** Four rules gave a firm no that the official pages didn't support. They now say "ask the provider".
+- **The clean check that wasn't.** An automated accessibility check found nothing. A real screen reader then found that a mistake on a form was never read out.
+- **The check that could be fooled.** The guard on published records searched for text, so writing `"published"` in quotes got past it. Now it reads the file properly.
+
+## How would it scale?
+
+One small server is enough for a long time: 57 full assessments a second on a development machine. The API keeps nothing between requests, so the next step is more copies of it. After that, the rules could stay in memory, because they change only when a release does. The real limit is research: each new scheme needs reading and checking every year.
+
+## What I'd do differently
+
+Starting points. Use your own.
+
+- Write the example students before the rules, not after.
+- Try the real questionnaire earlier: tidy test data hid mistakes that real answers showed.
+- Settle the hosting and its cost in week 1, because it holds up the last steps.
