@@ -18,9 +18,8 @@
 # Coverage: the QUB pages the owner saved on 22 Dec. NOT covered: QUB's Funding and Scholarships
 # Finder, which lists many more awards. So a missing award hasn't been checked, not excluded.
 #
-# DCU (29 Dec): every award named on DCU's scholarship lists and funding pages. Most of those lists
-# give only a name and link to other sites (such as the DCU Educational Trust), which weren't read.
-# Those awards are needs_evidence.
+# DCU (29 Dec): every award named on DCU's scholarship lists and funding pages. Some lists give only a
+# name, so those awards are needs_evidence unless the DCU Educational Trust's page explains them.
 awards:
   - id: qub-student-support-fund
     name: "Student Support Fund (DfE)"
@@ -1493,14 +1492,16 @@ awards:
     name: "Orla Benson Memorial Scholarship"
     institution: INST-ROI-DCU
     level: pg
-    amount: "not_stated"
-    ni: unclear
-    roi: unclear
-    decision: needs_evidence
+    amount: "€2,500 a year"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
     why: >-
-      For biotechnology. The only page found is news about the 2023/24 winner, a research
-      student.
+      For one postgraduate in biotechnology each year. The School of Biotechnology tells the students who qualify, so there is no record.
     evidence:
+      - source: SRC-DCU-TRUST-SCHOL
+        locator: "The Orla Benson Memorial Scholarship"
+        quote: "This €2,500 scholarship is awarded on an annual basis to a postgraduate student demonstrating outstanding potential in the field of Biotechnology."
       - source: SRC-DCU-ORLA-BENSON
         locator: "News story"
         quote: "is awarded to a student demonstrating outstanding potential in the field of Biotechnology."
@@ -2073,15 +2074,17 @@ awards:
   - id: dcu-aidan-mcdonnell-memorial-scholarship
     name: "Aidan McDonnell Memorial Scholarship"
     institution: INST-ROI-DCU
-    level: not_stated
+    level: ug
     amount: "not_stated"
-    ni: unclear
-    roi: unclear
-    decision: needs_evidence
+    ni: conditional
+    roi: conditional
+    decision: include
     why: >-
-      Name only on DCU's pages. The details are on another site that couldn't be read, or
-      nowhere we found.
+      Paid through the DCU Access Programme, so it's covered by SCH-ROI-DCU-ACCESS. For a student from Mayo.
     evidence:
+      - source: SRC-DCU-TRUST-SCHOL
+        locator: "The Aidan McDonnell Memorial Scholarship"
+        quote: "provides for an annual scholarship on the DCU Access Programme for a student from County Mayo."
       - source: SRC-DCU-SCHOL-LIST
         locator: "Full list of Scholarships, Awards and Prizes"
         quote: "Aidan McDonnell Memorial Scholarship"
@@ -2089,15 +2092,17 @@ awards:
   - id: dcu-charles-j-haughey-memorial-scholarship
     name: "Charles J Haughey Memorial Scholarship"
     institution: INST-ROI-DCU
-    level: not_stated
+    level: ug
     amount: "not_stated"
-    ni: unclear
-    roi: unclear
-    decision: needs_evidence
+    ni: conditional
+    roi: conditional
+    decision: include
     why: >-
-      Name only on DCU's pages. The details are on another site that couldn't be read, or
-      nowhere we found.
+      Paid through the DCU Access Programme, so it's covered by SCH-ROI-DCU-ACCESS. For the Northside Partnership area.
     evidence:
+      - source: SRC-DCU-TRUST-SCHOL
+        locator: "The Charles J Haughey Memorial Scholarships"
+        quote: "supporting students attending DCU from the Northside Partnership area."
       - source: SRC-DCU-SCHOL-LIST
         locator: "Full list of Scholarships, Awards and Prizes"
         quote: "Charles J Haughey Memorial Scholarship"
@@ -2105,15 +2110,17 @@ awards:
   - id: dcu-endowed-alumni-scholarship
     name: "Endowed Alumni Scholarship"
     institution: INST-ROI-DCU
-    level: not_stated
+    level: ug
     amount: "not_stated"
-    ni: unclear
-    roi: unclear
-    decision: needs_evidence
+    ni: conditional
+    roi: conditional
+    decision: include
     why: >-
-      Name only on DCU's pages. The details are on another site that couldn't be read, or
-      nowhere we found.
+      Paid through the DCU Access Programme, so it's covered by SCH-ROI-DCU-ACCESS.
     evidence:
+      - source: SRC-DCU-TRUST-SCHOL
+        locator: "Endowed Alumni Scholarship"
+        quote: "providing students with financial support through the DCU Access Programme"
       - source: SRC-DCU-SCHOL-LIST
         locator: "Full list of Scholarships, Awards and Prizes"
         quote: "Endowed Alumni Scholarship"
@@ -2121,15 +2128,17 @@ awards:
   - id: dcu-endowed-colm-and-paula-delves-scholarship
     name: "Endowed Colm and Paula Delves Scholarship"
     institution: INST-ROI-DCU
-    level: not_stated
+    level: ug
     amount: "not_stated"
-    ni: unclear
-    roi: unclear
-    decision: needs_evidence
+    ni: conditional
+    roi: conditional
+    decision: include
     why: >-
-      Name only on DCU's pages. The details are on another site that couldn't be read, or
-      nowhere we found.
+      Paid through the DCU Access Programme, so it's covered by SCH-ROI-DCU-ACCESS. For the Business School.
     evidence:
+      - source: SRC-DCU-TRUST-SCHOL
+        locator: "Endowed Colm and Paula Delves Access Scholarship"
+        quote: "By supporting Access scholarships for students in DCU Business School"
       - source: SRC-DCU-SCHOL-LIST
         locator: "Full list of Scholarships, Awards and Prizes"
         quote: "Endowed Colm and Paula Delves Scholarship"
@@ -2137,15 +2146,17 @@ awards:
   - id: dcu-the-endowed-colm-and-paula-delves-access-scholarship
     name: "The endowed Colm and Paula Delves Access Scholarship"
     institution: INST-ROI-DCU
-    level: not_stated
+    level: ug
     amount: "not_stated"
-    ni: unclear
-    roi: unclear
-    decision: needs_evidence
+    ni: conditional
+    roi: conditional
+    decision: include
     why: >-
-      Name only on DCU's pages. The details are on another site that couldn't be read, or
-      nowhere we found.
+      Paid through the DCU Access Programme, so it's covered by SCH-ROI-DCU-ACCESS. For the Business School. DCU lists it twice.
     evidence:
+      - source: SRC-DCU-TRUST-SCHOL
+        locator: "Endowed Colm and Paula Delves Access Scholarship"
+        quote: "By supporting Access scholarships for students in DCU Business School"
       - source: SRC-DCU-SCHOL-LIST
         locator: "Full list of Scholarships, Awards and Prizes"
         quote: "The endowed Colm and Paula Delves Access Scholarship"
@@ -2153,15 +2164,17 @@ awards:
   - id: dcu-endowed-deloitte-scholarship
     name: "Endowed Deloitte Scholarship"
     institution: INST-ROI-DCU
-    level: not_stated
+    level: ug
     amount: "not_stated"
-    ni: unclear
-    roi: unclear
-    decision: needs_evidence
+    ni: conditional
+    roi: conditional
+    decision: include
     why: >-
-      Name only on DCU's pages. The details are on another site that couldn't be read, or
-      nowhere we found.
+      Paid through the DCU Access Programme, so it's covered by SCH-ROI-DCU-ACCESS.
     evidence:
+      - source: SRC-DCU-TRUST-SCHOL
+        locator: "Endowed Deloitte Access Scholarship"
+        quote: "This scholarship fund provides students with financial support through the DCU Access Programme."
       - source: SRC-DCU-SCHOL-LIST
         locator: "Full list of Scholarships, Awards and Prizes"
         quote: "Endowed Deloitte Scholarship"
@@ -2169,15 +2182,17 @@ awards:
   - id: dcu-endowed-frank-keane-bmw-scholarship
     name: "Endowed Frank Keane BMW Scholarship"
     institution: INST-ROI-DCU
-    level: not_stated
+    level: ug
     amount: "not_stated"
-    ni: unclear
-    roi: unclear
-    decision: needs_evidence
+    ni: conditional
+    roi: conditional
+    decision: include
     why: >-
-      Name only on DCU's pages. The details are on another site that couldn't be read, or
-      nowhere we found.
+      Paid through the DCU Access Programme, so it's covered by SCH-ROI-DCU-ACCESS. For science students.
     evidence:
+      - source: SRC-DCU-TRUST-SCHOL
+        locator: "Endowed Frank Keane BMW Access Scholarship"
+        quote: "to support and celebrate students who pursue a degree in science"
       - source: SRC-DCU-SCHOL-LIST
         locator: "Full list of Scholarships, Awards and Prizes"
         quote: "Endowed Frank Keane BMW Scholarship"
@@ -2185,15 +2200,17 @@ awards:
   - id: dcu-endowed-gerard-mcdonnell-memorial-scholarship-fund
     name: "Endowed Gerard McDonnell Memorial Scholarship Fund"
     institution: INST-ROI-DCU
-    level: not_stated
+    level: ug
     amount: "not_stated"
-    ni: unclear
-    roi: unclear
-    decision: needs_evidence
+    ni: conditional
+    roi: conditional
+    decision: include
     why: >-
-      Name only on DCU's pages. The details are on another site that couldn't be read, or
-      nowhere we found.
+      Paid through the DCU Access Programme, so it's covered by SCH-ROI-DCU-ACCESS.
     evidence:
+      - source: SRC-DCU-TRUST-SCHOL
+        locator: "The Ger McDonnell Memorial Scholarship"
+        quote: "The fund provides for an annual student scholarship on the DCU Access Programme."
       - source: SRC-DCU-SCHOL-LIST
         locator: "Full list of Scholarships, Awards and Prizes"
         quote: "Endowed Gerard McDonnell Memorial Scholarship Fund"
@@ -2201,15 +2218,17 @@ awards:
   - id: dcu-endowed-irish-public-bodies-scholarships
     name: "Endowed Irish Public Bodies Scholarships"
     institution: INST-ROI-DCU
-    level: not_stated
+    level: ug
     amount: "not_stated"
-    ni: unclear
-    roi: unclear
-    decision: needs_evidence
+    ni: conditional
+    roi: conditional
+    decision: include
     why: >-
-      Name only on DCU's pages. The details are on another site that couldn't be read, or
-      nowhere we found.
+      Paid through the DCU Access Programme, so it's covered by SCH-ROI-DCU-ACCESS.
     evidence:
+      - source: SRC-DCU-TRUST-SCHOL
+        locator: "Endowed Irish Public Bodies Access Scholarship"
+        quote: "This scholarship fund provides students with financial support through the DCU Access Programme."
       - source: SRC-DCU-SCHOL-LIST
         locator: "Full list of Scholarships, Awards and Prizes"
         quote: "Endowed Irish Public Bodies Scholarships"
@@ -2217,15 +2236,17 @@ awards:
   - id: dcu-endowed-leo-mohan-access-scholarship
     name: "Endowed Leo Mohan Access Scholarship"
     institution: INST-ROI-DCU
-    level: not_stated
+    level: ug
     amount: "not_stated"
-    ni: unclear
-    roi: unclear
-    decision: needs_evidence
+    ni: conditional
+    roi: conditional
+    decision: include
     why: >-
-      Name only on DCU's pages. The details are on another site that couldn't be read, or
-      nowhere we found.
+      Paid through the DCU Access Programme, so it's covered by SCH-ROI-DCU-ACCESS. For students from Monaghan.
     evidence:
+      - source: SRC-DCU-TRUST-SCHOL
+        locator: "Endowed Leo Mohan Access Scholarship"
+        quote: "helps to enable wider access to education for students from Monaghan"
       - source: SRC-DCU-SCHOL-LIST
         locator: "Full list of Scholarships, Awards and Prizes"
         quote: "Endowed Leo Mohan Access Scholarship"
@@ -2233,15 +2254,17 @@ awards:
   - id: dcu-endowed-marianna-odwyer-access-scholarship
     name: "Endowed Marianna O'Dwyer Access Scholarship"
     institution: INST-ROI-DCU
-    level: not_stated
+    level: ug
     amount: "not_stated"
-    ni: unclear
-    roi: unclear
-    decision: needs_evidence
+    ni: conditional
+    roi: conditional
+    decision: include
     why: >-
-      Name only on DCU's pages. The details are on another site that couldn't be read, or
-      nowhere we found.
+      Paid through the DCU Access Programme, so it's covered by SCH-ROI-DCU-ACCESS. For women in law.
     evidence:
+      - source: SRC-DCU-TRUST-SCHOL
+        locator: "Endowed Marianna O’Dwyer Access Scholarship"
+        quote: "to recognise and celebrate women in law"
       - source: SRC-DCU-SCHOL-LIST
         locator: "Full list of Scholarships, Awards and Prizes"
         quote: "Endowed Marianna O'Dwyer Access Scholarship"
@@ -2249,15 +2272,17 @@ awards:
   - id: dcu-endowed-paul-kerley-access-scholarship
     name: "Endowed Paul Kerley Access Scholarship"
     institution: INST-ROI-DCU
-    level: not_stated
+    level: ug
     amount: "not_stated"
-    ni: unclear
-    roi: unclear
-    decision: needs_evidence
+    ni: conditional
+    roi: conditional
+    decision: include
     why: >-
-      Name only on DCU's pages. The details are on another site that couldn't be read, or
-      nowhere we found.
+      Paid through the DCU Access Programme, so it's covered by SCH-ROI-DCU-ACCESS.
     evidence:
+      - source: SRC-DCU-TRUST-SCHOL
+        locator: "Endowed Paul Kerley Access Scholarship"
+        quote: "This scholarship fund provides students with financial support through the DCU Access Programme."
       - source: SRC-DCU-SCHOL-LIST
         locator: "Full list of Scholarships, Awards and Prizes"
         quote: "Endowed Paul Kerley Access Scholarship"
@@ -2281,15 +2306,17 @@ awards:
   - id: dcu-feargal-quinn-memorial-scholarship
     name: "Feargal Quinn Memorial Scholarship"
     institution: INST-ROI-DCU
-    level: not_stated
+    level: ug
     amount: "not_stated"
-    ni: unclear
-    roi: unclear
-    decision: needs_evidence
+    ni: conditional
+    roi: conditional
+    decision: include
     why: >-
-      Name only on DCU's pages. The details are on another site that couldn't be read, or
-      nowhere we found.
+      Paid through the DCU Access Programme, so it's covered by SCH-ROI-DCU-ACCESS.
     evidence:
+      - source: SRC-DCU-TRUST-SCHOL
+        locator: "The Feargal Quinn Memorial Scholarship"
+        quote: "which provides financial support through the DCU Access Programme"
       - source: SRC-DCU-SCHOL-LIST
         locator: "Full list of Scholarships, Awards and Prizes"
         quote: "Feargal Quinn Memorial Scholarship"
@@ -2297,15 +2324,17 @@ awards:
   - id: dcu-frank-durkan-memorial-scholarship
     name: "Frank Durkan Memorial Scholarship"
     institution: INST-ROI-DCU
-    level: not_stated
+    level: ug
     amount: "not_stated"
-    ni: unclear
-    roi: unclear
-    decision: needs_evidence
+    ni: conditional
+    roi: conditional
+    decision: include
     why: >-
-      Name only on DCU's pages. The details are on another site that couldn't be read, or
-      nowhere we found.
+      Paid through the DCU Access Programme, so it's covered by SCH-ROI-DCU-ACCESS. For students from Mayo.
     evidence:
+      - source: SRC-DCU-TRUST-SCHOL
+        locator: "The Frank Durkan Memorial Scholarship"
+        quote: "This scholarship provides financial support for Access students from Frank Durkan’s native County Mayo."
       - source: SRC-DCU-SCHOL-LIST
         locator: "Full list of Scholarships, Awards and Prizes"
         quote: "Frank Durkan Memorial Scholarship"
@@ -2313,15 +2342,17 @@ awards:
   - id: dcu-ger-mcdonnell-memorial-scholarship
     name: "Ger McDonnell Memorial Scholarship"
     institution: INST-ROI-DCU
-    level: not_stated
+    level: ug
     amount: "not_stated"
-    ni: unclear
-    roi: unclear
-    decision: needs_evidence
+    ni: conditional
+    roi: conditional
+    decision: include
     why: >-
-      Name only on DCU's pages. The details are on another site that couldn't be read, or
-      nowhere we found.
+      Paid through the DCU Access Programme, so it's covered by SCH-ROI-DCU-ACCESS. DCU lists it twice.
     evidence:
+      - source: SRC-DCU-TRUST-SCHOL
+        locator: "The Ger McDonnell Memorial Scholarship"
+        quote: "The fund provides for an annual student scholarship on the DCU Access Programme."
       - source: SRC-DCU-SCHOL-LIST
         locator: "Full list of Scholarships, Awards and Prizes"
         quote: "Ger McDonnell Memorial Scholarship"
@@ -2345,15 +2376,17 @@ awards:
   - id: dcu-maureen-o-farrell-memorial-scholarship
     name: "Maureen O Farrell Memorial Scholarship"
     institution: INST-ROI-DCU
-    level: not_stated
+    level: ug
     amount: "not_stated"
-    ni: unclear
-    roi: unclear
-    decision: needs_evidence
+    ni: conditional
+    roi: conditional
+    decision: include
     why: >-
-      Name only on DCU's pages. The details are on another site that couldn't be read, or
-      nowhere we found.
+      Paid through the DCU Access Programme, so it's covered by SCH-ROI-DCU-ACCESS.
     evidence:
+      - source: SRC-DCU-TRUST-SCHOL
+        locator: "The Maureen O’Farrell Memorial Scholarship"
+        quote: "This scholarship in support of the DCU Access Programme was established in 2022"
       - source: SRC-DCU-SCHOL-LIST
         locator: "Full list of Scholarships, Awards and Prizes"
         quote: "Maureen O Farrell Memorial Scholarship"
@@ -2361,15 +2394,17 @@ awards:
   - id: dcu-teresa-twohill-memorial-scholarship
     name: "Teresa Twohill Memorial Scholarship"
     institution: INST-ROI-DCU
-    level: not_stated
+    level: ug
     amount: "not_stated"
-    ni: unclear
-    roi: unclear
-    decision: needs_evidence
+    ni: conditional
+    roi: conditional
+    decision: include
     why: >-
-      Name only on DCU's pages. The details are on another site that couldn't be read, or
-      nowhere we found.
+      Paid through the DCU Access Programme, so it's covered by SCH-ROI-DCU-ACCESS.
     evidence:
+      - source: SRC-DCU-TRUST-SCHOL
+        locator: "The Teresa Twohill Memorial Scholarship"
+        quote: "This scholarship fund provides financial support through the DCU Access Programme."
       - source: SRC-DCU-SCHOL-LIST
         locator: "Full list of Scholarships, Awards and Prizes"
         quote: "Teresa Twohill Memorial Scholarship"
@@ -2377,15 +2412,17 @@ awards:
   - id: dcu-tj-odriscoll-memorial-scholarship
     name: "TJ O'Driscoll Memorial Scholarship"
     institution: INST-ROI-DCU
-    level: not_stated
-    amount: "not_stated"
-    ni: unclear
-    roi: unclear
-    decision: needs_evidence
+    level: ug_pg
+    amount: "€2,500 for the master's one"
+    ni: conditional
+    roi: conditional
+    decision: include
     why: >-
-      Name only on DCU's pages. The details are on another site that couldn't be read, or
-      nowhere we found.
+      Two awards. The undergraduate one is for Aviation Management and paid through the DCU Access Programme (SCH-ROI-DCU-ACCESS). The master's one is in SCH-ROI-DCU-ACCESS-PG.
     evidence:
+      - source: SRC-DCU-TRUST-SCHOL
+        locator: "The TJ O’Driscoll Memorial Postgraduate Scholarship"
+        quote: "is a financial scholarship of €2,500 for DCU Access students pursuing Master’s-level studies in DCU."
       - source: SRC-DCU-SCHOL-LIST
         locator: "Full list of Scholarships, Awards and Prizes"
         quote: "TJ O'Driscoll Memorial Scholarship"
@@ -2393,15 +2430,17 @@ awards:
   - id: dcu-volkswagen-stephen-moran-memorial-scholarship
     name: "Volkswagen Stephen Moran Memorial Scholarship"
     institution: INST-ROI-DCU
-    level: not_stated
+    level: ug
     amount: "not_stated"
-    ni: unclear
-    roi: unclear
-    decision: needs_evidence
+    ni: conditional
+    roi: conditional
+    decision: include
     why: >-
-      Name only on DCU's pages. The details are on another site that couldn't be read, or
-      nowhere we found.
+      Paid through the DCU Access Programme, so it's covered by SCH-ROI-DCU-ACCESS.
     evidence:
+      - source: SRC-DCU-TRUST-SCHOL
+        locator: "The Volkswagen Group Ireland Stephen Moran Memorial Access Scholarship"
+        quote: "This scholarship fund provides financial support through the DCU Access Programme."
       - source: SRC-DCU-SCHOL-LIST
         locator: "Full list of Scholarships, Awards and Prizes"
         quote: "Volkswagen Stephen Moran Memorial Scholarship"
@@ -2409,15 +2448,17 @@ awards:
   - id: dcu-paddy-moriarty-memorial-scholarship
     name: "Paddy Moriarty Memorial Scholarship"
     institution: INST-ROI-DCU
-    level: not_stated
+    level: pg
     amount: "not_stated"
-    ni: unclear
-    roi: unclear
-    decision: needs_evidence
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
     why: >-
-      Name only on DCU's pages. The details are on another site that couldn't be read, or
-      nowhere we found.
+      For one PhD student in Law and Government. No amount or dates, so there is no record.
     evidence:
+      - source: SRC-DCU-TRUST-SCHOL
+        locator: "The Paddy Moriarty Memorial Scholarship"
+        quote: "awarded annually to a qualifying doctoral student in DCU School of Law and Government"
       - source: SRC-DCU-SCHOL-LIST
         locator: "Full list of Scholarships, Awards and Prizes"
         quote: "Paddy Moriarty Memorial Scholarship"
@@ -2425,15 +2466,17 @@ awards:
   - id: dcu-pj-hough-mar-lydon-memorial-scholarship
     name: "PJ Hough & Mar Lydon Memorial Scholarship"
     institution: INST-ROI-DCU
-    level: not_stated
+    level: ug
     amount: "not_stated"
-    ni: unclear
-    roi: unclear
-    decision: needs_evidence
+    ni: conditional
+    roi: conditional
+    decision: include
     why: >-
-      Name only on DCU's pages. The details are on another site that couldn't be read, or
-      nowhere we found.
+      Paid through the DCU Access Programme, so it's covered by SCH-ROI-DCU-ACCESS. For science and technology.
     evidence:
+      - source: SRC-DCU-TRUST-SCHOL
+        locator: "The Hough and Lydon Family Memorial Scholarship"
+        quote: "this scholarship for a DCU Access student pursuing a degree in STEM"
       - source: SRC-DCU-SCHOL-LIST
         locator: "Full list of Scholarships, Awards and Prizes"
         quote: "PJ Hough & Mar Lydon Memorial Scholarship"
@@ -2441,15 +2484,17 @@ awards:
   - id: dcu-ray-comiskey-memorial-scholarship
     name: "Ray Comiskey Memorial Scholarship"
     institution: INST-ROI-DCU
-    level: not_stated
-    amount: "not_stated"
-    ni: unclear
-    roi: unclear
-    decision: needs_evidence
+    level: ug
+    amount: "€1,000"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
     why: >-
-      Name only on DCU's pages. The details are on another site that couldn't be read, or
-      nowhere we found.
+      A prize for the top final-year jazz student. Nobody applies, so there is no record.
     evidence:
+      - source: SRC-DCU-TRUST-SCHOL
+        locator: "The Ray Comiskey Memorial Scholarship in Jazz"
+        quote: "a memorial medal and €1,000 prize are awarded in Ray’s memory to the highest placed final year student of Jazz Performance"
       - source: SRC-DCU-SCHOL-LIST
         locator: "Full list of Scholarships, Awards and Prizes"
         quote: "Ray Comiskey Memorial Scholarship"
@@ -2473,15 +2518,17 @@ awards:
   - id: dcu-the-pino-harris-endowed-access-scholarship
     name: "The Pino Harris Endowed Access Scholarship"
     institution: INST-ROI-DCU
-    level: not_stated
+    level: ug
     amount: "not_stated"
-    ni: unclear
-    roi: unclear
-    decision: needs_evidence
+    ni: conditional
+    roi: conditional
+    decision: include
     why: >-
-      Name only on DCU's pages. The details are on another site that couldn't be read, or
-      nowhere we found.
+      Paid through the DCU Access Programme, so it's covered by SCH-ROI-DCU-ACCESS. For engineering.
     evidence:
+      - source: SRC-DCU-TRUST-SCHOL
+        locator: "The Pino Harris Memorial Scholarship"
+        quote: "for a student pursuing an Engineering degree through the DCU Access Programme"
       - source: SRC-DCU-SCHOL-EDI
         locator: "Equality, Diversity & Inclusion Scholarships"
         quote: "The Pino Harris Endowed Access Scholarship"
@@ -2489,15 +2536,17 @@ awards:
   - id: dcu-colm-delves-memorial-scholarship
     name: "Colm Delves Memorial Scholarship"
     institution: INST-ROI-DCU
-    level: not_stated
-    amount: "not_stated"
-    ni: unclear
-    roi: unclear
-    decision: needs_evidence
+    level: pg
+    amount: "€2,000"
+    ni: conditional
+    roi: conditional
+    decision: include
     why: >-
-      Name only on DCU's pages. The details are on another site that couldn't be read, or
-      nowhere we found.
+      For Access students on a master's in the Business School. Recorded in SCH-ROI-DCU-ACCESS-PG.
     evidence:
+      - source: SRC-DCU-TRUST-SCHOL
+        locator: "The Colm Delves Memorial Scholarship"
+        quote: "This scholarship offers financial support of €2,000 to an Access student pursuing a Master’s in DCU Business School."
       - source: SRC-DCU-SCHOL-EDI
         locator: "Equality, Diversity & Inclusion Scholarships"
         quote: "Colm Delves Memorial Scholarship"
@@ -2505,15 +2554,17 @@ awards:
   - id: dcu-endowed-larry-and-pauline-quinn-access-scholarship
     name: "Endowed Larry and Pauline Quinn Access Scholarship"
     institution: INST-ROI-DCU
-    level: not_stated
+    level: ug
     amount: "not_stated"
-    ni: unclear
-    roi: unclear
-    decision: needs_evidence
+    ni: conditional
+    roi: conditional
+    decision: include
     why: >-
-      Name only on DCU's pages. The details are on another site that couldn't be read, or
-      nowhere we found.
+      Paid through the DCU Access Programme, so it's covered by SCH-ROI-DCU-ACCESS. For students from north Dublin schools.
     evidence:
+      - source: SRC-DCU-TRUST-SCHOL
+        locator: "Endowed Larry and Pauline Quinn Access Scholarship"
+        quote: "created to support DCU students from North Dublin secondary schools"
       - source: SRC-DCU-SCHOL-EDI
         locator: "Equality, Diversity & Inclusion Scholarships"
         quote: "Endowed Larry and Pauline Quinn Access Scholarship"
@@ -2521,15 +2572,17 @@ awards:
   - id: dcu-endowed-rhona-oconnor-access-scholarship
     name: "Endowed Rhona O’Connor Access Scholarship"
     institution: INST-ROI-DCU
-    level: not_stated
+    level: ug
     amount: "not_stated"
-    ni: unclear
-    roi: unclear
-    decision: needs_evidence
+    ni: conditional
+    roi: conditional
+    decision: include
     why: >-
-      Name only on DCU's pages. The details are on another site that couldn't be read, or
-      nowhere we found.
+      Paid through the DCU Access Programme, so it's covered by SCH-ROI-DCU-ACCESS. For science and technology.
     evidence:
+      - source: SRC-DCU-TRUST-SCHOL
+        locator: "Endowed Rhona O’Connor Access Scholarship"
+        quote: "this scholarship supports DCU Access students to pursue a degree in STEM"
       - source: SRC-DCU-SCHOL-EDI
         locator: "Equality, Diversity & Inclusion Scholarships"
         quote: "Endowed Rhona O’Connor Access Scholarship"
@@ -2537,15 +2590,17 @@ awards:
   - id: dcu-endowed-stephen-moran-memorial-access-music-scholarship-fund
     name: "Endowed Stephen Moran Memorial Access Music Scholarship Fund"
     institution: INST-ROI-DCU
-    level: not_stated
+    level: ug
     amount: "not_stated"
-    ni: unclear
-    roi: unclear
-    decision: needs_evidence
+    ni: conditional
+    roi: conditional
+    decision: include
     why: >-
-      Name only on DCU's pages. The details are on another site that couldn't be read, or
-      nowhere we found.
+      Paid through the DCU Access Programme, so it's covered by SCH-ROI-DCU-ACCESS. For music.
     evidence:
+      - source: SRC-DCU-TRUST-SCHOL
+        locator: "The Stephen Moran Music Memorial Scholarship"
+        quote: "for a student studying an undergraduate music course"
       - source: SRC-DCU-SCHOL-EDI
         locator: "Equality, Diversity & Inclusion Scholarships"
         quote: "Endowed Stephen Moran Memorial Access Music Scholarship Fund"
@@ -2553,15 +2608,17 @@ awards:
   - id: dcu-the-oisin-hoy-travel-bursary
     name: "The Oisín Hoy Travel Bursary"
     institution: INST-ROI-DCU
-    level: not_stated
+    level: ug
     amount: "not_stated"
-    ni: unclear
-    roi: unclear
-    decision: needs_evidence
+    ni: conditional
+    roi: conditional
+    decision: include
     why: >-
-      Name only on DCU's pages. The details are on another site that couldn't be read, or
-      nowhere we found.
+      For study abroad, for students from low-income backgrounds. DCU Access tells the students who qualify, and no amount is given, so there is no record.
     evidence:
+      - source: SRC-DCU-TRUST-SCHOL
+        locator: "The Oisín Hoy Travel Bursary"
+        quote: "the bursary supports students from low-income backgrounds to make the most of opportunities to study abroad"
       - source: SRC-DCU-SCHOL-EDI
         locator: "Equality, Diversity & Inclusion Scholarships"
         quote: "The Oisín Hoy Travel Bursary"
@@ -3005,15 +3062,17 @@ awards:
   - id: dcu-james-downey-memorial-prize
     name: "James Downey Memorial Prize"
     institution: INST-ROI-DCU
-    level: not_stated
+    level: pg
     amount: "not_stated"
-    ni: unclear
-    roi: unclear
-    decision: needs_evidence
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
     why: >-
-      Name only. It sounds like a prize for marks, but no page says who can get it or how much
-      it is.
+      A prize for the top student on the MA in Journalism. Nobody applies, and no amount is given, so there is no record.
     evidence:
+      - source: SRC-DCU-TRUST-SCHOL
+        locator: "The James Downey Memorial Prize"
+        quote: "is awarded to the highest placed student on DCU’s MA in Journalism programme"
       - source: SRC-DCU-SCHOL-LIST
         locator: "Full list of Scholarships, Awards and Prizes"
         quote: "James Downey Memorial Prize"
@@ -4043,11 +4102,15 @@ awards:
     institution: external
     level: ug
     amount: "€2,000 to €5,000, once"
-    ni: unclear
-    roi: unclear
-    decision: needs_evidence
-    why: "For undergraduates in second to fourth year from an under-represented group. Closed on 23 October 2026. The full rules are on NUI's site, which we haven't read."
+    ni: conditional
+    roi: conditional
+    decision: include
+    why: >-
+      Recorded as SCH-ROI-NUI-DONOGHUE. For undergraduates past first year from an under-represented group. No residence or citizenship rule is given. Closed on 23 October 2026.
     evidence:
+      - source: SRC-NUI-DONOGHUE-REGS
+        locator: "3.1 Who can apply? – Programme criteria"
+        quote: "be registered in an NUI member institution"
       - source: SRC-MU-BUDGETING
         locator: "NUI Denis Donoghue Award"
         quote: "If you are an undergraduate continuing student in year 2,3 or 4 of a full-time or part-time course and are from a group that is under-represented in higher education in Ireland, you can apply for this fund."
@@ -4155,11 +4218,15 @@ awards:
     institution: external
     level: ug
     amount: "not_stated"
-    ni: unclear
-    roi: unclear
-    decision: needs_evidence
-    why: "Name and link only on Maynooth's page. The provider's page hasn't been read."
+    ni: conditional
+    roi: conditional
+    decision: include
+    why: >-
+      Recorded as SCH-ROI-NUI-DISABILITY. For first-year undergraduates who also get SUSI, the Student Assistance Fund or HEAR.
     evidence:
+      - source: SRC-NUI-DISABILITY
+        locator: "Opening paragraph"
+        quote: "who are in the first year/stage of a primary degree programme in the constituent universities and recognised colleges of the National University of Ireland"
       - source: SRC-MU-SCHOL-UG
         locator: "NUI Award for Students with Disabilities"
         quote: "NUI Award for Students with Disabilities"
@@ -5598,3 +5665,19 @@ awards:
       - source: SRC-TUDUBLIN-INTL-SCHOL
         locator: "Scholarships & Funding"
         quote: "The Ireland Fellows Programme is an Irish Aid initiative that supports eligible applicants to undertake master’s study in Ireland."
+
+  - id: nui-graduate-prizes
+    name: "NUI graduate and first-year prizes"
+    institution: external
+    level: ug_pg
+    amount: "€250 to €750, once"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: >-
+      Prizes for marks at Maynooth, UCD and the other NUI universities. The college puts students
+      forward and nobody can apply, so there is no record.
+    evidence:
+      - source: SRC-NUI-PRIZES
+        locator: "Graduate Prizes"
+        quote: "All of these awards are nomination-based; students cannot apply directly for these awards."

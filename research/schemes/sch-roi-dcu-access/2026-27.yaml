@@ -18,6 +18,7 @@ questions: []
 sources:
   - SRC-DCU-ACCESS-SUPPORT
   - SRC-DCU-SAF-FAQ
+  - SRC-DCU-TRUST-SCHOL
   - SRC-SUSI-LATE
 
 application:
@@ -48,11 +49,13 @@ application:
     quote: "receiving an Access scholarship or any other financial assistance (e.g. the 1916 Bursary) does not exclude you from applying. All income will be taken into account when assessing your application however."
 
 amounts: not_stated
-amounts_note: DCU doesn't say how much the bursary is.
+amounts_note: >-
+  DCU doesn't say how much it is. Many of DCU's named scholarships, such as the Frank Durkan or the
+  Feargal Quinn, are part of this money, so you don't have to look for them one by one.
 amounts_source:
-  source: SRC-DCU-ACCESS-SUPPORT
-  locator: Financial
-  quote: "DCU Access Students receive a bursary"
+  source: SRC-DCU-TRUST-SCHOL
+  locator: The Frank Durkan Memorial Scholarship
+  quote: "Through the DCU Access Programme, every student who enters DCU via the Higher Education Access Route (HEAR) qualifies for financial support."
 
 rules:
   - claimant: student

@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-NUI-DISABILITY
+name: NUI Grant Scheme for Students with Disabilities
+organisation: ORG-NUI
+jurisdiction: ROI
+category: disability
+benefit_type: grant
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.nui.ie/what-we-do/nui-awards/inclusion-grants/nui-grant-scheme-for-students-with-disabilities/
+description: >-
+  A grant for first-year undergraduates with a serious physical or sensory disability, at a college
+  that's part of the National University of Ireland (NUI).
+description_source:
+  source: SRC-NUI-DISABILITY
+  locator: Opening paragraph
+  quote: "This Scheme provides financial support for undergraduate students who have serious physical and/or sensory disabilities"

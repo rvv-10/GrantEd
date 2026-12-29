@@ -106,13 +106,15 @@ The owner asked for DCU, TU Dublin and Maynooth funding in v1.0, then approved a
   - [x] DCU: 168 awards screened, 15 recorded (29 Dec). Most of the others are only a name on a list, so they're logged as needing evidence
   - [x] Maynooth: 114 awards screened, 27 recorded (29 Dec)
   - [x] TU Dublin: 56 awards screened, 24 recorded (29 Dec). One draft was dropped, because its last call was for 2025/26
+- [x] Uversity verified (29 Dec): its page can now be read directly, a week after the first read
+- [x] The DCU Educational Trust's and NUI's own sites read (29 Dec): 32 awards that were only a name are now explained, and 3 more schemes recorded. DCU's list is down from 103 awards needing evidence to 73
 - [ ] Second read of every new page, at least 24 hours after the first, then verification
 
 ## Status by component
 
 | Component | Status |
 | --- | --- |
-| Research database | Implemented as Git registers and validated in CI: 282 sources, 86 version files (85 schemes), 87 schemes in the inventory. 15 version files are verified by Claude (ADR 0010). `SCH-ROI-RTC` 2027 waits for Revenue's 2027 claim page, and everything recorded on 29 Dec waits for its second read. Nothing is published |
+| Research database | Implemented as Git registers and validated in CI: 287 sources, 89 version files (88 schemes), 90 schemes in the inventory. 16 version files are verified by Claude (ADR 0010). `SCH-ROI-RTC` 2027 waits for Revenue's 2027 claim page, and everything else recorded on 29 Dec waits for its second read. Nothing is published |
 | Data model | Implemented and tested (Days 9–10): 12 tables, two migrations that can be undone, and a loader that fills them from `research/` |
 | Eligibility engine | Implemented and tested (Day 11): rule models, operators, money bands and `evaluate`, checked against all 19 recorded rule trees, each with its own example students (Day 36) |
 | API | Implemented and tested: health check (Day 8), `POST /api/v1/eligibility/evaluate` (Day 12), `GET /api/v1/schemes` and `/schemes/{id}` (Day 13), `POST /api/v1/eligibility/questions` (Day 16), and `GET /api/v1/admin/review` (Days 31–32). Read-only, with no answer in any log or query |
@@ -126,6 +128,7 @@ The only copy is `research/questions.yaml` (ADR 0005). All are resolved.
 
 ## Waiting for the owner
 
+- **One saved page:** UCD's "Student Accommodation Support Fund" page, or gov.ie's questions and answers on student accommodation assistance. Both refuse automatic visits, so `SCH-ROI-SAA` can't be verified without a fresh copy.
 - **AWS account and free student domain (Days 23 and 25):** about an hour, in one sitting. The steps are in `docs/deployment.md`, under "Setting it up".
 - **Privacy, before launch:** a contact address for the notice, and answers to the five legal questions in `docs/privacy.md`.
 - **GitHub settings:** turn on Dependabot alerts, secret scanning, push protection and private vulnerability reporting.
@@ -147,6 +150,7 @@ _None yet._
 
 ## Technical debt
 
+- **For the redesign:** once the new records are verified, a typical student sees about 80 of 92 results under "didn't match", nearly all of them awards at other colleges, and the reply grows from about 100 KB to 280 KB. Those need to be left out or folded away. Tried on 29 Dec with every record marked verified in a throwaway database. The questions hardly grow (undergraduates still get about 36, postgraduates 31 instead of 25), and each reply took under a quarter of a second.
 - The website has been tested with one screen reader, Orca on Linux. NVDA, VoiceOver, TalkBack and a real phone are still to do before launch (Week 6).
 
 - Rent Tax Credit 2027 can't be verified yet: its application method is `not_researched`, because Revenue's claim page covers 2026 only. Re-check in January. The amounts are law, but Revenue's amount page hadn't been updated on 23 Dec.
@@ -158,6 +162,17 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-29 (three universities and four national schemes)
+- **Owner decided:** DCU, TU Dublin and Maynooth join v1.0, and research comes before design and security
+- **Screened:** 338 awards at the three universities. **Recorded:** 73 new schemes in all, counting SUSI's postgraduate grants, the accommodation fund, Uversity and two NUI grants. All are drafted. Only Uversity is verified. The rest need a second read, at least 24 hours after the first
+- **How:** one agent drafted each university. Claude then read every record against its quotes, and a script looked for every quote on the saved page
+- **Decided:** an award gets a record only where the college publishes who can apply. A name on a list stays in `research/award_screening.yaml`, marked as needing evidence
+- **Found:** many of DCU's named scholarships aren't separate awards. They're paid through its Access Programme, so a student doesn't have to look for them one by one
+- **Fixed:** a prize paid once would have shown as money every year. Amounts can now say `one_off`
+- **Fixed:** the `e2e` check failed at random. Some of GitHub's machines run a program of their own on port 443, which our test of the server also asked for. Found by opening the port 1,200 times on 20 machines and writing down what held it
+- **Learned:** why "we couldn't find who can apply" has to be written down, and not left out; why a yearly amount and a one-time prize can't share one label
+- **Next task:** 30 Dec, from 15:45 UTC: the second reads, SFNI's fees-only pages first
 
 ### 2026-12-29 (Day 23, everything ready for AWS)
 - **Built:** a script that creates everything on AWS, one that turns a new Ubuntu server into the GrantEd server, a nightly backup, a restore, and a script to set the password. The owner's steps are in `docs/deployment.md`

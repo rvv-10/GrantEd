@@ -1296,3 +1296,46 @@ schemes:
     notes: >-
       Recorded 29 Dec in research/schemes/sch-roi-tud-huawei/ (2026-27 drafted). Closed when read.
       The last winners named are for 2025/26.
+
+  # Found on 29 Dec, when the DCU Educational Trust and NUI sites could be read.
+  - id: SCH-ROI-NUI-DONOGHUE
+    name: NUI Denis Donoghue Award
+    jurisdiction: ROI
+    benefit_type: grant
+    category: scholarship
+    provider: National University of Ireland
+    applies_to: current
+    discretionary: true
+    priority: 94
+    primary_source: SRC-NUI-DONOGHUE-REGS
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec (2026-27). For Maynooth, UCD and the other NUI colleges. Closed on 23 October 2026.
+
+  - id: SCH-ROI-NUI-DISABILITY
+    name: NUI Grant Scheme for Students with Disabilities
+    jurisdiction: ROI
+    benefit_type: grant
+    category: disability
+    provider: National University of Ireland
+    applies_to: current
+    discretionary: true
+    priority: 95
+    primary_source: SRC-NUI-DISABILITY
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec (2026-27). First-year undergraduates at NUI colleges. No amount or dates are given.
+
+  - id: SCH-ROI-DCU-ACCESS-PG
+    name: DCU scholarships for Access students doing a postgraduate course
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Dublin City University
+    applies_to: both
+    discretionary: true
+    priority: 96
+    primary_source: SRC-DCU-TRUST-SCHOL
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec (2026-27). Three named scholarships in one record, because DCU Access handles them together.

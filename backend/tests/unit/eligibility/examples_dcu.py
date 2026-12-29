@@ -51,6 +51,11 @@ EXAMPLES: Examples = {
         AT_DCU,
         [*ELSEWHERE, (POSTGRADUATE, NO), ({"is_first_year": False}, FITS)],
     ),
+    # "for DCU Access students pursuing Master's-level studies". Being an Access student is a check.
+    "sch-roi-dcu-access-pg 2026-27 student": (
+        A_MASTERS,
+        [*ELSEWHERE, ({"study_level": "undergraduate"}, NO), (PART_TIME, FITS)],
+    ),
     # "DCU offers postgraduate scholarships only", for people in protection, with refugee status or
     # with permission to remain. No Irish citizen is in any of those groups.
     "sch-roi-dcu-sanctuary 2026-27 student": (

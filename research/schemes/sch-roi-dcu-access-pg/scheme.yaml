@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-DCU-ACCESS-PG
+name: DCU scholarships for Access students doing a postgraduate course
+organisation: ORG-DCU
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://dcuedtrust.ie/memorial-and-endowed-scholarships/
+description: >-
+  Three scholarships of €2,000 or €2,500 for DCU Access students who go on to a postgraduate course at
+  DCU. One is for any master's, one for the Business School and one for women in science and technology.
+description_source:
+  source: SRC-DCU-TRUST-SCHOL
+  locator: Memorial and Endowed Scholarships
+  quote: "is a financial scholarship of €2,500 for DCU Access students pursuing Master’s-level studies in DCU."

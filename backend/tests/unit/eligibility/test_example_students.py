@@ -17,7 +17,12 @@ from app.eligibility.evaluate import Evaluation, Profile, evaluate
 from app.eligibility.operators import Money
 from app.eligibility.rules import parse_rule
 from app.eligibility.truth import Truth
-from tests.unit.eligibility import examples_dcu, examples_maynooth, examples_tudublin
+from tests.unit.eligibility import (
+    examples_dcu,
+    examples_maynooth,
+    examples_nui,
+    examples_tudublin,
+)
 from tests.unit.eligibility.students import (
     ASKS,
     AT_QUEENS,
@@ -484,7 +489,7 @@ EXAMPLES: Examples = {
 }
 
 
-for college in (examples_dcu, examples_maynooth, examples_tudublin):
+for college in (examples_dcu, examples_maynooth, examples_nui, examples_tudublin):
     EXAMPLES |= college.EXAMPLES
 
 

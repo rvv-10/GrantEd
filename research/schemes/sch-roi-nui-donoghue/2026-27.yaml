@@ -1,0 +1,158 @@
+# NUI Denis Donoghue Award, academic year 2026/27. Drafted by Claude on 2026-12-29 (ADR 0005) from NUI's
+# page and its regulations. The 2026 round closed on 23 October. NUI doesn't give the year's first and last
+# day, so the dates are SUSI's. That is an interpretation.
+
+scheme: SCH-ROI-NUI-DONOGHUE
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-NUI-DONOGHUE
+  - SRC-NUI-DONOGHUE-REGS
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: Undergraduates past first year in 2026/27
+      opens: not_stated
+      closes: 2026-10-23
+      basis: official
+      source: SRC-NUI-DONOGHUE
+      locator: The NUI Denis Donoghue Award
+      quote: "The deadline for applications is 23 October 2026."
+  method: >-
+    Fill in the online form on NUI's website, with a personal statement of up to 300 words.
+  method_source:
+    source: SRC-NUI-DONOGHUE-REGS
+    locator: "4 Application Procedure"
+    quote: "You must submit your application via an online application form accessible on the NUI website"
+  url: https://www.nui.ie/what-we-do/nui-awards/inclusion-grants/nui-denis-donoghue-award/
+  required_documents: not_stated
+
+amounts:
+  - component: award
+    amount: 5000
+    amount_type: up_to
+    currency: EUR
+    benefit_type: grant
+    paid_to: student
+    frequency: one_off
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    calculation_note: Between €2,000 and €5,000. You can get it only once.
+    source: SRC-NUI-DONOGHUE
+    locator: The NUI Denis Donoghue Award
+    quote: "NUI will offer at least ten individual awards, each valued from €2000 up to €5000."
+    paid_to_source:
+      source: SRC-NUI-DONOGHUE-REGS
+      locator: "2 Value and number of awards on offer"
+      quote: "Award monies will be transferred directly to the successful applicants"
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - any:
+            - condition:
+                id: at_nui_college
+                plain_english: You study at Maynooth University or University College Dublin (UCD).
+                field: college
+                operator: in
+                value: [maynooth, ucd]
+                basis: official
+                source: SRC-NUI-DONOGHUE-REGS
+                locator: "3.1 Who can apply? – Programme criteria"
+                quote: "Maynooth University o University College Cork (UCC) o University College Dublin (UCD), including NCAD and the IoB o University of Galway, including the Burren College of Art o Institute of Public Administration o RCSI University of Medicine and Health Sciences"
+                note: These are the two member colleges that GrantEd knows by name.
+            - all:
+                - condition:
+                    id: not_at_a_college_outside_nui
+                    plain_english: You don't study at DCU, Queen's or TU Dublin, which aren't part of NUI.
+                    field: college
+                    operator: not_in
+                    value: [dcu, qub, tudublin]
+                    basis: interpretation
+                    source: SRC-NUI-DONOGHUE-REGS
+                    locator: "3.1 Who can apply? – Programme criteria"
+                    quote: "Maynooth University o University College Cork (UCC) o University College Dublin (UCD), including NCAD and the IoB o University of Galway, including the Burren College of Art o Institute of Public Administration o RCSI University of Medicine and Health Sciences"
+                    note: The regulations list every member, and these three aren't on the list.
+                - manual:
+                    id: at_another_nui_college
+                    kind: check
+                    plain_english: >-
+                      Your college is part of the National University of Ireland (NUI): University College
+                      Cork, University of Galway, RCSI, the Institute of Public Administration, NCAD or
+                      Burren College of Art.
+                    basis: official
+                    source: SRC-NUI-DONOGHUE-REGS
+                    locator: "3.1 Who can apply? – Programme criteria"
+                    quote: "Maynooth University o University College Cork (UCC) o University College Dublin (UCD), including NCAD and the IoB o University of Galway, including the Burren College of Art o Institute of Public Administration o RCSI University of Medicine and Health Sciences"
+        - condition:
+            id: undergraduate
+            plain_english: You're an undergraduate.
+            field: study_level
+            operator: equals
+            value: undergraduate
+            basis: official
+            source: SRC-NUI-DONOGHUE
+            locator: The NUI Denis Donoghue Award
+            quote: "open to full-time and part-time students registered on an undergraduate degree programme in an NUI Institution"
+        - condition:
+            id: nfq_level_7_or_8
+            plain_english: Your course is a degree at NFQ level 7 or 8.
+            field: course_nfq_level
+            operator: in
+            value: [7, 8]
+            basis: official
+            source: SRC-NUI-DONOGHUE-REGS
+            locator: "3.1 Who can apply? – Programme criteria"
+            quote: "at Level 7 (Ordinary Bachelor’s Degree) or Level 8 (Honours Bachelor’s Degree) on the National Framework of Qualifications (NFQ)"
+        - condition:
+            id: past_first_year
+            plain_english: You're past the first year of your course.
+            field: is_first_year
+            operator: equals
+            value: false
+            basis: official
+            source: SRC-NUI-DONOGHUE-REGS
+            locator: "3.1 Who can apply? – Programme criteria"
+            quote: "have completed first year/stage one and be in the second year or up to and including the final year of your degree programme"
+        - manual:
+            id: in_an_under_represented_group
+            kind: check
+            plain_english: >-
+              You're in at least one of these groups: the first in your family to go to college, a mature
+              student, a disabled student, an Irish Traveller, a lone parent, from an ethnic minority,
+              fleeing conflict, or you came through further education.
+            basis: official
+            source: SRC-NUI-DONOGHUE-REGS
+            locator: "3.2 Who can apply? – Identity criteria"
+            quote: "you must currently identify as being part of"
+            note: Several of these are sensitive, so GrantEd doesn't ask. You check it privately.
+        - manual:
+            id: not_had_it_before
+            kind: check
+            plain_english: You haven't had this award before.
+            basis: official
+            source: SRC-NUI-DONOGHUE-REGS
+            locator: "3.3 Who cannot apply?"
+            quote: "You cannot apply if you were previously awarded this grant"
+        - manual:
+            id: drawn_by_lottery
+            kind: check
+            plain_english: >-
+              There are at least ten awards. NUI picks the winners at random from everyone who qualifies.
+            basis: official
+            source: SRC-NUI-DONOGHUE-REGS
+            locator: "6 Allocation Process"
+            quote: "We consider all applications and enter eligible applications into a lottery"
