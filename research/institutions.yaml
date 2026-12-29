@@ -275,6 +275,11 @@ institutions:
         source: SRC-HEA-PATH2-2627
         locator: "Table 1: Bursary Allocation by Cluster (2026/27)"
         quote: "(DCU, MU, DkIT, TUS Midlands)"
+      - scheme: SCH-ROI-SAA
+        participates: true
+        source: SRC-UCD-SAA
+        locator: Is the Student Accommodation Assistance available in my college?
+        quote: "Technological University Dublin Dublin City University Maynooth University Trinity College Dublin"
 
   - id: INST-ROI-TUDUBLIN
     organisation: ORG-TUDUBLIN
@@ -316,6 +321,11 @@ institutions:
         source: SRC-HEA-PATH2-2627
         locator: "Table 1: Bursary Allocation by Cluster (2026/27)"
         quote: "TU Dublin 51 25"
+      - scheme: SCH-ROI-SAA
+        participates: true
+        source: SRC-UCD-SAA
+        locator: Is the Student Accommodation Assistance available in my college?
+        quote: "Technological University Dublin Dublin City University Maynooth University Trinity College Dublin"
 
   - id: INST-ROI-MU
     organisation: ORG-MU
@@ -357,3 +367,8 @@ institutions:
         source: SRC-HEA-PATH2-2627
         locator: "Table 1: Bursary Allocation by Cluster (2026/27)"
         quote: "(DCU, MU, DkIT, TUS Midlands)"
+      - scheme: SCH-ROI-SAA
+        participates: true
+        source: SRC-UCD-SAA
+        locator: Is the Student Accommodation Assistance available in my college?
+        quote: "Technological University Dublin Dublin City University Maynooth University Trinity College Dublin"

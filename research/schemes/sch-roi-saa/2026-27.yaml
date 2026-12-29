@@ -1,0 +1,229 @@
+# Student Accommodation Assistance, academic year 2026/27. Drafted by Claude on 2026-12-29 (ADR 0005).
+# The Government's own page (gov.ie) refuses automated requests, so this uses UCD's and DCU's pages about it.
+# UCD's page doesn't give the year's first and last day, so the dates are SUSI's. That is an interpretation.
+
+scheme: SCH-ROI-SAA
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+
+sources:
+  - SRC-SUSI-LATE
+  - SRC-UCD-SAA
+  - SRC-DCU-SAA
+
+application:
+  windows:
+    - applies_to: Students at a college that takes part, 2026/27
+      opens: 2026-10-02
+      closes: 2026-10-16
+      basis: official
+      source: SRC-UCD-SAA
+      locator: Opening section
+      quote: "Applications for the Student Accommodation Assistance for Traveller, Roma and Care Experienced Students will open on Friday 2nd October 2026. The closing date to apply is the 16th of October 2026."
+  method: Apply through your college's access office.
+  method_source:
+    source: SRC-UCD-SAA
+    locator: "How do I apply?"
+    quote: "Applications are made through the access office in your college."
+  url: https://www.gov.ie/en/publication/84b27-student-accommodation-assistance-frequently-asked-questions-for-students/
+  required_documents: >-
+    Your lease or proof of rent payments. If you were in care, a form signed by a Tusla drop-in centre.
+    GrantEd never asks for these.
+  required_documents_source:
+    source: SRC-UCD-SAA
+    locator: "What do I need to provide?"
+    quote: "You should provide a copy of your lease agreement showing your monthly rent amount."
+  other_funding_note: You can also get help from the Student Assistance Fund.
+  other_funding_note_source:
+    source: SRC-UCD-SAA
+    locator: "Can I apply for general SAF if I have been awarded the Student Accommodation Assistance?"
+    quote: "Yes, you can also avail of SAF support in line with the general SAF guidelines."
+
+amounts:
+  - component: help with rent
+    amount: 6000
+    amount_type: up_to
+    currency: EUR
+    benefit_type: grant
+    paid_to: student
+    frequency: per_academic_year
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    calculation_note: >-
+      Up to what your rent costs, and no more than €3,000 for one semester. This funding is for 2026/27
+      only.
+    source: SRC-UCD-SAA
+    locator: "If my application is successful, how much assistance will I get?"
+    quote: "Assistance will not exceed €6,000 in an academic or calendar year, or €3,000 for one semester/half year."
+    paid_to_source:
+      source: SRC-UCD-SAA
+      locator: "If I am successful, how will the Student Accommodation Assistance be paid?"
+      quote: "the Student Accommodation Assistance will normally be paid directly to you by Electronic Funds Transfer (EFT) in one or more instalments."
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - any:
+            - condition:
+                id: college_on_the_list
+                plain_english: Your college takes part.
+                field: college
+                operator: in
+                value: [dcu, maynooth, tudublin, ucd]
+                basis: official
+                source: SRC-UCD-SAA
+                locator: "Is the Student Accommodation Assistance available in my college?"
+                quote: "Technological University Dublin Dublin City University Maynooth University Trinity College Dublin University College Cork University College Dublin"
+                note: >-
+                  UCD lists every college that takes part. These are the four that GrantEd knows by
+                  name.
+            - all:
+                - condition:
+                    id: study_in_roi
+                    plain_english: You study in the Republic of Ireland.
+                    field: study_jurisdiction
+                    operator: equals
+                    value: ROI
+                    basis: interpretation
+                    source: SRC-UCD-SAA
+                    locator: "Is the Student Accommodation Assistance available in my college?"
+                    quote: "Below is a list of all participating Higher Education Institutions."
+                    note: >-
+                      Every college on the list is in the Republic.
+                - manual:
+                    id: another_college_on_the_list
+                    kind: check
+                    plain_english: >-
+                      22 public colleges take part, such as Trinity, Galway and Limerick. Ask your
+                      college's access office if it's one of them.
+                    basis: official
+                    source: SRC-UCD-SAA
+                    locator: "Is the Student Accommodation Assistance available in my college?"
+                    quote: "Below is a list of all participating Higher Education Institutions."
+        - any:
+            - condition:
+                id: ordinarily_resident_in_ireland
+                plain_english: You normally live in the Republic of Ireland.
+                field: ordinary_residence
+                operator: equals
+                value: ROI
+                basis: official
+                source: SRC-UCD-SAA
+                locator: "Who can apply for the Student Accommodation Assistance?"
+                quote: "You must be ordinarily resident in Ireland."
+            - all:
+                - condition:
+                    id: normally_live_in_ni
+                    plain_english: You normally live in Northern Ireland.
+                    field: ordinary_residence
+                    operator: equals
+                    value: NI
+                    basis: interpretation
+                    source: SRC-UCD-SAA
+                    locator: "Who can apply for the Student Accommodation Assistance?"
+                    quote: "You must be ordinarily resident in Ireland."
+                    note: >-
+                      The page says Ireland, and doesn't say if that includes Northern Ireland. So
+                      this isn't a no.
+                - manual:
+                    id: ask_if_ni_counts
+                    kind: check
+                    plain_english: >-
+                      The rules say you must normally live in Ireland, and don't say if Northern
+                      Ireland counts. Ask your college's access office.
+                    basis: interpretation
+                    source: SRC-UCD-SAA
+                    locator: "Who can apply for the Student Accommodation Assistance?"
+                    quote: "You must be ordinarily resident in Ireland."
+        - condition:
+            id: course_at_least_1_year
+            plain_english: Your course lasts at least 1 year.
+            field: course_length_years
+            operator: greater_than_or_equal
+            value: 1
+            basis: official
+            source: SRC-UCD-SAA
+            locator: "Who can apply for the Student Accommodation Assistance?"
+            quote: "You must be registered on a higher education course of at least one year’s duration."
+        - condition:
+            id: course_nfq_level_6_or_higher
+            plain_english: Your course leads to an award at NFQ level 6 to 10.
+            field: course_nfq_level
+            operator: greater_than_or_equal
+            value: 6
+            basis: official
+            source: SRC-DCU-SAA
+            locator: Eligibility
+            quote: "Eligible students must be registered on full-time or part-time courses leading to a higher education award (National Framework of Qualifications level 6-10)."
+        - condition:
+            id: not_paying_international_fees
+            plain_english: You don't pay international (non-EU) fees.
+            field: fee_status
+            operator: not_in
+            value: [international]
+            basis: official
+            source: SRC-DCU-SAA
+            locator: Eligibility
+            quote: "Please note International Students/non-EU fee paying students are not eligible to apply for this fund."
+        - condition:
+            id: no_other_housing_support
+            plain_english: >-
+              Your rent isn't supported by HAP, Rent Supplement or a similar scheme.
+            field: receives_state_housing_support
+            operator: equals
+            value: false
+            basis: official
+            source: SRC-UCD-SAA
+            locator: "Who can apply for the Student Accommodation Assistance?"
+            quote: "You must not be in receipt of another public accommodation support such as HAP, Rent Supplement or any other accommodation related support that would result in duplicate funding."
+        - manual:
+            id: who_it_is_for
+            kind: check
+            plain_english: >-
+              It's for Traveller and Roma students, and students who were in care between the ages
+              of 12 and 18 and don't get an aftercare allowance. GrantEd doesn't ask about this.
+            basis: official
+            source: SRC-DCU-SAA
+            locator: Eligibility
+            quote: "Have experience of the care system between the ages of 12 and 18 and are not receipt of an aftercare allowance."
+        - manual:
+            id: living_independently
+            kind: check
+            plain_english: >-
+              You rent away from your family home for college: student rooms, a private rental, a
+              house share or digs. Rent paid to family or former foster parents, social housing rent
+              and mortgages don't count.
+            basis: official
+            source: SRC-UCD-SAA
+            locator: "Who can apply for the Student Accommodation Assistance?"
+            quote: "You must be living independently for the purpose of attending third level education"
+        - manual:
+            id: meets_the_saf_rules
+            kind: check
+            plain_english: >-
+              You also have to meet the Student Assistance Fund's own rules. Your college checks
+              them.
+            basis: official
+            source: SRC-UCD-SAA
+            locator: "Who can apply for the Student Accommodation Assistance?"
+            quote: "you must meet the eligibility criteria set out in section 2.1 of the Student Assistance Fund Guidelines."
+        - manual:
+            id: funding_is_limited
+            kind: check
+            plain_english: >-
+              Meeting the rules doesn't guarantee the money. It depends on demand and the funding
+              available.
+            basis: official
+            source: SRC-UCD-SAA
+            locator: "Am I guaranteed the Student Accommodation Assistance if I meet the eligibility criteria?"
+            quote: "Meeting the eligibility criteria does not guarantee that you will receive funding, as support will depend on the level of demand and the funding available."

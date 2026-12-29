@@ -31,6 +31,7 @@ from tests.unit.eligibility.students import (
     PART_TIME,
     POSTGRADUATE,
     PRIVATE,
+    UNDERGRADUATE,
     Examples,
     each,
     euro,
@@ -68,6 +69,25 @@ SUSI = [
     ({"first_time_in_higher_education": False}, CHECK),
     ({"course_nfq_level": 7}, FITS),
     ({"course_nfq_level": 6}, CHECK),
+]
+
+# The postgraduate grants: a one-year master's after an honours degree.
+SUSI_POSTGRADUATE = [
+    (UNDERGRADUATE, NO),
+    (PART_TIME, NO),
+    ({"course_length_years": 0}, NO),
+    ({"course_on_susi_approved_list": False}, NO),
+    ({"course_nfq_level": 7}, NO),
+    ({"study_jurisdiction": "NI"}, FITS),  # Queen's, Ulster, St Mary's or Stranmillis
+    ({"study_jurisdiction": "NI", "course_nfq_level": 7}, FITS),  # no NFQ levels there
+    ({"study_jurisdiction": "GB"}, NO),
+    ({"citizenship": "other"}, EXCEPTION),
+    ({"residence_last_5_years": "other"}, NO),
+    *each("citizenship", "uk", "eu_eea_swiss", gives=FITS),
+    ({"is_repeating": True}, EXCEPTION),
+    ({"course_above_highest_award": False}, EXCEPTION),
+    # A Higher Diploma is level 8, like the degree they have. SUSI approves it, so it isn't a no.
+    ({"course_above_highest_award": False, "course_nfq_level": 8}, CHECK),
 ]
 
 RENTING = {
@@ -168,6 +188,25 @@ EXAMPLES: Examples = {
             ({"household_income_eur": Money(110_000, 130_000)}, ASKS),
         ],
     ),
+    "sch-roi-susi-pg 2026-27 student": (
+        AT_UCD | POSTGRADUATE,
+        [
+            *SUSI_POSTGRADUATE,
+            ({"residence_last_5_years": "uk_eu_eea_swiss"}, FITS),
+            # "Reckonable income must be under" these, and €4,950 more for each other student.
+            *income_limits({(0, 3): 64_315, (4, 7): 70_490, (8, 20): 76_410}, per_student=4_950),
+        ],
+    ),
+    "sch-roi-susi-pg-maint 2026-27 student": (
+        AT_UCD | POSTGRADUATE,
+        [
+            *SUSI_POSTGRADUATE,
+            ({"residence_last_5_years": "uk_eu_eea_swiss"}, NO),  # the fee grant only
+            ({"receives_btea_or_vtos": True}, NO),
+            # "Reckonable income must be under" these, and €4,785 more for each other student.
+            *income_limits({(0, 3): 58_470, (4, 7): 64_080, (8, 20): 69_465}, per_student=4_785),
+        ],
+    ),
     "sch-roi-susi-maint 2026-27 student": (
         AT_UCD,
         [
@@ -199,6 +238,42 @@ EXAMPLES: Examples = {
             ),
             # "Reckonable income must be under" these, and €4,785 more for each other student.
             *income_limits({(0, 3): 58_470, (4, 7): 64_080, (8, 20): 69_465}, per_student=4_785),
+        ],
+    ),
+    "sch-roi-saa 2026-27 student": (
+        AT_UCD | {"receives_state_housing_support": False},
+        [
+            *each("college", "dcu", "maynooth", "tudublin", gives=FITS),
+            ({"college": "other"}, CHECK),  # is it on the list?
+            ({"college": "qub", "study_jurisdiction": "NI"}, NO),
+            ({"ordinary_residence": "NI"}, CHECK),  # the rules say "Ireland"
+            *each("ordinary_residence", "GB", "other", gives=NO),
+            ({"course_length_years": 1}, FITS),
+            ({"course_length_years": 0}, NO),
+            ({"course_nfq_level": 6}, FITS),
+            ({"course_nfq_level": 5}, NO),
+            ({"fee_status": "international"}, NO),
+            ({"fee_status": "eu"}, FITS),
+            ({"receives_state_housing_support": True}, NO),
+            (PART_TIME, FITS),
+            (POSTGRADUATE, FITS),
+        ],
+    ),
+    "sch-roi-uversity 2027-28 student": (
+        AT_UCD | {"age_on_1_january_of_entry_year": 23},
+        [
+            ({"study_jurisdiction": "NI", "residence_last_5_years": "uk_eu_eea_swiss"}, CHECK),
+            ({"study_jurisdiction": "NI"}, FITS),
+            ({"study_jurisdiction": "GB"}, NO),
+            (POSTGRADUATE, NO),
+            (PART_TIME, FITS),
+            ({"course_qualification": "foundation_degree"}, NO),
+            ({"highest_qualification": "below_degree"}, FITS),
+            *each("highest_qualification", *DEGREES, gives=NO),
+            ({"is_first_year": False}, NO),
+            ({"age_on_1_january_of_entry_year": 22}, NO),
+            *each("citizenship", "uk", "eu_eea_swiss", gives=FITS),
+            ({"citizenship": "other"}, EXCEPTION),
         ],
     ),
     "sch-roi-1916 2026-27 student": (
