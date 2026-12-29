@@ -131,8 +131,6 @@ _None yet._
 
 - The website has been tested with one screen reader, Orca on Linux. NVDA, VoiceOver, TalkBack and a real phone are still to do before launch (Week 6).
 
-- GrantEd doesn't record that Queen's is outside the Student Assistance Fund, so a Queen's student is told to check. HEA lists the colleges that take part, so it can be recorded with a source (next research PR).
-
 - Rent Tax Credit 2027 can't be verified yet: its application method is `not_researched`, because Revenue's claim page covers 2026 only. Re-check in January. The amounts are law, but Revenue's amount page hadn't been updated on 23 Dec.
 
 - The fee-only Tuition Fee Loan for Irish citizens living in the Republic is a manual exception in `SCH-NI-TFL`, so those students see "SFNI decides". SFNI's fee-only pages give clear conditions, so it could be a rule of its own. That needs a new question field, and two checks of those pages.
@@ -142,6 +140,11 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-29 (Queen's and two funds)
+- **Recorded:** Queen's isn't in the Student Assistance Fund or the 1916 Bursary. The official list of colleges for each leaves it out, and both pages were read again today, unchanged. A Queen's student was told to ask about both, and now isn't
+- **Kept:** the Fund for Students with Disabilities still shows for Queen's, because it covers students from the Republic who study in Northern Ireland
+- **Learned:** why a "no" can come from a page that lists everyone who's in, but only if the page is meant to be the whole list
 
 ### 2026-12-29 (Day 33, the source checker)
 - **Built:** a script that reads the official pages again every day, checks that every quote we rely on is still there, and keeps one GitHub issue with the pages that need a look (implemented, tested). It asks each site's `robots.txt` first, waits between pages, and never changes the research
