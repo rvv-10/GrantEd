@@ -85,7 +85,7 @@ questions:
     why_it_matters: Tax-year versioning of the relief.
     blocking: false
     raised: 2026-11-14
-    status: answered
+    status: resolved
     answer: >-
       For tax year 2026, €2,350 (full-time) and €1,175 (part-time), down from €3,000 and €1,500.
       This is law: section 6 of the Finance (No. 2) Act 2026 (Act 46 of 2026), for 2026 and every
@@ -96,6 +96,8 @@ questions:
     quote: "The disregard is reduced from €3,000 to €2,350 for full-time and €1,500 to €1,175 for part-time courses."
     answered: 2026-12-22
     answered_by: claude
+    reviewed_by: claude
+    resolved: 2026-12-26
     findings:
       - source: SRC-REV-TFR-CALC
         locator: "Changes to the disregard amount 2026"
@@ -109,7 +111,7 @@ questions:
       - source: SRC-ISB-ACTS-2026
         locator: Act 46
         quote: "Finance (No. 2) Act 2026"
-        note: Listed as an Act, so the Bill is law. Its text wasn't on the site yet on 25 Dec.
+        note: Listed as an Act, so the Bill is law. Its text wasn't on the site yet on 26 Dec.
       - source: SRC-REV-TFR
         locator: "Overview, Note"
         quote: "Budget 2027 increases tuition fees tax relief for 2026 by reducing the disregard amount to €2,350 for full-time and €1,175 for part-time students."

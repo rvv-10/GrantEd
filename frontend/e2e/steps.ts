@@ -17,6 +17,7 @@ export const FRESHER: [question: RegExp, answer: string][] = [
   [/^Are you repeating/, 'No'],
   [/SUSI's approved list/, 'Yes'],
   [/tuition fees are you charged/, 'None: the State pays my tuition fees'],
+  [/Revenue's approved list/, 'Yes'],
   [/highest college or university qualification/, 'None'],
   [/higher qualification than any/, 'Yes'],
   [/first time in higher education/, 'Yes'],
@@ -30,6 +31,9 @@ export const FRESHER: [question: RegExp, answer: string][] = [
   [/Back to Education/, 'No'],
   [/UK funding body/, 'No'],
   [/^Who pays your rent/, 'Nobody'],
+  [/^Will you pay any Income Tax/, 'No'],
+  [/^Does the parent who pays/, 'Yes'],
+  [/^How much does your parent pay/, 'Less than'],
 ]
 
 /** Each page's main heading, which on the assessment is the question. */

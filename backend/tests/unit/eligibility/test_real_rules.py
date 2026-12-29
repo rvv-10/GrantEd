@@ -75,7 +75,7 @@ def without(profile: Profile, name: str) -> Profile:
         ),
         ("rtc", {**RENT, "receives_state_housing_support": True}, "FALSE", set(), set()),
         ("rtc", {**RENT, "landlord_relationship": "other_relative"}, "UNKNOWN", set(), {"check"}),
-        ("rtc", {}, "UNKNOWN", set(RENT), {"check"}),
+        ("rtc", {}, "UNKNOWN", set(RENT), {"check", "exception"}),
         ("scl", LOAN, "UNKNOWN", set(), {"check"}),
         (
             "scl",

@@ -1,15 +1,36 @@
-# Rent Tax Credit, tax year 2026. Drafted by Claude on 2026-12-22, second check 2026-12-23 (ADR 0005).
+# Rent Tax Credit, tax year 2026. Drafted by Claude on 2026-12-22, second checks 2026-12-23 and 2026-12-26.
 # Shape: docs/database.md. Rule nodes follow the planned engine format: each node
 # is exactly one of `all`, `any`, `not`, `condition` or `manual`.
 # Field names and values are defined in docs/fields.md.
-# basis: official = the source states the rule; interpretation = Claude's reading, flagged for the owner.
+# basis: official = the source states the rule; interpretation = Claude's reading, judged under `verification`.
 
 scheme: SCH-ROI-RTC
 tax_year: 2026
 academic_year: not_applicable
 valid_from: 2026-01-01
 valid_to: 2026-12-31
-verification_status: researching
+verification_status: verified
+verification:
+  verified_by: claude
+  verified_on: 2026-12-26
+  judgements:
+    - about: [second_home_for_course]
+      decision: >-
+        Having another home is read from the answer that the rental isn't the only home. GrantEd asks
+        only about an approved course. A second home rented for work is an exception to ask Revenue
+        about. The rule used to say no.
+    - about: [no_state_housing_support_child]
+      decision: >-
+        Revenue says "you", the person claiming, but here the tenant is the child. Support for the
+        child's tenancy is an exception to ask Revenue about, not a no.
+    - about: [landlord_other_relative_child, landlord_distant_relative]
+      decision: >-
+        Revenue rules out any family relationship. The law's list has no cousins or more distant
+        relatives. A firm no would rest on the point where they differ, so Revenue decides.
+    - about: [landlord_not_ahb, landlord_not_ahb_child]
+      decision: >-
+        The record used to say "another State body". The law names only four kinds of landlord, and
+        Revenue says student accommodation provided by universities can qualify. It now names the four.
 publication_status: unpublished
 questions: []        # Q-008 resolved: the Budget 2027 increase starts in tax year 2027, so 2026 keeps these amounts
 
@@ -121,9 +142,14 @@ rules:
             source: SRC-REV-RTC-ALL
             locator: Supported tenant
             quote: "You cannot claim the Rent Tax Credit if you are a ‘supported tenant’."
+            note: The law also counts you as a supported tenant if you live in a cost rental home.
+            note_source:
+              source: SRC-ISB-RTC-2022
+              locator: "Section 473B(1), definition of supported tenant"
+              quote: "(b) residing in a residential property which has been designated as a cost rental dwelling"
         - condition:
             id: landlord_not_ahb
-            plain_english: Your landlord isn't a council, a housing association or another State body.
+            plain_english: Your landlord isn't a council, a housing association, a Government Minister or the Office of Public Works.
             field: landlord_is_housing_body
             operator: equals
             value: false
@@ -133,7 +159,8 @@ rules:
             quote: "You cannot claim the Rent Tax Credit if your landlord is a Housing Association or Approved Housing Body."
             note: >-
               The law also rules out councils (housing authorities), Ministers and the Commissioners of
-              Public Works.
+              Public Works. It doesn't rule out other public bodies, so a university or college can be the
+              landlord.
             note_source:
               source: SRC-ISB-RTC-2022
               locator: "Section 473B(1), definition of specified landlord"
@@ -181,7 +208,7 @@ rules:
                     id: second_home_for_course
                     plain_english: >-
                       You have another home (for example your family home) and rent this one to
-                      attend an approved course.
+                      attend an approved course, or for work.
                     field: rental_is_sole_residence
                     operator: equals
                     value: false
@@ -190,18 +217,29 @@ rules:
                     locator: Opening paragraph; Use of property
                     quote: "A property is considered to be your second home if you have another place of residence available to you."
                     note: >-
-                      Revenue also allows a second home for work, office, trade or profession.
-                      GrantEd models only the approved-course reason, because it's a student tool.
-                - condition:
-                    id: student_course_approved
-                    plain_english: Your course is on Revenue's approved list for tuition fee relief.
-                    field: course_on_revenue_approved_list
-                    operator: equals
-                    value: true
-                    basis: official
-                    source: SRC-REV-RTC-SECOND
-                    locator: Use of property
-                    quote: "The use of your second home must be to facilitate your participation in:"
+                      GrantEd asks only about the course. A second home rented for work is shown as
+                      an exception to ask Revenue about.
+                - any:
+                    - condition:
+                        id: student_course_approved
+                        plain_english: Your course is on Revenue's approved list for tuition fee relief.
+                        field: course_on_revenue_approved_list
+                        operator: equals
+                        value: true
+                        basis: official
+                        source: SRC-REV-RTC-SECOND
+                        locator: Use of property
+                        quote: "The use of your second home must be to facilitate your participation in:"
+                    - manual:
+                        id: second_home_for_work
+                        kind: exception
+                        plain_english: >-
+                          A second home you rent to be near your job, trade or profession can count too, even if
+                          your course isn't on the list. Ask Revenue.
+                        basis: official
+                        source: SRC-REV-RTC-SECOND
+                        locator: Use of property
+                        quote: "The use of your second home must be to facilitate your participation in: your employment your office holding your trade your profession or an approved course."
         - any:
             - condition:
                 id: landlord_unrelated
@@ -289,16 +327,41 @@ rules:
             source: SRC-REV-RTC-CHILD
             locator: Use of property
             quote: "The property must be the child’s principal private residence during term time."
-        - condition:
-            id: landlord_unrelated_to_family
-            plain_english: Neither you nor your parent is related to the landlord in any way.
-            field: landlord_relationship
-            operator: equals
-            value: none
-            basis: official
-            source: SRC-REV-RTC-CHILD
-            locator: Relationship with the landlord
-            quote: "The Rent Tax Credit is not available if you, or your child, and the landlord are related in any way."
+        - any:
+            - condition:
+                id: landlord_unrelated_to_family
+                plain_english: Neither you nor your parent is related to the landlord in any way.
+                field: landlord_relationship
+                operator: equals
+                value: none
+                basis: official
+                source: SRC-REV-RTC-CHILD
+                locator: Relationship with the landlord
+                quote: "The Rent Tax Credit is not available if you, or your child, and the landlord are related in any way."
+            - all:
+                - condition:
+                    id: landlord_other_relative_child
+                    plain_english: The landlord is a relative, but not your parent.
+                    field: landlord_relationship
+                    operator: equals
+                    value: other_relative
+                    basis: official
+                    source: SRC-REV-RTC-CHILD
+                    locator: Relationship with the landlord
+                    quote: "This means that you cannot claim the Rent Tax Credit if there is any family relationship between the parties."
+                    note: >-
+                      Revenue says any family relationship rules out the claim. The law's list is
+                      shorter, so a relative outside it is one for Revenue to decide.
+                - manual:
+                    id: landlord_distant_relative
+                    kind: exception
+                    plain_english: >-
+                      A grandparent, brother, sister, aunt, uncle, niece or nephew as landlord rules
+                      this out. If it's a more distant relative, such as a cousin, ask Revenue.
+                    basis: official
+                    source: SRC-ISB-RTC-2022
+                    locator: "Section 473B(1), definition of relative; section 473B(8)(i)"
+                    quote: "means a lineal ascendent, lineal descendent, brother, sister, uncle, aunt, niece or nephew"
         - condition:
             id: child_under_23_at_course_start
             plain_english: >-
@@ -336,7 +399,7 @@ rules:
                 quote: "(ii) the claimant is a supported tenant"
         - condition:
             id: landlord_not_ahb_child
-            plain_english: The landlord isn't a council, a housing association or another State body.
+            plain_english: The landlord isn't a council, a housing association, a Government Minister or the Office of Public Works.
             field: landlord_is_housing_body
             operator: equals
             value: false
@@ -346,7 +409,8 @@ rules:
             quote: "You cannot claim the Rent Tax Credit if your landlord is a Housing Association or Approved Housing Body."
             note: >-
               The law also rules out councils (housing authorities), Ministers and the Commissioners of
-              Public Works.
+              Public Works. It doesn't rule out other public bodies, so a university or college can be the
+              landlord.
             note_source:
               source: SRC-ISB-RTC-2022
               locator: "Section 473B(1), definition of specified landlord"
