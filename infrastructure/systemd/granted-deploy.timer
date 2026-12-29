@@ -1,0 +1,9 @@
+[Unit]
+Description=Look for a new version of GrantEd every 5 minutes
+
+[Timer]
+OnActiveSec=0
+OnUnitInactiveSec=5min
+
+[Install]
+WantedBy=timers.target

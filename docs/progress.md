@@ -74,7 +74,8 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 - [ ] Day 23, in two parts:
   - [x] The plan, costs and permissions (25 Dec): `docs/deployment.md`
   - [x] The server's files (29 Dec): a locked preview, the tested images stored for the server, and updates that undo themselves
-  - [ ] The AWS account, budget alerts, role, bucket and server. The owner chose this plan on 29 Dec. They open the account once the setup steps are ready
+  - [x] The rest of the preparation (29 Dec): one script that creates everything on AWS, one that sets up the server, backup and restore, a request limit, and the owner's steps
+  - [ ] The AWS account, budget alerts, role, bucket and server. The owner chose this plan on 29 Dec, and the steps are ready in `docs/deployment.md`
 - [ ] Day 24: the API online
 - [ ] Day 25: the website online
 - [ ] Day 26: backups, and a tested restore
@@ -105,7 +106,7 @@ The deployment days wait for the owner, so these came forward.
 | API | Implemented and tested: health check (Day 8), `POST /api/v1/eligibility/evaluate` (Day 12), `GET /api/v1/schemes` and `/schemes/{id}` (Day 13), `POST /api/v1/eligibility/questions` (Day 16), and `GET /api/v1/admin/review` (Days 31–32). Read-only, with no answer in any log or query |
 | Frontend | Home page and error pages (Day 15), the questionnaire (Day 16), the results, with reasons, deadlines, amounts and sources (Days 17–18), and the schemes, with search, filters and a page each (Day 19). Reviewed for phones, keyboard and screen readers (Day 20). Implemented and tested, also end to end in a real browser (Day 21) |
 | Source checker | Implemented and tested, and run once by hand against the 94 pages it can read (29 Dec). The first run on GitHub opened [issue 61](https://github.com/rvv-10/GrantEd/issues/61), with the same three pages |
-| Deployment | Containers implemented and tested, and run by CI (Day 22). AWS designed, nothing created |
+| Deployment | Containers implemented and tested, and run by CI (Day 22). The server's scripts are implemented and tested on containers and a pretend AWS. Nothing is on the real one |
 
 ## Open research questions
 
@@ -113,8 +114,7 @@ The only copy is `research/questions.yaml` (ADR 0005). All are resolved.
 
 ## Waiting for the owner
 
-- **AWS account and free student domain (Days 23 and 25):** in one sitting, once Claude says the setup steps are ready. Not before, because the 6 free months and the domain's free year start straight away.
-
+- **AWS account and free student domain (Days 23 and 25):** about an hour, in one sitting. The steps are in `docs/deployment.md`, under "Setting it up".
 - **Privacy, before launch:** a contact address for the notice, and answers to the five legal questions in `docs/privacy.md`.
 - **GitHub settings:** turn on Dependabot alerts, secret scanning, push protection and private vulnerability reporting.
 - **GitHub setting:** make `frontend` and `e2e` required checks on `main`, like `backend`. Claude waits for them anyway, and never changes branch protection.
@@ -146,6 +146,15 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-29 (Day 23, everything ready for AWS)
+- **Built:** a script that creates everything on AWS, one that turns a new Ubuntu server into the GrantEd server, a nightly backup, a restore, and a script to set the password. The owner's steps are in `docs/deployment.md`
+- **Tested:** the AWS script against a pretend AWS (`moto`), running it twice too; the server's setup in an Ubuntu 24.04 container; and in CI, the server's own files over HTTPS, a backup, and a restore in place of the database. Nothing has run on the real AWS
+- **Built:** a limit of 300 requests in 10 seconds from one address. It needs a Caddy add-on, pinned to an exact commit. The first try, 100, stopped our own end-to-end tests, and would have stopped a lecture hall that shares one address
+- **Found:** that add-on writes the visitor's IP address to the log. It's now removed, and CI fails if one appears
+- **Decided:** when the server is busy it gets slower and doesn't cost more. AWS's default is the other way round
+- **Learned:** why a server should be allowed to add a backup but not delete one; why a backup nobody has restored isn't a backup yet
+- **Next task:** 30 Dec, after 15:45 UTC: the second read of SFNI's fees-only pages. The rest of Week 4 waits for the owner's AWS account
 
 ### 2026-12-29 (Day 23, getting the server ready)
 - **Owner decided:** one AWS server, as planned, paid for by a new account's credits for the first 6 months, with a free student domain. They've never had an AWS account

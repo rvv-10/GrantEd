@@ -54,20 +54,43 @@ jobs:
           docker compose logs --no-color > "$RUNNER_TEMP/logs"
           grep --quiet evaluate "$RUNNER_TEMP/logs"  # the request was logged, so this looks at the right thing
           ! grep --extended-regexp '765432|\b(172|10)\.[0-9]+\.[0-9]+\.[0-9]+|\b192\.168\.' "$RUNNER_TEMP/logs"
-      # Before launch, the real server shows unpublished schemes. Nobody may see them without the
-      # password, and only the health check is open.
-      - name: In staging, the whole site is locked
+      - name: One visitor can't use up the server, and isn't named in the log for trying
         run: |
-          GRANTED_ENVIRONMENT=staging docker compose up --no-build --detach
-          # Wait until Caddy listens again. This also shows that the health check is open.
-          curl --fail --silent --show-error --retry 20 --retry-all-errors --retry-delay 1 http://localhost:8080/api/v1/health
-          status() { curl --silent --output /dev/null --write-out '%{http_code}' "$@"; }
+          curl --silent --output /dev/null --write-out '%{http_code}\n' 'http://localhost:8080/api/v1/health?[1-450]' | sort | uniq --count | tee "$RUNNER_TEMP/codes"
+          grep --quiet ' 200$' "$RUNNER_TEMP/codes"
+          grep --quiet ' 429$' "$RUNNER_TEMP/codes"
+          docker compose logs --no-color web > "$RUNNER_TEMP/logs"
+          grep --quiet 'rate limit exceeded' "$RUNNER_TEMP/logs"
+          ! grep --extended-regexp '\b(172|10)\.[0-9]+\.[0-9]+\.[0-9]+|\b192\.168\.' "$RUNNER_TEMP/logs"
+      # The same images with the server's own files, over HTTPS. Before launch the real server shows
+      # unpublished schemes, so nobody may see anything without the password but the health check.
+      - name: The server's setup is locked, and its backup can be restored
+        run: |
+          docker compose down --volumes
+          for image in granted-api granted-web; do docker tag "$image" "ghcr.io/rvv-10/$image:ci"; done
+          export GRANTED_VERSION=ci GRANTED_STATE=$RUNNER_TEMP GRANTED_CONF=$RUNNER_TEMP/granted.conf
+          cat > "$GRANTED_CONF" << CONF
+          GRANTED_ENVIRONMENT=staging
+          GRANTED_PREVIEW_VERIFIED=true
+          GRANTED_SITE_ADDRESS=localhost
+          GRANTED_DB_PASSWORD=$GRANTED_DB_PASSWORD
+          GRANTED_ADMIN_PASSWORD_HASH='$GRANTED_ADMIN_PASSWORD_HASH'
+          CONF
+          infrastructure/scripts/compose.sh up --no-build --detach
+          curl --insecure --fail --silent --show-error --retry 20 --retry-all-errors --retry-delay 1 https://localhost/api/v1/health
+          status() { curl --insecure --path-as-is --silent --output /dev/null --write-out '%{http_code}' "$@"; }
           for path in / /schemes /admin /assets/x.js /api/v1/schemes /api/v1/health/ /api/v1/health/../schemes; do
-            found=$(status --path-as-is "http://localhost:8080$path")
+            found=$(status "https://localhost$path")
             echo "$path $found"
             test "$found" = 401
           done
-          test "$(status --user "admin:$E2E_ADMIN_PASSWORD" http://localhost:8080/api/v1/schemes)" = 200
+          test "$(status http://localhost/)" = 308
+          test "$(status --user "admin:$E2E_ADMIN_PASSWORD" https://localhost/api/v1/schemes)" = 200
+          infrastructure/scripts/backup.sh
+          infrastructure/scripts/restore.sh "$GRANTED_STATE/last.dump"
+          infrastructure/scripts/restore.sh "$GRANTED_STATE/last.dump" --replace
+          curl --insecure --fail --silent --show-error --output /dev/null --retry 20 --retry-all-errors --retry-delay 1 \
+            --user "admin:$E2E_ADMIN_PASSWORD" https://localhost/api/v1/schemes/SCH-ROI-RTC
       - name: Show the containers' logs
         if: failure()
         run: docker compose ps --all && docker compose logs

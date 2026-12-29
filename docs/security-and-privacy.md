@@ -25,9 +25,9 @@ While a request is answered, the answers are in the server's memory. That's stil
 | Script injection | React escapes text. The browser may run only GrantEd's own scripts (Content Security Policy) | The policy is tested on the containers |
 | A research link that runs code | Every link must start with `https://` | Tested. **Found and fixed in this review:** nothing checked it before, though every link was fine |
 | Running code through a rule | Rules are data. Operators come from a fixed list, with no `eval` | Tested |
-| Overload | 64 KB limit on a request, 20 errors at most in a reply, and a test that counts the work of the slowest request | Tested. **There's still no limit on how many requests one visitor can send** |
+| Overload | 64 KB limit on a request, 20 errors at most in a reply, a test that counts the work of the slowest request, and 300 requests in 10 seconds from one address (counted in memory, never logged) | Tested |
 | Unapproved schemes shown by mistake | Production refuses to start with the preview on. A public address must be production, or `staging`, where the whole site needs a password | Tested, also on the containers |
-| A stranger opens the admin page | Caddy asks for a password, and nobody has one until it's set. The page can only be read, and what it shows is public on GitHub anyway | Tested on the containers, with the address written six ways. Guessing isn't slowed down yet: that's the request limit below |
+| A stranger opens the admin page | Caddy asks for a password, and nobody has one until it's set. The page can only be read, and what it shows is public on GitHub anyway | Tested on the containers, with the address written six ways. Guessing is limited to 100 tries in 10 seconds, so the password has to be long: 14 characters at least |
 | A published record changed quietly | CI compares each one with `main` | Tested |
 | A hostile official page | The source checker never changes a record, and never repeats a page's words | Tested |
 
@@ -42,7 +42,7 @@ While a request is answered, the answers are in the server's memory. That's stil
 
 | What | Who | When |
 | --- | --- | --- |
-| Limit the number of requests per visitor | Claude | With the hosting |
+| See that the request limit counts each visitor separately on the real server | Claude | Day 27 |
 | See that the browser rule "always use HTTPS" (HSTS) is really sent. Caddy adds it over HTTPS, checked by hand on a local copy | Claude | With the domain name |
 | Give the API its own database user that can only read. Today it's the owner of the tables, held back by read-only transactions | Claude | With the hosting, which may remove the live database |
 | Check what the host itself logs, such as IP addresses, and put it in the privacy notice | Claude | With the hosting |
