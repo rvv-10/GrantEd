@@ -2,6 +2,23 @@
 
 GrantEd is a **modular monolith**: one FastAPI application, deployed as one container, with internal modules that have clear boundaries. There are no microservices.
 
+```mermaid
+flowchart LR
+    subgraph students["A student's request"]
+        browser["Browser<br/>(React; holds the answers)"] -->|HTTPS| caddy["Caddy<br/>(front door)"]
+        caddy --> site["Built website"]
+        caddy -->|/api| api["FastAPI"]
+        api --> engine["Eligibility engine<br/>(pure Python)"]
+        api -->|read-only| db[("PostgreSQL")]
+    end
+    subgraph research["How a fact gets in"]
+        pages["Official pages"] -->|read twice by Claude| yaml["research/*.yaml in Git"]
+        pages -->|daily source check| issue["GitHub issue"] --> yaml
+        yaml -->|pull request and CI| main["main"]
+    end
+    main -->|load_research.py| db
+```
+
 ## Two paths through the system
 
 **Runtime path (students)**
@@ -39,6 +56,18 @@ api/v1  →  module services  →  eligibility (pure)
 - Repositories contain queries only.
 
 A test (`tests/unit/test_architecture.py`) reads every import and fails if a file breaks these rules, or if two modules depend on each other.
+
+## The API
+
+| Request | What it gives |
+| --- | --- |
+| `GET /api/v1/schemes` | Every published scheme, and the colleges and levels it may fit. Filters: `jurisdiction`, `category` |
+| `GET /api/v1/schemes/{scheme_id}` | One scheme: amounts, dates, rules in plain English and sources |
+| `POST /api/v1/eligibility/questions` | The questions still worth asking, given the answers so far |
+| `POST /api/v1/eligibility/evaluate` | Explained results for a set of answers |
+| `GET /api/v1/health` | Whether the process is up |
+
+A running API describes itself at `/docs`, where each request can be tried. The website's types are generated from the same description (`frontend/openapi.json`), so the two can't drift apart without CI noticing.
 
 ## One request, end to end
 

@@ -18,6 +18,7 @@ GrantEd/
 │   ├── eligibility-engine.md      # logic, rule format, results (Day 6)
 │   ├── privacy.md                 # draft notice, risks and open legal questions
 │   ├── security-and-privacy.md    # the Day 34 checklist, with the evidence
+│   ├── interview.md               # the questions to be ready for, with short answers (Day 39)
 │   └── deployment.md              # the AWS plan, then the runbook (Week 4)
 ├── research/
 │   ├── README.md                  # rules for research data (now)
@@ -102,7 +103,7 @@ With layer folders, one feature is spread across four directories. Then nothing 
 | `sources/` | Source register, check history and evidence | Sources are shared across schemes (one SUSI page can support many), and the change checker works on sources, not schemes. |
 | `institutions/` | Organisations, the ones that are colleges, and which schemes each college takes part in | Institutions have their own lifecycle and research checklist. Participation is checked per institution, never assumed. |
 | `assessment/` | Takes a profile, loads published versions, runs the engine, groups and explains results | The use case that ties the others together. It is the only module that runs the engine. It is stateless in v1.0 (ADR 0001). |
-| `review/` | Read-only admin views: verification queue, changed sources, version history. All worked out from existing tables (ADR 0007) | Kept apart from `schemes/` because admin concerns (who changed what, what needs re-checking) differ from the public catalogue. Keeping them apart also makes it obvious that no public route exposes unpublished data. |
+| `review/` | **Not built yet.** Read-only admin views: verification queue, changed sources, version history. All worked out from existing tables (ADR 0007) | Kept apart from `schemes/` because admin concerns (who changed what, what needs re-checking) differ from the public catalogue. Keeping them apart also makes it obvious that no public route exposes unpublished data. |
 
 ### Deliberately absent from `app/`
 
@@ -122,7 +123,7 @@ Creating empty folders for features you aren't building makes the project look b
 
 | Folder | Why |
 | --- | --- |
-| `alembic/` | Alembic's default migration folder name. Every schema change is a reviewed, versioned migration, never a manual `ALTER TABLE`. Created on Day 9 with `alembic init`. Delete the `.gitkeep` first, because `alembic init` expects an empty or missing folder. |
+| `alembic/` | Alembic's default migration folder name. Every schema change is a reviewed, versioned migration, never a manual `ALTER TABLE`. Created on Day 9 with `alembic init`. |
 | `scripts/` | Command-line entry points that aren't part of the web app: `validate_research.py` and `check_published.py` (CI), `load_research.py` (seed the database from YAML), `export_openapi.py` (describe the API for the website's types), `check_sources.py` (scheduled checker). They are scripts, not API routes, because they run outside a request. They import from `app/` so validation uses the same Pydantic models as the API. |
 | `tests/unit/eligibility/` | Truth tables, operators and rule validation: the code that most needs exhaustive tests. It gets its own folder because these tests need no database and run in milliseconds. |
 | `tests/integration/` | API + real PostgreSQL. It checks that routes, services, repositories and the database work together. |

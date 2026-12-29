@@ -86,11 +86,13 @@ The deployment days wait for the owner, so these came forward.
 
 - [x] Locked Python packages and a weekly check for known security holes (29 Dec)
 - [x] Day 33 (29 Dec): the source checker
+- [ ] Days 31–32: the read-only admin view (what needs a check, what changed). `review/` is still empty
 - [x] Day 34 (29 Dec): the security and privacy checklist (`docs/security-and-privacy.md`), and a draft privacy notice (`docs/privacy.md`). What waits for the hosting or the owner is listed in both
 
 ## Week 6 (1 – 7 Feb, started early on 29 Dec): testing, documentation and release
 
 - [x] Day 36 (29 Dec): made-up students for every rule, and a test that every requirement is covered
+- [x] Day 39 (29 Dec): documentation: an architecture diagram, the API's addresses, and interview questions with short answers. Deployment steps are written as they're done
 
 ## Status by component
 
@@ -146,6 +148,12 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-29 (Day 39, documentation)
+- **Written:** an architecture diagram, a table of the API's addresses, and `docs/interview.md`: the blueprint's interview questions with short answers, what each choice cost, and where to look in the code
+- **Corrected:** lines that described the admin view as if it existed, and install steps that only worked on Mac and Linux
+- **Left:** deployment steps, which are written as each one is done
+- **Next task:** 30 Dec, after 15:45 UTC: the second read of SFNI's fees-only pages (branch `research/fee-only-loan`). After that, the read-only admin view
 
 ### 2026-12-29 (Day 36, example students for every rule)
 - **Built:** made-up students for all 19 rules, with the result each should get worked out from the official quotes. They include every income limit, one euro either side, for the smallest and largest families

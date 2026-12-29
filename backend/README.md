@@ -1,22 +1,6 @@
 # Backend
 
-FastAPI modular monolith. Needs Python 3.12 or later.
-
-```bash
-python3 -m venv .venv
-```
-
-```bash
-source .venv/bin/activate
-```
-
-```bash
-pip install -e ".[dev]"
-```
-
-```bash
-pytest
-```
+FastAPI modular monolith. Needs Python 3.12 or later. How to install it, test it and run it is in the [main README](../README.md).
 
 ```
 backend/
@@ -29,9 +13,9 @@ backend/
 │   ├── sources/       # source register, check history, evidence
 │   ├── institutions/  # providers and scheme participation
 │   ├── assessment/    # stateless evaluation: profile → grouped, explained results
-│   └── review/        # read-only admin: verification queue, changed sources, history
-├── alembic/           # database migrations (Week 2)
-├── scripts/           # validate_research.py, load_research.py, check_sources.py
+│   └── review/        # empty: the read-only admin view isn't built yet
+├── alembic/           # database migrations
+├── scripts/           # validate, load and re-check the research; describe the API
 └── tests/
     ├── unit/eligibility/   # truth tables, operators, rule validation
     ├── integration/        # API + PostgreSQL
