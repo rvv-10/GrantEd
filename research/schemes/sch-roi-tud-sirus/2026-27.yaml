@@ -1,0 +1,115 @@
+# Sirus Awards for Engineering (TU Dublin), academic year 2026/27. Drafted by Claude on 2026-12-29
+# (ADR 0005). TU Dublin's page doesn't give the year's first and last day, so the dates are SUSI's.
+# That is an interpretation.
+
+scheme: SCH-ROI-TUD-SIRUS
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-SUSI-LATE
+  - SRC-TUDUBLIN-ENG-SCHOL
+  - SRC-TUDUBLIN-SCHOL-FAQ
+
+application:
+  windows:
+    - applies_to: 2026 awards
+      opens: not_stated
+      closes: not_stated
+  closes_rule: >-
+    No closing date is given. Interviews were planned for 2 November 2026, so ask if it's still
+    open.
+  closes_rule_source:
+    source: SRC-TUDUBLIN-ENG-SCHOL
+    locator: Sirus Awards
+    quote: "Interviews will take place on Monday the 2nd of November."
+  method: Fill in the online form linked from the page.
+  method_source:
+    source: SRC-TUDUBLIN-ENG-SCHOL
+    locator: Sirus Awards
+    quote: "Applications for the 2026 Sirus Awards are now open - Apply Here"
+  url: https://www.tudublin.ie/connect/tu-dublin-foundation/scholarships/all-scholarships/faculty-of-engineering-built-environment--apprenticeship-scholarships/
+  required_documents: not_stated
+
+amounts:
+  - component: award
+    amount: 2000
+    amount_type: exact
+    currency: EUR
+    benefit_type: scholarship
+    paid_to: student
+    frequency: one_off
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    calculation_note: Paid once.
+    source: SRC-TUDUBLIN-ENG-SCHOL
+    locator: Sirus Awards
+    quote: "The successful students will receive a once off award of €2,000."
+    paid_to_source:
+      source: SRC-TUDUBLIN-SCHOL-FAQ
+      locator: What is a scholarship?
+      quote: "Scholarship funds are disbursed directly to the recipient's bank account."
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_tudublin
+            plain_english: You study at TU Dublin.
+            field: college
+            operator: equals
+            value: tudublin
+            basis: official
+            source: SRC-TUDUBLIN-ENG-SCHOL
+            locator: Sirus Awards
+            quote: "NB - Students must be registered as a full-time student on TU825/3 (BEng (Hons) Building Engineering) by the start of the new academic year 2026-2027 in order to be eligible for interview."
+        - condition:
+            id: undergraduate
+            plain_english: You're an undergraduate.
+            field: study_level
+            operator: equals
+            value: undergraduate
+            basis: interpretation
+            source: SRC-TUDUBLIN-ENG-SCHOL
+            locator: Sirus Awards
+            quote: "NB - Students must be registered as a full-time student on TU825/3 (BEng (Hons) Building Engineering) by the start of the new academic year 2026-2027 in order to be eligible for interview."
+            note: A BEng (Hons) is an undergraduate degree.
+        - condition:
+            id: full_time
+            plain_english: You study full-time.
+            field: study_mode
+            operator: equals
+            value: full_time
+            basis: official
+            source: SRC-TUDUBLIN-ENG-SCHOL
+            locator: Sirus Awards
+            quote: "NB - Students must be registered as a full-time student on TU825/3 (BEng (Hons) Building Engineering) by the start of the new academic year 2026-2027 in order to be eligible for interview."
+        - manual:
+            id: moving_to_tu825
+            kind: check
+            plain_english: >-
+              You started third year of Building Engineering (TU825/3) in September 2026, after
+              TU703 year 3, TU822 year 2 or TU021 year 2.
+            basis: official
+            source: SRC-TUDUBLIN-ENG-SCHOL
+            locator: Sirus Awards
+            quote: "The Sirus Awards are open to students in the below Programmes and Years who plan on entering TU825/3 in September 2026:"
+        - manual:
+            id: tudublin_selects
+            kind: check
+            plain_english: Applicants are interviewed, and three are chosen.
+            basis: official
+            source: SRC-TUDUBLIN-ENG-SCHOL
+            locator: Sirus Awards
+            quote: "will award three successful students with a once off payment of €2,000 each."

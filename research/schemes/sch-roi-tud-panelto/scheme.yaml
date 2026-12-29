@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TUD-PANELTO
+name: Panelto Scholarship (TU Dublin)
+organisation: ORG-TUDUBLIN
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tudublin.ie/connect/tu-dublin-foundation/scholarships/all-scholarships/faculty-of-arts--humanities-scholarships/
+description: >-
+  €3,000 a year for a first-year Culinary Arts or Baking and Pastry Arts Management student at TU
+  Dublin, until they finish.
+description_source:
+  source: SRC-TUDUBLIN-ARTS-SCHOL
+  locator: Panelto Scholarship
+  quote: "The Panelto Scholarship is open to 1st Year students enrolled in Culinary Arts and Baking and Pastry Arts Management."

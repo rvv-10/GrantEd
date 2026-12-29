@@ -1,0 +1,19 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TUD-OMARA-WALSH
+name: Eileen O'Mara Walsh Scholarship (TU Dublin)
+organisation: ORG-TUDUBLIN
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tudublin.ie/connect/tu-dublin-foundation/scholarships/all-scholarships/faculty-of-arts--humanities-scholarships/
+description: >-
+  €4,000 for one student on TU Dublin's MSc in Tourism Management, full-time or part-time.
+description_source:
+  source: SRC-TUDUBLIN-ARTS-SCHOL
+  locator: The Eileen O’Mara Walsh Scholarship
+  quote: "The Scholarship will support one student on one of the following 1-year Masters’ in Tourism Management programmes:"

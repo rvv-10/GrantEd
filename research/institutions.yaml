@@ -367,16 +367,80 @@ institutions:
         TU Dublin is on this list. The sentence says "under statute or ... core public funding", so being
         listed doesn't strictly prove core public funding. The same reading as for UCD.
     checklist:
-      official_website: not_researched
-      student_finance_page: not_researched
-      access_office: not_researched
-      scholarships_and_bursaries: not_researched
-      hardship_support: not_researched
-      disability_support: not_researched
-      accommodation_support: not_researched
-      international_funding: not_researched
-      department_scholarships: not_researched
-      deadlines_and_application_links: not_researched
+      official_website:
+        url: https://www.tudublin.ie/
+        source: SRC-TUDUBLIN-FIN-SUPPORT
+        locator: Data protection
+        quote: "For further information on how TU Dublin uses your personal data"
+        note: Every TU Dublin page read is on this site.
+      student_finance_page:
+        url: https://www.tudublin.ie/for-students/student-services-and-support/financial-support/
+        source: SRC-TUDUBLIN-FIN-SUPPORT
+        locator: Student Assistance Fund
+        quote: "Students are required to log into the SSB (Self Service Banner) portal to apply for financial aid."
+        note: The Financial Aid Service, financial.aid@tudublin.ie.
+      access_office:
+        url: https://www.tudublin.ie/for-students/student-services-and-support/access-support/
+        source: SRC-TUDUBLIN-ACCESS
+        locator: Introduction
+        quote: "This service supports Access Students throughout their undergraduate study at TU Dublin."
+        note: >-
+          access.supports@tudublin.ie. For students under 23 who came in through one of four Access
+          routes.
+      scholarships_and_bursaries:
+        url: https://www.tudublin.ie/connect/tu-dublin-foundation/scholarships/all-scholarships/
+        source: SRC-TUDUBLIN-SCHOL-ALL
+        locator: All Scholarships
+        quote: "Scholarship applications are open during both semesters of the academic year, and registered students will be guided by their lecturers on relevant opportunities."
+        note: >-
+          TU Dublin Foundation runs most of them. TrailblazHER (SRC-TUDUBLIN-TRAILBLAZHER) and
+          sport (SRC-TUDUBLIN-SPORT-SCHOL) have their own pages. All are in award_screening.yaml.
+      hardship_support:
+        url: https://www.tudublin.ie/for-students/student-services-and-support/financial-support/
+        source: SRC-TUDUBLIN-FIN-SUPPORT
+        locator: Opening notice
+        quote: "Applications for the General Student Assistance Fund (SAF) will close on 6th December 2026. They will reopen on Monday, 11th January 2027."
+        note: >-
+          TU Dublin also has the Exceptional Circumstances Fund (SRC-TUDUBLIN-EQUAL-OPPS), and a
+          fund for research students (SRC-TUDUBLIN-RESEARCH-CURRENT).
+      disability_support:
+        url: https://www.tudublin.ie/for-students/student-services-and-support/student-wellbeing/disability-support-service/
+        source: SRC-TUDUBLIN-DISABILITY
+        locator: Introduction
+        quote: "The Disability Support Service provide confidential one-to-one needs assessments to all students registered with the service."
+        note: disability.support@tudublin.ie. You register with the service first.
+      accommodation_support:
+        url: https://www.tudublin.ie/for-students/student-services-and-support/accommodation--living-in-dublin/
+        source: SRC-TUDUBLIN-ACCOMMODATION
+        locator: Introduction
+        quote: "TU Dublin does not currently provide on-campus accommodation."
+        note: >-
+          Advice only: studentaccommodation@tudublin.ie. Help with rent comes from the Student
+          Assistance Fund (SRC-TUDUBLIN-SAF-RENT).
+      international_funding:
+        url: https://www.tudublin.ie/study/international/fees--registration/noneu_scholarships/
+        source: SRC-TUDUBLIN-INTL-SCHOL
+        locator: Scholarships & Funding
+        quote: "TU Dublin will offer three places under the Government of Ireland International Education Scholarship (GOI-IES) for the 2027 intake."
+        note: >-
+          The page also names the Ireland Fellows Programme. It shows no scholarship of TU Dublin's
+          own.
+      department_scholarships:
+        url: https://www.tudublin.ie/connect/tu-dublin-foundation/scholarships/all-scholarships/faculty-of-engineering-built-environment--apprenticeship-scholarships/
+        source: SRC-TUDUBLIN-ENG-SCHOL
+        locator: Introduction
+        quote: "Our scholarships support students pursuing studies in engineering, the built environment, and apprenticeship programmes."
+        note: >-
+          There are pages for arts and humanities (SRC-TUDUBLIN-ARTS-SCHOL) and computing
+          (SRC-TUDUBLIN-COMPUTING-SCHOL) too. None was found for business or sciences.
+      deadlines_and_application_links:
+        url: https://ssb.tudublin.ie/StudentSelfService
+        source: SRC-TUDUBLIN-INTERNSHIP
+        locator: How to apply
+        quote: "Applicants must complete the Student Internship Scholarship Programme using the following link:"
+        note: >-
+          The portal is for the Student Assistance Fund and the internship programme. Each
+          Foundation scholarship has its own form and date, on its faculty's page.
     participation:
       - scheme: SCH-ROI-SAF
         participates: true

@@ -3850,3 +3850,409 @@ sources:
         by: claude
         content_hash: sha256:786a4bc09afb2878108566e0d5d63e70f6202358e73426086ff8e5ec35ce33f0
     notes: "For students who pay non-EU fees, except the MBA scholarship."
+
+  - id: SRC-TUDUBLIN-ENG-SCHOL
+    title: "Faculty of Engineering Built Environment & Apprenticeship Scholarships"
+    organisation: ORG-TUDUBLIN
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tudublin.ie/connect/tu-dublin-foundation/scholarships/all-scholarships/faculty-of-engineering-built-environment--apprenticeship-scholarships/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:566818bba118943ef18e304ee331661b18f3d8b7263b471bdb7c5492307edf4c
+    notes: "The main list of engineering and construction awards, with the 2026/27 calls. The same text is on the School of Mechanical Engineering's site."
+
+  - id: SRC-TUDUBLIN-ARTS-SCHOL
+    title: "Faculty of Arts & Humanities Scholarships"
+    organisation: ORG-TUDUBLIN
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tudublin.ie/connect/tu-dublin-foundation/scholarships/all-scholarships/faculty-of-arts--humanities-scholarships/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:c3dcbb9910ec5a6033dbff07b5f9727aa98ced0aafaa02371ed46a8726e5088c
+    notes: "Tourism, hospitality, culinary and fashion awards. Its Jones Engineering text is older than the engineering page's, which has the open 2026 call."
+
+  - id: SRC-TUDUBLIN-COMPUTING-SCHOL
+    title: "Faculty of Computing Digital & Data Scholarships"
+    organisation: ORG-TUDUBLIN
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tudublin.ie/connect/tu-dublin-foundation/scholarships/all-scholarships/faculty-of-computing-digital--data-scholarships/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:e8248fa8e41ed21c177757a2f7038caec0e65827eddf29f13d6a20e09c54d50c
+    notes: "Computing awards. It says the Intel awards aren't open, while the engineering page has the 2026/27 call."
+
+  - id: SRC-TUDUBLIN-ACCESS-SCHOL
+    title: "Access Scholarships"
+    organisation: ORG-TUDUBLIN
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tudublin.ie/connect/tu-dublin-foundation/scholarships/all-scholarships/access-scholarships/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:877bc9509ed97ac5079824246a3c0f6e56bf66d51b47f8ba4e278631b46233ec
+    notes: "Three awards for Access students. None was open when read."
+
+  - id: SRC-TUDUBLIN-SCHOL-FAQ
+    title: "Scholarship Frequently Asked Questions"
+    organisation: ORG-TUDUBLIN
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tudublin.ie/connect/tu-dublin-foundation/scholarships/frequently-asked-questions/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:a4cee814a812b4f9deef38534ba6843f075342cd3c5bfeaef3b71d22b58a765e
+    notes: "How the Foundation's scholarships work. It says scholarships don't affect the SUSI grant, but SUSI asks to be told about other funding (SRC-SUSI-NOTES), so that line isn't used."
+
+  - id: SRC-TUDUBLIN-SCHOL-ALL
+    title: "All Scholarships"
+    organisation: ORG-TUDUBLIN
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tudublin.ie/connect/tu-dublin-foundation/scholarships/all-scholarships/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:7c632565aaf44be4bcd9ff69ec99f9c0040bd522860ea85fb03203fbe6c920ae
+    notes: "The Foundation's index. The Science and Health tile links to the arts page and Other links to the computing page, so there's no separate business or sciences list."
+
+  - id: SRC-TUDUBLIN-TRAILBLAZHER
+    title: "TrailblazHER Scholarships & Awards"
+    organisation: ORG-TUDUBLIN
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tudublin.ie/explore/about-the-university/equality-and-diversity/edi-initiatives-in-tu-dublin/trailblazher/scholarships--awards/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:bec859b683e6c1fcdfae587531c13fc75dd1c45d48596578defdc69effdf2717
+    notes: "The Intel and ESB TrailblazHER scholarships, and the Horizon Scheme."
+
+  - id: SRC-TUDUBLIN-INTEL-CALL
+    title: "Intel TrailblazHER Scholarships Call For Applications 2026"
+    organisation: ORG-TUDUBLIN
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tudublin.ie/media/website/explore/about-the-university/equality-and-diversity/trailblazher/documents/Intel-TrailblazHER-Scholarship-Application-Call-Document-2026.pdf
+    source_type: pdf
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:7c7a51a5096fea83d81a88c0473d0210a81099ef63b55f7ca55d935a51ae030d
+    notes: "The full terms, course list and dates for the 2026 call."
+
+  - id: SRC-TUDUBLIN-EQUAL-OPPS
+    title: "Creating Equal Opportunities"
+    organisation: ORG-TUDUBLIN
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tudublin.ie/connect/tu-dublin-foundation/funding-priorities/creating-equal-opportunities/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:ac00cb0ab7507c6a1b21cb01b8a6d3c0a1536e7bfc350f93f49330ca3256797c
+    notes: "The only page that describes the Exceptional Circumstances Fund. It gives no form or closing date."
+
+  - id: SRC-TUDUBLIN-INTERNSHIP
+    title: "TU Dublin Student Internship Scholarship Programme 2026/27"
+    organisation: ORG-TUDUBLIN
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tudublin.ie/for-students/student-services-and-support/financial-support/student-internship-programme/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:ae7ad9de494931b0ad6e074c02bb7e58a641deb57cb5ea50632df326a1a234ef
+    notes: "100 hours of work in the university for a stipend of €1,000."
+
+  - id: SRC-TUDUBLIN-IPAS
+    title: "International Protection Applicants Scholarship (IPAS)"
+    organisation: ORG-TUDUBLIN
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tudublin.ie/for-students/student-services-and-support/financial-support/ipas/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:b862cd061adb1aead4c4c89d6ea3cf822949e868c7c2afb8caefec67617514eb
+    notes: "Under review. Not offered to new entrants for 2026/27."
+
+  - id: SRC-TUDUBLIN-PG-FEES
+    title: "Postgraduate Fees & Payment Options"
+    organisation: ORG-TUDUBLIN
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tudublin.ie/study/postgraduate/fees-funding-scholarships/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:4db20eecc794854f4858e9fcf9c5b32bbe52457de43fdf57712eabe326d381a5
+    notes: "Has the 10% fee reduction for TU Dublin graduates."
+
+  - id: SRC-TUDUBLIN-SPORT-SCHOL
+    title: "Sport Scholarship Applications, Academic Year 2026/27"
+    organisation: ORG-TUDUBLIN
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tudublin.ie/study/undergraduate/scholarships/sports-scholarships/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:f90eca9614ee88b0c6aff08c5dfec9ee5f2cbe9fed75e6be98c5eef3847670c4
+    notes: "The Athlete Support Programme. Closed on 1 June 2026."
+
+  - id: SRC-TUDUBLIN-FASHION-MSC
+    title: "MSc in Fashion Buying & Management (TU317)"
+    organisation: ORG-TUDUBLIN
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tudublin.ie/study/postgraduate/courses/fashion-buying-and-management/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:5bf6a6e683afc50d205baf4269665ffc46a2cd71dce9396571c9edd8df86b274
+    notes: "Has the amount of the Maria Wallace scholarship, which the Foundation's page leaves out."
+
+  - id: SRC-TUDUBLIN-GOLD-MEDALS
+    title: "Gold Medal Awards, School of Business Technology, Retail & Supply Chain"
+    organisation: ORG-TUDUBLIN
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tudublin.ie/explore/faculties-and-schools/business/business-technology-retail-supply-chain/news/gold-medal-awards.php
+    source_type: webpage
+    publication_date: 2026-12-04
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:7fe01de4dbb0fd8975bc0478536555290166eb7d2791e682f8ea32c86596a9e6
+    notes: "News item. Medals for first place on 11 courses and one project award; no money is mentioned."
+
+  - id: SRC-TUDUBLIN-THEA
+    title: "Théa Pharma First-Year Achievement Awards 2026"
+    organisation: ORG-TUDUBLIN
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tudublin.ie/explore/faculties-and-schools/sciences-health/food-science--environmental-health-grangegorman/news/thea-pharma-first-year-achievement-awards-and-cross-year-meet--greet-2026.php
+    source_type: webpage
+    publication_date: 2026-11-17
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:f74688940a2afa179d161717f298e9cd7975b9fb719b2cc88cb5f10e28d0785b
+    notes: "News item. Prizes for first-year Pharmacy Technician Studies students; no amount."
+
+  - id: SRC-TUDUBLIN-INSIGHT
+    title: "TU Dublin Access Students Among Recipients of Insight Scholarships"
+    organisation: ORG-TUDUBLIN
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tudublin.ie/for-students/student-services-and-support/latest-news-events/tu-dublin-access-students-among-recipients-of-prestigious-insight-scholarships-launched-at-google-hq-last-week.php
+    source_type: webpage
+    publication_date: 2025-02-19
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:4adc15c40a009bc5acb7394d7f8f599dae7a45b182bf6890fa3436827f37b92e
+    notes: "News item about scholarships funded by Google.org and run by Insight and DCU."
+
+  - id: SRC-TUDUBLIN-APPRENTICE-ACCESS
+    title: "Access to Apprenticeship"
+    organisation: ORG-TUDUBLIN
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tudublin.ie/study/apprenticeships/access-to-apprenticeship/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:ae455eb15a7baf8dcab9ac4f0792e65697d98c00b92e9094d090c75c48ecf9a8
+    notes: "Has the National Apprenticeship Office's bursary for people who finish this programme."
+
+  - id: SRC-TUDUBLIN-RESEARCH-CURRENT
+    title: "Graduate Research School: Current Students & Supervisors"
+    organisation: ORG-TUDUBLIN
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tudublin.ie/research-innovation/research/postgraduate-research/current-students-supervisors/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:5a1393aaeb842f193d99ed4b3d858a2a300fa22ce9182635a275bdec3bf3cbd7
+    notes: "Has the Graduate Research Student Assistance Fund."
+
+  - id: SRC-TUDUBLIN-RESEARCH-FEES
+    title: "Fees and Scholarship Information for Postgraduate Research Students"
+    organisation: ORG-TUDUBLIN
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tudublin.ie/research-innovation/research/postgraduate-research/prospective-students/fees-scholarships/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:c210b0a05270c99cb8ee9bf80dbf5d00d6fd93cdf8405a0ed2eafaf39fcafae8
+    notes: "General text on research funding, with fees from July 2026."
+
+  - id: SRC-TUDUBLIN-FIN-SUPPORT
+    title: "Financial Support"
+    organisation: ORG-TUDUBLIN
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tudublin.ie/for-students/student-services-and-support/financial-support/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:79a81b6ab410b2009e3304ef25b7d25d4a0fbb95af14f2a9af0f2a5ef535d40a
+    notes: "The Student Assistance Fund's dates for 2026/27 and the application portal."
+
+  - id: SRC-TUDUBLIN-SAF-GENERAL
+    title: "General Student Assistance Fund Scheme"
+    organisation: ORG-TUDUBLIN
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tudublin.ie/for-students/student-services-and-support/financial-support/financial-support-saf-tu-dublin/general-student-assistance-fund-scheme/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:fea56895134fe05904c552d6a1d9cc674c5395c70d0c241c3cba16fe2dd4f4b0
+    notes: "TU Dublin's own details for SCH-ROI-SAF: income guide, average award and who can't apply."
+
+  - id: SRC-TUDUBLIN-SAF-RENT
+    title: "Rent Assistance Scheme"
+    organisation: ORG-TUDUBLIN
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tudublin.ie/for-students/student-services-and-support/financial-support/financial-support-saf-tu-dublin/rent-assistance-scheme/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:c7c03ab1231f67171e6d91e34bd0cb21e5d6dac1cdd93d2755fc1019790573ed
+    notes: "The part of the Student Assistance Fund that helps with rent."
+
+  - id: SRC-TUDUBLIN-ACCESS
+    title: "Access Support"
+    organisation: ORG-TUDUBLIN
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tudublin.ie/for-students/student-services-and-support/access-support/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:f5734a5b3e79d6376f00de5bf2b241a4ee011710a5fe0a179a8e4927066aa253
+    notes: "Who the Access Support Service is for."
+
+  - id: SRC-TUDUBLIN-DISABILITY
+    title: "Disability Support Service"
+    organisation: ORG-TUDUBLIN
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tudublin.ie/for-students/student-services-and-support/student-wellbeing/disability-support-service/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:4e101988ea98a4f37260dcbfa0e0eaa7468903e22714a6a3736d7146f1cede24
+    notes: "Registration and contact details."
+
+  - id: SRC-TUDUBLIN-FIN-INFO
+    title: "Financial Information"
+    organisation: ORG-TUDUBLIN
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tudublin.ie/for-students/student-services-and-support/student-wellbeing/financial-wellbeing/financial-information/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:2e395196fdcf8eb9d8a611c398bba7f13ff48a504c423cb14c84d465c471f715
+    notes: "Links to outside funds: Uversity, Tusla, St Vincent de Paul, Dublin Northwest Partnership and others."
+
+  - id: SRC-TUDUBLIN-INTL-SCHOL
+    title: "Scholarships & Funding for non-EU students"
+    organisation: ORG-TUDUBLIN
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tudublin.ie/study/international/fees--registration/noneu_scholarships/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:4da758591bbcf68592bf662453418118d1a6368d5d448ca82b8e447983addd85
+    notes: "Two national programmes for students from outside the EU."
+
+  - id: SRC-TUDUBLIN-ACCESS-CURRENT
+    title: "Access Support: Information for Current Students"
+    organisation: ORG-TUDUBLIN
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tudublin.ie/for-students/student-services-and-support/access-support/information-for-current-students/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:c415da3e077861edf9b175e254b5d5e3f3a5ab75562541373b06b0aa11dffab8
+    notes: "Names an Emergency Assistance Fund with no details."
+
+  - id: SRC-TUDUBLIN-ACCOMMODATION
+    title: "Accommodation & Living in Dublin"
+    organisation: ORG-TUDUBLIN
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.tudublin.ie/for-students/student-services-and-support/accommodation--living-in-dublin/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:39893df695e419f2cc5ed08086e417843cbccb71b3f4a2e114e76ddff170d487
+    notes: "Advice only: TU Dublin has no on-campus accommodation."

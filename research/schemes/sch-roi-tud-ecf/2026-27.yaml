@@ -1,0 +1,83 @@
+# TU Dublin Exceptional Circumstances Fund, academic year 2026/27. Drafted by Claude on 2026-12-29
+# (ADR 0005). TU Dublin Foundation's own fund, separate from the Student Assistance Fund. The page
+# is undated, but it gives figures for 2025. TU Dublin's page doesn't give the year's first and
+# last day, so the dates are SUSI's. That is an interpretation.
+
+scheme: SCH-ROI-TUD-ECF
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-SUSI-LATE
+  - SRC-TUDUBLIN-EQUAL-OPPS
+
+application:
+  windows:
+    - applies_to: Everyone
+      opens: not_stated
+      closes: not_stated
+  closes_rule: >-
+    No dates are given. TU Dublin says it often sends the money on the day it hears about the need.
+  closes_rule_source:
+    source: SRC-TUDUBLIN-EQUAL-OPPS
+    locator: Exceptional Circumstances Fund
+    quote: "This support is sent directly to the student, often on the same day they have let us know their need."
+  method: The page doesn't have a form or say how to apply. Email foundation@tudublin.ie and ask.
+  method_source:
+    source: SRC-TUDUBLIN-EQUAL-OPPS
+    locator: Contact, at the end of the page
+    quote: "For any enquiries please contact foundation@tudublin.ie"
+  url: https://www.tudublin.ie/connect/tu-dublin-foundation/funding-priorities/creating-equal-opportunities/
+  required_documents: not_stated
+
+amounts: not_stated
+amounts_note: >-
+  TU Dublin doesn't publish a fixed amount. In 2025 it helped 57 students, and the middle payment
+  was €500.
+amounts_source:
+  source: SRC-TUDUBLIN-EQUAL-OPPS
+  locator: Exceptional Circumstances Fund
+  quote: "In 2025, the Exceptional Circumstances Fund supported 57 students, providing a total of €24,454 in aid, with a median gift of €500 per student."
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_tudublin
+            plain_english: You study at TU Dublin.
+            field: college
+            operator: equals
+            value: tudublin
+            basis: official
+            source: SRC-TUDUBLIN-EQUAL-OPPS
+            locator: Exceptional Circumstances Fund
+            quote: "It is open to the entire student body, including our apprentices and international students, across all our campuses."
+        - manual:
+            id: extreme_difficulty
+            kind: check
+            plain_english: >-
+              You're in extreme and immediate financial difficulty, and the help available
+              elsewhere isn't enough.
+            basis: official
+            source: SRC-TUDUBLIN-EQUAL-OPPS
+            locator: Exceptional Circumstances Fund
+            quote: "This fund helps students whose needs go beyond the aid available elsewhere, providing direct support to those experiencing extreme and immediate financial difficulty."
+        - manual:
+            id: panel_decides
+            kind: check
+            plain_english: A panel of TU Dublin staff looks at each application and decides.
+            basis: official
+            source: SRC-TUDUBLIN-EQUAL-OPPS
+            locator: Exceptional Circumstances Fund
+            quote: "Applications are reviewed by a panel of TU Dublin staff members, chaired by the Head of Student Support and Wellbeing."

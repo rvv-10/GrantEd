@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TUD-FORTIVUM
+name: Fortivum Scholarship (TU Dublin)
+organisation: ORG-TUDUBLIN
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tudublin.ie/connect/tu-dublin-foundation/scholarships/all-scholarships/faculty-of-engineering-built-environment--apprenticeship-scholarships/
+description: >-
+  €3,000 a year for four years, for a first-year mechanical, building or electrical services
+  engineering student at TU Dublin.
+description_source:
+  source: SRC-TUDUBLIN-ENG-SCHOL
+  locator: Fortivum Scholarship Programme
+  quote: "The aim of the Fortivum Scholarship is to provide financial assistance to passionate and motivated students who will make their mark on the engineering sector."

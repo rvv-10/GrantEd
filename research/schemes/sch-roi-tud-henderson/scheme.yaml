@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TUD-HENDERSON
+name: Henderson Park Scholarship (TU Dublin)
+organisation: ORG-TUDUBLIN
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tudublin.ie/connect/tu-dublin-foundation/scholarships/all-scholarships/faculty-of-engineering-built-environment--apprenticeship-scholarships/
+description: >-
+  €3,000 a year for first-year and second-year Quantity Surveying or Property Economics students at
+  TU Dublin, for each year they have left.
+description_source:
+  source: SRC-TUDUBLIN-ENG-SCHOL
+  locator: Henderson Park Scholarship
+  quote: "The scholarship is open to 1st & 2nd year students in Quantity Surveying and Construction Economics (TU837) or Property Economics (TU836.)"

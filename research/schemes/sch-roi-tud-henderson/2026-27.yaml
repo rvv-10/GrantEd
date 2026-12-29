@@ -1,0 +1,104 @@
+# Henderson Park Scholarship (TU Dublin), academic year 2026/27. Drafted by Claude on 2026-12-29
+# (ADR 0005). TU Dublin's page doesn't give the year's first and last day, so the dates are SUSI's.
+# That is an interpretation.
+
+scheme: SCH-ROI-TUD-HENDERSON
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-SUSI-LATE
+  - SRC-TUDUBLIN-ENG-SCHOL
+  - SRC-TUDUBLIN-SCHOL-FAQ
+
+application:
+  windows:
+    - applies_to: 2026/27
+      opens: not_stated
+      closes: 2026-11-30
+      basis: official
+      source: SRC-TUDUBLIN-ENG-SCHOL
+      locator: Henderson Park Scholarship
+      quote: "Closing date for applications is 5pm Monday 30th November, 2026"
+  method: Fill in the online form linked from the page. It includes a personal statement.
+  method_source:
+    source: SRC-TUDUBLIN-ENG-SCHOL
+    locator: Henderson Park Scholarship
+    quote: "Students interested in applying for the Henderson Park Scholarship will be asked to submit an application with a personal statement demonstrating why they should receive the Scholarship."
+  url: https://www.tudublin.ie/connect/tu-dublin-foundation/scholarships/all-scholarships/faculty-of-engineering-built-environment--apprenticeship-scholarships/
+  required_documents: not_stated
+
+amounts:
+  - component: scholarship
+    amount: 3000
+    amount_type: exact
+    currency: EUR
+    benefit_type: scholarship
+    paid_to: student
+    frequency: per_academic_year
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    calculation_note: A year, for each year you have left.
+    source: SRC-TUDUBLIN-ENG-SCHOL
+    locator: Henderson Park Scholarship
+    quote: "Those chosen are awarded a contract of support of €3,000 for each year left of their study."
+    paid_to_source:
+      source: SRC-TUDUBLIN-SCHOL-FAQ
+      locator: What is a scholarship?
+      quote: "Scholarship funds are disbursed directly to the recipient's bank account."
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_tudublin
+            plain_english: You study at TU Dublin.
+            field: college
+            operator: equals
+            value: tudublin
+            basis: official
+            source: SRC-TUDUBLIN-ENG-SCHOL
+            locator: Henderson Park Scholarship
+            quote: "The scholarship is open to 1st & 2nd year students in Quantity Surveying and Construction Economics (TU837) or Property Economics (TU836.)"
+        - condition:
+            id: undergraduate
+            plain_english: You're an undergraduate.
+            field: study_level
+            operator: equals
+            value: undergraduate
+            basis: interpretation
+            source: SRC-TUDUBLIN-ENG-SCHOL
+            locator: Henderson Park Scholarship
+            quote: "The scholarship is open to 1st & 2nd year students in Quantity Surveying and Construction Economics (TU837) or Property Economics (TU836.)"
+            note: Both courses are undergraduate degrees.
+        - manual:
+            id: on_the_course
+            kind: check
+            plain_english: >-
+              You're in first or second year of Quantity Surveying and Construction Economics
+              (TU837) or Property Economics (TU836).
+            basis: official
+            source: SRC-TUDUBLIN-ENG-SCHOL
+            locator: Henderson Park Scholarship
+            quote: "The scholarship is open to 1st & 2nd year students in Quantity Surveying and Construction Economics (TU837) or Property Economics (TU836.)"
+        - manual:
+            id: panel_selects
+            kind: check
+            plain_english: >-
+              A panel chooses. It looks at the difference the money would make, your interest in
+              the subject, how you solve problems and your career goals.
+            basis: official
+            source: SRC-TUDUBLIN-ENG-SCHOL
+            locator: Henderson Park Scholarship
+            quote: "The decision of the selection panel is final."

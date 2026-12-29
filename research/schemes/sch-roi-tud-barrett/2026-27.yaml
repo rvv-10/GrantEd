@@ -1,0 +1,103 @@
+# Seamus Barrett Scholarship (TU Dublin), academic year 2026/27. Drafted by Claude on 2026-12-29
+# (ADR 0005). The page links to a form but has no dates, and the last students it names are from
+# 2020. It says three students in one place and two in another. TU Dublin's page doesn't give the
+# year's first and last day, so the dates are SUSI's. That is an interpretation.
+
+scheme: SCH-ROI-TUD-BARRETT
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-SUSI-LATE
+  - SRC-TUDUBLIN-ENG-SCHOL
+  - SRC-TUDUBLIN-SCHOL-FAQ
+
+application:
+  windows:
+    - applies_to: Everyone
+      opens: not_stated
+      closes: not_stated
+  closes_rule: >-
+    The page links to an application form but gives no dates or year. Email foundation@tudublin.ie
+    to check it's open.
+  closes_rule_source:
+    source: SRC-TUDUBLIN-ENG-SCHOL
+    locator: The Seamus Barrett Scholarship
+    quote: "Managed by TU Dublin Foundation, please contact foundation@tudublin.ie"
+  method: Fill in the online form linked from the page.
+  method_source:
+    source: SRC-TUDUBLIN-ENG-SCHOL
+    locator: The Seamus Barrett Scholarship
+    quote: "The Seamus Barrett Scholarship Programme – Fill in form"
+  url: https://www.tudublin.ie/connect/tu-dublin-foundation/scholarships/all-scholarships/faculty-of-engineering-built-environment--apprenticeship-scholarships/
+  required_documents: not_stated
+
+amounts:
+  - component: scholarship
+    amount: 5000
+    amount_type: exact
+    currency: EUR
+    benefit_type: scholarship
+    paid_to: student
+    frequency: per_academic_year
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    calculation_note: A year, until you finish your course, if you pass your exams.
+    source: SRC-TUDUBLIN-ENG-SCHOL
+    locator: The Seamus Barrett Scholarship
+    quote: "The Scholarship is an award of €5,000 per year for two students, for the duration of their course- dependant on the successful completion of their exams."
+    paid_to_source:
+      source: SRC-TUDUBLIN-SCHOL-FAQ
+      locator: What is a scholarship?
+      quote: "Scholarship funds are disbursed directly to the recipient's bank account."
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_tudublin
+            plain_english: You study at TU Dublin.
+            field: college
+            operator: equals
+            value: tudublin
+            basis: official
+            source: SRC-TUDUBLIN-ENG-SCHOL
+            locator: The Seamus Barrett Scholarship
+            quote: "The Scholarship will be awarded to three TU Dublin students enrolled in Construction or Built Environment undergraduate programmes"
+        - manual:
+            id: west_of_shannon
+            kind: check
+            plain_english: You come from west of the River Shannon.
+            basis: official
+            source: SRC-TUDUBLIN-ENG-SCHOL
+            locator: The Seamus Barrett Scholarship
+            quote: "who hail from “West of the River Shannon”."
+        - manual:
+            id: on_a_listed_course
+            kind: check
+            plain_english: >-
+              You're on Architecture (TU832 or the Master, TU282), Architectural Technology
+              (TU831), or Environmental Planning and Management (TU835).
+            basis: official
+            source: SRC-TUDUBLIN-ENG-SCHOL
+            locator: The Seamus Barrett Scholarship
+            quote: "TU835 Bachelor of Science (Hons) Environmental Planning and Management"
+        - manual:
+            id: tudublin_selects
+            kind: check
+            plain_english: Two or three students are chosen. The page gives both numbers.
+            basis: official
+            source: SRC-TUDUBLIN-ENG-SCHOL
+            locator: The Seamus Barrett Scholarship
+            quote: "The Scholarship is an award of €5,000 per year for two students"

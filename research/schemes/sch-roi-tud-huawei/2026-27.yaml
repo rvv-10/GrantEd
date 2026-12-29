@@ -1,0 +1,122 @@
+# Huawei Maths & Tech4Her Scholarship (TU Dublin), academic year 2026/27. Drafted by Claude on
+# 2026-12-29 (ADR 0005). Closed when read. The last winners named are for 2025/26, and no date is
+# given for 2026/27. TU Dublin's page doesn't give the year's first and last day, so the dates are
+# SUSI's. That is an interpretation.
+
+scheme: SCH-ROI-TUD-HUAWEI
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-SUSI-LATE
+  - SRC-TUDUBLIN-COMPUTING-SCHOL
+  - SRC-TUDUBLIN-SCHOL-FAQ
+
+application:
+  windows:
+    - applies_to: Everyone
+      opens: not_stated
+      closes: not_stated
+  closes_rule: >-
+    It was closed when we checked on 29 December 2026. The page doesn't say when it opens again.
+  closes_rule_source:
+    source: SRC-TUDUBLIN-COMPUTING-SCHOL
+    locator: Huawei Maths & Tech4Her Scholarship
+    quote: "*Applications are now closed*"
+  method: >-
+    The page has no form while it's closed. TU Dublin says it emails students who can apply for its
+    scholarships.
+  method_source:
+    source: SRC-TUDUBLIN-SCHOL-FAQ
+    locator: How to apply
+    quote: "Eligible students will receive email notifications regarding the scholarship and will be invited to apply through an online application form."
+  url: https://www.tudublin.ie/connect/tu-dublin-foundation/scholarships/all-scholarships/faculty-of-computing-digital--data-scholarships/
+  required_documents: not_stated
+
+amounts:
+  - component: award
+    amount: 3000
+    amount_type: exact
+    currency: EUR
+    benefit_type: scholarship
+    paid_to: student
+    frequency: one_off
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    calculation_note: The page doesn't mention later payments, so expect it once.
+    source: SRC-TUDUBLIN-COMPUTING-SCHOL
+    locator: Huawei Maths & Tech4Her Scholarship
+    quote: "The awards will recognise successful students with a financial award of €3,000 each"
+    paid_to_source:
+      source: SRC-TUDUBLIN-SCHOL-FAQ
+      locator: What is a scholarship?
+      quote: "Scholarship funds are disbursed directly to the recipient's bank account."
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_tudublin
+            plain_english: You study at TU Dublin.
+            field: college
+            operator: equals
+            value: tudublin
+            basis: official
+            source: SRC-TUDUBLIN-COMPUTING-SCHOL
+            locator: Huawei Maths & Tech4Her Scholarship
+            quote: "The Huawei Maths & Tech4Her Scholarship at TU Dublin demonstrate Huawei’s commitment to Diversity and Inclusion in the Tech sector."
+        - condition:
+            id: undergraduate
+            plain_english: You're an undergraduate.
+            field: study_level
+            operator: equals
+            value: undergraduate
+            basis: official
+            source: SRC-TUDUBLIN-COMPUTING-SCHOL
+            locator: Huawei Maths & Tech4Her Scholarship
+            quote: "Female students enrolled in an undergraduate programme in the Faculty of Computing, Digital & Data."
+        - condition:
+            id: is_a_woman
+            plain_english: You identify as female.
+            field: is_woman
+            operator: equals
+            value: true
+            basis: official
+            source: SRC-TUDUBLIN-COMPUTING-SCHOL
+            locator: Huawei Maths & Tech4Her Scholarship
+            quote: "Female students enrolled in an undergraduate programme in the Faculty of Computing, Digital & Data."
+        - manual:
+            id: in_the_faculty
+            kind: check
+            plain_english: Your course is in TU Dublin's Faculty of Computing, Digital and Data.
+            basis: official
+            source: SRC-TUDUBLIN-COMPUTING-SCHOL
+            locator: Huawei Maths & Tech4Her Scholarship
+            quote: "Female students enrolled in an undergraduate programme in the Faculty of Computing, Digital & Data."
+        - manual:
+            id: time_on_course
+            kind: check
+            plain_english: You've finished at least one semester and have at least one year left.
+            basis: official
+            source: SRC-TUDUBLIN-COMPUTING-SCHOL
+            locator: Huawei Maths & Tech4Her Scholarship
+            quote: "You must have completed at least one semester and have at least one year remaining in your programme"
+        - manual:
+            id: tudublin_selects
+            kind: check
+            plain_english: TU Dublin chooses who gets one.
+            basis: official
+            source: SRC-TUDUBLIN-COMPUTING-SCHOL
+            locator: Huawei Maths & Tech4Her Scholarship
+            quote: "The awards will recognise successful students"

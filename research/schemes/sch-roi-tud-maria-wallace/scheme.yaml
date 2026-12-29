@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TUD-MARIA-WALLACE
+name: Maria Wallace Foundation Scholarship (TU Dublin)
+organisation: ORG-TUDUBLIN
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tudublin.ie/connect/tu-dublin-foundation/scholarships/all-scholarships/faculty-of-arts--humanities-scholarships/
+description: >-
+  €15,000 towards fees and living costs for one student on TU Dublin's MSc in Fashion Buying and
+  Management who couldn't afford it otherwise.
+description_source:
+  source: SRC-TUDUBLIN-FASHION-MSC
+  locator: Scholarship Opportunity
+  quote: "The name of the Scholarship is the Maria Wallace Foundation Scholarship."

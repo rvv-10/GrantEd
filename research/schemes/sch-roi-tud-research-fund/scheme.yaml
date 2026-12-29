@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TUD-RESEARCH-FUND
+name: TU Dublin Graduate Research Student Assistance Fund
+organisation: ORG-TUDUBLIN
+jurisdiction: ROI
+category: hardship
+benefit_type: grant
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tudublin.ie/research-innovation/research/postgraduate-research/current-students-supervisors/
+description: >-
+  Help with money for TU Dublin students doing a research degree. It covers short-term and
+  long-term difficulties, for full-time and part-time students.
+description_source:
+  source: SRC-TUDUBLIN-RESEARCH-CURRENT
+  locator: Supports
+  quote: "The TU Dublin Graduate Research Student Assistance Fund provides financial support to research students who are experiencing short or long-term financial difficulties while registered on a research programme at TU Dublin."

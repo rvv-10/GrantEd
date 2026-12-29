@@ -934,3 +934,365 @@ schemes:
     notes: >-
       Recorded 29 Dec (2026-27 drafted). Closes on 2 July 2027 for Irish and EU students. Non-EU
       students come first.
+
+  - id: SCH-ROI-TUD-ECF
+    name: TU Dublin Exceptional Circumstances Fund
+    jurisdiction: ROI
+    benefit_type: grant
+    category: hardship
+    provider: Technological University Dublin
+    applies_to: current
+    discretionary: true
+    priority: 70
+    primary_source: SRC-TUDUBLIN-EQUAL-OPPS
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec in research/schemes/sch-roi-tud-ecf/ (2026-27 drafted). The Foundation's
+      emergency fund. Separate from the Student Assistance Fund. The page doesn't say how to apply.
+
+  - id: SCH-ROI-TUD-RESEARCH-FUND
+    name: TU Dublin Graduate Research Student Assistance Fund
+    jurisdiction: ROI
+    benefit_type: grant
+    category: hardship
+    provider: Technological University Dublin
+    applies_to: current
+    discretionary: true
+    priority: 71
+    primary_source: SRC-TUDUBLIN-RESEARCH-CURRENT
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec in research/schemes/sch-roi-tud-research-fund/ (2026-27 drafted). Hardship
+      fund for research students only. Its terms are in a Word file, so they aren't registered as a
+      source.
+
+  - id: SCH-ROI-TUD-SPORT
+    name: TU Dublin Sport Scholarship (Athlete Support Programme)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Technological University Dublin
+    applies_to: both
+    discretionary: true
+    priority: 72
+    primary_source: SRC-TUDUBLIN-SPORT-SCHOL
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec in research/schemes/sch-roi-tud-sport/ (2026-27 drafted). Closed for 2026/27
+      on 1 June 2026. No amount published.
+
+  - id: SCH-ROI-TUD-INTERNSHIP
+    name: TU Dublin Student Internship Scholarship Programme
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Technological University Dublin
+    applies_to: current
+    discretionary: true
+    priority: 73
+    primary_source: SRC-TUDUBLIN-INTERNSHIP
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec in research/schemes/sch-roi-tud-internship/ (2026-27 drafted). €1,000 for 100
+      hours of work and a short course. TU Dublin calls it a scholarship. Closes in mid-January
+      2027, date to be confirmed.
+
+  - id: SCH-ROI-TUD-ALUMNI-FEE
+    name: TU Dublin graduate fee reduction (taught Masters)
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: bursary
+    provider: Technological University Dublin
+    applies_to: both
+    discretionary: false
+    priority: 74
+    primary_source: SRC-TUDUBLIN-PG-FEES
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec in research/schemes/sch-roi-tud-alumni-fee/ (2026-27 drafted). A percentage,
+      so no euro amount. The page says graduates "may" get it.
+
+  - id: SCH-ROI-TUD-LINESIGHT
+    name: Linesight Scholarship (TU Dublin)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Technological University Dublin
+    applies_to: current
+    discretionary: true
+    priority: 75
+    primary_source: SRC-TUDUBLIN-ENG-SCHOL
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec in research/schemes/sch-roi-tud-linesight/ (2026-27 drafted). An application
+      form is linked, but no dates or year are given.
+
+  - id: SCH-ROI-TUD-HENDERSON
+    name: Henderson Park Scholarship (TU Dublin)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Technological University Dublin
+    applies_to: current
+    discretionary: true
+    priority: 76
+    primary_source: SRC-TUDUBLIN-ENG-SCHOL
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec in research/schemes/sch-roi-tud-henderson/ (2026-27 drafted). Closed for
+      2026/27 on 30 November 2026.
+
+  - id: SCH-ROI-TUD-INTEL
+    name: Intel Awards Programme (TU Dublin)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Technological University Dublin
+    applies_to: current
+    discretionary: true
+    priority: 77
+    primary_source: SRC-TUDUBLIN-ENG-SCHOL
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec in research/schemes/sch-roi-tud-intel/ (2026-27 drafted). Closed for 2026/27
+      on 30 November 2026. Separate from the Intel TrailblazHER scholarships.
+
+  - id: SCH-ROI-TUD-INTEL-TRAILBLAZHER
+    name: Intel TrailblazHER Scholarships (TU Dublin)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Technological University Dublin
+    applies_to: current
+    discretionary: true
+    priority: 78
+    primary_source: SRC-TUDUBLIN-TRAILBLAZHER
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec in research/schemes/sch-roi-tud-intel-trailblazher/ (2026-27 drafted). Closed
+      for 2026 on 18 November. One undergraduate and one postgraduate a year.
+
+  - id: SCH-ROI-TUD-ESB-TRAILBLAZHER
+    name: ESB TrailblazHER Scholarship (TU Dublin)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Technological University Dublin
+    applies_to: current
+    discretionary: true
+    priority: 79
+    primary_source: SRC-TUDUBLIN-ENG-SCHOL
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec in research/schemes/sch-roi-tud-esb-trailblazher/ (2026-27 drafted). The 2026
+      call closed on 20 March 2026. No 2027 call yet.
+
+  - id: SCH-ROI-TUD-JONES
+    name: Jones Engineering Awards (TU Dublin)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Technological University Dublin
+    applies_to: current
+    discretionary: true
+    priority: 80
+    primary_source: SRC-TUDUBLIN-ENG-SCHOL
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec in research/schemes/sch-roi-tud-jones/ (2026-27 drafted). Closed for 2026/27
+      on 30 November 2026.
+
+  - id: SCH-ROI-TUD-SCHNEIDER
+    name: Schneider Electric Awards for Women in Engineering (TU Dublin)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Technological University Dublin
+    applies_to: current
+    discretionary: true
+    priority: 81
+    primary_source: SRC-TUDUBLIN-ENG-SCHOL
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec in research/schemes/sch-roi-tud-schneider/ (2026-27 drafted). Closed for
+      2026/27 on 6 November 2026.
+
+  - id: SCH-ROI-TUD-WALLACE
+    name: Wallace Family Scholarship for Engineering (TU Dublin)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Technological University Dublin
+    applies_to: current
+    discretionary: true
+    priority: 82
+    primary_source: SRC-TUDUBLIN-ENG-SCHOL
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec in research/schemes/sch-roi-tud-wallace/ (2026-27 drafted). Closed for 2026
+      on 30 October 2026. The page's wording on the amount is unclear.
+
+  - id: SCH-ROI-TUD-ELLIOTT
+    name: Noel Elliott Senior Scholarship (TU Dublin)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Technological University Dublin
+    applies_to: current
+    discretionary: true
+    priority: 83
+    primary_source: SRC-TUDUBLIN-ENG-SCHOL
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec in research/schemes/sch-roi-tud-elliott/ (2026-27 drafted). Open for 2026/27
+      with no closing date. Interviews were in late November 2026.
+
+  - id: SCH-ROI-TUD-BARRETT
+    name: Seamus Barrett Scholarship (TU Dublin)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Technological University Dublin
+    applies_to: both
+    discretionary: true
+    priority: 84
+    primary_source: SRC-TUDUBLIN-ENG-SCHOL
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec in research/schemes/sch-roi-tud-barrett/ (2026-27 drafted). A form is linked,
+      but the last students named are from 2020. Ask if it still runs before verifying.
+
+  - id: SCH-ROI-TUD-RHOMBERG
+    name: Rhomberg Sersa Rail Group Award (TU Dublin)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Technological University Dublin
+    applies_to: current
+    discretionary: true
+    priority: 85
+    primary_source: SRC-TUDUBLIN-ENG-SCHOL
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec in research/schemes/sch-roi-tud-rhomberg/ (2026-27 drafted). No closing date.
+      Interviews were planned for November 2026.
+
+  - id: SCH-ROI-TUD-SIRUS
+    name: Sirus Awards for Engineering (TU Dublin)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Technological University Dublin
+    applies_to: current
+    discretionary: true
+    priority: 86
+    primary_source: SRC-TUDUBLIN-ENG-SCHOL
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec in research/schemes/sch-roi-tud-sirus/ (2026-27 drafted). Open for 2026 with
+      no closing date. Interviews were planned for 2 November 2026.
+
+  - id: SCH-ROI-TUD-FORTIVUM
+    name: Fortivum Scholarship (TU Dublin)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Technological University Dublin
+    applies_to: current
+    discretionary: true
+    priority: 87
+    primary_source: SRC-TUDUBLIN-ENG-SCHOL
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec in research/schemes/sch-roi-tud-fortivum/ (2026-27 drafted). Closed for
+      2026/27 on 27 November 2026.
+
+  - id: SCH-ROI-TUD-JOHN-PAUL
+    name: John Paul Construction Award (TU Dublin)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Technological University Dublin
+    applies_to: current
+    discretionary: false
+    priority: 88
+    primary_source: SRC-TUDUBLIN-ENG-SCHOL
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec in research/schemes/sch-roi-tud-john-paul/ (2026-27 drafted). A prize for
+      results, with no application. The last winner named is from 2025.
+
+  - id: SCH-ROI-TUD-OMARA-WALSH
+    name: Eileen O'Mara Walsh Scholarship (TU Dublin)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Technological University Dublin
+    applies_to: both
+    discretionary: true
+    priority: 89
+    primary_source: SRC-TUDUBLIN-ARTS-SCHOL
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec in research/schemes/sch-roi-tud-omara-walsh/ (2026-27 drafted). The 2026
+      winner is announced. No dates or form for the next one.
+
+  - id: SCH-ROI-TUD-LEE-HOTELS
+    name: Lee Hotels Scholarship (TU Dublin)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Technological University Dublin
+    applies_to: current
+    discretionary: true
+    priority: 90
+    primary_source: SRC-TUDUBLIN-ARTS-SCHOL
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec in research/schemes/sch-roi-tud-lee-hotels/ (2026-27 drafted). Due to open in
+      the first semester of 2026/27. No closing date or form.
+
+  - id: SCH-ROI-TUD-PANELTO
+    name: Panelto Scholarship (TU Dublin)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Technological University Dublin
+    applies_to: current
+    discretionary: true
+    priority: 91
+    primary_source: SRC-TUDUBLIN-ARTS-SCHOL
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec in research/schemes/sch-roi-tud-panelto/ (2026-27 drafted). Closed when read.
+      The last winner named is for 2025/26.
+
+  - id: SCH-ROI-TUD-MARIA-WALLACE
+    name: Maria Wallace Foundation Scholarship (TU Dublin)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Technological University Dublin
+    applies_to: both
+    discretionary: true
+    priority: 92
+    primary_source: SRC-TUDUBLIN-FASHION-MSC
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec in research/schemes/sch-roi-tud-maria-wallace/ (2027-28 drafted). For people
+      starting in September 2027, so it's a 2027-28 record. Two pages disagree on when it opens.
+
+  - id: SCH-ROI-TUD-HUAWEI
+    name: Huawei Maths & Tech4Her Scholarship (TU Dublin)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Technological University Dublin
+    applies_to: current
+    discretionary: true
+    priority: 93
+    primary_source: SRC-TUDUBLIN-COMPUTING-SCHOL
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec in research/schemes/sch-roi-tud-huawei/ (2026-27 drafted). Closed when read.
+      The last winners named are for 2025/26.
