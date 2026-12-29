@@ -17,100 +17,31 @@ from app.eligibility.evaluate import Evaluation, Profile, evaluate
 from app.eligibility.operators import Money
 from app.eligibility.rules import parse_rule
 from app.eligibility.truth import Truth
+from tests.unit.eligibility import examples_dcu, examples_maynooth, examples_tudublin
+from tests.unit.eligibility.students import (
+    ASKS,
+    AT_QUEENS,
+    AT_UCD,
+    CHECK,
+    DEGREES,
+    DIPLOMAS,
+    EXCEPTION,
+    FITS,
+    NO,
+    PART_TIME,
+    POSTGRADUATE,
+    PRIVATE,
+    UNDERGRADUATE,
+    Examples,
+    each,
+    euro,
+    income,
+    income_limits,
+    pounds,
+)
 from tests.unit.eligibility.test_real_rules import RULES
 
 AS_OF = date(2026, 12, 29)
-
-FITS = "fits"  # nothing left to ask, and no exception needed
-CHECK = "fits, with one more check"  # than the student who fits has: the provider has to look
-NO = "no"
-EXCEPTION = "needs an exception"  # no, unless the provider makes one
-ASKS = "asks"  # another answer could still change it
-
-euro = pounds = Money.exactly
-
-UNDERGRADUATE = {
-    "study_level": "undergraduate",
-    "study_mode": "full_time",
-    "course_qualification": "first_degree",
-    "course_nfq_level": 8,
-    "course_length_years": 3,
-    "is_first_year": True,
-    "is_repeating": False,
-    "first_time_in_higher_education": True,
-    "course_above_highest_award": True,
-    "highest_qualification": "none_from_college",
-}
-AT_UCD = UNDERGRADUATE | {
-    "college": "ucd",
-    "study_jurisdiction": "ROI",
-    "institution_publicly_funded": True,
-    "college_in_saf": True,
-    "college_in_1916": True,
-    "college_in_fsd": True,
-    "citizenship": "irish",
-    "ordinary_residence": "ROI",
-    "residence_last_5_years": "roi",
-    "fee_status": "free_fees",
-    "course_on_susi_approved_list": True,
-    "receives_btea_or_vtos": False,
-    "household_income_eur": euro(20_000),
-    "dependent_children": 0,
-    "other_household_students": 0,
-}
-AT_QUEENS = UNDERGRADUATE | {
-    "college": "qub",
-    "study_jurisdiction": "NI",
-    "institution_publicly_funded": True,
-    "citizenship": "uk",
-    "uk_immigration_status": "none",
-    "ordinary_residence": "NI",
-    "lived_in_uk_ci_iom_3_years_before_course": True,
-    "age_at_course_start": 18,
-    "household_income_gbp": pounds(15_000),
-}
-PRIVATE = {"institution_publicly_funded": False}
-PART_TIME = {"study_mode": "part_time"}
-POSTGRADUATE = {
-    "study_level": "postgraduate",
-    "course_nfq_level": 9,
-    "course_length_years": 1,
-    "highest_qualification": "honours_degree",
-}
-
-
-def income(euros: int, children: int = 0, students: int = 0) -> Profile:
-    return {
-        "household_income_eur": euro(euros),
-        "dependent_children": children,
-        "other_household_students": students,
-    }
-
-
-def income_limits(
-    limits: dict[tuple[int, int], int], *, per_student: int, included: bool = False
-) -> list[tuple[Profile, str]]:
-    """The highest income that fits, and one euro more, for the smallest and largest families.
-
-    `limits` is the official limit for a family with this many children, from the fewest to the
-    most. `included` says whether an income of exactly the limit still fits.
-    """
-    cases = []
-    for (fewest, most), limit in limits.items():
-        for children in (fewest, most):
-            for students in (0, 1, 2):
-                highest = limit + students * per_student - (0 if included else 1)
-                cases.append((income(highest, children, students), FITS))
-                cases.append((income(highest + 1, children, students), NO))
-    return cases
-
-
-def each(field: str, *values: str, gives: str) -> list[tuple[Profile, str]]:
-    return [({field: value}, gives) for value in values]
-
-
-DEGREES = ("ordinary_degree", "honours_degree", "postgraduate")
-DIPLOMAS = ("foundation_degree", "cert_he", "dip_he", "hnc", "hnd")
 
 # Student Finance NI asks the same things about citizenship and residence for four schemes.
 SFNI_RESIDENCE = [
@@ -138,6 +69,25 @@ SUSI = [
     ({"first_time_in_higher_education": False}, CHECK),
     ({"course_nfq_level": 7}, FITS),
     ({"course_nfq_level": 6}, CHECK),
+]
+
+# The postgraduate grants: a one-year master's after an honours degree.
+SUSI_POSTGRADUATE = [
+    (UNDERGRADUATE, NO),
+    (PART_TIME, NO),
+    ({"course_length_years": 0}, NO),
+    ({"course_on_susi_approved_list": False}, NO),
+    ({"course_nfq_level": 7}, NO),
+    ({"study_jurisdiction": "NI"}, FITS),  # Queen's, Ulster, St Mary's or Stranmillis
+    ({"study_jurisdiction": "NI", "course_nfq_level": 7}, FITS),  # no NFQ levels there
+    ({"study_jurisdiction": "GB"}, NO),
+    ({"citizenship": "other"}, EXCEPTION),
+    ({"residence_last_5_years": "other"}, NO),
+    *each("citizenship", "uk", "eu_eea_swiss", gives=FITS),
+    ({"is_repeating": True}, EXCEPTION),
+    ({"course_above_highest_award": False}, EXCEPTION),
+    # A Higher Diploma is level 8, like the degree they have. SUSI approves it, so it isn't a no.
+    ({"course_above_highest_award": False, "course_nfq_level": 8}, CHECK),
 ]
 
 RENTING = {
@@ -220,7 +170,7 @@ def fee_relief(who: str) -> tuple[Profile, list]:
 
 
 # The student who fits, then what changes and the result it should give.
-EXAMPLES: dict[str, tuple[Profile, list[tuple[Profile, str]]]] = {
+EXAMPLES: Examples = {
     "sch-roi-rtc 2026 student": RENT_STUDENT,
     "sch-roi-rtc 2027 student": RENT_STUDENT,
     "sch-roi-rtc 2026 parent": RENT_PARENT,
@@ -236,6 +186,25 @@ EXAMPLES: dict[str, tuple[Profile, list[tuple[Profile, str]]]] = {
             # "Reckonable income must be under" these, and €4,950 more for each other student.
             *income_limits({(0, 3): 120_000, (4, 7): 131_520, (8, 20): 142_570}, per_student=4_950),
             ({"household_income_eur": Money(110_000, 130_000)}, ASKS),
+        ],
+    ),
+    "sch-roi-susi-pg 2026-27 student": (
+        AT_UCD | POSTGRADUATE,
+        [
+            *SUSI_POSTGRADUATE,
+            ({"residence_last_5_years": "uk_eu_eea_swiss"}, FITS),
+            # "Reckonable income must be under" these, and €4,950 more for each other student.
+            *income_limits({(0, 3): 64_315, (4, 7): 70_490, (8, 20): 76_410}, per_student=4_950),
+        ],
+    ),
+    "sch-roi-susi-pg-maint 2026-27 student": (
+        AT_UCD | POSTGRADUATE,
+        [
+            *SUSI_POSTGRADUATE,
+            ({"residence_last_5_years": "uk_eu_eea_swiss"}, NO),  # the fee grant only
+            ({"receives_btea_or_vtos": True}, NO),
+            # "Reckonable income must be under" these, and €4,785 more for each other student.
+            *income_limits({(0, 3): 58_470, (4, 7): 64_080, (8, 20): 69_465}, per_student=4_785),
         ],
     ),
     "sch-roi-susi-maint 2026-27 student": (
@@ -269,6 +238,42 @@ EXAMPLES: dict[str, tuple[Profile, list[tuple[Profile, str]]]] = {
             ),
             # "Reckonable income must be under" these, and €4,785 more for each other student.
             *income_limits({(0, 3): 58_470, (4, 7): 64_080, (8, 20): 69_465}, per_student=4_785),
+        ],
+    ),
+    "sch-roi-saa 2026-27 student": (
+        AT_UCD | {"receives_state_housing_support": False},
+        [
+            *each("college", "dcu", "maynooth", "tudublin", gives=FITS),
+            ({"college": "other"}, CHECK),  # is it on the list?
+            ({"college": "qub", "study_jurisdiction": "NI"}, NO),
+            ({"ordinary_residence": "NI"}, CHECK),  # the rules say "Ireland"
+            *each("ordinary_residence", "GB", "other", gives=NO),
+            ({"course_length_years": 1}, FITS),
+            ({"course_length_years": 0}, NO),
+            ({"course_nfq_level": 6}, FITS),
+            ({"course_nfq_level": 5}, NO),
+            ({"fee_status": "international"}, NO),
+            ({"fee_status": "eu"}, FITS),
+            ({"receives_state_housing_support": True}, NO),
+            (PART_TIME, FITS),
+            (POSTGRADUATE, FITS),
+        ],
+    ),
+    "sch-roi-uversity 2027-28 student": (
+        AT_UCD | {"age_on_1_january_of_entry_year": 23},
+        [
+            ({"study_jurisdiction": "NI", "residence_last_5_years": "uk_eu_eea_swiss"}, CHECK),
+            ({"study_jurisdiction": "NI"}, FITS),
+            ({"study_jurisdiction": "GB"}, NO),
+            (POSTGRADUATE, NO),
+            (PART_TIME, FITS),
+            ({"course_qualification": "foundation_degree"}, NO),
+            ({"highest_qualification": "below_degree"}, FITS),
+            *each("highest_qualification", *DEGREES, gives=NO),
+            ({"is_first_year": False}, NO),
+            ({"age_on_1_january_of_entry_year": 22}, NO),
+            *each("citizenship", "uk", "eu_eea_swiss", gives=FITS),
+            ({"citizenship": "other"}, EXCEPTION),
         ],
     ),
     "sch-roi-1916 2026-27 student": (
@@ -477,6 +482,10 @@ EXAMPLES: dict[str, tuple[Profile, list[tuple[Profile, str]]]] = {
         ],
     ),
 }
+
+
+for college in (examples_dcu, examples_maynooth, examples_tudublin):
+    EXAMPLES |= college.EXAMPLES
 
 
 def judge(name: str, change: Profile) -> Evaluation:

@@ -6,7 +6,13 @@ from app.core.vocabulary import Participation
 from app.institutions import repository
 
 # The choices of the `college` question. "other" isn't here: nothing is recorded about it.
-COLLEGES = {"ucd": "INST-ROI-UCD", "qub": "INST-NI-QUB"}
+COLLEGES = {
+    "dcu": "INST-ROI-DCU",
+    "maynooth": "INST-ROI-MU",
+    "qub": "INST-NI-QUB",
+    "tudublin": "INST-ROI-TUDUBLIN",
+    "ucd": "INST-ROI-UCD",
+}
 TAKES_PART = {
     "college_in_saf": "SCH-ROI-SAF",
     "college_in_1916": "SCH-ROI-1916",

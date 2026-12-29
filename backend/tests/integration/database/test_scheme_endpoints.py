@@ -45,14 +45,18 @@ def test_the_list_can_be_filtered(preview: TestClient) -> None:
     assert listed(preview, jurisdiction="NI", category="tax_relief") == []
 
 
+COLLEGES = ["dcu", "maynooth", "qub", "tudublin", "ucd"]
+REPUBLIC = [college for college in COLLEGES if college != "qub"]
+
+
 def test_a_scheme_is_ruled_out_for_a_college_only_by_its_own_rules(preview: TestClient) -> None:
     schemes = {scheme["id"]: scheme["may_fit"] for scheme in listed(preview)}
     college = {scheme_id: may_fit["college"] for scheme_id, may_fit in schemes.items()}
     assert college["SCH-ROI-UCD-CNF"] == ["ucd"]
     assert college["SCH-NI-QUB-BURSARY"] == ["qub"]
-    assert college["SCH-ROI-SUSI-FEE"] == ["ucd", "other"]  # needs a college in the Republic
-    assert college["SCH-ROI-SAF"] == ["ucd", "other"]  # Queen's isn't on HEA's list
-    assert college["SCH-ROI-FSD"] == ["ucd", "qub", "other"]  # this fund reaches across the border
+    assert college["SCH-ROI-SUSI-FEE"] == [*REPUBLIC, "other"]
+    assert college["SCH-ROI-SAF"] == [*REPUBLIC, "other"]  # Queen's isn't on HEA's list
+    assert college["SCH-ROI-FSD"] == [*COLLEGES, "other"]  # this fund reaches across the border
     level = {scheme_id: may_fit["study_level"] for scheme_id, may_fit in schemes.items()}
     assert level["SCH-ROI-SUSI-FEE"] == ["undergraduate"]
     assert level["SCH-ROI-SAF"] == ["undergraduate", "postgraduate"]

@@ -127,7 +127,7 @@ def test_a_wrong_answer_is_refused_with_the_reason(client: TestClient) -> None:
     assert response.status_code == 422
     (problem,) = response.json()["detail"]
     assert problem["field"] == ["body", "college"]
-    assert "'ucd', 'qub' or 'other'" in problem["message"]
+    assert "'tudublin', 'ucd' or 'other'" in problem["message"]
     assert "987654" not in response.text
 
 

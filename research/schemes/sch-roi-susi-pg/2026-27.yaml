@@ -1,0 +1,392 @@
+# SUSI postgraduate fee grant, academic year 2026/27.
+# Drafted by Claude on 2026-12-29 (ADR 0005). Income limits follow ADR 0009.
+
+scheme: SCH-ROI-SUSI-PG
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: [Q-005]
+
+sources:
+  - SRC-SUSI-LATE
+  - SRC-SUSI-OPEN2627
+  - SRC-SUSI-HOWAPPLY
+  - SRC-SUSI-THRESH-PG
+  - SRC-SUSI-APPROVED-PG
+  - SRC-SUSI-GLOSSARY
+  - SRC-SUSI-PROGRESSION
+  - SRC-SUSI-NATIONALITY
+  - SRC-SUSI-RESIDENCY
+  - SRC-SUSI-NOTES
+  - SRC-SUSI-INCOME
+  - SRC-SUSI-RELEVANT-PERSON
+
+application:
+  windows:
+    - applies_to: New applicants for 2026/27
+      opens: 2026-04-01
+      closes: 2026-11-05
+      basis: official
+      source: SRC-SUSI-LATE
+      locator: Opening sentence
+      quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+  opens_source:
+    source: SRC-SUSI-OPEN2627
+    locator: News item dated 1 April 2026
+    quote: "SUSI is now open for new applications for academic year 2026/27."
+  late_applications: >-
+    You can still apply late if your 2026/27 course starts in 2027, your circumstances changed, or
+    extenuating circumstances stopped you applying in time.
+  late_applications_source:
+    source: SRC-SUSI-LATE
+    locator: Late application criteria
+    quote: "If you wish to make a late application, you must satisfy one of the following criteria:"
+  method: >-
+    One online application at susi.ie covers both the maintenance grant and the fee grant. You must
+    renew it every year.
+  method_source:
+    source: SRC-SUSI-HOWAPPLY
+    locator: Tips for Applicants
+    quote: "And remember, you must renew your application for each year of your course."
+  url: https://www.susi.ie/how-to-apply/
+  required_documents: >-
+    SUSI asks for your PPS number and may then ask for proof of income, residence and course. It
+    sends a checklist. GrantEd never asks for these.
+  required_documents_source:
+    source: SRC-SUSI-HOWAPPLY
+    locator: Return Requested Documents
+    quote: "You may be asked to send us documents to complete your application."
+  other_funding_note: >-
+    Tell SUSI about any other grant, bursary or scholarship you get towards living costs or fees.
+  other_funding_note_source:
+    source: SRC-SUSI-NOTES
+    locator: Paragraph on repaying a grant overpayment
+    quote: "You must also inform SUSI of any other financial assistance that you receive towards the cost of your maintenance as a student or towards your college fees."
+
+amounts:
+  - component: fee contribution
+    amount: 4500
+    amount_type: up_to
+    currency: EUR
+    benefit_type: fee_payment
+    paid_to: institution
+    frequency: per_academic_year
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    calculation_note: >-
+      Towards your tuition fees, up to what your course costs. For household income under €64,315, with
+      fewer than 4 dependent children and no other student in the household.
+    source: SRC-SUSI-THRESH-PG
+    locator: Postgraduate Fee Contribution Grant
+    quote: "Postgraduate fee contribution grant of up to €4,500. To be eligible for the fee contribution grant of up to €4,500 the total household income must be within the income thresholds."
+    paid_to_source:
+      source: SRC-SUSI-GLOSSARY
+      locator: Postgraduate Fee Contribution
+      quote: "A contribution towards the cost of attending a postgraduate course, payable directly to the student’s college."
+  - component: tuition fees at the special rate
+    amount: 6270
+    amount_type: up_to
+    currency: EUR
+    benefit_type: fee_payment
+    paid_to: institution
+    frequency: per_academic_year
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    calculation_note: >-
+      Instead of the €4,500. For household income under €28,600, with fewer than 4 dependent children and
+      no other student in the household. You also need a long-term social welfare payment in the household
+      on 31 December 2025.
+    source: SRC-SUSI-THRESH-PG
+    locator: Special Rate of Grant
+    quote: "Postgraduate tuition fee grant of up to €6,270 plus a maintenance grant."
+    calculation_note_source:
+      source: SRC-SUSI-THRESH-PG
+      locator: Special Rate of Grant
+      quote: "On 31 December of the previous year to your application, the reckonable household income must include an eligible long-term Department of Social Protection payment"
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: postgraduate
+            plain_english: You're a postgraduate.
+            field: study_level
+            operator: equals
+            value: postgraduate
+            basis: official
+            source: SRC-SUSI-THRESH-PG
+            locator: Page heading
+            quote: "Income Threshold Tables and Grant Award Rates for Postgraduate Students"
+        - condition:
+            id: study_in_ireland
+            plain_english: You study in the Republic of Ireland or Northern Ireland.
+            field: study_jurisdiction
+            operator: in
+            value: [ROI, NI]
+            basis: official
+            source: SRC-SUSI-APPROVED-PG
+            locator: Approved Postgraduate Courses and Institutions
+            quote: "approved postgraduate courses in approved institutions within the State and in four approved institutions in Northern Ireland."
+            note: >-
+              In Northern Ireland SUSI names Queen's University Belfast, Ulster University, and
+              teaching certificates (PGCE) at St Mary's (Irish-medium) and Stranmillis.
+        - condition:
+            id: course_approved_by_susi
+            plain_english: Your course and college are on SUSI's approved list.
+            field: course_on_susi_approved_list
+            operator: equals
+            value: true
+            basis: official
+            source: SRC-SUSI-APPROVED-PG
+            locator: Approved Postgraduate Courses and Institutions
+            quote: "approved postgraduate courses in approved institutions within the State and in four approved institutions in Northern Ireland."
+            note: >-
+              SUSI lists the approved postgraduate colleges. At the Law Society, St Patrick's
+              Pontifical University, RCSI and King's Inns, only some courses are approved.
+        - condition:
+            id: full_time
+            plain_english: You study full-time.
+            field: study_mode
+            operator: equals
+            value: full_time
+            basis: official
+            source: SRC-SUSI-APPROVED-PG
+            locator: Approved Postgraduate Courses and Institutions
+            quote: "be a full-time course of at least one year duration"
+        - condition:
+            id: at_least_1_year
+            plain_english: Your course lasts at least 1 year.
+            field: course_length_years
+            operator: greater_than_or_equal
+            value: 1
+            basis: official
+            source: SRC-SUSI-APPROVED-PG
+            locator: Approved Postgraduate Courses and Institutions
+            quote: "be a full-time course of at least one year duration"
+            note: >-
+              SUSI asks for the same at Queen's and Ulster University.
+        - any:
+            - condition:
+                id: study_in_ni
+                plain_english: You study in Northern Ireland, where SUSI sets no NFQ level.
+                field: study_jurisdiction
+                operator: equals
+                value: NI
+                basis: interpretation
+                source: SRC-SUSI-APPROVED-PG
+                locator: Approved Postgraduate Courses in Northern Ireland
+                quote: "Queen’s University, Belfast – full-time Postgraduate courses of not less than one year duration"
+                note: >-
+                  SUSI gives the level for courses within the State. For Northern Ireland it lists
+                  colleges and courses and gives no level.
+            - condition:
+                id: course_level_8_or_higher
+                plain_english: Your course is at NFQ level 8 (Higher Diploma), 9 or 10.
+                field: course_nfq_level
+                operator: greater_than_or_equal
+                value: 8
+                basis: official
+                source: SRC-SUSI-APPROVED-PG
+                locator: Approved Postgraduate Courses and Institutions
+                quote: "at Level 8 (Higher Diploma), Level 9 (Postgraduate Diploma), Level 9 (Masters) or Level 10 (Doctorate)."
+        - any:
+            - condition:
+                id: irish_eu_uk_or_swiss_national
+                plain_english: You're an Irish, EU, EEA, UK or Swiss national.
+                field: citizenship
+                operator: in
+                value: [irish, uk, eu_eea_swiss]
+                basis: official
+                source: SRC-SUSI-NATIONALITY
+                locator: What are the Nationality Criteria?
+                quote: "Be an Irish, EU, EEA, UK or Swiss national"
+            - manual:
+                id: immigration_permission
+                kind: exception
+                plain_english: >-
+                  You may also qualify with refugee status, subsidiary protection or one of the
+                  other permissions SUSI lists.
+                basis: official
+                source: SRC-SUSI-NATIONALITY
+                locator: What are the Nationality Criteria?
+                quote: "Hold one of the following immigration statuses or leave to remain permissions from the Department of Justice."
+        - condition:
+            id: lived_in_eligible_area
+            plain_english: >-
+              You lived in Ireland, the EU, the EEA, the UK or Switzerland for 3 of the last 5
+              years.
+            field: residence_last_5_years
+            operator: in
+            value: [roi, uk_eu_eea_swiss]
+            basis: official
+            source: SRC-SUSI-RESIDENCY
+            locator: What are the Residency Criteria?
+            quote: "you must have been resident in the Irish State, the EU, EEA, UK or Swiss Federation for three of the last five years."
+            note: >-
+              Living outside the Republic still allows the fee grant, but not the maintenance grant.
+        - any:
+            - condition:
+                id: course_is_a_step_up
+                plain_english: >-
+                  Your course leads to a higher qualification than any you already have.
+                field: course_above_highest_award
+                operator: equals
+                value: true
+                basis: official
+                source: SRC-SUSI-PROGRESSION
+                locator: What are the Previous Education and Progression Criteria?
+                quote: "that leads to a higher level of qualification than any you may already hold."
+            - all:
+                - condition:
+                    id: higher_diploma
+                    plain_english: Your course is a Higher Diploma, at NFQ level 8.
+                    field: course_nfq_level
+                    operator: equals
+                    value: 8
+                    basis: official
+                    source: SRC-SUSI-APPROVED-PG
+                    locator: Approved Postgraduate Courses and Institutions
+                    quote: "at Level 8 (Higher Diploma), Level 9 (Postgraduate Diploma), Level 9 (Masters) or Level 10 (Doctorate)."
+                - manual:
+                    id: higher_diploma_after_a_degree
+                    kind: check
+                    plain_english: >-
+                      A Higher Diploma is level 8, the same as an honours degree. SUSI approves it
+                      as a postgraduate course, so ask SUSI if you can get a grant for it with the
+                      qualifications you have.
+                    basis: interpretation
+                    source: SRC-SUSI-APPROVED-PG
+                    locator: Approved Postgraduate Courses and Institutions
+                    quote: "at Level 8 (Higher Diploma), Level 9 (Postgraduate Diploma), Level 9 (Masters) or Level 10 (Doctorate)."
+                    note: >-
+                      SUSI's progression page asks for a higher qualification than you already hold,
+                      but its postgraduate page approves level 8 Higher Diplomas. The two pages
+                      don't say how these fit together.
+            - manual:
+                id: second_chance_student
+                kind: exception
+                plain_english: >-
+                  If you're a mature student who left a course unfinished at least 3 years ago, SUSI
+                  may treat you as a second chance student.
+                basis: interpretation
+                source: SRC-SUSI-PROGRESSION
+                locator: Second Chance Student
+                quote: "You may be considered eligible for funding as a second chance student where you are a mature student"
+                note: >-
+                  SUSI describes second chance students as people who attended a course
+                  without completing it. Whether it also helps someone who already holds an award at
+                  the same level is not stated, so this stays an exception SUSI decides.
+        - any:
+            - condition:
+                id: not_repeating
+                plain_english: You aren't repeating any part of your course.
+                field: is_repeating
+                operator: equals
+                value: false
+                basis: official
+                source: SRC-SUSI-PROGRESSION
+                locator: What are the Previous Education and Progression Criteria?
+                quote: "in which you are progressing in your studies and not repeating any part of your course, except in exceptional circumstances."
+            - manual:
+                id: repeat_exception
+                kind: exception
+                plain_english: SUSI can pay for a repeat period only in exceptional circumstances.
+                basis: official
+                source: SRC-SUSI-PROGRESSION
+                locator: Repeat Period of Study
+                quote: "You are not eligible for a grant if you are repeating, except in exceptional circumstances."
+        - manual:
+            id: earlier_postgraduate_study
+            kind: check
+            plain_english: >-
+              SUSI funds up to 4 years of postgraduate study in total. It counts any you've already
+              done, even if you had no grant for it.
+            basis: official
+            source: SRC-SUSI-PROGRESSION
+            locator: Maximum Periods of Grant Funding - Full-Time Courses
+            quote: "All previous attendance and attainment at postgraduate level are considered regardless of whether a grant was received previously or not."
+        - any:
+            - condition:
+                id: income_basic
+                plain_english: >-
+                  Your household's reckonable income is under €64,315, plus €4,950 for each other
+                  person in the household in college.
+                field: household_income_eur
+                operator: less_than
+                value: 64315
+                increase:
+                  amount: 4950
+                  for_each: other_household_students
+                  source: SRC-SUSI-THRESH-PG
+                  locator: Postgraduate table, 2026/27, fee contribution only row, last column
+                  quote: "Reckonable income must be under €76,410 €4,950"
+                basis: official
+                source: SRC-SUSI-THRESH-PG
+                locator: Postgraduate table, 2026/27, fee contribution only row
+                quote: "Postgraduate Fee Contribution only (standard rate - no maintenance) Threshold Reckonable income must be under €64,315"
+            - all:
+                - condition:
+                    id: income_has_4_children
+                    plain_english: There are 4 or more dependent children in your household.
+                    field: dependent_children
+                    operator: greater_than_or_equal
+                    value: 4
+                    basis: official
+                    source: SRC-SUSI-THRESH-PG
+                    locator: Postgraduate table, 2026/27, column headings
+                    quote: "Between 4 and 7 dependent children"
+                - condition:
+                    id: income_4_children
+                    plain_english: >-
+                      It's under €70,490 (plus €4,950 for each other student), if there are 4 or
+                      more dependent children.
+                    field: household_income_eur
+                    operator: less_than
+                    value: 70490
+                    increase:
+                      amount: 4950
+                      for_each: other_household_students
+                      source: SRC-SUSI-THRESH-PG
+                      locator: Postgraduate table, 2026/27, fee contribution only row, last column
+                      quote: "Reckonable income must be under €76,410 €4,950"
+                    basis: official
+                    source: SRC-SUSI-THRESH-PG
+                    locator: Postgraduate table, 2026/27, fee contribution only row
+                    quote: "Reckonable income must be under €70,490"
+            - all:
+                - condition:
+                    id: income_has_8_children
+                    plain_english: There are 8 or more dependent children in your household.
+                    field: dependent_children
+                    operator: greater_than_or_equal
+                    value: 8
+                    basis: official
+                    source: SRC-SUSI-THRESH-PG
+                    locator: Postgraduate table, 2026/27, column headings
+                    quote: "8 or more dependent children"
+                - condition:
+                    id: income_8_children
+                    plain_english: >-
+                      It's under €76,410 (plus €4,950 for each other student), if there are 8 or
+                      more dependent children.
+                    field: household_income_eur
+                    operator: less_than
+                    value: 76410
+                    increase:
+                      amount: 4950
+                      for_each: other_household_students
+                      source: SRC-SUSI-THRESH-PG
+                      locator: Postgraduate table, 2026/27, fee contribution only row, last column
+                      quote: "Reckonable income must be under €76,410 €4,950"
+                    basis: official
+                    source: SRC-SUSI-THRESH-PG
+                    locator: Postgraduate table, 2026/27, fee contribution only row
+                    quote: "Reckonable income must be under €76,410"

@@ -58,7 +58,7 @@ class Window(BaseModel):
 class MayFit(BaseModel):
     """Who the rules don't rule out, going by this one answer. It isn't a yes."""
 
-    college: list[Literal["ucd", "qub", "other"]]
+    college: list[Literal["dcu", "maynooth", "qub", "tudublin", "ucd", "other"]]
     study_level: list[Literal["undergraduate", "postgraduate"]]
 
 

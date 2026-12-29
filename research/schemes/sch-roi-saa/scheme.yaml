@@ -1,0 +1,30 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-SAA
+name: Student Accommodation Assistance (Traveller, Roma and care-experienced students)
+organisation: ORG-DFHERIS
+jurisdiction: ROI
+category: accommodation
+benefit_type: grant
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.gov.ie/en/publication/84b27-student-accommodation-assistance-frequently-asked-questions-for-students/
+description: >-
+  Help with rent for Traveller and Roma students, and students with experience of the care system, who
+  live away from home to go to college. The Government funds it, and each college runs it.
+description_source:
+  source: SRC-DCU-SAA
+  locator: Opening paragraph
+  quote: "funding is being provided by the Department of Further and Higher Education, Research, Innovation and Science to assist students who are Traveller, Roma or Care Experienced with the cost of accommodation, when living independently while attending third level education."
+
+# Shown as notes on the card in v1.0, not evaluated by the engine (R7).
+relationships:
+  - type: stacks_with
+    related_scheme: SCH-ROI-SAF
+    plain_english: You can get this as well as help from the Student Assistance Fund.
+    basis: official
+    source: SRC-UCD-SAA
+    locator: "Can I apply for general SAF if I have been awarded the Student Accommodation Assistance?"
+    quote: "Yes, you can also avail of SAF support in line with the general SAF guidelines."

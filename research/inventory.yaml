@@ -204,11 +204,11 @@ schemes:
     discretionary: true
     priority: 17
     primary_source: SRC-UCD-SAA
-    triage_status: discovered
+    triage_status: recorded
     notes: >-
-      Discovered 22 Dec (Day 4) on a UCD page. For Traveller, Roma and care-experienced students, up to
-      €6,000 for 2026/27 only. The page describes a national scheme with many participating colleges;
-      find the government's own page before recording it. Not yet in the v1.0 record list.
+      Recorded 29 Dec in research/schemes/sch-roi-saa/ (2026-27). For Traveller, Roma and care-experienced
+      students, up to €6,000 for 2026/27 only. The Government's page refuses automated requests, so the record
+      uses UCD's and DCU's pages about it.
 
   - id: SCH-ROI-UVERSITY
     name: Uversity Scholarships
@@ -220,14 +220,14 @@ schemes:
     discretionary: true
     priority: 18
     primary_source: SRC-UVERSITY-SCHOL
-    triage_status: discovered
+    triage_status: recorded
     notes: >-
-      Discovered 22 Dec (Day 4). An all-island scholarship for adult learners aged 23 or over, with clear
-      published criteria for both NI and ROI residents. Jurisdiction is the provider's (review C8).
-      Applications open 1 February 2027. Not yet in the v1.0 record list.
+      Recorded 29 Dec in research/schemes/sch-roi-uversity/ (2027-28). An all-island scholarship for adult
+      learners aged 23 or over. Applications are open from 1 February to 31 March 2027. Jurisdiction is the
+      provider's (review C8).
 
   - id: SCH-ROI-SUSI-PG
-    name: SUSI Postgraduate grant
+    name: SUSI fee grant (postgraduate)
     jurisdiction: ROI
     benefit_type: fee_payment
     category: government_grant
@@ -235,12 +235,26 @@ schemes:
     applies_to: both
     discretionary: false
     priority: 19
-    primary_source: not_researched
-    triage_status: discovered
+    primary_source: SRC-SUSI-THRESH-PG
+    triage_status: recorded
     notes: >-
-      Discovered 22 Dec while recording the undergraduate grants. A fee contribution of up to €4,500, or
-      up to €6,270 plus maintenance at the special rate, with its own income limits. Also covers
-      postgraduate courses at four colleges in Northern Ireland. Not in the v1.0 record list.
+      Recorded 29 Dec in research/schemes/sch-roi-susi-pg/ (2026-27). Up to €4,500, or up to €6,270 at the
+      special rate. Also covers postgraduate courses at four colleges in Northern Ireland.
+
+  - id: SCH-ROI-SUSI-PG-MAINT
+    name: SUSI maintenance grant (postgraduate)
+    jurisdiction: ROI
+    benefit_type: grant
+    category: government_grant
+    provider: SUSI
+    applies_to: both
+    discretionary: false
+    priority: 21
+    primary_source: SRC-SUSI-THRESH-PG
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec in research/schemes/sch-roi-susi-pg-maint/ (2026-27). A record of its own because the
+      income limits are lower and living in the Republic is required, as for undergraduates.
 
   - id: SCH-ROI-SUSI-PT
     name: SUSI Part-time undergraduate fee grant

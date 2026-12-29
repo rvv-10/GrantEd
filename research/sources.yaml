@@ -2016,3 +2016,45 @@ sources:
         by: claude
         content_hash: sha256:0e6b3e3d76661dae58a394cc9e231ed48bd6ca316ab6822380babe5f9e736ef2
     notes: "Added 26 Dec during verification, for how the relief works: it reduces Income Tax and stops at nil. The text as enacted. Later Acts changed the limits and may have changed what counts as an approved course, so that part isn't relied on."
+
+  - id: SRC-SUSI-THRESH-PG
+    title: "Postgraduate Income Thresholds and Grant Award Rates"
+    organisation: ORG-SUSI
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.susi.ie/eligibility-criteria/income/postgraduate-income-thresholds-and-grant-award-rates/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:88a55e77cb839cd94119b1a6d57e89264687de04b6e3bc09af6928245df8ac49
+    notes: "Added 29 Dec. Limits and amounts for the postgraduate fee and maintenance grants, 2026/27. Same maintenance rates as for undergraduates."
+
+  - id: SRC-SUSI-APPROVED-PG
+    title: "Postgraduate Approved Institutions and Courses"
+    organisation: ORG-SUSI
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.susi.ie/eligibility-criteria/approved-courses/postgraduate-approved-institutions-and-courses/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:46634539ce4991c0c48a6e1f5aa183bd62d48b79a26901b02d3121a2227b1cf3
+    notes: "Added 29 Dec. Approved colleges in the Republic, and four in Northern Ireland."
+
+  - id: SRC-DCU-SAA
+    title: "Student Accommodation Assistance for Traveller, Roma & Care Experienced Students"
+    organisation: ORG-DCU
+    tier: 1
+    jurisdiction: ROI
+    url: https://www.dcu.ie/students/student-accommodation-assistance-traveller-roma-care-experienced-students
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:562e373566d0437f5120f24b2a08fb0accb77ded1bc527b5f5a68353bbf041c0
+    notes: "Added 29 Dec. The national fund as DCU runs it. Closed on 16 October 2026."
