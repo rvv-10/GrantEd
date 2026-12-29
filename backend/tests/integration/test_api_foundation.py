@@ -84,6 +84,14 @@ def test_an_invalid_answer_is_not_sent_back(client: TestClient) -> None:
     assert SECRET not in response.text
 
 
+def test_a_bad_request_gets_a_short_reply(client: TestClient) -> None:
+    wrong = {f"question_{number}": 1 for number in range(2_000)}
+    response = client.post("/api/v1/eligibility/evaluate", json=wrong)
+    assert response.status_code == 422
+    assert len(response.json()["detail"]) == 20
+    assert len(response.content) < 5_000
+
+
 def test_an_unreachable_database_gives_a_clear_503(client: TestClient) -> None:
     response = client.post("/api/v1/eligibility/evaluate", json={})
     assert response.status_code == 503

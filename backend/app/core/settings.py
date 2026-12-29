@@ -1,9 +1,12 @@
 """Settings, read from environment variables once at start-up."""
 
 from enum import StrEnum
+from urllib.parse import urlsplit
 
 from pydantic import SecretStr, ValidationError, ValidationInfo, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+LOCAL_PASSWORD = "local-only"  # the one in docker-compose.yml and README.md
 
 
 class Environment(StrEnum):
@@ -27,6 +30,8 @@ class Settings(BaseSettings):
     environment: Environment
     database_url: SecretStr  # holds the password, so printing the settings shows ********
     log_level: LogLevel = LogLevel.INFO
+    # Where Caddy serves the website. Only used to check that a public site has safe settings.
+    site_address: str = ""
     # Shows verified records nobody has approved for students yet. Never in production (ADR 0006).
     preview_verified: bool = False
 
@@ -35,6 +40,26 @@ class Settings(BaseSettings):
     def name_the_driver(cls, value: SecretStr) -> SecretStr:
         if not value.get_secret_value().startswith("postgresql+psycopg://"):
             raise ValueError("must start with postgresql+psycopg://")
+        return value
+
+    @field_validator("database_url")
+    @classmethod
+    def never_use_the_local_password_in_production(
+        cls, value: SecretStr, info: ValidationInfo
+    ) -> SecretStr:
+        is_local_password = urlsplit(value.get_secret_value()).password == LOCAL_PASSWORD
+        if is_local_password and info.data.get("environment") is Environment.PRODUCTION:
+            raise ValueError("has the password from docker-compose.yml, which anyone can read")
+        return value
+
+    @field_validator("site_address")
+    @classmethod
+    def a_public_site_is_production(cls, value: str, info: ValidationInfo) -> str:
+        """Someone who sets a domain name but forgets the rest gets an error, not a preview."""
+        host = value.rpartition("://")[2]
+        is_local = host == "" or host.startswith((":", "localhost"))
+        if not is_local and info.data.get("environment") is not Environment.PRODUCTION:
+            raise ValueError("is a public address, so GRANTED_ENVIRONMENT must be production")
         return value
 
     @field_validator("preview_verified")

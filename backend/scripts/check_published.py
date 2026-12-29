@@ -13,8 +13,10 @@ import subprocess
 import sys
 from pathlib import Path
 
+import yaml
+
 ROOT = Path(__file__).resolve().parents[2]
-STATUS = re.compile(r"^publication_status: *(\w+)", re.MULTILINE)
+STATUS_LINE = re.compile(r"^publication_status:.*$", re.MULTILINE)
 
 
 def git(*arguments: str) -> str:
@@ -22,16 +24,27 @@ def git(*arguments: str) -> str:
     return done.stdout.decode("utf-8")
 
 
+def is_unpublished(text: str) -> bool:
+    """Read as YAML, like the loader does, so `"published"` in quotes counts as published.
+
+    If the status can't be read, the answer is no, so the file is protected.
+    """
+    try:
+        record = yaml.safe_load(text)
+    except yaml.YAMLError:
+        return False
+    return isinstance(record, dict) and record.get("publication_status") == "unpublished"
+
+
 def problem(before: str, after: str | None) -> str | None:
     """What's wrong with this change to a version file, if anything. None for `after`: it's gone."""
-    status = STATUS.search(before)
-    if status is None or status[1] == "unpublished":
+    if is_unpublished(before):
         return None
     if after is None:
         return "was published, so it can't be deleted or renamed"
     # On Windows, Git may write CRLF line endings into the working copy. That isn't an edit.
     before, after = before.replace("\r\n", "\n"), after.replace("\r\n", "\n")
-    archived = STATUS.sub("publication_status: archived", before, count=1)
+    archived = STATUS_LINE.sub("publication_status: archived", before, count=1)
     if after in (before, archived):
         return None
     return (

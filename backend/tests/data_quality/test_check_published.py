@@ -69,6 +69,27 @@ def test_any_other_change_is_refused(
     assert f"{NAME}: was published" in capsys.readouterr().out
 
 
+@pytest.mark.parametrize(
+    "status",
+    ['publication_status: "published"', '"publication_status": published', "publication_status:"],
+    ids=["value in quotes", "key in quotes", "empty"],
+)
+def test_the_way_the_status_is_written_does_not_matter(repo: Path, status: str) -> None:
+    written = PUBLISHED.replace("publication_status: published", status)
+    write(repo, written)
+    git(repo, "commit", "--quiet", "-am", "Written another way")
+    assert check_published.main(["HEAD"]) == 0
+    write(repo, written.replace("1000", "1150"))
+    assert check_published.main(["HEAD"]) == 1
+
+
+def test_a_file_that_is_not_yaml_is_protected(repo: Path) -> None:
+    write(repo, "publication_status: unpublished\namounts: [\n")
+    git(repo, "commit", "--quiet", "-am", "Broken")
+    write(repo, "publication_status: unpublished\namounts: []\n")
+    assert check_published.main(["HEAD"]) == 1
+
+
 def test_an_archived_version_stays_archived(repo: Path) -> None:
     write(repo, ARCHIVED)
     git(repo, "commit", "--quiet", "-am", "Archive")

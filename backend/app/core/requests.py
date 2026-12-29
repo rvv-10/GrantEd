@@ -12,6 +12,8 @@ from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 logger = logging.getLogger("granted.requests")
 
+MOST_ERRORS_LISTED = 20  # or a small bad request gets a reply many times its size
+
 
 class RequestLogMiddleware:
     """Logs method, handler, status and time. Never the body, query string, headers or IP address.
@@ -64,7 +66,8 @@ def where(exc: Exception) -> str:
 async def explain_invalid_request(request: Request, exc: RequestValidationError) -> JSONResponse:
     """A 422 that says which field is wrong and why, without sending the answer back."""
     errors = [
-        {"field": list(e["loc"]), "problem": e["type"], "message": e["msg"]} for e in exc.errors()
+        {"field": list(e["loc"]), "problem": e["type"], "message": e["msg"]}
+        for e in exc.errors()[:MOST_ERRORS_LISTED]
     ]
     return JSONResponse({"detail": errors}, status_code=422)
 
