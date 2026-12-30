@@ -31,6 +31,11 @@ verification:
       decision: >-
         "€4,500 for their 3rd and 4th year" could mean each year or both together. The record says
         so, and tells students to ask.
+    - about: [subject_area]
+      decision: >-
+        The subject areas are GrantEd's own. Every area that the course could sensibly come under is
+        accepted, and only a clearly different one gets a no. A student whose course is a mix is
+        told to choose "Not sure". The exact course is still a separate check.
 publication_status: unpublished
 questions: []
 
@@ -102,6 +107,16 @@ rules:
             locator: Wallace Family Scholarship
             quote: "1 new student is chosen for two years of support of €4,500 for their 3rd and 4th year of study."
             note: Only undergraduate degrees have a third and fourth year.
+        - condition:
+            id: subject_area
+            plain_english: You study engineering or something close.
+            field: study_area
+            operator: equals
+            value: engineering
+            basis: interpretation
+            source: SRC-TUDUBLIN-ENG-SCHOL
+            locator: Wallace Family Scholarship
+            quote: "award talented and committed students who will make their mark on the world of engineering"
         - manual:
             id: third_year_engineering
             kind: check

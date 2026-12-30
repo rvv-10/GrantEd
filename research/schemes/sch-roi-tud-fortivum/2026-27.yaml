@@ -25,6 +25,11 @@ verification:
     - about: [undergraduate]
       decision: >-
         GrantEd says no only to a postgraduate. Every course on the list is an undergraduate one.
+    - about: [subject_area]
+      decision: >-
+        The subject areas are GrantEd's own. Every area that the course could sensibly come under is
+        accepted, and only a clearly different one gets a no. A student whose course is a mix is
+        told to choose "Not sure". The exact course is still a separate check.
 publication_status: unpublished
 questions: []
 
@@ -104,6 +109,16 @@ rules:
             source: SRC-TUDUBLIN-ENG-SCHOL
             locator: Fortivum Scholarship Programme
             quote: "The scholarship is open to 1st year students on the below programmes:"
+        - condition:
+            id: subject_area
+            plain_english: You study engineering or something close.
+            field: study_area
+            operator: equals
+            value: engineering
+            basis: interpretation
+            source: SRC-TUDUBLIN-ENG-SCHOL
+            locator: Fortivum Scholarship Programme
+            quote: "Electrical Services & Energy Management TU025"
         - manual:
             id: on_a_listed_course
             kind: check

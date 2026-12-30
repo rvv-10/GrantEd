@@ -23,6 +23,11 @@ verification:
     - about: [closing dates]
       decision: >-
         DCU gives 30 July without a year, so no date is recorded.
+    - about: [subject_area]
+      decision: >-
+        The subject areas are GrantEd's own. Every area that the course could sensibly come under is
+        accepted, and only a clearly different one gets a no. A student whose course is a mix is
+        told to choose "Not sure". The exact course is still a separate check.
 publication_status: unpublished
 questions: []
 
@@ -97,6 +102,16 @@ rules:
             source: SRC-DCU-THOMPSON
             locator: Overview
             quote: "each year in DCU’s full-time MSc in Digital Marketing."
+        - condition:
+            id: subject_area
+            plain_english: You study digital marketing or something close.
+            field: study_area
+            operator: in
+            value: [business, computing, creative]
+            basis: interpretation
+            source: SRC-DCU-THOMPSON
+            locator: How To Apply
+            quote: "one student (EU or non EU) each year in DCU’s full-time MSc in Digital Marketing"
         - manual:
             id: has_an_offer
             kind: check

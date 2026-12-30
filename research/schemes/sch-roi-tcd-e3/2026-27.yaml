@@ -26,6 +26,11 @@ verification:
       decision: >-
         It's for people who hold an offer for a one-year master's. A student already past first year
         gets a no.
+    - about: [subject_area]
+      decision: >-
+        The subject areas are GrantEd's own. Every area that the course could sensibly come under is
+        accepted, and only a clearly different one gets a no. A student whose course is a mix is
+        told to choose "Not sure". The exact course is still a separate check.
 publication_status: unpublished
 questions: []
 
@@ -131,6 +136,16 @@ rules:
             locator: Postgraduate E3 Balanced Solutions for a Better World Scholarship, Who can apply
             quote: "Applicants who hold an offer letter for a Postgraduate Taught Masters programme"
             note: It's for people with an offer, so before the course starts.
+        - condition:
+            id: subject_area
+            plain_english: You study engineering, computing, science or something close.
+            field: study_area
+            operator: in
+            value: [computing, engineering, science, social]
+            basis: interpretation
+            source: SRC-TCD-E3
+            locator: Postgraduate E3 Balanced Solutions for a Better World Scholarship, Who can apply
+            quote: "Applicants who hold an offer letter for a Postgraduate Taught Masters programme in the School of Engineering or the School of Computer Science and Statistics, or the School of Natural Sciences or the MSc in Energy Science."
         - manual:
             id: course_offer
             kind: check

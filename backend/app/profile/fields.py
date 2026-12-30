@@ -247,6 +247,21 @@ _ALL = (
         "Has a UK funding body, such as Student Finance NI, assessed you for student finance this year?",
     ),
     yes_or_no("studies_by_distance_learning", "Do you study by distance learning?"),
+    choice(
+        "study_area",
+        "What do you study, or plan to study? If your course mixes two of these, or none fits, choose “Not sure” so you don't miss anything",
+        "arts",
+        "business",
+        "computing",
+        "creative",
+        "education",
+        "engineering",
+        "health",
+        "hospitality",
+        "law",
+        "science",
+        "social",
+    ),
 )
 
 FIELDS = {field.name: field for field in _ALL}

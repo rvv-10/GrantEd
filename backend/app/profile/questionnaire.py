@@ -17,6 +17,7 @@ TOPICS: dict[str, tuple[str, ...]] = {
         "residence_last_5_years",
     ),
     "Your course": (
+        "study_area",
         "course_qualification",
         "course_nfq_level",
         "course_length_years",
@@ -125,6 +126,19 @@ LABELS: dict[str, dict[str, str]] = {
         "pgce_or_ite": "A PGCE, or another teacher-training qualification",
         "graduate_entry_medicine": "Graduate-entry medicine",
         "other": "Something else",
+    },
+    "study_area": {
+        "arts": "Arts, humanities or languages",
+        "business": "Business, economics or finance",
+        "computing": "Computing or data",
+        "creative": "Art, design, music, drama or media",
+        "education": "Teaching or education",
+        "engineering": "Engineering, architecture or construction",
+        "health": "Medicine, nursing or another health subject",
+        "hospitality": "Hospitality, tourism or food",
+        "law": "Law or criminology",
+        "science": "Science or maths",
+        "social": "Social sciences, such as psychology or politics",
     },
     "fee_status": {
         "free_fees": "None: the State pays my tuition fees",

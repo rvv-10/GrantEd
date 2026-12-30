@@ -25,6 +25,11 @@ verification:
       decision: >-
         The statement goes in with the application for the course, so a student already past first
         year gets a no.
+    - about: [subject_area]
+      decision: >-
+        The subject areas are GrantEd's own. Every area that the course could sensibly come under is
+        accepted, and only a clearly different one gets a no. A student whose course is a mix is
+        told to choose "Not sure". The exact course is still a separate check.
 publication_status: unpublished
 questions: []
 
@@ -110,6 +115,16 @@ rules:
             quote: "Submit your statement as part of your application via the application portal."
             note: >-
               You apply for it with your application for the course, so before the course starts.
+        - condition:
+            id: subject_area
+            plain_english: You study economics or something close.
+            field: study_area
+            operator: in
+            value: [business, social]
+            basis: interpretation
+            source: SRC-TCD-ECON-MSC
+            locator: How to Apply
+            quote: "All applicants to the MSc in Economics programme are eligible to apply."
         - manual:
             id: msc_economics
             kind: check

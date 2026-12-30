@@ -25,6 +25,11 @@ verification:
       decision: >-
         "Before 23 October" means 22 October at the latest. The Calendar gives no year, so the year
         is the one that the Calendar covers.
+    - about: [subject_area]
+      decision: >-
+        The subject areas are GrantEd's own. Every area that the course could sensibly come under is
+        accepted, and only a clearly different one gets a no. A student whose course is a mix is
+        told to choose "Not sure". The exact course is still a separate check.
 publication_status: unpublished
 questions: []
 
@@ -81,6 +86,16 @@ rules:
             source: SRC-TCD-CAL-FINANCE
             locator: Medicine, Begley Studentships
             quote: "on the recommendation of the School of Medicine committee"
+        - condition:
+            id: subject_area
+            plain_english: You study medicine or something close.
+            field: study_area
+            operator: equals
+            value: health
+            basis: interpretation
+            source: SRC-TCD-CAL-FINANCE
+            locator: Medicine, Begley Studentships
+            quote: "They are open to all applicants who have completed their second medical year."
         - manual:
             id: finished_second_medical_year
             kind: check

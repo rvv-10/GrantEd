@@ -30,6 +30,11 @@ verification:
       decision: >-
         One page says applications open in late 2026, and the other says in 2027. No date is
         recorded, and the record gives both.
+    - about: [subject_area]
+      decision: >-
+        The subject areas are GrantEd's own. Every area that the course could sensibly come under is
+        accepted, and only a clearly different one gets a no. A student whose course is a mix is
+        told to choose "Not sure". The exact course is still a separate check.
 publication_status: unpublished
 questions: []
 
@@ -106,6 +111,17 @@ rules:
             locator: Scholarship Opportunity
             quote: "This falls under our programme, MSc. Fashion Buying and Management offered within the Retail Discipline."
             note: An MSc is a postgraduate course.
+        - condition:
+            id: subject_area
+            plain_english: You study fashion, business or something close.
+            field: study_area
+            operator: in
+            value: [business, creative]
+            basis: interpretation
+            source: SRC-TUDUBLIN-ARTS-SCHOL
+            locator: >-
+              The Maria Wallace Foundation - MSc. in Fashion Buying & Management Scholarship
+            quote: "MSc. in Fashion Buying & Management Scholarship"
         - manual:
             id: has_an_offer
             kind: check

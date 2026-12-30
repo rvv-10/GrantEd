@@ -25,6 +25,11 @@ verification:
       decision: >-
         TU Dublin's computing page has a shorter list of courses than the call itself. The record
         sends students to the call's list. It's a check, so nobody is told no because of it.
+    - about: [subject_area]
+      decision: >-
+        The subject areas are GrantEd's own. Every area that the course could sensibly come under is
+        accepted, and only a clearly different one gets a no. A student whose course is a mix is
+        told to choose "Not sure". The exact course is still a separate check.
 publication_status: unpublished
 questions: []
 
@@ -126,6 +131,16 @@ rules:
             source: SRC-TUDUBLIN-INTEL-CALL
             locator: Eligibility Criteria, 2
             quote: "Be enrolled in their first year of one of the following full-time programmes:"
+        - condition:
+            id: subject_area
+            plain_english: You study computing, engineering or something close.
+            field: study_area
+            operator: in
+            value: [computing, engineering]
+            basis: interpretation
+            source: SRC-TUDUBLIN-INTEL-CALL
+            locator: Eligibility Criteria, 2
+            quote: "Be enrolled in their first year of one of the following full-time programmes: Code Programme Level UNDERGRADUATE — NFQ LEVEL 7 Computing & Information Technology"
         - manual:
             id: on_a_listed_course
             kind: check

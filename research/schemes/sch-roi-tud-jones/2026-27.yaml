@@ -35,6 +35,11 @@ verification:
         TU Dublin's arts page has an older list, and says applications are closed. The record uses
         the engineering page, which has the 2026 awards. It's a check, so nobody is told no because
         of it.
+    - about: [subject_area]
+      decision: >-
+        The subject areas are GrantEd's own. Every area that the course could sensibly come under is
+        accepted, and only a clearly different one gets a no. A student whose course is a mix is
+        told to choose "Not sure". The exact course is still a separate check.
 publication_status: unpublished
 questions: []
 
@@ -116,6 +121,16 @@ rules:
             source: SRC-TUDUBLIN-ENG-SCHOL
             locator: Jones Engineering Awards
             quote: "The Jones Engineering Awards are open to the below students in their 2nd or 3rd year:"
+        - condition:
+            id: subject_area
+            plain_english: You study engineering, drama, music or something close.
+            field: study_area
+            operator: in
+            value: [creative, engineering]
+            basis: interpretation
+            source: SRC-TUDUBLIN-ENG-SCHOL
+            locator: Jones Engineering Awards
+            quote: "TU962 Bachelor of Arts in Drama TU963 Bachelor of Arts in Music Performance City Campus TU703/TU825 Building Engineering"
         - manual:
             id: on_a_listed_course
             kind: check

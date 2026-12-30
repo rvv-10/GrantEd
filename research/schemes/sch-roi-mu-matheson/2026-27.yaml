@@ -25,6 +25,11 @@ verification:
       decision: >-
         Maynooth's web page says any BCL, but the criteria leave out Law and Languages. The record
         uses the web page, as a check, so nobody is told no because of it.
+    - about: [subject_area]
+      decision: >-
+        The subject areas are GrantEd's own. Every area that the course could sensibly come under is
+        accepted, and only a clearly different one gets a no. A student whose course is a mix is
+        told to choose "Not sure". The exact course is still a separate check.
 publication_status: unpublished
 questions: []
 
@@ -129,6 +134,16 @@ rules:
             source: SRC-MU-LAW-MATHESON
             locator: Eligibility criteria, 1
             quote: "Be a registered Year 2 student for the academic year 2026-27"
+        - condition:
+            id: subject_area
+            plain_english: You study law or something close.
+            field: study_area
+            operator: equals
+            value: law
+            basis: interpretation
+            source: SRC-MU-LAW-SCHOL
+            locator: The Matheson LLP Scholarship in Law
+            quote: "These scholarships are open to students registered in any Year 2 BCL programme or Year 2 of the LLB programme in the 2026/2027 academic year."
         - manual:
             id: second_year_law
             kind: check

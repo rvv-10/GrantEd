@@ -24,6 +24,11 @@ verification:
     - about: [undergraduate]
       decision: >-
         GrantEd says no only to a postgraduate. Both courses are undergraduate degrees.
+    - about: [subject_area]
+      decision: >-
+        The subject areas are GrantEd's own. Every area that the course could sensibly come under is
+        accepted, and only a clearly different one gets a no. A student whose course is a mix is
+        told to choose "Not sure". The exact course is still a separate check.
 publication_status: unpublished
 questions: []
 
@@ -93,6 +98,16 @@ rules:
             locator: Henderson Park Scholarship
             quote: "The scholarship is open to 1st & 2nd year students in Quantity Surveying and Construction Economics (TU837) or Property Economics (TU836.)"
             note: Both courses are undergraduate degrees.
+        - condition:
+            id: subject_area
+            plain_english: You study quantity surveying, property or something close.
+            field: study_area
+            operator: in
+            value: [business, engineering]
+            basis: interpretation
+            source: SRC-TUDUBLIN-ENG-SCHOL
+            locator: Henderson Park Scholarship
+            quote: "The scholarship is open to 1st & 2nd year students in Quantity Surveying and Construction Economics (TU837) or Property Economics (TU836.)"
         - manual:
             id: on_the_course
             kind: check

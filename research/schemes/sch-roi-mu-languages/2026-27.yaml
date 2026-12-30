@@ -23,6 +23,11 @@ verification:
       decision: >-
         Maynooth doesn't give its year's first and last day, so these are SUSI's months for 2026/27.
         They only decide which year the record is for.
+    - about: [subject_area]
+      decision: >-
+        The subject areas are GrantEd's own. Every area that the course could sensibly come under is
+        accepted, and only a clearly different one gets a no. A student whose course is a mix is
+        told to choose "Not sure". The exact course is still a separate check.
 publication_status: unpublished
 questions: []
 
@@ -98,6 +103,16 @@ rules:
             source: SRC-MU-PG-LANGUAGES
             locator: Condition of Award
             quote: "The individual in receipt of the Scholarship must be attending the programme on a full time basis."
+        - condition:
+            id: subject_area
+            plain_english: You study languages, linguistics or something close.
+            field: study_area
+            operator: in
+            value: [arts, education, social]
+            basis: interpretation
+            source: SRC-MU-PG-LANGUAGES
+            locator: Eligibility
+            quote: "commencing in September 2027: MA in TESOL and EMI MA in Applied Linguistics and Intercultural Studies"
         - manual:
             id: has_offer
             kind: check

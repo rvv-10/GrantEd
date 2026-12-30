@@ -25,6 +25,11 @@ verification:
       decision: >-
         DCU's own page gives the round that's open now. The date in the 30% Club's guide is from the
         round before. They're recorded as two rounds.
+    - about: [subject_area]
+      decision: >-
+        The subject areas are GrantEd's own. Every area that the course could sensibly come under is
+        accepted, and only a clearly different one gets a no. A student whose course is a mix is
+        told to choose "Not sure". The exact course is still a separate check.
 publication_status: unpublished
 questions: []
 
@@ -125,6 +130,16 @@ rules:
             source: SRC-DCU-30CLUB-BUS
             locator: Entry Requirements / Eligibility
             quote: "The successful candidate must be female and applying to a part-time postgraduate programme here in DCU Business School"
+        - condition:
+            id: subject_area
+            plain_english: You study business or something close.
+            field: study_area
+            operator: in
+            value: [business, computing, social]
+            basis: interpretation
+            source: SRC-DCU-30CLUB-BUS
+            locator: How To Apply
+            quote: "DCU Business School is delighted to once again provide the 30% Club Scholarship. This is a €10,000 fee scholarship to be used for part-time postgraduate study."
         - manual:
             id: business_school_course
             kind: check

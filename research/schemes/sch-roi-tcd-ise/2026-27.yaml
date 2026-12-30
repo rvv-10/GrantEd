@@ -25,6 +25,11 @@ verification:
     - about: [postgraduate]
       decision: >-
         An MPhil is a postgraduate degree, so an undergraduate gets a no.
+    - about: [subject_area]
+      decision: >-
+        The subject areas are GrantEd's own. Every area that the course could sensibly come under is
+        accepted, and only a clearly different one gets a no. A student whose course is a mix is
+        told to choose "Not sure". The exact course is still a separate check.
 publication_status: unpublished
 questions: []
 
@@ -109,6 +114,16 @@ rules:
             source: SRC-TCD-RELIGION-PG
             locator: Irish School of Ecumenics Trust Scholarships
             quote: "All incoming students who have accepted a firm offer by 24th July 2026 will be considered."
+        - condition:
+            id: subject_area
+            plain_english: You study peace studies, theology or something close.
+            field: study_area
+            operator: in
+            value: [arts, social]
+            basis: interpretation
+            source: SRC-TCD-RELIGION-PG
+            locator: Irish School of Ecumenics Trust Scholarships
+            quote: "Contextual Theologies and Interfaith Relations M.Phil. (CTIR) - €2,000 (1 scholarship) Conflict Resolution and Reconciliation M.Phil. (CRR) - €2,000 (1 scholarship) Theology and Social Justice M.Phil. (TSJ) - €2,000 (1 scholarship)"
         - manual:
             id: course
             kind: check

@@ -26,6 +26,11 @@ verification:
     - about: [undergraduate]
       decision: >-
         GrantEd says no only to a postgraduate. Both courses on the page are bachelor's degrees.
+    - about: [subject_area]
+      decision: >-
+        The subject areas are GrantEd's own. Every area that the course could sensibly come under is
+        accepted, and only a clearly different one gets a no. A student whose course is a mix is
+        told to choose "Not sure". The exact course is still a separate check.
 publication_status: unpublished
 questions: []
 
@@ -114,6 +119,16 @@ rules:
             source: SRC-MU-SCHOL-UG
             locator: The Endress + Hauser Scholarship (MU)
             quote: "Open to full-time second-year students"
+        - condition:
+            id: subject_area
+            plain_english: You study engineering, robotics or something close.
+            field: study_area
+            operator: in
+            value: [computing, engineering]
+            basis: interpretation
+            source: SRC-MU-SCHOL-UG
+            locator: The Endress + Hauser Scholarship (MU)
+            quote: "Open to full-time second-year students enrolled in BE Electronic Engineering and BSc Robotics and Intelligent Devices."
         - manual:
             id: second_year_engineering
             kind: check

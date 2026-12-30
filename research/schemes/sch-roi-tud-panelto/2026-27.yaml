@@ -22,6 +22,11 @@ verification:
       decision: >-
         TU Dublin doesn't give its year's first and last day, so these are SUSI's months for
         2026/27. They only decide which year the record is for.
+    - about: [subject_area]
+      decision: >-
+        The subject areas are GrantEd's own. Every area that the course could sensibly come under is
+        accepted, and only a clearly different one gets a no. A student whose course is a mix is
+        told to choose "Not sure". The exact course is still a separate check.
 publication_status: unpublished
 questions: []
 
@@ -91,6 +96,16 @@ rules:
             operator: equals
             value: true
             basis: official
+            source: SRC-TUDUBLIN-ARTS-SCHOL
+            locator: Panelto Scholarship
+            quote: "The Panelto Scholarship is open to 1st Year students enrolled in Culinary Arts and Baking and Pastry Arts Management."
+        - condition:
+            id: subject_area
+            plain_english: You study cooking, baking or something close.
+            field: study_area
+            operator: equals
+            value: hospitality
+            basis: interpretation
             source: SRC-TUDUBLIN-ARTS-SCHOL
             locator: Panelto Scholarship
             quote: "The Panelto Scholarship is open to 1st Year students enrolled in Culinary Arts and Baking and Pastry Arts Management."

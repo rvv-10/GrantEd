@@ -64,6 +64,7 @@ The API uses the same list in `backend/app/profile/fields.py`, and a test fails 
 | `age_on_1_january_of_entry_year` | integer | 0 to 120 | How old were you on 1 January of the year you started this course? | TA, UV, DCU |
 | `assessed_by_uk_funding_body` | boolean | `true`, `false` | Has a UK funding body, such as Student Finance NI, assessed you for student finance this year? | UFAF |
 | `studies_by_distance_learning` | boolean | `true`, `false` | Do you study by distance learning? | UFAF |
+| `study_area` | enum | `arts`, `business`, `computing`, `creative`, `education`, `engineering`, `health`, `hospitality`, `law`, `science`, `social` | What do you study, or plan to study? If your course mixes two of these, or none fits, choose “Not sure” so you don't miss anything | DCU, MU, TUD, TCD |
 
 RTC = Rent Tax Credit. SCL = SFNI Student Contribution Loan. SF = SUSI fee grant. SM = SUSI maintenance grant. TFR = tuition fee tax relief. TFL = SFNI Tuition Fee Loan. NM = SFNI Maintenance Loan and Grant. DSA = Disabled Students' Allowance (NI). SAF = Student Assistance Fund. 1916 = 1916 Bursary. FSD = Fund for Students with Disabilities. CNF = UCD Cothrom na Féinne. TA = UCD Think Again. QB = Queen's Bursary. UFAF = University Financial Assistance Fund (QUB). SPF = SUSI postgraduate fee grant. SPM = SUSI postgraduate maintenance grant. SAA = Student Accommodation Assistance. UV = Uversity. DCU, MU, TCD and TUD = at least one of the awards of Dublin City University, Maynooth University, Trinity College Dublin or TU Dublin. NUI = the National University of Ireland's two grants.
 
@@ -83,6 +84,8 @@ RTC = Rent Tax Credit. SCL = SFNI Student Contribution Loan. SF = SUSI fee grant
 - **`household_income_eur` is only as exact as the question.** SUSI counts *reckonable* income, which leaves out some payments, such as Child Benefit. The question's hint follows SUSI's [applicant classes](https://www.susi.ie/eligibility-criteria/income/), the income rules' notes say what isn't counted, and a result just over a limit says to ask (`near_limit`).
 - **`has_disability_affecting_study` is sensitive.** It's only a yes or no, never which condition, the student can skip it, and like every answer it's never stored (ADR 0001). Skipping it gives UNKNOWN, so the scheme still shows as one to check. The owner agreed to it on 22 Dec 2026.
 - **`is_woman` is optional too.** Only UCD Think Again needs it, so ask it only when that scheme could still apply. Skipping it gives UNKNOWN. The owner agreed to it on 22 Dec 2026.
+
+- **`study_area` is broad on purpose.** Colleges name thousands of courses, and a list of them would soon be out of date. An award accepts every area its courses could sensibly come under, so only a clear mismatch gives a no, and the exact course is still a check. There's no "something else" choice: a course that's a mix, or that none fits, is answered with "Not sure", which gives UNKNOWN and hides nothing.
 
 ## Adding a field
 

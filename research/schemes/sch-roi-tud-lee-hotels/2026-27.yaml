@@ -24,6 +24,11 @@ verification:
     - about: [undergraduate]
       decision: >-
         GrantEd says no only to a postgraduate. The course is a level 7 bachelor's degree.
+    - about: [subject_area]
+      decision: >-
+        The subject areas are GrantEd's own. Every area that the course could sensibly come under is
+        accepted, and only a clearly different one gets a no. A student whose course is a mix is
+        told to choose "Not sure". The exact course is still a separate check.
 publication_status: unpublished
 questions: []
 
@@ -103,6 +108,16 @@ rules:
             operator: equals
             value: false
             basis: official
+            source: SRC-TUDUBLIN-ARTS-SCHOL
+            locator: Lee Hotels Scholarship
+            quote: "The Lee Hotels Scholarship is open to 2nd year students of TU745 BA Hospitality Management Level 7."
+        - condition:
+            id: subject_area
+            plain_english: You study hospitality or something close.
+            field: study_area
+            operator: in
+            value: [business, hospitality]
+            basis: interpretation
             source: SRC-TUDUBLIN-ARTS-SCHOL
             locator: Lee Hotels Scholarship
             quote: "The Lee Hotels Scholarship is open to 2nd year students of TU745 BA Hospitality Management Level 7."

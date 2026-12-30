@@ -25,6 +25,11 @@ verification:
       decision: >-
         The Calendar for 2026-27 gives a day and no year. The year here is the one that the Calendar
         covers. 31 January falls in 2027.
+    - about: [subject_area]
+      decision: >-
+        The subject areas are GrantEd's own. Every area that the course could sensibly come under is
+        accepted, and only a clearly different one gets a no. A student whose course is a mix is
+        told to choose "Not sure". The exact course is still a separate check.
 publication_status: unpublished
 questions: []
 
@@ -90,6 +95,16 @@ rules:
             source: SRC-TCD-CAL-FINANCE
             locator: Religion, Bradshaw Exhibition
             quote: "It is awarded by the School of Religion, Theology, and Peace Studies, in consultation with the Financial Assistance Committee"
+        - condition:
+            id: subject_area
+            plain_english: You study religion or something close.
+            field: study_area
+            operator: equals
+            value: arts
+            basis: interpretation
+            source: SRC-TCD-CAL-FINANCE
+            locator: Religion, Downes Exhibition
+            quote: "a student of narrow means pursuing the course in religion"
         - manual:
             id: religion_student
             kind: check

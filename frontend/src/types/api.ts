@@ -394,6 +394,12 @@ export interface components {
              * @description Do you study by distance learning?
              */
             studies_by_distance_learning?: boolean;
+            /**
+             * Study Area
+             * @description What do you study, or plan to study? If your course mixes two of these, or none fits, choose “Not sure” so you don't miss anything
+             * @enum {string}
+             */
+            study_area?: "arts" | "business" | "computing" | "creative" | "education" | "engineering" | "health" | "hospitality" | "law" | "science" | "social";
         };
         /** Assessment */
         Assessment: {
