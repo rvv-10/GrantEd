@@ -68,3 +68,21 @@ export function readNumber(typed: string, lowest: number, highest: number): numb
   if (number < lowest || number > highest) return `Enter a number from ${lowest} to ${highest}.`
   return number
 }
+
+/** One part of the questionnaire. `first` is null until one of its questions has been dealt with. */
+export type Part = { topic: string; first: number | null; share: number }
+
+/**
+ * The number of questions still open is a worst case, and scares people off. The parts don't, so
+ * that's what a student sees.
+ */
+export function partsOf(steps: Step[], left: Question[]): Part[] {
+  const done = steps.map(({ question }) => question.topic)
+  const open = left.map(({ topic }) => topic)
+  return [...new Set([...done, ...open])].map((topic) => {
+    const answered = done.filter((other) => other === topic).length
+    const waiting = open.filter((other) => other === topic).length
+    const first = done.indexOf(topic)
+    return { topic, first: first === -1 ? null : first, share: answered / (answered + waiting) }
+  })
+}

@@ -81,6 +81,37 @@ def test_a_changed_answer_names_the_ones_it_makes_pointless(preview: TestClient)
     assert unneeded({"college": "ucd", "study_jurisdiction": "NI"}) == ["study_jurisdiction"]
 
 
+def test_the_count_of_possible_schemes_only_goes_down_and_matches_the_results(
+    preview: TestClient,
+) -> None:
+    def possible(answers: dict) -> tuple[int, int]:
+        counts = preview.post(URL, json=answers).json()["still_possible"]
+        return sum(c["possible"] for c in counts), sum(c["total"] for c in counts)
+
+    everything = len(preview.get("/api/v1/schemes").json())
+    assert possible({}) == (everything, everything)
+    answers: dict = {}
+    last = everything
+    for name, value in [
+        ("college", "ucd"),
+        ("study_level", "undergraduate"),
+        ("ordinary_residence", "ROI"),
+        ("citizenship", "irish"),
+        ("rent_payer", "nobody"),
+    ]:
+        answers[name] = value
+        left, total = possible(answers)
+        assert (left <= last, total) == (True, everything)
+        last = left
+    results = preview.post("/api/v1/eligibility/evaluate", json=answers).json()["results"]
+    fits = {
+        result["scheme_id"]
+        for result in results
+        if result["group"] != "not_matched" and not result["needs_exception"]
+    }
+    assert 0 < last == len(fits) < everything
+
+
 def test_bad_answers_are_refused(preview: TestClient) -> None:
     response = preview.post(URL, json={"college": "987654"})
     assert response.status_code == 422

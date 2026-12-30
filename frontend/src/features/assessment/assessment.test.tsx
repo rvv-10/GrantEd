@@ -61,6 +61,11 @@ function nextQuestions(answers: Answers): NextQuestions {
   return {
     questions: wanted.filter(({ name }) => !(name in answers)),
     unneeded: !rents && 'landlord_is_housing_body' in answers ? ['landlord_is_housing_body'] : [],
+    still_possible: [
+      { category: 'government_grant', possible: rents ? 3 : 1, total: 3 },
+      { category: 'bursary', possible: 1, total: 1 },
+      { category: 'scholarship', possible: 1, total: 1 },
+    ],
   }
 }
 
@@ -173,6 +178,7 @@ const RESULTS: Assessment = {
 
 const sent = (): Answers[] =>
   network.mock.calls.flatMap(([, init]) => (init?.body ? [JSON.parse(String(init.body))] : []))
+const part = () => screen.getByText('Part').parentElement?.textContent
 const click = (name: string | RegExp) => screen.getByRole('button', { name })
 
 beforeEach(() => {
@@ -191,17 +197,14 @@ beforeEach(() => {
 async function finish() {
   const { user, router } = open('/assessment')
   await heading('Who pays your rent?')
-  await user.click(screen.getByLabelText('I do'))
-  await user.click(click('Continue'))
+  await user.click(click('I do'))
   await heading('Is your landlord a council?')
-  await user.click(screen.getByLabelText('No'))
-  await user.click(click('Continue'))
+  await user.click(click('No'))
   await heading('How many children?')
   await user.type(screen.getByRole('textbox'), '2')
   await user.click(click('Continue'))
   await heading('What was your household income?')
-  await user.click(screen.getByLabelText('€100 or more'))
-  await user.click(click('Continue'))
+  await user.click(click('€100 or more'))
   await heading('Check your answers')
   return { user, router }
 }
@@ -237,11 +240,10 @@ test('answers of every kind are sent as the API gave them, and shown at the end'
 test('a question that no longer applies is never asked', async () => {
   const { user } = open('/assessment')
   await heading('Who pays your rent?')
-  screen.getByText('Question 1, part 1 of 2')
-  await user.click(screen.getByLabelText(/i don’t rent/i))
-  await user.click(click('Continue'))
+  expect(part()).toBe('Part 1 / 2')
+  await user.click(click(/i don’t rent/i))
   const next = await heading('How many children?')
-  screen.getByText('Question 2, part 2 of 2')
+  expect(part()).toBe('Part 2 / 2')
   await waitFor(() => expect(document.activeElement).toBe(next))
 })
 
@@ -262,16 +264,35 @@ test('skipping sends nothing for that question and moves on', async () => {
   screen.getByText('Prefer not to say')
 })
 
-test('continuing without an answer explains what to do, and sends nothing', async () => {
+test('the count of schemes still possible follows the answers, and opens by kind', async () => {
   const { user } = open('/assessment')
   await heading('Who pays your rent?')
-  await user.click(click('Continue'))
-  const group = screen.getByRole('group', { name: 'Who pays your rent?' })
-  expect(document.getElementById(group.getAttribute('aria-describedby')!)?.textContent).toMatch(
-    /choose an answer/i,
-  )
-  expect(document.activeElement).toBe(within(group).getAllByRole('radio')[0])
-  expect(network).toHaveBeenCalledTimes(1)
+  const aside = screen.getByRole('complementary', { name: 'Schemes still possible' })
+  within(aside).getByText('of 5 still possible')
+  const kinds = () =>
+    within(aside)
+      .getAllByRole('listitem')
+      .map((item) => item.textContent)
+  expect(kinds()).toEqual(['Grants3', 'Scholarships2']) // two categories, one kind
+  const handle = within(aside).getByRole('button', { name: /^5 of 5 schemes still possible/ })
+  expect(handle.getAttribute('aria-expanded')).toBe('false')
+  await user.click(handle)
+  expect(handle.getAttribute('aria-expanded')).toBe('true')
+  await user.click(click(/i don’t rent/i))
+  await heading('How many children?')
+  expect(kinds()).toEqual(['Grants1', 'Scholarships2'])
+  within(aside).getByRole('button', { name: /^3 of 5/ })
+})
+
+test('a part that’s done is a way back to its first question', async () => {
+  const { user } = open('/assessment')
+  await heading('Who pays your rent?')
+  expect(screen.queryByRole('button', { name: /^Go to/ })).toBeNull()
+  await user.click(click(/i don’t rent/i))
+  await heading('How many children?')
+  await user.click(click('Go to Your rent'))
+  await heading('Who pays your rent?')
+  expect(screen.queryByRole('button', { name: 'Go to Your household' })).toBeNull() // not begun
 })
 
 test.each([
@@ -284,8 +305,7 @@ test.each([
 ])('the number “%s” is refused with a reason', async (typed, reason) => {
   const { user } = open('/assessment')
   await heading('Who pays your rent?')
-  await user.click(screen.getByLabelText(/i don’t rent/i))
-  await user.click(click('Continue'))
+  await user.click(click(/i don’t rent/i))
   const box = await screen.findByRole('textbox', { name: 'How many children?' })
   await user.type(box, `${typed}{Enter}`)
   screen.getByText(reason)
@@ -297,20 +317,22 @@ test.each([
 test('a mistake is an alert, and appears again if it’s made again', async () => {
   const { user } = open('/assessment')
   await heading('Who pays your rent?')
+  await user.click(click(/i don’t rent/i))
+  await heading('How many children?')
   const alert = () => screen.getByText('Check your answer:').closest('[role=alert]')
   await user.click(click('Continue'))
   const first = alert()
-  expect(first?.textContent).toMatch(/choose an answer/i)
+  expect(first?.textContent).toMatch(/enter a number/i)
   await user.click(click('Continue'))
   expect(alert()).not.toBeNull()
   expect(alert()).not.toBe(first) // a new element, so a screen reader reads it out again
+  expect(network).toHaveBeenCalledTimes(2) // nothing sent since the first answer
 })
 
 test('the hint is read out with the question', async () => {
   const { user } = open('/assessment')
   await heading('Who pays your rent?')
-  await user.click(screen.getByLabelText(/i don’t rent/i))
-  await user.click(click('Continue'))
+  await user.click(click(/i don’t rent/i))
   const question = await heading('How many children?')
   const hint = document.getElementById(question.getAttribute('aria-describedby') ?? '')
   expect(hint?.textContent).toBe('Count everyone under 16.')
@@ -319,8 +341,7 @@ test('the hint is read out with the question', async () => {
 test('going back to the first question moves focus to it, and skipping to the content stays there', async () => {
   const { user, router } = open('/assessment')
   await heading('Who pays your rent?')
-  await user.click(screen.getByLabelText('I do'))
-  await user.click(click('Continue'))
+  await user.click(click('I do'))
   await heading('Is your landlord a council?')
   await router.navigate(-1)
   const first = await heading('Who pays your rent?')
@@ -336,14 +357,14 @@ test('going back to the first question moves focus to it, and skipping to the co
 test('going back shows the old answer, with the button and with the browser', async () => {
   const { user, router } = open('/assessment')
   await heading('Who pays your rent?')
-  await user.click(screen.getByLabelText('I do'))
-  await user.click(click('Continue'))
+  await user.click(click('I do'))
   await heading('Is your landlord a council?')
   await router.navigate(-1)
   await heading('Who pays your rent?')
-  expect(screen.getByLabelText<HTMLInputElement>('I do').checked).toBe(true)
+  expect(click('I do').getAttribute('aria-pressed')).toBe('true')
+  expect(click('Not sure').getAttribute('aria-pressed')).toBe('false')
 
-  await user.click(click('Continue'))
+  await user.click(click('I do'))
   await heading('Is your landlord a council?')
   await user.click(click('Previous question'))
   await heading('Who pays your rent?')
@@ -354,8 +375,7 @@ test('changing an answer drops the ones it makes pointless and keeps the rest', 
   const { user } = await finish()
   await user.click(click('Change: Who pays your rent?'))
   await heading('Who pays your rent?')
-  await user.click(screen.getByLabelText(/i don’t rent/i))
-  await user.click(click('Continue'))
+  await user.click(click(/i don’t rent/i))
   await heading('Check your answers') // the other answers still stand
   expect(screen.queryByText('Is your landlord a council?')).toBeNull()
   screen.getByText('€100 or more')
@@ -368,17 +388,17 @@ test('the answers survive a look at another page, and can be cleared', async () 
   await heading('Check your answers')
   await user.click(click('Clear my answers and start again'))
   await heading('Who pays your rent?')
-  expect(screen.getByLabelText<HTMLInputElement>('I do').checked).toBe(false)
+  expect(click('I do').getAttribute('aria-pressed')).toBe('false')
 })
 
-test('a failed request keeps the answer, and Continue tries again', async () => {
+test('a failed request keeps the answer, and tapping it again tries again', async () => {
   const { user } = open('/assessment')
   await heading('Who pays your rent?')
-  await user.click(screen.getByLabelText('I do'))
   network.mockRejectedValueOnce(new TypeError('Failed to fetch'))
-  await user.click(click('Continue'))
+  await user.click(click('I do'))
   await screen.findByText(/can't reach grantEd.*still here/i)
-  await user.click(click('Continue'))
+  expect(click('I do').getAttribute('aria-pressed')).toBe('true')
+  await user.click(click('I do'))
   await heading('Is your landlord a council?')
 })
 
@@ -404,7 +424,9 @@ test('a late reply can’t move someone who has gone back', async () => {
 })
 
 test('with nothing published, it says so', async () => {
-  network.mockImplementation(async () => Response.json({ questions: [], unneeded: [] }))
+  network.mockImplementation(async () =>
+    Response.json({ questions: [], unneeded: [], still_possible: [] }),
+  )
   open('/assessment')
   await heading(/nothing to ask yet/i)
 })
@@ -484,8 +506,7 @@ test('a scheme that didn’t match says why, unless a parent can claim it', asyn
 test('a skipped question can be answered from the result it would settle', async () => {
   const { user } = open('/assessment')
   await heading('Who pays your rent?')
-  await user.click(screen.getByLabelText('I do'))
-  await user.click(click('Continue'))
+  await user.click(click('I do'))
   await heading('Is your landlord a council?')
   await user.click(click('Not sure'))
   await heading('How many children?')
@@ -500,8 +521,7 @@ test('results can be seen early, and the questions carry on from there', async (
   const { user } = open('/assessment')
   await heading('Who pays your rent?')
   expect(screen.queryByRole('button', { name: 'See results so far' })).toBeNull()
-  await user.click(screen.getByLabelText('I do'))
-  await user.click(click('Continue'))
+  await user.click(click('I do'))
   await heading('Is your landlord a council?')
 
   await user.click(click('See results so far'))

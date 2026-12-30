@@ -619,6 +619,11 @@ export interface components {
              * @description Answers that no longer apply, because of an earlier one. Leave them out
              */
             unneeded: string[];
+            /**
+             * Still Possible
+             * @description Counts only, so a page can show the choice narrowing. The results say which
+             */
+            still_possible: components["schemas"]["StillPossible"][];
         };
         /** Note */
         Note: {
@@ -1025,6 +1030,17 @@ export interface components {
             title: string;
             /** Url */
             url: string;
+        };
+        /**
+         * StillPossible
+         * @description How many schemes of one category the answers so far haven't ruled out.
+         */
+        StillPossible: {
+            category: components["schemas"]["Category"];
+            /** Possible */
+            possible: number;
+            /** Total */
+            total: number;
         };
         /** ValidationError */
         ValidationError: {

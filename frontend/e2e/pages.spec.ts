@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { expectNoKnownProblems, title } from './steps.ts'
 
-for (const path of ['/', '/how-it-works', '/nonsense']) {
+for (const path of ['/', '/how-it-works', '/assessment', '/nonsense']) {
   test(`${path} works at every width, and with very large text`, async ({ page }) => {
     const errors: string[] = []
     page.on('pageerror', (error) => errors.push(error.message))

@@ -50,9 +50,12 @@ export async function answer(page: Page, answers: typeof FRESHER) {
   const found = answers.find(([asked]) => asked.test(words))
   if (!found) throw new Error(`No answer is ready for: ${words}`)
   const box = page.getByRole('textbox')
-  if (await box.count()) await box.fill(found[1])
-  else await page.getByRole('radio', { name: found[1] }).first().check()
-  await page.getByRole('button', { name: 'Continue' }).click()
+  if (await box.count()) {
+    await box.fill(found[1])
+    await page.getByRole('button', { name: 'Continue' }).click()
+  } else {
+    await page.getByRole('main').getByRole('button', { name: found[1] }).first().click()
+  }
   await expect(title(page)).not.toHaveText(words)
 }
 

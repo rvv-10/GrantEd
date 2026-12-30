@@ -2,7 +2,7 @@
 
 The GrantEd website: React, TypeScript and Vite.
 
-**Status:** a home page and pages for errors and unknown addresses (Day 15), the questionnaire (Day 16), the results (Days 17 and 18), and the schemes with search, filters and a page each (Day 19). Reviewed on phones, by keyboard and with a screen reader (Day 20). The new design is on the home page, How it works, the header and the footer (30 Dec). The other pages have its colours and type, and get their new layout next. All tested. Not deployed.
+**Status:** a home page and pages for errors and unknown addresses (Day 15), the questionnaire (Day 16), the results (Days 17 and 18), and the schemes with search, filters and a page each (Day 19). Reviewed on phones, by keyboard and with a screen reader (Day 20). The new design is on the home page, How it works and the questionnaire (30 Dec). The other pages have its colours and type, and get their new layout next. All tested. Not deployed.
 
 ## Run it
 
@@ -93,6 +93,11 @@ The owner approved it as a prototype on 30 Dec 2026, called "Panels in Ice, refi
 
 `steps.ts` holds the logic as plain functions. The browser never decides which question comes next.
 
+- **An answer is sent as soon as it's tapped.** Only a number has a Continue button, because it takes typing. A wrong tap is easy to undo: Back shows the old answer.
+- **The lines at the top are the parts, not the questions.** The number of questions left is a worst case that depends on the answers, so it only scared people.
+- **"Still possible" is a count from the API,** one for each category. A scheme leaves it when the rules can no longer say yes without an exception. It says how many, not which: that's what the results are for.
+- **`art.ts` holds the photos and the "why we ask" lines.** Nothing there affects a result.
+
 ## How the results are shown
 
 - **Four sections:** likely, potentially, more information needed, and "only if an exception applies". The last one is separate because a Dublin student would otherwise see Northern Irish loans among the real matches.
@@ -119,6 +124,8 @@ What the code relies on:
 - **A question's hint is tied to its heading,** so the two are read out together.
 - **A mistake is an alert.** It's a new element each time, so making the same mistake twice is read out twice. Orca never read it on multiple-choice questions before, though axe found no problem.
 - **The skip link moves focus and nothing else.** Following `#main` added a history entry without a position, which jumped the student to another question.
+- **Answers are buttons with a pressed state,** not radio buttons, because tapping one moves on. Arrow keys would have sent an answer by accident.
+- **On a phone, the count sits in a drawer at the bottom.** `scroll-padding` keeps the keyboard's place above it, and a test tabs through a page to check.
 - **On a narrow screen, the scheme filters fold away.** The button says how many are on, so a hidden filter can't quietly shorten the list.
 - **Lists without bullets have `role="list"`,** because [Safari ignores them otherwise](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/list-style#accessibility). The lint rule allows that one role.
 - **Colour is never the only sign.** High-contrast mode replaces every colour, so anything shown by colour also has words or a shape.

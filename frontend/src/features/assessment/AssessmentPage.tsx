@@ -1,11 +1,14 @@
 import { useEffect } from 'react'
 import { useLoaderData, useLocation, useNavigate } from 'react-router'
 import { evaluate, listQuestions, type NextQuestions } from '../../services/api'
+import { photoFor } from './art'
 import styles from './Assessment.module.css'
 import { NOTHING_YET, useProgress } from './AssessmentProvider'
+import { BackButton, Parts } from './Parts'
 import { QuestionForm } from './QuestionForm'
 import { ReviewAnswers } from './ReviewAnswers'
-import { remaining, tidy, toAnswers, withAnswer, type Answer } from './steps'
+import { partsOf, remaining, tidy, toAnswers, withAnswer, type Answer } from './steps'
+import { StillPossible } from './StillPossible'
 
 /**
  * One question at a time, then a page to check the answers. The API decides what to ask next.
@@ -15,7 +18,7 @@ import { remaining, tidy, toAnswers, withAnswer, type Answer } from './steps'
  */
 export function AssessmentPage() {
   const start = useLoaderData<NextQuestions>()
-  const [{ steps, questions }, setProgress] = useProgress()
+  const [{ steps, questions, possible }, setProgress] = useProgress()
   const { state } = useLocation()
   const navigate = useNavigate()
 
@@ -30,8 +33,7 @@ export function AssessmentPage() {
     if (isUnplaced) void navigate('/assessment', { replace: true, state: { position } })
   }, [isUnplaced, navigate, position])
 
-  // The number of questions still open is a worst case, and scares people off. The parts don't.
-  const parts = [...new Set([...steps.map((step) => step.question), ...left].map((q) => q.topic))]
+  const parts = partsOf(steps, left)
 
   function goTo(place: number) {
     void navigate('/assessment', { state: { position: place, focusHeading: true } })
@@ -45,44 +47,64 @@ export function AssessmentPage() {
   async function send(answer: Answer, signal: AbortSignal) {
     if (!question) return
     const answered = withAnswer(steps, { question, answer })
-    const next = await listQuestions(toAnswers(answered), signal)
+    const [next] = await Promise.all([listQuestions(toAnswers(answered), signal), aMoment()])
+    if (signal.aborted) return
     const tidied = tidy(answered, next)
-    setProgress({ steps: tidied, questions: next.questions, results: null })
+    setProgress({
+      steps: tidied,
+      questions: next.questions,
+      possible: next.still_possible,
+      results: null,
+    })
     goTo(tidied.length)
   }
 
   async function showResults(signal: AbortSignal) {
     const results = await evaluate(toAnswers(steps), signal)
-    setProgress({ steps, questions, results })
+    setProgress({ steps, questions, possible, results })
     void navigate('/results')
   }
 
   return (
-    <div className={styles.assessment}>
-      {question ? (
-        <QuestionForm
-          key={`${position} ${steps.length} ${question.name}`} // a fresh form for each question
-          question={question}
-          answer={earlier?.answer}
-          position={position}
-          left={(earlier ? steps.length - position : 0) + left.length - 1}
-          part={`part ${parts.indexOf(question.topic) + 1} of ${parts.length}`}
-          onAnswer={send}
-          onResults={steps.length > 0 ? showResults : undefined}
-          onBack={position > 0 ? () => goTo(position - 1) : undefined}
-        />
-      ) : (
-        <ReviewAnswers
-          steps={steps}
-          onResults={showResults}
-          onChange={goTo}
-          onStartAgain={startAgain}
-        />
-      )}
-      <p className={styles.privacy}>
-        Your answers choose your next question and work out your results. They’re never stored.
-        Closing or reloading this tab clears them.
-      </p>
+    <div className={styles.assessment} data-focused>
+      <section className={`panel frost ${styles.sheet}`}>
+        {(question || position > 0) && (
+          <div className={styles.top}>
+            {position > 0 && <BackButton onClick={() => goTo(position - 1)} />}
+            {question && (
+              <Parts
+                parts={parts}
+                current={parts.findIndex(({ topic }) => topic === question.topic)}
+                onGoTo={goTo}
+              />
+            )}
+          </div>
+        )}
+        {question ? (
+          <QuestionForm
+            key={`${position} ${steps.length} ${question.name}`} // a fresh form for each question
+            question={question}
+            answer={earlier?.answer}
+            position={position}
+            onAnswer={send}
+            onResults={steps.length > 0 ? showResults : undefined}
+          />
+        ) : (
+          <ReviewAnswers
+            steps={steps}
+            onResults={showResults}
+            onChange={goTo}
+            onStartAgain={startAgain}
+          />
+        )}
+      </section>
+      <StillPossible counts={possible ?? start.still_possible} photo={photoFor(question)} />
     </div>
   )
+}
+
+/** The reply is often instant. Without a moment to see the tick, the question just vanishes. */
+function aMoment(): Promise<void> {
+  const isCalm = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? true
+  return new Promise((resolve) => setTimeout(resolve, isCalm ? 0 : 180))
 }

@@ -1,0 +1,204 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  position: sticky; /* a long question scrolls beside it */
+  top: var(--gap);
+  grid-column: span 4;
+  align-self: start;
+  height: calc(100dvh - 6rem);
+  min-height: 36rem;
+  overflow: hidden;
+}
+
+.photo {
+  bottom: 46%;
+  z-index: -1;
+  mask: linear-gradient(180deg, #000 24%, transparent 92%);
+}
+
+.figure {
+  margin-top: auto;
+  font-size: clamp(4rem, 6.4vw, 5.6rem);
+  font-weight: 280;
+  letter-spacing: -0.055em;
+  line-height: 0.95;
+}
+
+.figure small {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+
+.handle {
+  display: none;
+}
+
+.panel ul {
+  margin-top: 1.2rem;
+}
+
+.panel li {
+  display: flex;
+  gap: 0.9rem;
+  align-items: center;
+  min-height: 2.85rem;
+  border-top: 1px solid var(--line);
+}
+
+.panel li :global(.kind-icon) {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.name {
+  flex: 1;
+  font-weight: 450;
+}
+
+.panel li b {
+  min-width: 1ch;
+  font-weight: 450;
+  text-align: right;
+}
+
+.none .name,
+.none b {
+  color: var(--muted);
+}
+
+.dots {
+  display: flex;
+  gap: 6px;
+}
+
+.dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--icon);
+  transition:
+    opacity 240ms ease,
+    transform 240ms var(--ease-out);
+}
+
+.dots [data-out='true'] {
+  opacity: 0.28;
+  transform: scale(0.6);
+}
+
+.bar {
+  width: 6rem;
+  height: 7px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--well);
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--icon);
+  transition: width 420ms var(--ease-out);
+}
+
+@media (forced-colors: active) {
+  .dots i,
+  .bar i {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}
+
+/* A drawer at the bottom of the screen: the count is always in view, the kinds on request. */
+@media (max-width: 64rem) {
+  /* The keyboard's place is never behind the drawer. */
+  :global(html):has(.panel) {
+    scroll-padding-bottom: 6rem;
+  }
+
+  .panel {
+    top: auto;
+    bottom: 0;
+    z-index: 5;
+    display: block;
+    height: auto;
+    min-height: 0;
+    grid-column: 1 / -1;
+    margin-inline: calc(-1 * var(--gutter));
+    margin-bottom: calc(-1 * var(--gap));
+    padding: 0;
+    border-radius: 26px 26px 0 0;
+  }
+
+  .photo,
+  .figure {
+    display: none;
+  }
+
+  .handle {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    width: 100%;
+    min-height: 3.6rem;
+    padding: 0.5rem 1.3rem calc(0.5rem + env(safe-area-inset-bottom));
+    text-align: left;
+  }
+
+  .handle b {
+    flex: none;
+    min-width: 1.5ch;
+    font-size: 1.75rem;
+    font-weight: 320;
+    letter-spacing: -0.04em;
+  }
+
+  .handle .dots {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .handle .dots i {
+    width: 8px;
+    height: 8px;
+  }
+
+  .handle .bar {
+    flex: 1;
+    max-width: 14rem;
+  }
+
+  .handle > :global(.icon) {
+    margin-left: auto;
+    transition: rotate 260ms var(--ease-out);
+    rotate: 180deg;
+  }
+
+  .handle[aria-expanded='true'] > :global(.icon) {
+    rotate: 0deg;
+  }
+
+  .panel ul {
+    max-height: 0;
+    margin: 0;
+    padding-inline: 1.3rem;
+    overflow: hidden;
+    visibility: hidden;
+    transition:
+      max-height 340ms var(--ease-drawer),
+      visibility 0s 340ms;
+  }
+
+  .panel[data-open='true'] ul {
+    max-height: 60vh;
+    padding-bottom: 1rem;
+    overflow: auto;
+    visibility: visible;
+    transition: max-height 340ms var(--ease-drawer);
+  }
+}

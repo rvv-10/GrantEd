@@ -1,5 +1,7 @@
+import { Icon } from '../../components/Icon'
 import { PageHeading } from '../../components/PageHeading'
 import styles from './Assessment.module.css'
+import { Privacy } from './QuestionForm'
 import { inWords, type Step } from './steps'
 import { useSend, type Work } from './useSend'
 
@@ -16,7 +18,9 @@ export function ReviewAnswers({ steps, onResults, onChange, onStartAgain }: Prop
     return (
       <>
         <PageHeading title="There’s nothing to ask yet" />
-        <p>No schemes are published yet, so there are no questions to answer.</p>
+        <p className={styles.hint}>
+          No schemes are published yet, so there are no questions to answer.
+        </p>
       </>
     )
   }
@@ -24,23 +28,37 @@ export function ReviewAnswers({ steps, onResults, onChange, onStartAgain }: Prop
   return (
     <>
       <PageHeading title="Check your answers" />
-      <p>
+      <p className={styles.hint}>
         That’s every question that could make a difference for you. Change anything that isn’t
         right, then see your results.
       </p>
+      <div className={styles.actions}>
+        <button
+          type="button"
+          className="button large"
+          aria-disabled={isSending}
+          onClick={() => void send(onResults)}
+        >
+          See my results <Icon sign="arrow" />
+        </button>
+        <button type="button" className={styles.textButton} onClick={onStartAgain}>
+          Clear my answers and start again
+        </button>
+      </div>
+      {status}
       {topics.map((topic) => (
-        <section key={topic} className={styles.topic}>
+        <section key={topic} className={styles.answers}>
           <h2>{topic}</h2>
           <dl>
             {steps.map((step, position) =>
               step.question.topic === topic ? (
-                <div key={step.question.name} className={styles.answered}>
+                <div key={step.question.name}>
                   <dt>{step.question.question}</dt>
                   <dd>{inWords(step)}</dd>
                   <dd>
                     <button
                       type="button"
-                      className={styles.textButton}
+                      className="pill-link"
                       aria-label={`Change: ${step.question.question}`}
                       onClick={() => onChange(position)}
                     >
@@ -53,20 +71,9 @@ export function ReviewAnswers({ steps, onResults, onChange, onStartAgain }: Prop
           </dl>
         </section>
       ))}
-      <div className={styles.actions}>
-        <button
-          type="button"
-          className="button"
-          aria-disabled={isSending}
-          onClick={() => void send(onResults)}
-        >
-          See my results
-        </button>
-        <button type="button" className={styles.skip} onClick={onStartAgain}>
-          Clear my answers and start again
-        </button>
+      <div className={styles.foot}>
+        <Privacy />
       </div>
-      {status}
     </>
   )
 }

@@ -1131,12 +1131,21 @@
             "type": "array",
             "title": "Unneeded",
             "description": "Answers that no longer apply, because of an earlier one. Leave them out"
+          },
+          "still_possible": {
+            "items": {
+              "$ref": "#/components/schemas/StillPossible"
+            },
+            "type": "array",
+            "title": "Still Possible",
+            "description": "Counts only, so a page can show the choice narrowing. The results say which"
           }
         },
         "type": "object",
         "required": [
           "questions",
-          "unneeded"
+          "unneeded",
+          "still_possible"
         ],
         "title": "NextQuestions"
       },
@@ -2073,6 +2082,29 @@
           "url"
         ],
         "title": "SourceLink"
+      },
+      "StillPossible": {
+        "properties": {
+          "category": {
+            "$ref": "#/components/schemas/Category"
+          },
+          "possible": {
+            "type": "integer",
+            "title": "Possible"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          }
+        },
+        "type": "object",
+        "required": [
+          "category",
+          "possible",
+          "total"
+        ],
+        "title": "StillPossible",
+        "description": "How many schemes of one category the answers so far haven't ruled out."
       },
       "ValidationError": {
         "properties": {

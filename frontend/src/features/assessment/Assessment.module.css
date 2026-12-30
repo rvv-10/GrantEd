@@ -1,209 +1,311 @@
 .assessment {
-  max-width: var(--text-width);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gap);
+  min-height: calc(100dvh - 6rem);
+  padding-bottom: var(--gap);
 }
 
-.assessment h1 {
-  font-size: clamp(1.625rem, 1.3rem + 1.5vw, 2.25rem);
-}
-
-/* How far along: the highlighter fills in as the questions go by. */
-.progress {
-  margin-bottom: var(--space-5);
-}
-
-.progress p {
+.sheet {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0 var(--space-4);
+  flex-direction: column;
+  grid-column: span 8;
 }
 
-.progress span {
-  color: var(--ink-soft);
+.assessment .sheet {
+  padding: clamp(1.4rem, 2.6vw, 2.5rem);
 }
 
-.progress progress {
-  appearance: none;
+/* Back, how far along, and which part. */
+.top {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: clamp(1.6rem, 5vh, 3.4rem);
+}
+
+.back {
+  display: grid;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.parts {
+  display: grid;
+  flex: 1;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 5px;
+}
+
+.parts :is(button, li > span) {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 44px;
+}
+
+.parts i {
   display: block;
   width: 100%;
-  height: 0.75rem;
-  margin-top: var(--space-2);
+  height: 6px;
   overflow: hidden;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius);
-  background: var(--paper);
+  border-radius: 99px;
+  background: #d3e3e8;
 }
 
-.progress progress::-webkit-progress-bar {
-  background: var(--paper);
+.parts i::after {
+  content: '';
+  display: block;
+  width: var(--share);
+  height: 100%;
+  border-radius: 99px;
+  background: var(--petrol);
+  transition: width 420ms var(--ease-out);
 }
 
-.progress progress::-webkit-progress-value {
-  border-right: 2px solid var(--ink); /* so the end shows without relying on yellow */
-  background: var(--marker);
+.parts [aria-current='step'] i {
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 3.5px var(--petrol);
 }
 
-.progress progress::-moz-progress-bar {
-  border-right: 2px solid var(--ink);
-  background: var(--marker);
+.count {
+  font-weight: 500;
 }
 
-/* High-contrast mode removes the yellow, so this uses the student's own colours instead. */
-@media (forced-colors: active) {
-  .progress progress::-webkit-progress-value {
-    background: Highlight;
+.count :global(.muted) {
+  font-weight: 400;
+}
+
+.question {
+  animation: arrive 280ms var(--ease-out);
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
   }
-
-  .progress progress::-moz-progress-bar {
-    background: Highlight;
-  }
-}
-
-.assessment .hint {
-  margin-top: var(--space-3);
-  color: var(--ink-soft);
-}
-
-.mistake {
-  margin-top: var(--space-4);
-  padding: var(--space-3) var(--space-4);
-  border-left: 4px solid var(--alert);
-  background: var(--alert-wash);
-}
-
-.choices {
-  display: grid;
-  gap: var(--space-2);
-  min-width: 0;
-  margin: var(--space-4) 0 0;
-  padding: 0;
-  border: 0;
-}
-
-.choice {
-  display: flex;
-  gap: var(--space-3);
-  align-items: center;
-  min-height: 3.25rem;
-  padding: var(--space-2) var(--space-4);
-  border: 2px solid var(--line-strong);
-  border-radius: var(--radius);
-  cursor: pointer;
-}
-
-.choice:hover {
-  border-color: var(--pen);
-}
-
-.choice:has(:checked) {
-  border-color: var(--ink);
-  background: var(--marker);
-}
-
-.choice input {
-  flex: none;
-  width: 1.25rem;
-  height: 1.25rem;
-  margin: 0;
-  accent-color: var(--ink);
-}
-
-/* The whole row shows the keyboard's position, not only the small circle. */
-.choice:has(:focus-visible) {
-  outline: 3px solid var(--ink);
-  outline-offset: 2px;
-}
-
-.choice input:focus-visible {
-  outline: none;
-  box-shadow: none;
-}
-
-.number {
-  width: 8rem;
-  margin-top: var(--space-4);
-  padding: var(--space-3) var(--space-4);
-  border: 2px solid var(--line-strong);
-  border-radius: var(--radius);
-  color: inherit;
-  font: inherit;
-  font-size: 1.25rem;
-}
-
-.number[aria-invalid='true'] {
-  border-color: var(--alert);
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 var(--space-3);
-}
-
-.skip {
-  margin-top: var(--space-4);
-  padding: var(--space-3) var(--space-4);
-  border: 2px solid var(--line-strong);
-  border-radius: var(--radius);
-  background: var(--paper);
-  color: var(--pen);
-  font: inherit;
-  font-weight: 650;
-  cursor: pointer;
-}
-
-.skip:hover {
-  border-color: var(--pen);
-}
-
-.textButton {
-  margin-top: var(--space-3);
-  padding: var(--space-2) 0;
-  border: 0;
-  background: none;
-  color: var(--pen);
-  font: inherit;
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
-  cursor: pointer;
-}
-
-.textButton:hover {
-  color: var(--pen-dark);
-}
-
-.privacy {
-  margin-top: var(--space-6);
-  padding-top: var(--space-3);
-  border-top: 1px solid var(--line);
-  color: var(--ink-soft);
-  font-size: 0.9375rem;
 }
 
 .topic {
-  margin-top: var(--space-5);
+  margin-bottom: 0.7rem;
+  color: var(--muted);
+  font-size: 0.9688rem;
 }
 
-.answered {
+.sheet h1 {
+  max-width: 24ch;
+  font-size: clamp(1.75rem, 3.1vw, 2.75rem);
+}
+
+.hint {
+  max-width: 52ch;
+  margin-top: 0.6rem;
+  color: var(--muted);
+  font-size: 1.0625rem;
+}
+
+/* One tile for each answer. */
+.choices {
   display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: baseline;
-  gap: 0 var(--space-4);
-  padding-block: var(--space-3);
-  border-top: 1px solid var(--line);
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  min-width: 0;
+  margin-top: clamp(1.4rem, 3vw, 2rem);
+  border: 0;
 }
 
-.answered dt {
+.choices button {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  min-height: 5rem;
+  padding: 0.8rem 1.15rem;
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, #fff, #f6fafb);
+  box-shadow:
+    inset 0 0 0 1px #d3e3e8,
+    0 10px 18px -16px #06242e59;
+  font-weight: 475;
+  line-height: 1.3;
+  transition:
+    transform 160ms var(--ease-out),
+    box-shadow 160ms ease;
+}
+
+.choices button:active {
+  transform: scale(0.985);
+}
+
+.label {
+  flex: 1;
+}
+
+.tick {
+  display: grid;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  place-items: center;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px #6b8b95;
+}
+
+.tick :global(.icon) {
+  opacity: 0;
+  stroke-width: 2.5;
+  transform: scale(0.6);
+  transition:
+    transform 200ms var(--ease-out),
+    opacity 120ms ease;
+}
+
+.choices [aria-pressed='true'],
+.choices .skip[aria-pressed='true'] {
+  background: radial-gradient(50% 90% at 50% 135%, #7cc6d6 0, #7cc6d600 100%), var(--petrol-lit);
+  box-shadow: 0 14px 22px -16px #06242e;
+  color: var(--petrol-text);
+}
+
+[aria-pressed='true'] .tick {
+  background: #edf7f9;
+  box-shadow: none;
+  color: var(--ink);
+}
+
+[aria-pressed='true'] .tick :global(.icon) {
+  opacity: 1;
+  transform: none;
+}
+
+.choices .skip {
+  background: none;
+  box-shadow: inset 0 0 0 1px #d3e3e8;
+  color: var(--muted);
+  font-weight: 425;
+}
+
+/* The last one fills its row, so there's never a gap. */
+.choices button:last-child:nth-child(odd) {
   grid-column: 1 / -1;
-  color: var(--ink-soft);
 }
 
-.answered dd {
-  font-weight: 650;
+.glyph {
+  flex: none;
+  width: 2.4rem;
+  height: 2.4rem;
 }
 
-.answered .textButton {
-  margin-top: 0;
+.glyph * {
+  fill: #bcd6dd;
+}
+
+.glyph [data-lit='true'] {
+  fill: var(--petrol);
+}
+
+[aria-pressed='true'] .glyph * {
+  fill: #3c7a8a;
+}
+
+[aria-pressed='true'] .glyph [data-lit='true'] {
+  fill: #edf7f9;
+}
+
+/* A place is a map, so its tile is tall. */
+.choices .place {
+  position: relative;
+  flex-direction: column;
+  align-items: stretch;
+  min-height: 16rem;
+}
+
+.place .label {
+  flex: none;
+}
+
+.place .tick {
+  position: absolute;
+  right: 1.1rem;
+  bottom: 1rem;
+}
+
+.map {
+  height: 11rem;
+  margin: auto;
+}
+
+.map path {
+  fill: #dceaee;
+  stroke: #fff;
+  stroke-width: 1;
+}
+
+.map [data-lit='true'] {
+  fill: var(--petrol);
+}
+
+[aria-pressed='true'] .map path {
+  fill: #1d5b6b;
+  stroke: #072c38;
+}
+
+[aria-pressed='true'] .map [data-lit='true'] {
+  fill: #edf7f9;
+}
+
+.number {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: clamp(1.4rem, 3vw, 2rem);
+}
+
+.number + .choices {
+  margin-top: 8px;
+}
+
+.number input {
+  flex: 99 1 8rem;
+  min-width: 0;
+  min-height: 5rem;
+  padding: 0.5rem 1.4rem;
+  border: 1.5px solid #6b8b95;
+  border-radius: var(--radius);
+  background: #fff;
+  font-size: 1.75rem;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+
+.number input[aria-invalid='true'] {
+  border-color: var(--alert);
+}
+
+.number :global(.button) {
+  flex: 1 0 auto;
+  min-height: 5rem;
+  padding-inline: 2rem;
+  border-radius: var(--radius);
+}
+
+.mistake {
+  margin-top: 0.8rem;
+  padding: 0.8rem 1.15rem;
+  border-radius: 14px;
+  background: var(--alert-wash);
+  box-shadow: inset 0 0 0 1.5px var(--alert);
+}
+
+.number ~ .mistake + .choices {
+  margin-top: 0.8rem;
 }
 
 /* Most replies are too quick to need a message, so it waits a moment before it shows. */
@@ -211,7 +313,7 @@
   display: block;
   min-height: 1.6em;
   margin-top: var(--space-2);
-  color: var(--ink-soft);
+  color: var(--muted);
 }
 
 .sending span {
@@ -221,5 +323,243 @@
 @keyframes appear {
   from {
     opacity: 0;
+  }
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 2rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+.foot p {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.textButton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 475;
+  text-decoration: underline;
+  text-decoration-color: #0e4f6066;
+  text-underline-offset: 0.3em;
+}
+
+/* Every answer, to check. */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.6rem;
+  align-items: center;
+  margin-top: 1.5rem;
+}
+
+.answers {
+  margin-top: 2.2rem;
+}
+
+.answers:first-of-type {
+  margin-top: 1rem;
+}
+
+.answers h2 {
+  margin-bottom: 0.6rem;
+  font-size: 1.375rem;
+  font-weight: 400;
+}
+
+.answers dl > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.1rem 1.25rem;
+  align-items: center;
+  padding-block: 0.7rem;
+  border-top: 1px solid var(--line);
+}
+
+.answers dt {
+  color: var(--muted);
+}
+
+.answers dd:nth-of-type(1) {
+  grid-row: 2;
+  font-weight: 500;
+}
+
+.answers dd:nth-of-type(2) {
+  grid-row: 1 / 3;
+  grid-column: 2;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .choices button:not([aria-pressed='true']):hover {
+    box-shadow:
+      inset 0 0 0 1.5px var(--petrol),
+      0 12px 20px -16px #06242e80;
+  }
+
+  .parts button:hover i {
+    background: #b5d0d8;
+  }
+}
+
+/* High-contrast mode has no fills or shadows, so a chosen tile needs another sign. */
+@media (forced-colors: active) {
+  .choices button,
+  .back {
+    border: 1px solid ButtonBorder;
+  }
+
+  .choices [aria-pressed='true'] {
+    border-color: Highlight;
+    outline: 3px solid Highlight;
+  }
+
+  .tick {
+    border: 1px solid ButtonBorder;
+  }
+
+  .parts i {
+    border: 1px solid CanvasText;
+  }
+
+  .parts i::after {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+}
+
+@media (max-width: 64rem) {
+  .assessment {
+    min-height: 0;
+  }
+
+  .sheet {
+    grid-column: 1 / -1;
+    min-height: calc(100dvh - 10.6rem);
+  }
+}
+
+@media (max-width: 46rem) {
+  .sheet {
+    min-height: calc(100dvh - 8.2rem);
+  }
+
+  .assessment .sheet {
+    padding: 1rem 1.1rem;
+  }
+
+  .top {
+    gap: 0.7rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .parts {
+    gap: 4px;
+  }
+
+  .topic {
+    margin-bottom: 0.4rem;
+  }
+
+  .choices {
+    grid-template-columns: 1fr;
+    gap: 7px;
+    margin-top: 1rem;
+  }
+
+  .choices:has(.place) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .choices:has(.place) button:not(.place) {
+    grid-column: 1 / -1;
+  }
+
+  .choices button {
+    gap: 0.85rem;
+    min-height: 3.75rem;
+    padding: 0.55rem 1rem;
+    border-radius: 17px;
+  }
+
+  .many button {
+    min-height: 3rem;
+    padding-block: 0.3rem;
+  }
+
+  .glyph {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .choices .place {
+    gap: 0.7rem;
+    min-height: 0;
+    padding: 1rem;
+  }
+
+  .map {
+    height: 8rem;
+  }
+
+  .place .label {
+    display: flex;
+    align-items: center;
+    min-height: 2.6em;
+    padding-right: 1.8rem;
+  }
+
+  .place .tick {
+    right: 0.8rem;
+    bottom: 0.8rem;
+  }
+
+  .number input,
+  .number :global(.button) {
+    min-height: 3.75rem;
+  }
+
+  .foot {
+    padding-top: 0.5rem;
+  }
+}
+
+/* Too narrow for two maps side by side, or for a place's name under one. */
+@media (max-width: 23rem) {
+  .choices:has(.place) {
+    grid-template-columns: 1fr;
+  }
+
+  .choices .place {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .map {
+    height: 5rem;
+    margin: 0;
+  }
+
+  .place .label {
+    flex: 1;
+    padding: 0;
+  }
+
+  .place .tick {
+    position: static;
+  }
+}
+
+/* Very large text. */
+@media (max-width: 18rem) {
+  .count {
+    display: none;
   }
 }
