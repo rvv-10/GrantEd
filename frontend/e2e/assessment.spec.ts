@@ -104,14 +104,12 @@ test('the count of schemes still possible is always in view, and goes down', asy
   await expect(aside.getByText('Grants')).toBeVisible()
   await expectNoKnownProblems(page)
   await handle.click()
+  await expect(aside.getByText('Grants')).toBeHidden() // it has finished closing
   await title(page).focus()
   const drawer = (await aside.boundingBox())!
   for (let press = 0; press < 12; press++) {
     await page.keyboard.press('Tab')
-    const bottom = async () => {
-      const box = (await page.locator(':focus').boundingBox())!
-      return box.y + box.height
-    }
-    await expect.poll(bottom).toBeLessThanOrEqual(drawer.y) // the page takes a moment to scroll
+    const box = (await page.locator(':focus').boundingBox())!
+    expect(box.y + box.height).toBeLessThanOrEqual(drawer.y)
   }
 })

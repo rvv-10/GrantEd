@@ -197,6 +197,7 @@ _None right now. The owner's 25 Dec decision to hand verification to Claude is A
 - **Decided:** the prototype worked out that count in the browser. In the app it comes from the API, because only the engine may judge a rule. It sends numbers and not names
 - **Decided:** when a kind has more than 12 schemes, a bar replaces the dots. That will happen once every record is verified
 - **Kept:** "Not sure" on every question, "Prefer not to say" on the private ones, the help with each question, and answers that survive a failed request
+- **Found by a new test:** smooth scrolling can't keep up with quick tabbing, so the keyboard's place was off the screen for a moment, on every page. Scrolling is now instant while the keyboard is in use
 - **Learned:** why a radio button is wrong for a choice that moves on by itself: the arrow keys choose too
 
 ### 2026-12-30 (the new design, part 1)

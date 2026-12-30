@@ -30,6 +30,11 @@ html {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Smooth scrolling can't keep up with quick tabbing: the keyboard's place would be off the screen. */
+html:has(:focus-visible) {
+  scroll-behavior: auto;
+}
+
 body {
   overflow-x: clip;
   background: linear-gradient(180deg, #e2eff3 0, #d3e6eb 34rem, #cbe0e6 100%) no-repeat;
