@@ -1,0 +1,164 @@
+/* The panels everything sits on. Each is used with a surface from tokens.css: "panel frost". */
+.width {
+  width: 100%;
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.panel {
+  position: relative;
+  min-width: 0;
+  padding: clamp(1.25rem, 2.1vw, 2rem);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  color: var(--text);
+  isolation: isolate;
+}
+
+.panel.frost {
+  box-shadow:
+    inset 0 0 0 1px #fff,
+    0 1px 2px #06242e0a,
+    0 22px 40px -28px #06242e52;
+}
+
+.panel.pane {
+  box-shadow: inset 0 0 0 1px #ffffffb3;
+}
+
+.panel.glacier {
+  box-shadow:
+    inset 0 1px 0 #ffffffd9,
+    inset 0 0 0 1px #ffffff4d,
+    0 22px 40px -28px #06242e66;
+}
+
+.panel.petrol {
+  box-shadow:
+    inset 0 1px 0 #9fdcea66,
+    inset 0 0 0 1px #9fdcea24,
+    0 30px 50px -34px #06242eb3;
+}
+
+/* Windows' high-contrast mode has no shadows or gradients, so a panel needs an edge there. */
+@media (forced-colors: active) {
+  .panel,
+  .notched {
+    border: 1px solid CanvasText;
+  }
+}
+
+/* A panel with corners cut away for a button. components/Notched.tsx draws its body. */
+.notched {
+  position: relative;
+  min-width: 0;
+  color: var(--text);
+  isolation: isolate;
+}
+
+.notched-body {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  filter: drop-shadow(0 18px 22px #06242e1f);
+}
+
+.notched-body > span {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+}
+
+.notched-body > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--edge);
+  stroke-width: 1.25;
+  pointer-events: none;
+}
+
+/* What sits in a cut-away corner. */
+.corner-bottom,
+.corner-top {
+  position: absolute;
+  right: 0;
+  z-index: 3;
+}
+
+.corner-bottom {
+  bottom: 0;
+}
+
+.corner-top {
+  top: 0;
+}
+
+/* A photo has no edge of its own: a mask fades it into its panel. Each page sets the mask. */
+.photo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+}
+
+.photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms var(--ease-out);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* A section of a page: a heading, sometimes a line under it, then panels. */
+.section {
+  margin-top: var(--section);
+}
+
+.section > h2,
+.section-head {
+  margin: 0 0 clamp(1.5rem, 2.4vw, 2.25rem) 0.3rem;
+}
+
+.section > h2 {
+  max-width: 22ch;
+}
+
+.section-head {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.section-head > p {
+  max-width: 54ch;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* The home page and How it works have more room: they're for reading, not for doing. */
+.airy {
+  --gap: 12px;
+  --section: clamp(5rem, 7.6vw, 7.25rem);
+}
+
+.airy .panel {
+  padding: clamp(1.4rem, 2.4vw, 2.25rem);
+}
+
+@media (max-width: 46rem) {
+  .airy {
+    --gap: 10px;
+    --section: 4.75rem;
+  }
+}

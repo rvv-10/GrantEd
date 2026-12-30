@@ -1,0 +1,13 @@
+.sheet {
+  min-height: 60vh;
+  padding: clamp(1.4rem, 3.4vw, 3rem);
+}
+
+.sheet h1 + p {
+  max-width: var(--text-width);
+  margin-top: var(--space-4);
+}
+
+.sheet :global(.button) {
+  margin-top: var(--space-4);
+}

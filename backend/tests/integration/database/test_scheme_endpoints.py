@@ -76,6 +76,15 @@ def test_the_list_says_if_applications_are_open(preview: TestClient) -> None:
     assert {window["status"] for window in windows["SCH-NI-TFL"]} == {"open"}
 
 
+def test_the_list_says_what_each_scheme_is_worth(preview: TestClient) -> None:
+    schemes = {scheme["id"]: scheme for scheme in listed(preview)}
+    bursary = schemes["SCH-ROI-1916"]
+    assert [amount["amount"] for amount in bursary["amounts"]] == ["5000.00", "2000.00"]
+    assert bursary["amounts_note"] is None
+    assert schemes["SCH-ROI-SAF"]["amounts"] == []
+    assert schemes["SCH-ROI-SAF"]["amounts_note"].startswith("HEA publishes no amount")
+
+
 @pytest.mark.parametrize("filters", [{"jurisdiction": "FR"}, {"category": "free money"}])
 def test_an_unknown_filter_is_refused(client: TestClient, filters: dict) -> None:
     assert client.get(URL, params=filters).status_code == 422

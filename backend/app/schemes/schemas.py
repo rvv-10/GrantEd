@@ -62,11 +62,6 @@ class MayFit(BaseModel):
     study_level: list[Literal["undergraduate", "postgraduate"]]
 
 
-class ListedScheme(SchemeSummary):
-    windows: list[Window] = Field(description="Of every year listed")
-    may_fit: MayFit
-
-
 class Amount(BaseModel):
     component: str
     amount: Decimal = Field(description="Sent as text, so no cent is lost")
@@ -78,6 +73,13 @@ class Amount(BaseModel):
     calculation_note: str | None
     effective_from: date
     effective_to: date
+
+
+class ListedScheme(SchemeSummary):
+    windows: list[Window] = Field(description="Of every year listed")
+    may_fit: MayFit
+    amounts: list[Amount] = Field(description="Of the newest year")
+    amounts_note: str | None = Field(description="Why no amounts are listed")
 
 
 class Note(Quoted):

@@ -2,7 +2,7 @@
 
 The GrantEd website: React, TypeScript and Vite.
 
-**Status:** a home page and pages for errors and unknown addresses (Day 15), the questionnaire (Day 16), the results (Days 17 and 18), and the schemes with search, filters and a page each (Day 19). Reviewed on phones, by keyboard and with a screen reader (Day 20). All tested. Not deployed.
+**Status:** a home page and pages for errors and unknown addresses (Day 15), the questionnaire (Day 16), the results (Days 17 and 18), and the schemes with search, filters and a page each (Day 19). Reviewed on phones, by keyboard and with a screen reader (Day 20). The new design is on the home page, How it works, the header and the footer (30 Dec). The other pages have its colours and type, and get their new layout next. All tested. Not deployed.
 
 ## Run it
 
@@ -31,7 +31,7 @@ When the API changes, first run `python -m scripts.export_openapi` in `backend/`
 
 ### End-to-end tests
 
-They use the built site in a real browser, with the real API, database and research, at desktop and phone sizes. A made-up student does the whole assessment, skips everything, changes an answer, goes back, loses the connection and finds a scheme. They also check that no answer ends up in the address, a cookie or the browser's storage, and run axe on each page.
+They use the built site in a real browser, with the real API, database and research, at desktop and phone sizes. A made-up student does the whole assessment, skips everything, changes an answer, goes back, loses the connection and finds a scheme. They also try the home page, How it works and the page for unknown addresses at five widths and with text at 200%, and check that no answer ends up in the address, a cookie or the browser's storage, and run axe on each page.
 
 Install the browser once:
 
@@ -58,16 +58,28 @@ src/
 ├── main.tsx       # starts the app
 ├── routes.tsx     # which page each address shows, and what it loads first
 ├── labels.ts      # the words students see for the API's codes
+├── kinds.ts       # the six kinds of support, and their names in an address
 ├── words.ts       # dates and amounts in words
 ├── pages/         # one file per page
-├── features/      # bigger parts: assessment/ (the questionnaire), results/ and schemes/
-├── components/    # shared pieces: layout, headings, errors
+├── features/      # bigger parts: assessment/ (the questionnaire), calendar/, results/ and schemes/
+├── components/    # shared pieces: layout, headings, panels, photos, icons, errors
+├── assets/photos/ # the photos, and who took them
 ├── testing.tsx    # shared by the tests
 ├── services/      # the only code that calls the API
-├── styles/        # design tokens, and defaults for plain HTML
+├── styles/        # design tokens, plain HTML, then panels and controls that many pages share
 └── types/         # generated from the API. Never edited by hand
 e2e/               # the end-to-end tests
 ```
+
+## How the design works
+
+The owner approved it as a prototype on 30 Dec 2026, called "Panels in Ice, refined". The site follows it, and a change to how it looks is the owner's to ask for.
+
+- **Everything is a panel.** `panels.css` has four surfaces: `frost` (white), `pane` (see-through), `glacier` (pale blue) and `petrol` (dark). A surface sets the colours for whatever is on it, so a button or a link never has to ask where it is.
+- **Cut corners** are drawn by `Notched`. It measures what sits in the corner and clips the panel around it with one path from `notch.ts`. CSS can't cut a rounded corner out of a photo in every browser yet.
+- **Nothing on the home page is typed in by hand.** Amounts, dates and "open now" come from the API, so they can't disagree with a scheme's page. The only fixed parts are the six situations, a few short names for the calendar, and one quote, which a test looks for in the research.
+- **The calendar never claims more than the record.** With no published opening day, a bar fades in, never lights up and isn't counted as open. It leaves out awards that only one college gives: those are in All schemes.
+- **The calendar's line, label and slider** are placed from the same two numbers, so they can't drift apart.
 
 ## How the questionnaire works
 
@@ -119,7 +131,7 @@ What the code relies on:
 | Plain CSS with design tokens and CSS Modules | No dependency, and class names can't clash between files                                                                                      | Tailwind                                                        |
 | API types are generated                      | A changed API breaks the build, not the page                                                                                                  | Types written by hand, which drift                              |
 | The site and API share one address           | No CORS settings. Vite forwards `/api` now, and Caddy will in production                                                                      | Two addresses                                                   |
-| The heading font is part of the site         | A font from Google would send every visitor's IP address there                                                                                | Google Fonts                                                    |
+| The font (Geologica) is part of the site     | A font from Google would send every visitor's IP address there                                                                                | Google Fonts                                                    |
 | The API chooses the next question            | One copy of the rules, so the website can't disagree with them                                                                                | Conditions copied into the website                              |
 | Each question is an entry in browser history | The browser's Back button goes to the question before                                                                                         | Back leaving the page, and losing the answers                   |
 | “Not sure” is a button, not an answer        | It's left out of the request, so it can't be mistaken for a no                                                                                | A choice with its own code in every question                    |

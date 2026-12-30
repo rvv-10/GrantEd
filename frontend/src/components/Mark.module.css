@@ -1,0 +1,27 @@
+.mark {
+  display: grid;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.mark :global(.icon) {
+  stroke-width: 2;
+}
+
+.yes {
+  background: linear-gradient(180deg, #15667a, #0b4352);
+  color: #fff;
+}
+
+.maybe {
+  box-shadow: inset 0 0 0 1.5px #0e4f60;
+  color: var(--icon);
+}
+
+.no {
+  background: #06242e;
+  color: #fff;
+}

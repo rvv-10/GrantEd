@@ -1,68 +1,615 @@
+/* One picture with a flat bottom edge, then three equal panels. */
+.stage {
+  display: grid;
+  grid-template-rows: minmax(35rem, min(calc(100svh - 11rem), 46rem)) minmax(15.5rem, auto);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap-wide);
+  padding-top: 12px;
+}
+
 .hero {
-  padding-bottom: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  grid-area: 1 / 1 / 2 / -1;
+  padding: 5rem clamp(1.25rem, 2.6vw, 2.5rem) 0;
 }
 
-.hero h1 {
-  font-size: clamp(2.75rem, 1.6rem + 5.4vw, 5rem);
-  font-weight: 780;
-  letter-spacing: -0.035em;
-  line-height: 1.02;
+.photo {
+  left: 18%;
+  mask: linear-gradient(90deg, transparent, #0003 16%, #000 50%);
 }
 
-.line {
-  display: block;
+.photo img {
+  object-position: 50% 30%;
+  animation: rise 800ms var(--ease-out) both;
 }
 
-.line mark {
-  margin-left: -0.12em; /* so the letters, not the yellow, line up with the row above */
-  white-space: nowrap;
+.photo::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #07293580 0, #07293500 26%, #07293500 62%, #072935b3 100%);
+  content: '';
 }
 
-@media (max-width: 18rem) {
-  .line mark {
-    white-space: normal;
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: scale(1.045);
   }
 }
 
-.hero p {
-  font-size: 1.1875rem;
-  color: var(--ink-soft);
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3) var(--space-4);
-  align-items: baseline;
-}
-
-.actions a:last-child {
-  padding-block: var(--space-2); /* easier to tap */
-}
-
-.section {
-  padding-bottom: var(--space-6);
-}
-
-.section > p,
-.coverage > p {
-  margin-top: var(--space-2);
-}
-
-.promises {
+.words {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
-  gap: var(--space-5);
-  margin-top: var(--space-4);
-  list-style: none;
+  justify-items: start;
+  max-width: 41rem;
+  margin-block: auto;
+  padding-block: 1rem 3rem;
 }
 
-.promises li {
-  padding-top: var(--space-3);
-  border-top: 3px solid var(--ink);
+/* The heading fits its column: its size is a share of the column's width. */
+.title {
+  width: 100%;
+  container-type: inline-size;
 }
 
-.promises p {
-  margin-top: var(--space-2);
-  color: var(--ink-soft);
+.title h1 {
+  font-size: min(10.2cqw, 3.85rem);
+  font-weight: 300;
+  letter-spacing: -0.042em;
+  line-height: 1.17;
+}
+
+.title h1 > span {
+  display: block;
+  white-space: nowrap;
+}
+
+/* A pane of lit glass behind two words. Its padding keeps it off the words beside it. */
+.title em {
+  display: inline-block;
+  margin: 0 -0.035em 0 -0.05em;
+  padding: 0.05em 0.17em 0.13em 0.15em;
+  border-radius: 0.26em;
+  background:
+    radial-gradient(70% 62% at 50% 122%, #d9ff66d9 0, #c8f24b00 100%),
+    linear-gradient(180deg, #bfeffa2e, #bfeffa14);
+  box-shadow:
+    inset 0 0 0 1.25px #c9f2fb52,
+    inset 0 1px 0 #eafbff8c;
+  font-style: normal;
+  line-height: 1;
+}
+
+.lead {
+  max-width: 29rem;
+  margin: 1.5rem 0 2rem;
+  color: #cbe3e9;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.fine {
+  margin-top: 1.1rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.how {
+  display: none;
+}
+
+/* The three panels */
+.label {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 450;
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+
+.now {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: clamp(1.4rem, 2.4vw, 2.25rem);
+}
+
+.action {
+  max-width: 11ch;
+  margin-top: auto;
+  font-size: 1.5rem;
+  font-weight: 350;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+/* The whole panel is the link. Its words are the heading's, so it's short to listen to. */
+.now a,
+.caption a {
+  text-decoration: none;
+}
+
+.now a::after,
+.caption a::after {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: var(--radius-panel);
+  content: '';
+}
+
+.now a:focus-visible,
+.caption a:focus-visible {
+  outline: 0;
+}
+
+.now:has(a:focus-visible),
+.situations > li:has(a:focus-visible) {
+  outline: 2.5px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: var(--radius-panel);
+}
+
+.next {
+  display: flex;
+  flex-direction: column;
+}
+
+.next ul,
+.next > p {
+  margin-top: 0.55rem;
+}
+
+.next li + li {
+  border-top: 1px solid var(--line);
+}
+
+.next a {
+  display: grid;
+  grid-template-columns: 4.4rem 1fr auto;
+  column-gap: 0.75rem;
+  align-content: center;
+  align-items: baseline;
+  min-height: 3.25rem;
+  padding-block: 0.7rem;
+  font-weight: 450;
+  text-decoration: none;
+}
+
+.next a > * {
+  line-height: 1.5rem;
+}
+
+.next b {
+  display: grid;
+  grid-template-columns: 1.7rem 1fr;
+  align-items: baseline;
+  font-size: 1.25rem;
+  font-weight: 350;
+  letter-spacing: -0.03em;
+}
+
+.next small {
+  font-size: 0.9375rem;
+  font-weight: 450;
+  letter-spacing: 0;
+}
+
+.next :global(.icon) {
+  align-self: center;
+  color: var(--icon);
+  transition: transform 220ms var(--ease-out);
+}
+
+.open {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.stage .open {
+  padding-bottom: 1.2rem;
+}
+
+.number {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 1.1rem;
+  align-items: center;
+}
+
+.figure {
+  font-size: 3.25rem;
+  font-weight: 280;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.figure + p {
+  max-width: 30ch;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+/* The line goes to both edges of its panel. */
+.open > :last-child {
+  margin-inline: calc(-1 * clamp(1.4rem, 2.4vw, 2.25rem));
+}
+
+.year {
+  margin-top: var(--section);
+}
+
+:global(.airy) .year {
+  padding: clamp(1.5rem, 3.2vw, 3rem);
+}
+
+@media (min-width: 46.01rem) {
+  :global(.airy) .year {
+    --lane: 2.5rem;
+    --head: 2rem;
+    --room: 1.6rem;
+  }
+}
+
+/* Six situations around four small ones */
+.situations {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  grid-auto-rows: 17rem;
+  gap: var(--gap);
+}
+
+.situations > li {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.melt {
+  mask: linear-gradient(180deg, #000 26%, transparent 66%);
+}
+
+.melt img {
+  object-position: 50% 40%;
+}
+
+.caption {
+  padding: 1.35rem 5rem 1.5rem 1.6rem;
+}
+
+.caption h3 {
+  font-size: 1.125rem;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.22;
+}
+
+.caption p {
+  margin-top: 0.3rem;
+  color: var(--muted);
+  font-size: 0.9688rem;
+}
+
+.map {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: start end;
+  padding: 1rem 1.2rem;
+}
+
+.island,
+.route {
+  grid-area: 1 / 1;
+  height: 8.6rem;
+  overflow: visible;
+}
+
+.island path {
+  fill: #0e4f60;
+  stroke: #cde9f0;
+  stroke-width: 0.7;
+  stroke-linejoin: round;
+}
+
+.route path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 3.6;
+}
+
+.route circle {
+  fill: #fff;
+  stroke: #0b4352;
+  stroke-width: 1.2;
+}
+
+@media (min-width: 64.01rem) {
+  .all {
+    grid-template: 17rem 17rem / 4fr 3.1fr 3.1fr 4fr;
+    grid-auto-flow: column;
+  }
+
+  .all > :first-child,
+  .all > :last-child {
+    grid-row: span 2;
+  }
+
+  /* Down each column, as they were read out: rent, then the four small ones, then mature. */
+  .all > :nth-child(3) {
+    grid-area: 1 / 3;
+  }
+
+  .all > :nth-child(4) {
+    grid-area: 2 / 2;
+  }
+
+  .all > :first-child h3,
+  .all > :last-child h3 {
+    font-size: 1.4375rem;
+    font-weight: 350;
+    letter-spacing: -0.03em;
+  }
+
+  .all > :first-child .melt,
+  .all > :last-child .melt {
+    mask: linear-gradient(180deg, #000 38%, transparent 80%);
+  }
+
+  .all > :first-child img {
+    object-position: 44% 50%;
+  }
+
+  .all > :last-child img {
+    object-position: 46% 50%;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .now:hover :global(.go .icon),
+  .situations > li:hover :global(.go .icon) {
+    rotate: -45deg;
+  }
+
+  .situations > li:hover img {
+    transform: scale(1.035);
+  }
+
+  .next a:hover :global(.icon) {
+    transform: translateX(4px);
+  }
+}
+
+@media (max-width: 64rem) {
+  .stage {
+    grid-template-rows: auto;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero {
+    min-height: 36rem;
+  }
+
+  .photo {
+    left: 34%;
+  }
+
+  .photo img {
+    object-position: 36% 30%;
+  }
+
+  .words {
+    max-width: 31rem;
+  }
+
+  .lead {
+    max-width: 23.5rem;
+  }
+
+  .now,
+  .open {
+    min-height: 15rem;
+  }
+
+  .next {
+    order: 1;
+    grid-column: 1 / -1;
+  }
+
+  .situations {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .melt {
+    mask: linear-gradient(180deg, #000 24%, transparent 60%);
+  }
+
+  .caption h3 {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 56rem) {
+  .how {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    margin-top: 0.3rem;
+    font-weight: 475;
+  }
+}
+
+@media (max-width: 46rem) {
+  .stage {
+    padding-top: 10px;
+  }
+
+  .hero {
+    min-height: min(40rem, calc(100svh - 7.5rem));
+    padding: 0 1.25rem;
+  }
+
+  .photo {
+    bottom: 41%;
+    left: 0;
+    mask: linear-gradient(0deg, transparent 4%, #000 62%);
+  }
+
+  .photo img {
+    object-position: 34% 0;
+  }
+
+  .photo::after {
+    background: linear-gradient(180deg, #07293580 0, #07293500 26%);
+  }
+
+  .words {
+    justify-items: stretch;
+    margin-bottom: 0;
+    padding-block: 17rem 1.5rem;
+  }
+
+  .title h1 {
+    font-size: min(11.4cqw, 3.4rem);
+    line-height: 1.18;
+  }
+
+  .lead {
+    max-width: none;
+    margin: 0.9rem 0 1.4rem;
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  .fine {
+    margin-top: 0.9rem;
+    font-size: 0.875rem;
+  }
+
+  .how {
+    justify-self: start;
+  }
+
+  .now,
+  .open {
+    min-height: 11.5rem;
+  }
+
+  .stage .now,
+  .stage .open {
+    padding: 1.15rem;
+  }
+
+  .action {
+    max-width: 10ch;
+    margin-top: 0.5rem;
+    font-size: 1.3125rem;
+  }
+
+  .action + p {
+    max-width: calc(100% - 3.6rem);
+    margin-top: auto;
+    font-size: 0.9375rem;
+    line-height: 1.25;
+  }
+
+  .number {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0;
+    align-items: flex-start;
+  }
+
+  .figure {
+    margin-top: auto;
+  }
+
+  .more,
+  .open > :last-child {
+    display: none;
+  }
+
+  .next ul {
+    margin-top: 0.8rem;
+  }
+
+  :global(.airy) .year {
+    padding: 1.35rem 1.25rem 1.5rem;
+  }
+
+  .situations {
+    grid-auto-rows: 13.5rem;
+  }
+
+  .all > :first-child,
+  .all > :last-child {
+    grid-column: 1 / -1;
+  }
+
+  .melt {
+    mask: linear-gradient(180deg, #000 22%, transparent 56%);
+  }
+
+  .caption {
+    padding: 1rem 1.1rem 1.15rem;
+  }
+
+  .caption h3 {
+    font-size: 1.0625rem;
+    font-weight: 450;
+    letter-spacing: -0.015em;
+  }
+
+  .caption p {
+    font-size: 0.9375rem;
+  }
+
+  /* Two in a row leave no room for the arrow. The whole panel is the link anyway. */
+  .all > :not(:first-child, :last-child) :global(.corner-bottom) {
+    display: none;
+  }
+
+  .all > :first-child h3,
+  .all > :last-child h3 {
+    font-size: 1.3125rem;
+    font-weight: 380;
+  }
+
+  .all > :first-child .caption,
+  .all > :last-child .caption {
+    padding-right: 4.6rem;
+  }
+
+  .all > :last-child img {
+    object-position: 50% 74%;
+  }
+
+  .map {
+    padding: 0.9rem;
+  }
+
+  .island,
+  .route {
+    height: 6.2rem;
+  }
+}
+
+/* A phone with little room: each situation gets the full width. */
+@media (max-width: 23rem) {
+  .action + p {
+    display: none;
+  }
+
+  .now,
+  .open {
+    min-height: 13rem;
+  }
+
+  .situations {
+    grid-template-columns: 1fr;
+  }
 }

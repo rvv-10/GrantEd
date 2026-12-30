@@ -133,7 +133,11 @@ A read-only audit looked at the site as a real student would. The owner answered
 - [x] Approved by the owner on 30 Dec, as the baseline from now on: ["Panels in Ice, refined"](https://claude.ai/artifact/T7S22KTTKjAZoX2ufBiMKr) (a private prototype). A later change touches only what the owner names. Layout, colours, type, photos, panels, spacing, effects, components and phone layout stay as they are
 - [x] Landing-page wording made more student-focused, in five short lines (30 Dec, prototype only)
 - [x] A round of ten refinements from the owner: more space, a flat picture edge, a How it works page, a steady calendar and a Type filter (30 Dec, prototype only)
-- [ ] Built into the app
+- [ ] Built into the app, in four parts:
+  - [x] The foundation (colours, type, panels, header and footer), the home page and How it works (30 Dec)
+  - [ ] The questions
+  - [ ] The list of schemes, and a scheme's page
+  - [ ] The results
 
 ## Status by component
 
@@ -143,7 +147,7 @@ A read-only audit looked at the site as a real student would. The owner answered
 | Data model | Implemented and tested (Days 9–10): 12 tables, two migrations that can be undone, and a loader that fills them from `research/` |
 | Eligibility engine | Implemented and tested (Day 11): rule models, operators, money bands and `evaluate`, checked against all 135 recorded rule trees, each with its own example students (Day 36) |
 | API | Implemented and tested: health check (Day 8), `POST /api/v1/eligibility/evaluate` (Day 12), `GET /api/v1/schemes` and `/schemes/{id}` (Day 13), `POST /api/v1/eligibility/questions` (Day 16), and `GET /api/v1/admin/review` (Days 31–32). Read-only, with no answer in any log or query |
-| Frontend | Home page and error pages (Day 15), the questionnaire (Day 16), the results, with reasons, deadlines, amounts and sources (Days 17–18), and the schemes, with search, filters and a page each (Day 19). Reviewed for phones, keyboard and screen readers (Day 20). Implemented and tested, also end to end in a real browser (Day 21) |
+| Frontend | Home page and error pages (Day 15), the questionnaire (Day 16), the results, with reasons, deadlines, amounts and sources (Days 17–18), and the schemes, with search, filters and a page each (Day 19). Reviewed for phones, keyboard and screen readers (Day 20). Implemented and tested, also end to end in a real browser (Day 21). The new design is on the home page and How it works; the other pages have its colours and type (30 Dec) |
 | Source checker | Implemented and tested, and run once by hand against the 94 pages it can read (29 Dec). The first run on GitHub opened [issue 61](https://github.com/rvv-10/GrantEd/issues/61), with the same three pages |
 | Deployment | Containers implemented and tested, and run by CI (Day 22). The server's scripts are implemented and tested on containers and a pretend AWS. Nothing is on the real one |
 
@@ -184,6 +188,19 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-30 (the new design, part 1)
+- **Owner said:** start building the approved design into the app
+- **Built** (implemented, tested, and compared with the prototype side by side at laptop and phone sizes):
+  - The colours, type, panels, photos, icons, header and footer. Every page has them. The questions, the schemes and the results keep their old layout until their own part
+  - The home page, with the funding year calendar, and How it works
+  - The API's list of schemes now says what each one is worth, because the home page shows it
+- **Decided:** the prototype had its amounts and dates typed in. The app takes them from the API, so a few differ. The Rent Tax Credit says "Up to €1,000 or €2,000", because a couple can claim twice as much
+- **Decided:** the calendar on the home page leaves out awards that only one college gives. Once every record is verified, there will be more than a hundred of those
+- **Moved:** "What's in GrantEd so far" and the line on who checked the records are on How it works now. The first is still under the list of schemes, and the second is still on every scheme's page
+- **Tested:** in a real browser at five widths and with text at 200%, and the automated accessibility check found nothing. The calendar is tested by keyboard and by tapping months
+- **Found on the way:** with animations turned off, a panel sometimes measured its corner a moment too early. Fixed
+- **Learned:** why a page built from real data shows gaps that a prototype hides
 
 ### 2026-12-30 (audit fixes: a home page for people who don't know what's out there)
 - **Owner said:** students' real problem is not knowing what's available

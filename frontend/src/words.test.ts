@@ -1,6 +1,15 @@
 import { expect, test } from 'vitest'
 import type { Amount, Window } from './services/api'
-import { deadline, howItWorks, money, windowWords, worth } from './words'
+import {
+  deadline,
+  headline,
+  howItWorks,
+  money,
+  smallPrint,
+  standing,
+  windowWords,
+  worth,
+} from './words'
 
 const WINDOW: Window = {
   applies_to: 'Everyone',
@@ -85,4 +94,61 @@ test('a loan, a tax credit and a payment to the college are never mistaken for c
   )
   expect(howItWorks({ benefit_type: 'grant', discretionary: false }, [AMOUNT])).toEqual([])
   expect(howItWorks({ benefit_type: 'grant', discretionary: true }, [AMOUNT])[0]).toMatch(/limited/)
+})
+
+const GRANT: Amount = {
+  component: 'Grant',
+  benefit_type: 'grant',
+  amount: '627.00',
+  amount_type: 'exact',
+  currency: 'EUR',
+  frequency: 'per_academic_year',
+  calculation_note: null,
+  paid_to: 'student',
+  effective_from: '2026-08-01',
+  effective_to: '2027-07-31',
+}
+const most: Amount = { ...GRANT, amount: '8134.50' }
+const valued = (amounts: Amount[], more: Partial<Parameters<typeof headline>[0]> = {}) => ({
+  category: 'government_grant' as const,
+  benefit_type: 'grant' as const,
+  amounts,
+  ...more,
+})
+
+test.each([
+  ['€627', [GRANT]],
+  ['€627 or €8,134', [most, GRANT]], // never rounded up
+  ['€627 to €8,134', [GRANT, most, { ...GRANT, amount: '900.00' }]],
+  ['Up to €8,134', [GRANT, { ...GRANT, amount: '900.00' }, { ...most, amount_type: 'up_to' }]],
+  ['Amount not published', []],
+] as [string, Amount[]][])('a card says %s', (words, amounts) => {
+  expect(headline(valued(amounts))).toBe(words)
+})
+
+test('a card says why there’s no amount, and how a loan is paid', () => {
+  expect(headline(valued([], { category: 'hardship' }))).toBe('Your college decides')
+  expect(headline(valued([], { benefit_type: 'service' }))).toBe('Support, not cash')
+  const lent: Amount = { ...most, benefit_type: 'loan' }
+  const mixed = valued([GRANT, lent], { category: 'government_loan', benefit_type: 'loan' })
+  expect(headline(mixed)).toBe('€8,134') // a loan first, and the grant after it
+  expect(smallPrint(mixed)).toBe('a year, as a loan, plus a grant of up to €627')
+  expect(smallPrint(valued([{ ...GRANT, frequency: 'one_off' }]))).toBe('in total')
+})
+
+test('only the recorded dates can make a scheme open', () => {
+  const NOW = '2026-10-01'
+  const where = (
+    windows: Window[],
+    category: 'government_grant' | 'hardship' = 'government_grant',
+  ) => standing({ category, windows }, '2026-27', NOW)
+  expect(where([WINDOW])).toMatchObject({ state: 'now', isOpen: true, first: 'Open now' })
+  expect(where([closed]).state).toBe('closed')
+  expect(where([closed, { ...WINDOW, status: 'not_open_yet' }]).state).toBe('soon')
+  expect(where([{ ...WINDOW, status: 'check', opens_on: null }])).toMatchObject({
+    isOpen: false,
+    second: 'Check if it’s open yet',
+  })
+  expect(where([])).toMatchObject({ state: 'unsure', isOpen: false })
+  expect(where([], 'hardship').first).toBe('Ask your college')
 })

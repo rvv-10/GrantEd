@@ -1,7 +1,6 @@
 import { useEffect, useRef, type MouseEvent } from 'react'
 import {
   Link,
-  NavLink,
   Outlet,
   ScrollRestoration,
   useLocation,
@@ -10,6 +9,8 @@ import {
 } from 'react-router'
 import { AssessmentProvider } from '../features/assessment/AssessmentProvider'
 import { FiltersProvider } from '../features/schemes/FiltersProvider'
+import { Edges } from './Edges'
+import { Header, Logo } from './Header'
 import styles from './Layout.module.css'
 
 /** The header, footer and loading message around every page. */
@@ -25,51 +26,39 @@ export function Layout() {
   }
 
   return (
-    <div className={styles.page}>
-      <a href="#main" className={styles.skip} onClick={skipToMain}>
-        Skip to main content
-      </a>
-      <header className={styles.header}>
-        <div className={styles.inner}>
-          <Link to="/" className={styles.brand}>
-            Grant<span className={styles.ed}>Ed</span>
-          </Link>
-          <nav aria-label="Main" className={styles.nav}>
-            <NavLink to="/assessment" className={styles.navLink}>
-              What fits you
-            </NavLink>
-            <NavLink to="/schemes" className={styles.navLink}>
-              Schemes
-            </NavLink>
-          </nav>
-        </div>
-      </header>
+    <AssessmentProvider>
+      <FiltersProvider>
+        <div className={styles.page}>
+          <a href="#main" className={styles.skip} onClick={skipToMain}>
+            Skip to main content
+          </a>
+          <Edges />
+          <Header />
 
-      {/* A screen reader reads out changes in <output>. It has to be here before the words appear. */}
-      <output className={styles.status}>{isLoading && <span>Loading…</span>}</output>
+          {/* A screen reader reads out changes in <output>. It has to be here before the words appear. */}
+          <output className={styles.status}>{isLoading && <span>Loading…</span>}</output>
 
-      <main id="main" ref={main} tabIndex={-1} className={styles.main}>
-        <AssessmentProvider>
-          <FiltersProvider>
+          <main id="main" ref={main} tabIndex={-1} className={`width ${styles.main}`}>
             <Outlet />
-          </FiltersProvider>
-        </AssessmentProvider>
-      </main>
+          </main>
 
-      <footer className={styles.footer}>
-        <div className={styles.inner}>
-          <p>
-            GrantEd gives guidance, not official decisions. Only the provider can decide, so check
-            their page before you apply.
-          </p>
-          <p>
-            An AI assistant (Claude) researches the schemes and checks them against official pages.
-            The providers haven’t confirmed them.
-          </p>
+          <footer className={`width ${styles.footer}`}>
+            <div className="panel pane">
+              <Logo />
+              <nav aria-label="Footer">
+                <Link to="/assessment">Find my support</Link>
+                <Link to="/schemes">All schemes</Link>
+                <Link to="/how-it-works">How it works</Link>
+              </nav>
+              <p className="muted">
+                Guidance, not a decision. Check the official page before you apply.
+              </p>
+            </div>
+          </footer>
         </div>
-      </footer>
-      <ScrollRestoration />
-    </div>
+        <ScrollRestoration />
+      </FiltersProvider>
+    </AssessmentProvider>
   )
 }
 

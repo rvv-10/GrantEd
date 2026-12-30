@@ -1,0 +1,504 @@
+/* The funding year. Bars are light, and the day you're looking at is a beam. */
+.year {
+  --names: 12.5rem;
+  --room: 1rem; /* above the schemes without a date */
+  --head: 1.5rem;
+  --lane: 2.2rem;
+  --bar: linear-gradient(90deg, #8fd0de33, #8fd0de66);
+  --bar-on: linear-gradient(90deg, #8fb52b, #c8f24b 45%, #e4ff92);
+  --beam: #bfeaf31c;
+  --dot-edge: transparent;
+  --label-text: #062430;
+  --month: linear-gradient(180deg, #cfe9ef, #a9d6e1);
+  --month-text: #06242e;
+  --month-muted: #163f4b;
+  --leaf: linear-gradient(180deg, #fff, #dceff4);
+}
+
+.year:global(.frost) {
+  --bar: linear-gradient(90deg, #c6dde3, #afcfd8);
+  --bar-on: linear-gradient(90deg, #3c8fa2, #0e4f60);
+  --beam: #0e4f6014;
+  --dot-edge: #0e4f60;
+  --label-text: #fff;
+  --month: var(--petrol-lit);
+  --month-text: #f2fafb;
+  --month-muted: #cbe3e9;
+  --leaf: var(--petrol-lit);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 2rem;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: var(--head);
+}
+
+.head p {
+  color: var(--muted);
+}
+
+.head b {
+  color: var(--text);
+  font-weight: 550;
+}
+
+.lit::before {
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin: 0 0.45rem 0.06rem 0.35rem;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 0 1.5px var(--dot-edge);
+  content: '';
+}
+
+/* On a wide screen */
+.plot {
+  position: relative;
+  padding-left: var(--names);
+}
+
+.months {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.months span {
+  padding: 0 0 0.7rem 0.1rem;
+}
+
+.lane {
+  position: relative;
+  height: var(--lane);
+  border-top: 1px solid var(--line);
+}
+
+.lane a {
+  position: absolute;
+  top: 0;
+  right: calc(100% + 1rem);
+  display: flex;
+  align-items: center;
+  width: calc(var(--names) - 1rem);
+  height: 100%;
+  color: var(--muted);
+  font-size: 0.9688rem;
+  line-height: 1.15;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.lane.on a,
+.lane a:hover {
+  color: var(--text);
+}
+
+.lane a:hover {
+  text-decoration: underline;
+}
+
+.bar {
+  position: absolute;
+  top: calc(50% - 0.3125rem);
+  min-width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 99px;
+  background: var(--bar);
+}
+
+/* The lit bar fades in over the plain one, because a gradient itself can't fade. */
+.bar::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--bar-on);
+  opacity: 0;
+  transition: opacity 180ms ease;
+  content: '';
+}
+
+.on .bar::after {
+  opacity: 1;
+}
+
+.unknownStart {
+  mask: linear-gradient(90deg, transparent, #000 80%);
+}
+
+.line {
+  position: absolute;
+  inset: 1.4rem 0 0 var(--names);
+  pointer-events: none;
+}
+
+.beam {
+  position: absolute;
+  inset-block: 0;
+  width: 1.5px;
+  margin-left: -0.75px;
+  background: linear-gradient(180deg, transparent, var(--text) 18%);
+}
+
+.beam::before {
+  position: absolute;
+  inset: 0 -3.2rem;
+  background: linear-gradient(90deg, transparent, var(--beam) 50%, transparent);
+  content: '';
+}
+
+/* The label stays whole at both ends of the year. */
+.line b {
+  position: absolute;
+  bottom: -2.25rem;
+  left: clamp(3.2rem, var(--at), calc(100% - 3.2rem));
+  padding: 0.22rem 0.75rem;
+  border-radius: 99px;
+  background: var(--text);
+  color: var(--label-text);
+  font-size: 0.875rem;
+  font-weight: 550;
+  white-space: nowrap;
+  translate: -50%;
+}
+
+/* A real slider, made invisible, under the line. So the keyboard and a screen reader work too. */
+.slider {
+  --thumb: 16px;
+  position: relative;
+  display: block;
+  height: 2.75rem;
+  margin-left: var(--names);
+}
+
+.slider input {
+  position: absolute;
+  inset: 0 calc(var(--thumb) / -2);
+  width: calc(100% + var(--thumb));
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  appearance: none;
+}
+
+.slider input::-webkit-slider-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  appearance: none;
+}
+
+.slider input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 0;
+}
+
+.wide:has(input:focus-visible) .line b {
+  outline: 2.5px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* On a phone */
+.small {
+  display: none;
+}
+
+.picker {
+  display: grid;
+  min-width: 0;
+  border: 0;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.picker button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.9rem;
+  border-radius: 14px;
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: transform 160ms var(--ease-out);
+}
+
+.picker button:active {
+  transform: scale(0.95);
+}
+
+.picker button > span:first-child {
+  color: var(--muted);
+  font-size: 0.8438rem;
+  line-height: 1.1;
+}
+
+.picker b {
+  font-size: 1.3rem;
+  font-weight: 380;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.picker .past {
+  background: none;
+}
+
+.thisMonth::after {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 0 1.5px var(--dot-edge);
+  content: '';
+}
+
+.picker button[aria-pressed='true'] {
+  background: var(--month);
+  box-shadow: none;
+  color: var(--month-text);
+}
+
+.picker button[aria-pressed='true'] > span:first-child {
+  color: var(--month-muted);
+}
+
+.month {
+  margin-top: 1.3rem;
+}
+
+.month h3 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 1.375rem;
+  font-weight: 350;
+  letter-spacing: -0.025em;
+}
+
+.month small {
+  color: var(--muted);
+  font-size: 0.9688rem;
+  font-weight: 450;
+  letter-spacing: 0;
+}
+
+.month > p {
+  padding: 0.6rem 0 0.4rem;
+}
+
+.month ul {
+  margin-top: 0.5rem;
+}
+
+.month li {
+  border-top: 1px solid var(--line);
+}
+
+.month a {
+  display: grid;
+  grid-template-columns: 3rem 1fr auto;
+  gap: 0.9rem;
+  align-items: center;
+  min-height: 4rem;
+  padding: 0.5rem 0;
+  text-decoration: none;
+}
+
+.month a :global(.icon) {
+  color: var(--icon);
+}
+
+.leaf {
+  padding: 0.36rem 0 0.45rem;
+  border-radius: 13px;
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.leaf b {
+  display: block;
+  font-size: 1.2rem;
+  font-weight: 420;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.soon {
+  background: var(--leaf);
+  box-shadow: none;
+  color: var(--month-text);
+}
+
+.entry b {
+  display: block;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.entry span {
+  font-size: 0.9375rem;
+}
+
+/* Schemes without a date */
+.undated {
+  display: flex;
+  gap: 0.6rem 1.2rem;
+  align-items: center;
+  margin-top: var(--room);
+  padding-top: max(1.1rem, var(--room));
+  border-top: 1px solid var(--line);
+}
+
+.undated p {
+  flex: none;
+  font-size: 0.9688rem;
+}
+
+.undated ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* The small chart on the home page */
+.curve {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 5.6rem;
+}
+
+.curve > div {
+  position: relative;
+  flex: 1;
+  min-height: 3.6rem;
+}
+
+.curve svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.curve path:last-child {
+  stroke-width: 2.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.curve > div > span {
+  position: absolute;
+  width: 1rem;
+  height: 1rem;
+  margin: -0.5rem;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow:
+    0 0 0 2px #0b4352,
+    0 0 0 7px #0b43521f;
+}
+
+.curve p {
+  position: relative;
+  height: 1.7rem;
+  margin-top: 0.45rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+
+.curve p span {
+  position: absolute;
+  translate: -50%;
+}
+
+.curve .now {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Beside the results there's no room for a column of names, so each sits above its bar. */
+@media (min-width: 64.01rem) {
+  .narrow {
+    --names: 0rem;
+    --lane: 2.95rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .narrow .lane a {
+    position: relative;
+    right: auto;
+    z-index: 1;
+    width: fit-content;
+    height: auto;
+    padding: 0.35rem 0.5rem 0 0;
+  }
+
+  .narrow .bar {
+    top: auto;
+    bottom: 0.55rem;
+    height: 0.45rem;
+  }
+
+  .narrow .months span:nth-child(even) {
+    font-size: 0;
+  }
+
+  .narrow .undated {
+    display: block;
+    margin-top: auto;
+  }
+
+  .narrow .undated ul {
+    margin-top: 0.5rem;
+  }
+}
+
+/* The line under the heading keeps its own row, so a shorter sentence can't move the calendar. */
+@media (min-width: 64.01rem) and (max-width: 89rem) {
+  .narrow .head {
+    display: grid;
+    gap: 0.45rem;
+  }
+}
+
+@media (max-width: 46rem) {
+  .year {
+    --head: 1rem;
+  }
+
+  .wide {
+    display: none;
+  }
+
+  .small {
+    display: block;
+  }
+
+  .undated {
+    display: block;
+  }
+
+  .undated ul {
+    margin-top: 0.6rem;
+  }
+}

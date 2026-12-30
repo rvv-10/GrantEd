@@ -64,6 +64,7 @@ def list_schemes(
     providers = institutions.get_organisation_names(session)
     ids = [version.id for _, version in rows]
     windows = repository.list_windows(session, ids)
+    amounts = repository.list_amounts(session, ids)
     rules = [
         (rule.scheme_version_id, parse_rule(rule.rule_definition))
         for rule in repository.list_rules_of(session, ids)
@@ -99,6 +100,10 @@ def list_schemes(
                         for field, profiles in choices.items()
                     }
                 ),
+                amounts=[
+                    describe_amount(amount) for amount in amounts if _belongs(amount, versions[0])
+                ],
+                amounts_note=versions[0].amounts_note,
             )
         )
     return listed

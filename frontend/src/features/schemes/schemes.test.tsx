@@ -27,6 +27,8 @@ const GRANT: ListedScheme = {
     },
   ],
   may_fit: { college: ['ucd', 'other'], study_level: ['undergraduate'] },
+  amounts: [],
+  amounts_note: null,
 }
 const BURSARY: ListedScheme = {
   ...GRANT,
@@ -200,7 +202,7 @@ test('filters work without the network or the address, and survive a visit to a 
 
   await user.click(screen.getByRole('link', { name: 'Cothrom na Féinne Grant' }))
   await heading('Cothrom na Féinne Grant')
-  await user.click(screen.getByRole('link', { name: 'All schemes' }))
+  await user.click(within(screen.getByRole('main')).getByRole('link', { name: 'All schemes' }))
   await heading('Schemes')
   expect(names()).toEqual(['Cothrom na Féinne Grant'])
   const { pathname, search, hash, state } = router.state.location

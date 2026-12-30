@@ -4,88 +4,128 @@
   min-height: 100vh;
 }
 
-.inner {
-  width: 100%;
-  max-width: var(--page-width);
-  margin-inline: auto;
-  padding-inline: var(--gutter);
-}
-
 .skip {
   position: absolute;
-  left: var(--gutter);
-  top: -5rem;
-  z-index: 1;
-  padding: var(--space-3);
-  background: var(--paper);
+  top: -6rem;
+  left: 1rem;
+  z-index: 9;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  background: #fff;
   color: var(--ink);
 }
 
 .skip:focus {
-  top: var(--space-2);
+  top: 0.5rem;
 }
 
 .header {
-  border-bottom: 1px solid var(--line);
-}
-
-.header .inner {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 1rem;
   align-items: center;
-  justify-content: space-between;
-  gap: 0 var(--space-4);
-  min-height: 4.5rem;
+  padding-block: 0.85rem;
 }
 
-.brand {
-  padding-block: var(--space-1);
-  font-family: var(--font-heading);
-  font-size: 1.625rem;
-  font-weight: 750;
-  letter-spacing: -0.02em;
-  color: var(--ink);
+.logo {
+  display: inline-flex;
+  gap: 0.08em;
+  align-items: center;
+  justify-self: start;
+  padding: 0.5rem 0;
+  font-size: 1.4rem;
+  font-weight: 650;
+  letter-spacing: -0.045em;
   text-decoration: none;
 }
 
-.ed {
-  padding-inline: 0.12em;
-  background: var(--marker);
+.logo span {
+  padding: 0.03em 0.24em 0.07em 0.22em;
+  border-radius: 0.4em 0.4em 0.4em 0.1em;
+  background: linear-gradient(180deg, #d3f765, #beea40);
+  color: var(--lime-text);
 }
 
 .nav {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0 var(--space-4);
-}
-
-.navLink {
-  display: inline-block;
-  padding-block: var(--space-2);
-  border-bottom: 3px solid transparent;
+  padding: 4px;
+  border-radius: 99px;
+  background: #ffffff8c;
+  box-shadow:
+    inset 0 0 0 1px #fff,
+    0 10px 24px -18px #06242e80;
   color: var(--ink);
-  font-weight: 600;
+}
+
+.nav a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.15rem;
+  border-radius: 99px;
+  font-size: 0.9688rem;
+  font-weight: 450;
   text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 180ms ease;
 }
 
-.navLink:hover {
-  border-color: var(--line-strong);
+.nav a[aria-current='page'] {
+  background: linear-gradient(180deg, #0f4a5a, #072c38);
+  box-shadow: inset 0 0 0 1px #8fd0de33;
+  color: var(--petrol-text);
 }
 
-.navLink[aria-current='page'] {
-  border-color: var(--pen);
+.start {
+  justify-self: end;
 }
 
-/* High-contrast mode draws see-through borders, which would mark every link as the current page. */
-@media (forced-colors: active) {
-  .navLink:not([aria-current='page']) {
-    border-color: Canvas;
-  }
+.short {
+  display: none;
+}
+
+/* On the home page, the logo is on the photo, and the photo is cut away around the menu. */
+.page:has([data-hero]) .header {
+  position: absolute;
+  inset-inline: 0;
+  top: var(--hero-top);
+  z-index: 4;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-block: 0;
+  pointer-events: none;
+}
+
+.page {
+  --hero-top: 12px;
+}
+
+.page:has([data-hero]) .header > * {
+  pointer-events: auto;
+}
+
+.page:has([data-hero]) .header .logo {
+  --focus: var(--lime);
+  margin: 0.95rem 0 0 clamp(1.25rem, 2.6vw, 2.5rem);
+  color: #edf7f9;
+}
+
+.page:has([data-hero]) .header .nav {
+  background: linear-gradient(180deg, #fff, #f1f7f9);
+  box-shadow:
+    inset 0 0 0 1px #fff,
+    0 8px 18px -14px #06242e99;
+}
+
+.page:has([data-hero]) .header .start {
+  display: none;
 }
 
 .status {
-  display: block;
   position: relative;
+  z-index: 5;
+  display: block;
 }
 
 /* A quick page change shouldn't flash a message, so it waits a moment before it shows. */
@@ -94,10 +134,10 @@
   inset-inline: 0;
   width: fit-content;
   margin-inline: auto;
-  padding: var(--space-1) var(--space-3);
-  border-radius: 0 0 var(--radius) var(--radius);
-  background: var(--ink);
-  color: var(--paper);
+  padding: var(--space-1) var(--space-4);
+  border-radius: 99px;
+  background: var(--petrol-lit);
+  color: var(--petrol-text);
   animation: appear 0s 400ms both;
 }
 
@@ -109,23 +149,116 @@
 
 .main {
   flex: 1;
-  width: 100%;
-  max-width: var(--page-width);
-  margin-inline: auto;
-  padding: clamp(var(--space-5), 6vw, var(--space-6)) var(--gutter) var(--space-7);
 }
 
 .footer {
-  padding-block: var(--space-5);
-  background: var(--ink);
-  color: var(--paper);
-  font-size: 0.9375rem;
+  margin-top: var(--gap);
+  padding-bottom: var(--gap);
+}
+
+.page:has(:global(.airy)) .footer {
+  margin-top: var(--gap-wide);
+}
+
+.footer > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 2.2rem;
+  align-items: center;
+  padding-block: 1rem;
+}
+
+.footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+.footer nav a {
+  padding: 0.65rem 0;
 }
 
 .footer p {
-  max-width: var(--text-width);
+  margin-left: auto;
+  font-size: 0.9688rem;
 }
 
-.footer p + p {
-  margin-top: var(--space-3);
+@media (hover: hover) and (pointer: fine) {
+  .nav a:not([aria-current='page']):hover {
+    background: #0e4f601f;
+  }
+}
+
+/* High-contrast mode has no backgrounds, so the current page needs another sign. */
+@media (forced-colors: active) {
+  .nav a[aria-current='page'] {
+    outline: 2px solid Highlight;
+  }
+}
+
+@media (max-width: 56rem) {
+  .first {
+    display: none !important; /* it's in the footer, and on the home page */
+  }
+}
+
+@media (max-width: 46rem) {
+  .page {
+    --hero-top: 10px;
+  }
+
+  .header {
+    grid-template-columns: 1fr auto;
+    padding-block: 0.5rem;
+  }
+
+  .header > .start {
+    display: none;
+  }
+
+  .nav a {
+    padding-inline: 0.95rem;
+  }
+
+  .long {
+    display: none;
+  }
+
+  .short {
+    display: inline;
+  }
+
+  .page:has([data-hero]) .header .logo {
+    margin: 0.6rem 0 0 1.25rem;
+  }
+
+  .footer p {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 23rem) {
+  .nav {
+    padding: 3px;
+  }
+
+  .nav a {
+    padding-inline: 0.7rem;
+    font-size: 0.9375rem;
+  }
+
+  .logo {
+    font-size: 1.25rem;
+  }
+}
+
+/* Very large text: the menu goes under the logo instead of off the screen. */
+@media (max-width: 18rem) {
+  .header {
+    grid-template-columns: 1fr;
+  }
+
+  .nav a {
+    white-space: normal;
+  }
 }
