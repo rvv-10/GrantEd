@@ -130,6 +130,21 @@ schemes:
       Recorded 22 Dec in research/schemes/sch-ni-tfl/ (2026-27 drafted): full-time courses in the
       UK. Study in ROI is covered by SCH-NI-SCL instead.
 
+  - id: SCH-NI-TFL-FEES
+    name: SFNI Tuition Fee Loan (fees only)
+    jurisdiction: NI
+    benefit_type: loan
+    category: government_loan
+    provider: Student Finance NI
+    applies_to: both
+    discretionary: false
+    priority: 8
+    primary_source: SRC-SFNI-FEEONLY-WHO
+    triage_status: recorded
+    notes: >-
+      Split from SCH-NI-TFL on 30 Dec, because it has its own pages and a paper form. Mostly Irish
+      citizens from the Republic who study in Northern Ireland.
+
   - id: SCH-NI-MAINT
     name: SFNI Maintenance Loan and Grant
     jurisdiction: NI

@@ -400,27 +400,12 @@ EXAMPLES: Examples = {
         ],
     ),
     "sch-ni-tfl 2026-27 student": (
-        AT_QUEENS | {"lived_in_uk_eea_ch_3_years_before_course": True},
+        AT_QUEENS,
         [
-            # In Great Britain, only the main route is open.
-            ({"study_jurisdiction": "GB", "citizenship": "irish"}, FITS),
-            (EU_PRE_SETTLED | {"study_jurisdiction": "GB"}, FITS),
-            ({"citizenship": "other", "uk_immigration_status": "pre_settled"}, EXCEPTION),
-            # Someone from the Republic can get a loan for fees only, in Northern Ireland.
-            (FROM_THE_REPUBLIC, FITS),
-            (FROM_THE_REPUBLIC | {"study_jurisdiction": "GB"}, EXCEPTION),
-            (FROM_THE_REPUBLIC | {"citizenship": "uk"}, EXCEPTION),
-            (FROM_THE_REPUBLIC | EU_PRE_SETTLED, FITS),
-            (FROM_THE_REPUBLIC | EU_PRE_SETTLED | {"uk_immigration_status": "none"}, EXCEPTION),
-            (FROM_THE_REPUBLIC | {"lived_in_uk_eea_ch_3_years_before_course": False}, EXCEPTION),
-            *(
-                (FROM_THE_REPUBLIC | {"course_qualification": course}, FITS)
-                for course in (*DIPLOMAS, "pgce_or_ite")
-            ),
-            (FROM_THE_REPUBLIC | {"course_qualification": "graduate_entry_medicine"}, EXCEPTION),
-            (FROM_THE_REPUBLIC | {"highest_qualification": "below_degree"}, CHECK),
             *SFNI_RESIDENCE,
             *SFNI_EU_CITIZEN,
+            (FROM_THE_REPUBLIC, EXCEPTION),  # the loan for fees only is theirs
+            ({"citizenship": "other", "uk_immigration_status": "pre_settled"}, EXCEPTION),
             ({"study_jurisdiction": "GB"}, FITS),
             ({"study_jurisdiction": "ROI"}, NO),  # that's the Student Contribution Loan
             (PART_TIME, NO),
@@ -429,6 +414,28 @@ EXAMPLES: Examples = {
             ({"course_qualification": "other"}, NO),
             ({"highest_qualification": "below_degree"}, FITS),
             *each("highest_qualification", *DEGREES, gives=EXCEPTION),
+        ],
+    ),
+    "sch-ni-tfl-fees 2026-27 student": (
+        AT_QUEENS | FROM_THE_REPUBLIC | {"lived_in_uk_eea_ch_3_years_before_course": True},
+        [
+            ({"citizenship": "uk"}, EXCEPTION),
+            (EU_PRE_SETTLED, FITS),
+            (EU_PRE_SETTLED | {"uk_immigration_status": "none"}, EXCEPTION),
+            ({"citizenship": "other", "uk_immigration_status": "pre_settled"}, EXCEPTION),
+            ({"lived_in_uk_eea_ch_3_years_before_course": False}, EXCEPTION),
+            *each("study_jurisdiction", "GB", "ROI", gives=NO),
+            (PART_TIME, NO),
+            *each("course_qualification", *DIPLOMAS, "pgce_or_ite", gives=FITS),
+            *each("course_qualification", "graduate_entry_medicine", "other", gives=NO),
+            *each("highest_qualification", "below_degree", *DEGREES, gives=CHECK),
+            # Missing either one leaves this form. With both, it's the online application.
+            ({"ordinary_residence": "NI"}, FITS),
+            ({"lived_in_uk_ci_iom_3_years_before_course": True}, FITS),
+            (
+                {"ordinary_residence": "NI", "lived_in_uk_ci_iom_3_years_before_course": True},
+                NO,
+            ),
         ],
     ),
     "sch-ni-maint 2026-27 student": (

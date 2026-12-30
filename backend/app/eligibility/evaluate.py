@@ -176,17 +176,20 @@ def _conditions_behind(judged: _Judged) -> set[str]:
     closest one is the most useful to name: the one with the fewest conditions unmet, then the
     fewest still open. A student with one child who gave an income band fails only "4 or more
     children", and whether they're under that family's limit is open, so the basic limit is closer.
+    If several are equally close, all are named, except a higher limit for other people.
     """
     if judged.requirement:
         return set() if isinstance(judged.requirement, Manual) else {judged.requirement.id}
     if judged.kind == "any" and judged.result is Truth.FALSE:
         ways_in = [
-            ((len(behind), _still_open(way)), behind)
+            ((len(behind), _still_open(way)), way)
             for way in judged.children
             if (behind := _conditions_behind(way))
         ]
         closest = min((distance for distance, _ in ways_in), default=None)
-        return set().union(*(behind for distance, behind in ways_in if distance == closest))
+        tied = [way for distance, way in ways_in if distance == closest]
+        theirs = [way for way in tied if not _is_a_higher_limit_for_others(way, tied)]
+        return set().union(*map(_conditions_behind, theirs or tied))
     match judged.kind, judged.result:
         case "all", Truth.FALSE:
             matters = {Truth.FALSE}
@@ -198,6 +201,32 @@ def _conditions_behind(judged: _Judged) -> set[str]:
             matters = {Truth.TRUE, Truth.UNKNOWN}
     children = [child for child in judged.children if child.result in matters]
     return set().union(*map(_conditions_behind, children))
+
+
+def _is_a_higher_limit_for_others(way: _Judged, tied: list[_Judged]) -> bool:
+    """Is this way in only a higher limit, for a group the student isn't in?
+
+    SUSI has a basic income limit, and a higher one for 8 children. A family with one child that's
+    over the basic limit fails the second way too, but only for not having 8 children. Naming that
+    would be odd: their income is what stands in the way.
+    """
+    behind = _conditions_behind(way)
+    met = [limit for limit in _upper_limits(way) if limit.id not in behind]
+    failed = [
+        limit
+        for other in tied
+        for limit in _upper_limits(other)
+        if limit.id in _conditions_behind(other)
+    ]
+    return any(a.field == b.field and a.value > b.value for a in met for b in failed)
+
+
+def _upper_limits(judged: _Judged) -> Iterator[Condition]:
+    asked = judged.requirement
+    if isinstance(asked, Condition) and asked.operator in ("less_than", "less_than_or_equal"):
+        yield asked
+    for child in judged.children:
+        yield from _upper_limits(child)
 
 
 def _still_open(judged: _Judged) -> int:

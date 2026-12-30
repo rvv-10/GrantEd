@@ -10,7 +10,7 @@ In development. Planned end of v1.0: 14 February 2027.
 
 | Part | Status |
 | --- | --- |
-| Research records | 130 schemes recorded (131 yearly versions), checked by CI. 16 versions verified by Claude, none published yet |
+| Research records | 131 schemes recorded (132 yearly versions), checked by CI. 17 versions verified by Claude, none published yet |
 | Database | 12 tables, filled from the research records by a tested loader |
 | Eligibility engine | Implemented and tested against every recorded rule |
 | API | Implemented and tested: browse the schemes, get the next question, or send answers and get explained results |

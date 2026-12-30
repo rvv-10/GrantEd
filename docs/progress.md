@@ -116,6 +116,18 @@ The owner asked for DCU, TU Dublin and Maynooth funding in v1.0, then approved a
 - [ ] Second read of every new page, at least 24 hours after the first, then verification
   - [x] The three pages on Student Finance NI's fees-only loan (30 Dec). `SCH-NI-TFL` 2026-27 is verified again, with the new rule
 
+### Audit fixes (owner's go-ahead, 30 Dec)
+
+A read-only audit looked at the site as a real student would. The owner answered its questions and asked for the fixes to start.
+
+- [x] A loan with the wrong application route, and a wrong reason for families just over an income limit (30 Dec)
+- [ ] Notes for students that never reached the page
+- [ ] Clearer income question, and help when someone is close to a limit
+- [ ] "Fits you" kept apart from "you can apply now"
+- [ ] A next step for a student who matches nothing, and other colleges' awards left out of the results
+- [ ] What GrantEd covers, said on the site
+- [ ] Plainer wording, in the English students here use
+
 ### The new design
 
 - [x] Approved by the owner on 30 Dec, as the baseline from now on: ["Panels in Ice, refined"](https://claude.ai/artifact/T7S22KTTKjAZoX2ufBiMKr) (a private prototype). A later change touches only what the owner names. Layout, colours, type, photos, panels, spacing, effects, components and phone layout stay as they are
@@ -127,9 +139,9 @@ The owner asked for DCU, TU Dublin and Maynooth funding in v1.0, then approved a
 
 | Component | Status |
 | --- | --- |
-| Research database | Implemented as Git registers and validated in CI: 356 sources, 131 version files (130 schemes), 132 schemes in the inventory. 16 version files are verified by Claude (ADR 0010). `SCH-ROI-RTC` 2027 waits for Revenue's 2027 claim page, and everything else recorded on 29 Dec waits for its second read. Nothing is published |
+| Research database | Implemented as Git registers and validated in CI: 356 sources, 132 version files (131 schemes), 133 schemes in the inventory. 17 version files are verified by Claude (ADR 0010). `SCH-ROI-RTC` 2027 waits for Revenue's 2027 claim page, and everything else recorded on 29 Dec waits for its second read. Nothing is published |
 | Data model | Implemented and tested (Days 9–10): 12 tables, two migrations that can be undone, and a loader that fills them from `research/` |
-| Eligibility engine | Implemented and tested (Day 11): rule models, operators, money bands and `evaluate`, checked against all 134 recorded rule trees, each with its own example students (Day 36) |
+| Eligibility engine | Implemented and tested (Day 11): rule models, operators, money bands and `evaluate`, checked against all 135 recorded rule trees, each with its own example students (Day 36) |
 | API | Implemented and tested: health check (Day 8), `POST /api/v1/eligibility/evaluate` (Day 12), `GET /api/v1/schemes` and `/schemes/{id}` (Day 13), `POST /api/v1/eligibility/questions` (Day 16), and `GET /api/v1/admin/review` (Days 31–32). Read-only, with no answer in any log or query |
 | Frontend | Home page and error pages (Day 15), the questionnaire (Day 16), the results, with reasons, deadlines, amounts and sources (Days 17–18), and the schemes, with search, filters and a page each (Day 19). Reviewed for phones, keyboard and screen readers (Day 20). Implemented and tested, also end to end in a real browser (Day 21) |
 | Source checker | Implemented and tested, and run once by hand against the 94 pages it can read (29 Dec). The first run on GitHub opened [issue 61](https://github.com/rvv-10/GrantEd/issues/61), with the same three pages |
@@ -172,6 +184,13 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-30 (audit fixes: the wrong form and the wrong reason)
+- **Owner decided:** when a result is close to a limit or nothing matches, point the student to someone who can help. The tone should be both a fellow student and a careful adviser, in Irish English. Part-time SUSI grants, Northern Ireland's support funds and more universities come in a later version
+- **Fixed:** an Irish citizen from the Republic at a college in Northern Ireland was told to apply online for the fees-only loan. It has a paper form, EU26N, and no online application. Claude had read that and put it in a note that the site never shows. The loan now has its own record, `SCH-NI-TFL-FEES`, verified because all of its pages have been read twice
+- **Fixed:** a family with one child, just over SUSI's income limit, was told "There are 8 or more dependent children" as a reason. It now names only the limit that's theirs
+- **Checked:** the old and new engine gave the same results for 202,500 made-up students. The reasons changed for 253 of them, all in schemes with a higher income limit for larger families
+- **Learned:** why the first version of that fix was too broad: it was right for SUSI, and made the reasons worse for two other schemes. Only the comparison showed it
 
 ### 2026-12-30 (ten refinements to the design)
 - **Owner asked for:** a focused round of changes, with everything else left exactly as it was. All of it is in the prototype. The app hasn't changed

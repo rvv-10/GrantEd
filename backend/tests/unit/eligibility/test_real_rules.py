@@ -122,26 +122,32 @@ def test_the_nine_made_up_students(
     assert {check.kind for check in found.manual_checks} == kinds
 
 
-@pytest.mark.parametrize(
-    ("change", "asks_sfni_for_an_exception"),
-    [
-        ({}, False),
-        ({"citizenship": "eu_eea_swiss", "uk_immigration_status": "pre_settled"}, False),
-        ({"citizenship": "eu_eea_swiss", "uk_immigration_status": "none"}, True),
-        ({"study_jurisdiction": "GB"}, True),
-        ({"lived_in_uk_eea_ch_3_years_before_course": False}, True),
-        ({"course_qualification": "graduate_entry_medicine"}, True),
-        ({"highest_qualification": "below_degree"}, False),
-    ],
-)
-def test_a_student_from_the_republic_can_get_the_fees_only_loan(
-    change: Profile, asks_sfni_for_an_exception: bool
-) -> None:
-    rule = parse_rule(RULES["sch-ni-tfl 2026-27 student"])
-    found = evaluate(FROM_THE_REPUBLIC | change, rule, AS_OF)
-    assert found.result is Truth.UNKNOWN  # SFNI still has to accept the course
-    assert found.needs_exception is asks_sfni_for_an_exception
-    assert found.unanswered == ()
+def test_a_student_from_the_republic_gets_the_paper_form_and_not_the_online_one() -> None:
+    """The two loans have separate applications, so only the right one may fit."""
+    by_rule = {
+        name: evaluate(FROM_THE_REPUBLIC, parse_rule(RULES[f"{name} 2026-27 student"]), AS_OF)
+        for name in ("sch-ni-tfl", "sch-ni-tfl-fees")
+    }
+    assert {name: found.result for name, found in by_rule.items()} == dict.fromkeys(
+        by_rule,
+        Truth.UNKNOWN,  # SFNI still has to accept the course
+    )
+    assert by_rule["sch-ni-tfl"].needs_exception
+    assert not by_rule["sch-ni-tfl-fees"].needs_exception
+    assert by_rule["sch-ni-tfl-fees"].unanswered == ()
+
+
+def test_a_family_with_one_child_is_never_told_about_the_limit_for_eight() -> None:
+    """Just over SUSI's basic limit, and under the one for the largest families."""
+    rule = parse_rule(RULES["sch-roi-susi-maint 2026-27 student"])
+    income = Money(58470, 64315)
+    found = evaluate({"household_income_eur": income, "dependent_children": 1,
+                      "other_household_students": 0}, rule, AS_OF)  # fmt: skip
+    assert found.result is Truth.FALSE
+    assert [reason.id for reason in found.unmet] == ["income_basic"]
+    with_five = evaluate({"household_income_eur": Money.exactly(66000), "dependent_children": 5,
+                          "other_household_students": 0}, rule, AS_OF)  # fmt: skip
+    assert [reason.id for reason in with_five.unmet] == ["income_basic", "income_4_children"]
 
 
 # --- Random answers ------------------------------------------------------------------------------
