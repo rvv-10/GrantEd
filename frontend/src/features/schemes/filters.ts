@@ -3,9 +3,10 @@ import type { ListedScheme } from '../../services/api'
 import { kindOf, type Kind } from '../../kinds'
 import { mainWindow, standing, type Standing, type State } from '../../words'
 
-/** '' means "any". The kind of support isn't here, because it's in the address. */
+/** '' means "any". */
 export type Filters = {
   search: string
+  kind: Kind | null
   status: State | ''
   sort: 'soonest' | 'closing' | 'name'
   onlySaved: boolean
@@ -16,6 +17,7 @@ export type Filters = {
 
 export const NO_FILTERS: Filters = {
   search: '',
+  kind: null,
   status: '',
   sort: 'soonest',
   onlySaved: false,
@@ -63,8 +65,13 @@ const ALSO: Record<string, string> = {
   tud: 'technological',
 }
 
+type Searched = Pick<
+  ListedScheme,
+  'name' | 'description' | 'provider' | 'category' | 'jurisdiction'
+>
+
 /** Every word has to start a word of the scheme, so "rent" doesn't find "parent". */
-export function matchesSearch(scheme: ListedScheme, search: string): boolean {
+export function matchesSearch(scheme: Searched, search: string): boolean {
   const { name, description, provider, category, jurisdiction } = scheme
   const text = [name, description, provider, CATEGORIES[category], JURISDICTIONS[jurisdiction]]
   const found = words(text.join(' '))
@@ -74,7 +81,13 @@ export function matchesSearch(scheme: ListedScheme, search: string): boolean {
     .every((term) => isFound(term) || (Object.hasOwn(ALSO, term) && isFound(ALSO[term])))
 }
 
-export type Placed = { scheme: ListedScheme; standing: Standing; closes: string | null }
+/** What the filters need. Results have no `may_fit`, because the engine has already judged them. */
+export type Filterable = Searched & { id: string; may_fit?: ListedScheme['may_fit'] }
+export type Placed<Scheme extends Filterable = ListedScheme> = {
+  scheme: Scheme
+  standing: Standing
+  closes: string | null
+}
 
 /** Each scheme with where it is in its year, which the filters, the order and the cards all need. */
 export function place(schemes: ListedScheme[], now: string): Placed[] {
@@ -85,13 +98,12 @@ export function place(schemes: ListedScheme[], now: string): Placed[] {
   }))
 }
 
-export function applyFilters(
-  placed: Placed[],
+export function applyFilters<Item extends Placed<Filterable>>(
+  placed: Item[],
   filters: Filters,
-  kind: Kind | null = null,
   saved: ReadonlySet<string> = new Set(),
-): Placed[] {
-  const { search, status, sort, onlySaved, jurisdiction, college, level } = filters
+): Item[] {
+  const { search, kind, status, sort, onlySaved, jurisdiction, college, level } = filters
   const shown = placed.filter(
     ({ scheme, standing: { state } }) =>
       matchesSearch(scheme, search) &&
@@ -99,14 +111,14 @@ export function applyFilters(
       (!status || state === status) &&
       (!onlySaved || saved.has(scheme.id)) &&
       (!jurisdiction || scheme.jurisdiction === jurisdiction) &&
-      (!college || scheme.may_fit.college.includes(college)) &&
-      (!level || scheme.may_fit.study_level.includes(level)),
+      (!college || scheme.may_fit?.college.includes(college)) &&
+      (!level || scheme.may_fit?.study_level.includes(level)),
   )
   if (sort === 'name') {
     return shown.toSorted((one, other) => one.scheme.name.localeCompare(other.scheme.name))
   }
   // What has closed is no use to someone in a hurry, so it goes last. So does a missing date.
-  const order = ({ standing: { state }, closes }: Placed) =>
+  const order = ({ standing: { state }, closes }: Item) =>
     `${Number(state === 'closed')}${closes ?? '9'}`
   return shown.toSorted((one, other) => order(one).localeCompare(order(other)))
 }

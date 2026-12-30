@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Link } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import { Icon, KindIcon } from '../../components/Icon'
 import { Notched } from '../../components/Notched'
 import { kindOf, KINDS } from '../../kinds'
@@ -10,10 +10,20 @@ import styles from './SchemeCard.module.css'
 
 /** What a card needs, whether it comes from the list or from the results. */
 export type CardScheme = Pick<ListedScheme, 'id' | 'name' | 'category' | 'benefit_type' | 'amounts'>
-type Props = { scheme: CardScheme; standing: Standing; from?: string; children?: ReactNode }
+type Props = { scheme: CardScheme; standing: Standing; children?: ReactNode }
 
-/** One scheme as a panel. `from` is the list's address, so "All schemes" can lead back to it. */
-export function SchemeCard({ scheme, standing, from, children }: Props) {
+/** A link that remembers the page it's on, so the scheme's page can lead back to it. */
+export function SchemeLink({ scheme: { id, name } }: { scheme: Pick<CardScheme, 'id' | 'name'> }) {
+  const { pathname, search } = useLocation()
+  return (
+    <Link to={`/schemes/${id}`} state={{ from: pathname + search }}>
+      {name}
+    </Link>
+  )
+}
+
+/** One scheme as a panel. */
+export function SchemeCard({ scheme, standing, children }: Props) {
   const { state, first, second } = standing
   const kind = kindOf(scheme)
   const surface = state === 'soon' ? 'petrol' : state === 'closed' ? 'pane' : 'frost'
@@ -27,9 +37,7 @@ export function SchemeCard({ scheme, standing, from, children }: Props) {
       <p className={styles.amount}>{headline(scheme)}</p>
       <p className={styles.print}>{smallPrint(scheme)}</p>
       <h3>
-        <Link to={`/schemes/${scheme.id}`} state={{ from }}>
-          {scheme.name}
-        </Link>
+        <SchemeLink scheme={scheme} />
       </h3>
       {children}
       <p className={styles.standing}>
@@ -49,22 +57,14 @@ export function SchemeCard({ scheme, standing, from, children }: Props) {
 }
 
 /** The same schemes in short, for the ones that have closed. */
-export function SchemeLines({
-  items,
-  from,
-}: {
-  items: { scheme: CardScheme; standing: Standing }[]
-  from?: string
-}) {
+export function SchemeLines({ items }: { items: { scheme: CardScheme; standing: Standing }[] }) {
   return (
     <ul role="list" className={styles.lines}>
       {items.map(({ scheme, standing }) => (
         <li key={scheme.id}>
           <KindIcon kind={kindOf(scheme)} />
           <h3>
-            <Link to={`/schemes/${scheme.id}`} state={{ from }}>
-              {scheme.name}
-            </Link>
+            <SchemeLink scheme={scheme} />
           </h3>
           <p>{headline(scheme)}</p>
           <p className={styles.date}>

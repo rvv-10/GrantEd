@@ -118,6 +118,40 @@ def test_a_missing_answer_is_asked_for_by_name(client: TestClient) -> None:
     assert "citizenship" not in grant["questions"]
 
 
+def test_the_lines_match_the_rule_on_the_schemes_page(preview: TestClient) -> None:
+    """The website reads the two side by side, so one that's missing would shift all the others."""
+
+    def fits(items: list[dict], lines: list[dict]) -> bool:
+        return len(items) == len(lines) and all(
+            fits(item.get("items", []), line["lines"])
+            for item, line in zip(items, lines, strict=True)
+        )
+
+    for answers in ({}, STUDENT, {**STUDENT, "college": "other"}):
+        for result in preview.post(URL, json=answers).json()["results"]:
+            scheme = preview.get(f"/api/v1/schemes/{result['scheme_id']}").json()
+            (version,) = [v for v in scheme["versions"] if v["year"] == result["year"]]
+            (rule,) = [r["rule"] for r in version["rules"] if r["claimant"] == result["claimant"]]
+            assert fits(rule["items"] if rule.get("kind") == "all" else [rule], result["lines"])
+            marks = {line["mark"] for line in result["lines"]}
+            assert ("no" in marks) == (result["group"] == "not_matched")
+            assert (marks == {"yes"}) == (result["group"] == "likely_eligible")
+            assert ("open" in marks and "no" not in marks) == bool(result["questions"])
+
+
+def test_a_line_is_open_only_while_an_answer_would_settle_it(client: TestClient) -> None:
+    def mark(answers: dict) -> str:
+        fund = assess(client, answers)["SCH-ROI-SAF"]
+        (version,) = client.get("/api/v1/schemes/SCH-ROI-SAF").json()["versions"]
+        (rule,) = version["rules"]
+        places = [item.get("id") for item in rule["rule"]["items"]]
+        return fund["lines"][places.index("college_takes_part")]["mark"]
+
+    assert mark({}) == "open"
+    assert mark(STUDENT) == "yes"
+    assert mark({**STUDENT, "college": "other"}) == "ask"  # GrantEd doesn't know, so they'd ask
+
+
 def test_an_unknown_college_is_a_check_and_not_a_question(client: TestClient) -> None:
     other = assess(client, {**STUDENT, "college": "other"})["SCH-ROI-SAF"]
     assert other["questions"] == []

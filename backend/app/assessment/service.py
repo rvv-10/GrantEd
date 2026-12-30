@@ -10,10 +10,17 @@ from datetime import date
 
 from sqlalchemy.orm import Session
 
-from app.assessment.schemas import Assessment, Group, MoneyPage, Reason, Result
-from app.eligibility.evaluate import Evaluation, Explanation, Profile, evaluate, fields_used
+from app.assessment.schemas import Assessment, Group, Line, MoneyPage, Reason, Result
+from app.eligibility.evaluate import (
+    Evaluation,
+    Explanation,
+    Outcome,
+    Profile,
+    evaluate,
+    fields_used,
+)
 from app.eligibility.operators import Money
-from app.eligibility.rules import Node, parse_rule
+from app.eligibility.rules import AllNode, Node, parse_rule
 from app.eligibility.truth import Truth
 from app.institutions import repository as institutions
 from app.institutions.service import college_facts, money_page
@@ -93,6 +100,7 @@ def assess(session: Session, answers: Profile, as_of: date, *, preview: bool) ->
             scheme,
             version,
             claimant,
+            tree,
             found,
             known,
             near_limit=is_just_over(profile, tree, found, as_of),
@@ -167,6 +175,7 @@ def describe(
     scheme: Scheme,
     version: SchemeVersion,
     claimant: str,
+    tree: Node,
     found: Evaluation,
     known: Known,
     *,
@@ -200,6 +209,7 @@ def describe(
         ),
         met=write_reasons(found.met, known.links),
         unmet=write_reasons(found.unmet, known.links),
+        lines=write_lines(tree, found.outcome, college_known=known.college),
         windows=[window for version_id, window in known.windows if version_id == version.id],
         closes_rule=version.closes_rule,
         late_applications=version.late_applications,
@@ -212,6 +222,20 @@ def describe(
         verified_on=version.verified_on,
         published=version.publication_status == "published",
     )
+
+
+def write_lines(tree: Node, outcome: Outcome, *, college_known: bool) -> list[Line]:
+    """One for each thing that has to be true, as the scheme's page lists them."""
+
+    def write(node: Outcome) -> Line:
+        if node.result is Truth.UNKNOWN:
+            asks = questions_to_ask(node.missing, college_known=college_known)
+            mark = "open" if asks else "ask"
+        else:
+            mark = "yes" if node.result is Truth.TRUE else "no"
+        return Line(mark=mark, lines=[write(item) for item in node.items])
+
+    return [write(item) for item in (outcome.items if isinstance(tree, AllNode) else [outcome])]
 
 
 def write_reasons(reasons: Iterable[Explanation], links: dict[str, Source]) -> list[Reason]:

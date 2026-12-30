@@ -468,6 +468,10 @@
     margin-top: auto;
   }
 
+  .narrow .only {
+    margin-top: var(--room);
+  }
+
   .narrow .undated ul {
     margin-top: 0.5rem;
   }

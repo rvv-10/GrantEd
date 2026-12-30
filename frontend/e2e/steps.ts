@@ -68,6 +68,13 @@ export async function start(page: Page) {
   await expect(title(page)).toHaveText(/^Which college/)
 }
 
+/** Everything that's folded, at once, so it can be read and checked. */
+export async function openAll(page: Page) {
+  await page
+    .locator('main details')
+    .evaluateAll((folds: HTMLDetailsElement[]) => folds.forEach((fold) => (fold.open = true)))
+}
+
 /** axe finds what a rule can find. It isn't proof on its own (frontend/README.md). */
 export async function expectNoKnownProblems(page: Page) {
   const { violations } = await new AxeBuilder({ page }).analyze()

@@ -4,30 +4,30 @@ import { KIND_CODES, kindOf, KINDS, type Kind } from '../../kinds'
 import { COLLEGES, JURISDICTIONS, LEVELS } from '../../labels'
 import type { ListedScheme } from '../../services/api'
 import { countHidden, type Filters } from './filters'
-import { useFilters } from './FiltersProvider'
 import styles from './SchemeFilters.module.css'
 import { useSaved } from './SavedProvider'
 
 type Props = {
-  schemes: ListedScheme[]
-  kind: Kind | null
-  onKind: (kind: Kind | null) => void
+  schemes: Pick<ListedScheme, 'category'>[]
+  filters: Filters
+  onChange: (filters: Filters) => void
+  isShort?: boolean // for results: the answers already say which college and level
 }
 
 /** The list changes as they choose, so there's no button to press. Nothing is sent anywhere. */
-export function SchemeFilters({ schemes, kind, onKind }: Props) {
-  const [filters, setFilters] = useFilters()
+export function SchemeFilters({ schemes, filters, onChange, isShort }: Props) {
   const { saved } = useSaved()
   const [isOpen, setIsOpen] = useState(false)
   const more = useId()
-  const change = (changed: Partial<Filters>) => setFilters({ ...filters, ...changed })
+  const change = (changed: Partial<Filters>) => onChange({ ...filters, ...changed })
+  const { kind } = filters
   const used = new Set(schemes.map(kindOf))
   const kinds = KIND_CODES.filter((code) => used.has(code))
   const hidden = countHidden(filters)
 
   return (
     <search className={`panel pane ${styles.filters}`}>
-      <div className={styles.first}>
+      <div className={`${styles.first} ${isShort ? styles.short : ''}`}>
         <label className={styles.search}>
           <Icon sign="search" />
           <span className="visually-hidden">Search schemes</span>
@@ -39,13 +39,15 @@ export function SchemeFilters({ schemes, kind, onKind }: Props) {
             onChange={(event) => change({ search: event.target.value })}
           />
         </label>
-        <Choice
-          label="Type"
-          className={styles.type}
-          value={kind ?? ''}
-          options={[['', 'All types'], ...kinds.map((code) => [code, KINDS[code].name] as const)]}
-          onChange={(code) => onKind((code || null) as Kind | null)}
-        />
+        {!isShort && (
+          <Choice
+            label="Type"
+            className={styles.type}
+            value={kind ?? ''}
+            options={[['', 'All types'], ...kinds.map((code) => [code, KINDS[code].name] as const)]}
+            onChange={(code) => change({ kind: (code || null) as Kind | null })}
+          />
+        )}
         <Choice
           label="Status"
           isLabelHidden
@@ -86,22 +88,24 @@ export function SchemeFilters({ schemes, kind, onKind }: Props) {
             key={code}
             type="button"
             aria-pressed={kind === code}
-            onClick={() => onKind(kind === code ? null : code)}
+            onClick={() => change({ kind: kind === code ? null : code })}
           >
             <KindIcon kind={code} />
             {KINDS[code].name}
           </button>
         ))}
-        <button
-          type="button"
-          className={styles.more}
-          aria-expanded={isOpen}
-          aria-controls={more}
-          onClick={() => setIsOpen(!isOpen)}
-        >
-          More filters{hidden > 0 && ` (${hidden} on)`}
-          <Icon sign="down" size={18} />
-        </button>
+        {!isShort && (
+          <button
+            type="button"
+            className={styles.more}
+            aria-expanded={isOpen}
+            aria-controls={more}
+            onClick={() => setIsOpen(!isOpen)}
+          >
+            More filters{hidden > 0 && ` (${hidden} on)`}
+            <Icon sign="down" size={18} />
+          </button>
+        )}
       </fieldset>
       <div id={more} className={styles.fold} hidden={!isOpen}>
         <Choice

@@ -33,11 +33,11 @@
 }
 
 .scrolls thead th {
-  border-bottom-color: var(--line-strong);
+  border-bottom-color: var(--muted);
 }
 
 .soft {
   display: block;
-  color: var(--ink-soft);
+  color: var(--muted);
   font-weight: 400;
 }

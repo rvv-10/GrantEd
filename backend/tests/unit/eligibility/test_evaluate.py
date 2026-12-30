@@ -150,6 +150,19 @@ def test_nothing_stands_in_the_way_while_an_answer_is_missing() -> None:
     assert (found.result, ids(found.met), ids(found.unmet)) == (U, ["c"], [])
 
 
+def test_the_outcome_keeps_the_shape_of_the_rule() -> None:
+    rule = {"all": [yes("a"), {"any": [yes("b"), yes("c"), manual("m")]}, {"not": yes("d")}]}
+    outcome = judge(rule, a=True, b=False).outcome
+    first, choice, last = outcome.items
+    assert (outcome.result, outcome.missing) == (U, ("c", "d"))
+    assert (first.result, first.missing, first.items) == (T, (), ())
+    assert [item.result for item in choice.items] == [F, U, U]
+    assert choice.missing == ("c",)
+    assert (last.result, last.items[0].missing) == (U, ("d",))
+    settled = judge(rule, a=True, b=True).outcome.items[1]
+    assert (settled.result, settled.missing) == (T, ())  # "c" can't change it now
+
+
 def test_an_explanation_never_holds_the_answer() -> None:
     income = {
         "condition": {

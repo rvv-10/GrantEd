@@ -523,6 +523,20 @@ export interface components {
          * @enum {string}
          */
         Jurisdiction: "ROI" | "NI";
+        /**
+         * Line
+         * @description How one line of a scheme's rules came out for this student.
+         */
+        Line: {
+            /**
+             * Mark
+             * @description `ask`: the provider settles it. `open`: an answer would
+             * @enum {string}
+             */
+            mark: "yes" | "no" | "ask" | "open";
+            /** Lines */
+            lines: components["schemas"]["Line"][];
+        };
         /** ListedScheme */
         ListedScheme: {
             /** Id */
@@ -914,6 +928,11 @@ export interface components {
              * @description Conditions behind a no, or behind needing an exception. If there were several ways in, the closest
              */
             unmet: components["schemas"]["Reason"][];
+            /**
+             * Lines
+             * @description The rule from GET /schemes/{scheme_id}, line by line and in its order. If the whole rule is one requirement or one choice, it's a single line
+             */
+            lines: components["schemas"]["Line"][];
             /** Windows */
             windows: components["schemas"]["Window"][];
             /** Closes Rule */

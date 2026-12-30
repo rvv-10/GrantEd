@@ -7,10 +7,12 @@ import { Outside } from '../../components/Outside'
 import { PageHeading } from '../../components/PageHeading'
 import { Photo, type PhotoName } from '../../components/Photo'
 import { kindOf, KINDS, type Kind } from '../../kinds'
-import type { SchemeDetail, Version } from '../../services/api'
+import type { Result, SchemeDetail, Version } from '../../services/api'
 import { date, headline, smallPrint, standing, today } from '../../words'
+import { useProgress } from '../assessment/AssessmentProvider'
 import { DateRibbon } from './DateRibbon'
 import { Details } from './Details'
+import { HowItFits } from './HowItFits'
 import { Payments } from './Payments'
 import { Requirements } from './Requirements'
 import { SaveButton } from './SavedProvider'
@@ -21,12 +23,15 @@ export function SchemePage() {
   const scheme = useLoaderData<SchemeDetail>()
   const { state } = useLocation()
   const [newest, ...earlier] = scheme.versions
+  const [{ results }] = useProgress()
+  const from: string = state?.from ?? '/results'
+  const back = from.startsWith('/results') && !results ? '/schemes' : from // reloading clears them
   const valued = { ...scheme, amounts: newest.amounts }
 
   return (
     <article>
-      <Link to={`/schemes${state?.from ?? ''}`} className={styles.back}>
-        <Icon sign="back" /> All schemes
+      <Link to={back} className={styles.back}>
+        <Icon sign="back" /> {back.startsWith('/results') ? 'My results' : 'All schemes'}
       </Link>
       {!scheme.published && (
         <p className={`preview ${styles.preview}`}>
@@ -113,6 +118,12 @@ function NextSteps({ scheme, version }: YearProps) {
 
 function Year({ scheme, version }: YearProps) {
   const { rules, facts } = version
+  const [{ results }] = useProgress()
+  const mine = (results?.results ?? []).filter(
+    (result) => result.scheme_id === scheme.id && result.year === version.year,
+  )
+  const resultFor = (claimant: Result['claimant']) =>
+    mine.find((result) => result.claimant === claimant)
   const who = useId()
   const what = useId()
   return (
@@ -127,7 +138,8 @@ function Year({ scheme, version }: YearProps) {
                 {claimant === 'parent' ? 'If a parent claims it' : 'If you claim it yourself'}
               </h3>
             )}
-            <Requirements of={rule} facts={facts} />
+            <HowItFits result={resultFor(claimant)} />
+            <Requirements of={rule} facts={facts} marks={resultFor(claimant)?.lines} />
           </Fragment>
         ))}
       </section>

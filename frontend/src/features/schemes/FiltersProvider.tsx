@@ -1,7 +1,9 @@
 import { createContext, useContext, useState, type ReactNode } from 'react'
 import { NO_FILTERS, type Filters } from './filters'
 
-const Context = createContext<[Filters, (filters: Filters) => void] | null>(null)
+type Both = Record<'schemes' | 'results', Filters>
+
+const Context = createContext<[Both, (both: Both) => void] | null>(null)
 
 /**
  * Keeps the filters while a student opens a scheme and comes back. Like the answers, they're only
@@ -9,11 +11,14 @@ const Context = createContext<[Filters, (filters: Filters) => void] | null>(null
  * log and the browser's history would keep it.
  */
 export function FiltersProvider({ children }: { children: ReactNode }) {
-  return <Context value={useState(NO_FILTERS)}>{children}</Context>
+  const both = useState<Both>({ schemes: NO_FILTERS, results: NO_FILTERS })
+  return <Context value={both}>{children}</Context>
 }
 
-export function useFilters() {
+/** The list of schemes and the results each have their own. */
+export function useFilters(of: keyof Both) {
   const context = useContext(Context)
   if (!context) throw new Error('useFilters needs a FiltersProvider above it')
-  return context
+  const [both, setBoth] = context
+  return [both[of], (filters: Filters) => setBoth({ ...both, [of]: filters })] as const
 }

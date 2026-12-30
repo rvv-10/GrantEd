@@ -85,8 +85,8 @@ test('a kind of support works together with a search', () => {
 })
 
 function found(chosen: Partial<Filters>, kind: Kind | null = null) {
-  const filters = { ...NO_FILTERS, ...chosen }
-  const shown = applyFilters(place(BOTH, '2026-12-30'), filters, kind, new Set(['SCH-B']))
+  const filters = { ...NO_FILTERS, ...chosen, kind }
+  const shown = applyFilters(place(BOTH, '2026-12-30'), filters, new Set(['SCH-B']))
   return shown.map(({ scheme }) => scheme.id).toSorted()
 }
 

@@ -31,6 +31,15 @@ class Reason(Requirement):
     result: Literal["TRUE", "FALSE", "UNKNOWN"]
 
 
+class Line(BaseModel):
+    """How one line of a scheme's rules came out for this student."""
+
+    mark: Literal["yes", "no", "ask", "open"] = Field(
+        description="`ask`: the provider settles it. `open`: an answer would"
+    )
+    lines: list["Line"]
+
+
 class Result(BaseModel):
     """One scheme, in one year, for one kind of claimant."""
 
@@ -56,6 +65,10 @@ class Result(BaseModel):
     unmet: list[Reason] = Field(
         description="Conditions behind a no, or behind needing an exception. If there were several "
         "ways in, the closest"
+    )
+    lines: list[Line] = Field(
+        description="The rule from GET /schemes/{scheme_id}, line by line and in its order. If "
+        "the whole rule is one requirement or one choice, it's a single line"
     )
     windows: list[Window]
     closes_rule: str | None
