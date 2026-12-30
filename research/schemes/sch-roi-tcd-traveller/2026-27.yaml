@@ -12,7 +12,23 @@ valid_source:
   source: SRC-SUSI-LATE
   locator: Opening sentence
   quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
-verification_status: researching
+verification_status: verified
+verification:
+  verified_by: claude
+  verified_on: 2026-12-30
+  judgements:
+    - about: [valid dates]
+      decision: >-
+        Trinity doesn't give its year's first and last day, so these are SUSI's months for 2026/27.
+        They only decide which year the record is for.
+    - about: [closing dates]
+      decision: >-
+        The Calendar says the end of October of a student's first year. For students who started in
+        2026/27, that's 31 October 2026.
+    - about: [first_year]
+      decision: >-
+        The Calendar says that students "should" get in touch in their first year. It doesn't say
+        that later is too late, so it's a check, and nobody is told no.
 publication_status: unpublished
 questions: []
 
@@ -78,3 +94,13 @@ rules:
             locator: Gisele Schmidt Scholars Fund for Travellers
             quote: "an undergraduate or postgraduate student from the Traveller community studying in Trinity College"
             note: GrantEd never asks about ethnicity, so it's something to check yourself.
+        - manual:
+            id: first_year
+            kind: check
+            plain_english: >-
+              You're starting your course this year. Trinity says to get in touch by the end of October
+              of your first year, so ask them if that has passed.
+            basis: official
+            source: SRC-TCD-CAL-PRIZES
+            locator: Gisele Schmidt Scholars Fund for Travellers
+            quote: "by the end of October during the year in which he/she begins their course of study in Trinity"

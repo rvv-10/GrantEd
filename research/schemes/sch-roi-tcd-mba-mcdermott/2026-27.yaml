@@ -13,7 +13,26 @@ valid_source:
   source: SRC-SUSI-LATE
   locator: Opening sentence
   quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
-verification_status: researching
+verification_status: verified
+verification:
+  verified_by: claude
+  verified_on: 2026-12-30
+  judgements:
+    - about: [valid dates]
+      decision: >-
+        Trinity doesn't give its year's first and last day, so these are SUSI's months for 2026/27.
+        They only decide which year the record is for.
+    - about: [postgraduate]
+      decision: >-
+        An MBA is a master's degree, so an undergraduate gets a no.
+    - about: [amounts]
+      decision: >-
+        The terms say that awards for the two part-time MBAs are paid half each year. The page
+        doesn't say that beside the amount, so the record does.
+    - about: [entrepreneur]
+      decision: >-
+        The page says "resident in Ireland" and doesn't say if that takes in Northern Ireland. So
+        it's a check, and nobody is told no because of it.
 publication_status: unpublished
 questions: []
 
@@ -50,7 +69,8 @@ amounts:
     frequency: one_off
     effective_from: 2026-09-01
     effective_to: 2027-05-31
-    calculation_note: Taken off your MBA fees for 2027/28.
+    calculation_note: >-
+      Taken off your MBA fees from 2027/28. On a part-time MBA, half comes off each of the two years.
     source: SRC-TCD-MBA-MCDERMOTT
     locator: Opening section
     quote: "Four scholarships, valued at €15,000 each, are available."

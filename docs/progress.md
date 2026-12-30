@@ -109,14 +109,14 @@ The owner asked for DCU, TU Dublin and Maynooth funding in v1.0, then approved a
   - [x] TU Dublin: 56 awards screened, 24 recorded (29 Dec). One draft was dropped, because its last call was for 2025/26
 - [x] Uversity verified (29 Dec): its page can now be read directly, a week after the first read
 - [x] The DCU Educational Trust's and NUI's own sites read (29 Dec): 32 awards that were only a name are now explained, and 3 more schemes recorded. DCU's list is down from 103 awards needing evidence to 73
-- [ ] Trinity College Dublin, added by the owner on 29 Dec, with the same process as the other three:
+- [x] Trinity College Dublin, added by the owner on 29 Dec, with the same process as the other three:
   - [x] Added as a college, with the four national funds it takes part in (29 Dec)
   - [x] Its funding pages and its Calendar read, and 93 entries screened (29 Dec). Two of them group about 365 small prizes and postgraduate awards
-  - [x] 42 awards recorded, and the 10-item checklist filled (29 Dec). None is verified
-- [ ] Second read of every new page, at least 24 hours after the first, then verification
+  - [x] 42 awards recorded, and the 10-item checklist filled (29 Dec). A 43rd, the Irish School of Ecumenics Trust scholarships, was added on 30 Dec
+- [x] Second read of every new page, at least 24 hours after the first, then verification
   - [x] The three pages on Student Finance NI's fees-only loan (30 Dec). `SCH-NI-TFL` 2026-27 is verified again, with the new rule
   - [x] DCU, Maynooth, TU Dublin, NUI and SUSI's postgraduate grants: 165 pages (30 Dec). 71 records verified: 16, 27, 24, 2 and 2
-  - [ ] Trinity: 66 pages, from 22:30 UTC on 30 Dec
+  - [x] Trinity: 66 pages (30 Dec). 42 of its 43 records verified. The Reid award waits for an answer to Q-011
 - [ ] Ask what a student studies. Most of the new awards are for one subject, so "Could fit" is still too wide: a nursing student at TU Dublin sees engineering awards
 
 ### Audit fixes (owner's go-ahead, 30 Dec)
@@ -146,9 +146,9 @@ A read-only audit looked at the site as a real student would. The owner answered
 
 | Component | Status |
 | --- | --- |
-| Research database | Implemented as Git registers and validated in CI: 356 sources, 132 version files (131 schemes), 133 schemes in the inventory. 88 version files are verified by Claude (ADR 0010). Of the other 44, Trinity's 42 wait for their second read, `SCH-ROI-RTC` 2027 for Revenue's 2027 claim page, and `SCH-ROI-SAA` for a page only the owner can save. Nothing is published |
+| Research database | Implemented as Git registers and validated in CI: 356 sources, 133 version files (132 schemes), 134 schemes in the inventory. 130 version files are verified by Claude (ADR 0010). Of the other three, `SCH-ROI-TCD-REID` waits for an answer from Trinity (Q-011), `SCH-ROI-RTC` 2027 for Revenue's 2027 claim page, and `SCH-ROI-SAA` for a page only the owner can save. Nothing is published |
 | Data model | Implemented and tested (Days 9–10): 12 tables, two migrations that can be undone, and a loader that fills them from `research/` |
-| Eligibility engine | Implemented and tested (Day 11): rule models, operators, money bands and `evaluate`, checked against all 135 recorded rule trees, each with its own example students (Day 36) |
+| Eligibility engine | Implemented and tested (Day 11): rule models, operators, money bands and `evaluate`, checked against all 136 recorded rule trees, each with its own example students (Day 36) |
 | API | Implemented and tested: health check (Day 8), `POST /api/v1/eligibility/evaluate` (Day 12), `GET /api/v1/schemes` and `/schemes/{id}` (Day 13), `POST /api/v1/eligibility/questions` (Day 16), and `GET /api/v1/admin/review` (Days 31–32). Read-only, with no answer in any log or query |
 | Frontend | Home page and error pages (Day 15), the questionnaire (Day 16), the results, with reasons, deadlines, amounts and sources (Days 17–18), and the schemes, with search, filters and a page each (Day 19). Reviewed for phones, keyboard and screen readers (Day 20). Implemented and tested, also end to end in a real browser (Day 21). The new design is on every page (30 Dec) |
 | Source checker | Implemented and tested, and run once by hand against the 94 pages it can read (29 Dec). The first run on GitHub opened [issue 61](https://github.com/rvv-10/GrantEd/issues/61), with the same three pages |
@@ -181,7 +181,7 @@ _None yet._
 
 ## Technical debt
 
-- With 88 records verified, the reply with the results is 150 to 210 KB for a student at one of the new colleges, or 21 to 27 KB once Caddy compresses it (30 Dec). With no answers at all it's 368 KB, or 53 KB. Measure again after Trinity.
+- With 130 records verified, the reply with the results is about 240 KB for a Trinity student, or 29 KB compressed (30 Dec). With no answers at all it's 486 KB, or 69 KB. Asking what a student studies should make it smaller.
 - The website has been tested with one screen reader, Orca on Linux. NVDA, VoiceOver, TalkBack and a real phone are still to do before launch (Week 6).
 
 - Rent Tax Credit 2027 can't be verified yet: its application method is `not_researched`, because Revenue's claim page covers 2026 only. Re-check in January. The amounts are law, but Revenue's amount page hadn't been updated on 23 Dec.
@@ -191,6 +191,20 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-30 (Trinity verified)
+- **Checked:** Trinity's 66 pages, more than 24 hours after the first read. None had changed, and every quote we rely on is still there
+- **Verified:** 42 records, after reading each one against its pages again, with a written judgement for every interpretation. 130 of 133 are verified now. Nothing is published
+- **Added:** the Irish School of Ecumenics Trust scholarships, €2,000 on each of four master's courses. They were logged as "named, with no rules", but the rules are on another Trinity page that we had already read
+- **Fixed in the records:**
+  - The Constantia Maxwell scholarship left out law's own conditions and religion's own closing date
+  - The fund for Travellers didn't say that Trinity expects to hear from you in your first year
+  - The sanctuary scholarship didn't say that it isn't open at the deportation stage
+  - Five MBA awards didn't say that half is paid each year on a part-time MBA
+- **Still open:** the Reid award (Q-011). Trinity's own pages give €9,000 and €6,000, so nothing can settle it but Trinity
+- **Seen in the results:** a Trinity student gets 55 schemes, and the first few include awards for religion and law students, whatever they study
+- **Learned:** why the second read is worth doing when no page has changed: every gap we found was in our own records
+- **Next task:** ask what a student studies, so awards for other subjects are left out
 
 ### 2026-12-30 (71 records verified)
 - **Checked:** the 165 pages of DCU, Maynooth, TU Dublin, NUI and SUSI's postgraduate grants, more than 24 hours after the first read. Every quote we rely on is still there. 34 pages had changed, and none in a fact: a "last updated" label, a menu, and a new list of questions about a PhD award

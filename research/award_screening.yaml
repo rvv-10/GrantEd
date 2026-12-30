@@ -6722,18 +6722,20 @@ awards:
         quote: "Applications for 2024/25 are now closed."
 
   - id: tcd-ise
-    name: "ISE Trust scholarships"
+    name: "Irish School of Ecumenics Trust Scholarships"
     institution: INST-ROI-TCD
     level: pg
-    amount: "not_stated"
-    ni: unclear
-    roi: unclear
-    decision: needs_evidence
-    why: Named, with no rules.
+    amount: "€2,000 (four)"
+    ni: open_to_all
+    roi: open_to_all
+    decision: include
+    why: >-
+      Recorded as SCH-ROI-TCD-ISE. The Trust's own page gives no rules, but the religion school's page
+      does. No residence or nationality rule is given.
     evidence:
-      - source: SRC-TCD-ISE
-        locator: "Trust Scholarships and Prizes"
-        quote: "The Trust supports student life in ISE through the provision of scholarships"
+      - source: SRC-TCD-RELIGION-PG
+        locator: "Irish School of Ecumenics Trust Scholarships"
+        quote: "All full-time applicants with an unconditional offer will be considered and the decisions will be made on academic merit."
 
   - id: tcd-empower
     name: "Trinity EMPOWER Government of Ireland PhD Scholarships"

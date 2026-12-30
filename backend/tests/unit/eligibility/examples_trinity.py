@@ -154,6 +154,7 @@ EXAMPLES: Examples = {
         ({"study_level": "undergraduate"}, NO),
         (PART_TIME, FITS),
     ),
+    **award("ise", MASTERS, *FULL_TIME_MASTERS, ({"fee_status": "international"}, FITS)),
     # The MBA. All but one take full-time and part-time students.
     **award("mba-merit", MASTERS, *NEW_POSTGRADUATES, (PART_TIME, FITS)),
     **award("mba-30club", MASTERS | A_WOMAN, *NEW_POSTGRADUATES, *WOMEN_ONLY, (PART_TIME, FITS)),

@@ -1,0 +1,130 @@
+# Irish School of Ecumenics Trust Scholarships (Trinity), academic year 2026/27. Drafted by Claude on
+# 2026-12-30 (ADR 0005). The page also has one for a PhD or M.Litt., which GrantEd leaves out for
+# now. It doesn't give the year's first and last day, so the dates are SUSI's. That is an
+# interpretation.
+
+scheme: SCH-ROI-TCD-ISE
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: verified
+verification:
+  verified_by: claude
+  verified_on: 2026-12-30
+  judgements:
+    - about: [valid dates]
+      decision: >-
+        Trinity doesn't give its year's first and last day, so these are SUSI's months for 2026/27.
+        They only decide which year the record is for.
+    - about: [postgraduate]
+      decision: >-
+        An MPhil is a postgraduate degree, so an undergraduate gets a no.
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-TCD-RELIGION-PG
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: Courses that started in 2026/27
+      opens: not_stated
+      closes: 2026-07-24
+      basis: official
+      source: SRC-TCD-RELIGION-PG
+      locator: Irish School of Ecumenics Trust Scholarships
+      quote: "The closing date for all ISE scholarships is 24 July 2026."
+  method: There's no form. Accept your offer by the date, and you're considered.
+  method_source:
+    source: SRC-TCD-RELIGION-PG
+    locator: Irish School of Ecumenics Trust Scholarships
+    quote: "There is no application form for ISE scholarships. All incoming students who have accepted a firm offer by 24th July 2026 will be considered."
+  url: https://www.tcd.ie/religion/postgraduate-scholarships/
+  required_documents: not_stated
+
+amounts:
+  - component: scholarship
+    amount: 2000
+    amount_type: exact
+    currency: EUR
+    benefit_type: scholarship
+    paid_to: student
+    frequency: one_off
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    calculation_note: One is given on each of the four courses.
+    source: SRC-TCD-RELIGION-PG
+    locator: Irish School of Ecumenics Trust Scholarships
+    quote: "International Peace Studies M.Phil. (IPS) - €2,000 (1 scholarship)"
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_trinity
+            plain_english: You're studying at Trinity College Dublin, or you will be.
+            field: college
+            operator: equals
+            value: tcd
+            basis: official
+            source: SRC-TCD-RELIGION-PG
+            locator: Irish School of Ecumenics Trust Scholarships
+            quote: "All full-time applicants with an unconditional offer will be considered"
+        - condition:
+            id: postgraduate
+            plain_english: You're a postgraduate.
+            field: study_level
+            operator: equals
+            value: postgraduate
+            basis: interpretation
+            source: SRC-TCD-RELIGION-PG
+            locator: Irish School of Ecumenics Trust Scholarships
+            quote: "International Peace Studies M.Phil. (IPS) - €2,000 (1 scholarship)"
+            note: An MPhil is a postgraduate degree.
+        - condition:
+            id: full_time
+            plain_english: You're a full-time student.
+            field: study_mode
+            operator: equals
+            value: full_time
+            basis: official
+            source: SRC-TCD-RELIGION-PG
+            locator: Irish School of Ecumenics Trust Scholarships
+            quote: "All full-time applicants with an unconditional offer will be considered"
+        - condition:
+            id: first_year
+            plain_english: You're in, or about to start, the first year of your course.
+            field: is_first_year
+            operator: equals
+            value: true
+            basis: official
+            source: SRC-TCD-RELIGION-PG
+            locator: Irish School of Ecumenics Trust Scholarships
+            quote: "All incoming students who have accepted a firm offer by 24th July 2026 will be considered."
+        - manual:
+            id: course
+            kind: check
+            plain_english: >-
+              Your course is the MPhil in International Peace Studies, Conflict Resolution and
+              Reconciliation, Contextual Theologies and Interfaith Relations, or Theology and Social
+              Justice.
+            basis: official
+            source: SRC-TCD-RELIGION-PG
+            locator: Irish School of Ecumenics Trust Scholarships
+            quote: "Contextual Theologies and Interfaith Relations M.Phil. (CTIR) - €2,000 (1 scholarship) Conflict Resolution and Reconciliation M.Phil. (CRR) - €2,000 (1 scholarship) Theology and Social Justice M.Phil. (TSJ) - €2,000 (1 scholarship)"
+        - manual:
+            id: accepted_offer
+            kind: check
+            plain_english: You accepted your offer of a place by the closing date.
+            basis: official
+            source: SRC-TCD-RELIGION-PG
+            locator: Irish School of Ecumenics Trust Scholarships
+            quote: "All incoming students who have accepted a firm offer by 24th July 2026 will be considered."
