@@ -1,0 +1,43 @@
+.section {
+  margin-top: var(--space-5);
+}
+
+.section ul {
+  margin-top: var(--space-3);
+  padding-left: var(--space-4);
+}
+
+.scrolls {
+  margin-top: var(--space-3);
+  overflow-x: auto;
+}
+
+.scrolls table {
+  width: 100%;
+  min-width: 52rem;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.scrolls th,
+.scrolls td {
+  padding: var(--space-2) var(--space-3) var(--space-2) 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+/* Dates and years stay on one line. The last column can hold a long list, so it may wrap. */
+.scrolls td:not(:last-child) {
+  white-space: nowrap;
+}
+
+.scrolls thead th {
+  border-bottom-color: var(--line-strong);
+}
+
+.soft {
+  display: block;
+  color: var(--ink-soft);
+  font-weight: 400;
+}

@@ -1,0 +1,18 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TCD-RELIGION
+name: Bradshaw and Downes Exhibitions for religion students (Trinity)
+organisation: ORG-TCD
+jurisdiction: ROI
+category: bursary
+benefit_type: grant
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tcd.ie/media/tcd/calendar/undergraduate-studies/financial-assistance.pdf
+description: €1,100 or €2,000 for students of religion at Trinity who don't have much money.
+description_source:
+  source: SRC-TCD-CAL-FINANCE
+  locator: Religion, Bradshaw Exhibition
+  quote: "to one or more students of narrow means pursuing the course in religion"

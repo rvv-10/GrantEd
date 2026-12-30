@@ -1,0 +1,244 @@
+# Uversity Scholarships for courses that start in 2027/28. Drafted by Claude on 2026-12-29 (ADR 0005) from a copy
+# of the Uversity page that the owner saved on 22 Dec, and read again on the website on 29 Dec. Applications are open from 1 February to 31 March 2027.
+# Nobody has published the first and last day of 2027/28, so the dates follow SUSI's for 2026/27. That is an
+# interpretation.
+
+scheme: SCH-ROI-UVERSITY
+academic_year: 2027-28
+tax_year: not_applicable
+valid_from: 2027-09-01
+valid_to: 2028-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+  note: The same months, one year later.
+verification_status: verified
+verification:
+  verified_by: claude
+  verified_on: 2026-12-29
+  judgements:
+    - about: [valid dates]
+      decision: >-
+        Uversity doesn't give its year's first and last day, so these are SUSI's months for
+        2026/27, one year later. The application dates are Uversity's own.
+    - about: [lived_on_the_island]
+      decision: >-
+        Uversity counts the whole island, and GrantEd's question doesn't separate Northern
+        Ireland from the rest of the UK. So anyone who didn't live in the Republic is asked to
+        check, and never told no.
+    - about: [no_degree_yet, starts_in_2027]
+      decision: >-
+        Someone already on a degree can't apply. GrantEd can't ask that, so it's a check.
+publication_status: unpublished
+
+sources:
+  - SRC-SUSI-LATE
+  - SRC-UVERSITY-SCHOL
+
+application:
+  windows:
+    - applies_to: Degrees that start in 2027/28
+      opens: 2027-02-01
+      closes: 2027-03-31
+      basis: official
+      source: SRC-UVERSITY-SCHOL
+      locator: "What are the Stages of Uversity's Selection Process?"
+      quote: "1st February - 31st March 2027 Applications are open."
+  method: >-
+    Apply online at uversity.org, with a statement of up to 500 words and two referees. Apply to your
+    college and for other funding separately.
+  method_source:
+    source: SRC-UVERSITY-SCHOL
+    locator: "What are the Stages of Uversity's Selection Process?"
+    quote: "statement (maximum 500 words) detailing their Motivation, Preparation, Ambition for their intended programme and the Justification for awarding them a scholarship names and contact details of two referees"
+  url: https://www.uversity.org/the-scholarships/
+  required_documents: not_stated
+  other_funding_note: >-
+    In the Republic of Ireland it doesn't affect a SUSI grant or means-tested welfare payments. In Northern
+    Ireland, ask Student Finance NI or your tax credit office.
+  other_funding_note_source:
+    source: SRC-UVERSITY-SCHOL
+    locator: About the Scholarships
+    quote: "successful candidates in the Republic of Ireland in receipt of means-tested social welfare benefits and, or SUSI grants can receive a maximum scholarship of €7,000 without impacting these supports."
+
+amounts:
+  - component: without dependent children
+    amount: 5000
+    amount_type: exact
+    currency: EUR
+    benefit_type: scholarship
+    paid_to: student
+    frequency: per_academic_year
+    effective_from: 2027-09-01
+    effective_to: 2028-05-31
+    calculation_note: Paid monthly, for as long as your degree lasts, up to 4 years.
+    source: SRC-UVERSITY-SCHOL
+    locator: About the Scholarships
+    quote: "€5,000 no dependent children"
+    paid_to_source:
+      source: SRC-UVERSITY-SCHOL
+      locator: About the Scholarships
+      quote: "Payments are made directly to the scholar through monthly instalments over the course of their degree."
+  - component: with dependent children
+    amount: 7000
+    amount_type: exact
+    currency: EUR
+    benefit_type: scholarship
+    paid_to: student
+    frequency: per_academic_year
+    effective_from: 2027-09-01
+    effective_to: 2028-05-31
+    calculation_note: Paid monthly, for as long as your degree lasts, up to 4 years.
+    source: SRC-UVERSITY-SCHOL
+    locator: About the Scholarships
+    quote: "€7,000 dependent children"
+    paid_to_source:
+      source: SRC-UVERSITY-SCHOL
+      locator: About the Scholarships
+      quote: "Payments are made directly to the scholar through monthly instalments over the course of their degree."
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: study_in_ireland
+            plain_english: You study in the Republic of Ireland or Northern Ireland.
+            field: study_jurisdiction
+            operator: in
+            value: [ROI, NI]
+            basis: official
+            source: SRC-UVERSITY-SCHOL
+            locator: About the Scholarships
+            quote: "in selected institutions on the island of Ireland."
+        - manual:
+            id: college_takes_part
+            kind: check
+            plain_english: >-
+              Your college is one of the 36 that take part. See the list on the Uversity website.
+            basis: official
+            source: SRC-UVERSITY-SCHOL
+            locator: "Where to study?"
+            quote: "in 36 selected institutions on the island of Ireland."
+        - condition:
+            id: undergraduate
+            plain_english: You're an undergraduate.
+            field: study_level
+            operator: equals
+            value: undergraduate
+            basis: official
+            source: SRC-UVERSITY-SCHOL
+            locator: About the Scholarships
+            quote: "for adult learners who wish to complete a Bachelor’s (Ordinary or Higher) Degree, for the first time"
+        - condition:
+            id: bachelors_degree
+            plain_english: Your course leads to a bachelor's degree.
+            field: course_qualification
+            operator: equals
+            value: first_degree
+            basis: official
+            source: SRC-UVERSITY-SCHOL
+            locator: About the Scholarships
+            quote: "for adult learners who wish to complete a Bachelor’s (Ordinary or Higher) Degree, for the first time"
+        - condition:
+            id: no_degree_yet
+            plain_english: You don't have a degree already.
+            field: highest_qualification
+            operator: in
+            value: [none_from_college, below_degree]
+            basis: official
+            source: SRC-UVERSITY-SCHOL
+            locator: "Are you eligible?"
+            quote: "Applicants who have already received or are currently enrolled on a Bachelor’s Degree ARE NOT ELIGIBLE."
+        - condition:
+            id: first_year
+            plain_english: You're starting the first year of your course.
+            field: is_first_year
+            operator: equals
+            value: true
+            basis: official
+            source: SRC-UVERSITY-SCHOL
+            locator: "Are you eligible?"
+            quote: "Be applying, have applied or have been admitted to commence Bachelor’s Degree in one of Uversity’s participating institutions for the 2027/2028 academic year."
+        - manual:
+            id: starts_in_2027
+            kind: check
+            plain_english: >-
+              Your degree starts in the 2027/28 academic year. You can't already be on a degree
+              course when you apply.
+            basis: official
+            source: SRC-UVERSITY-SCHOL
+            locator: "Are you eligible?"
+            quote: "Be applying, have applied or have been admitted to commence Bachelor’s Degree in one of Uversity’s participating institutions for the 2027/2028 academic year."
+        - condition:
+            id: at_least_23
+            plain_english: You were at least 23 on 1 January of the year you start.
+            field: age_on_1_january_of_entry_year
+            operator: greater_than_or_equal
+            value: 23
+            basis: official
+            source: SRC-UVERSITY-SCHOL
+            locator: "Are you eligible?"
+            quote: "Be at least 23 years by 1st January in the year of enrolment"
+        - any:
+            - condition:
+                id: irish_eu_uk_or_swiss_citizen
+                plain_english: You're an Irish, UK, EU, EEA or Swiss citizen.
+                field: citizenship
+                operator: in
+                value: [irish, uk, eu_eea_swiss]
+                basis: official
+                source: SRC-UVERSITY-SCHOL
+                locator: "Are you eligible?"
+                quote: "Be a citizen of an EU/EEA member state, Switzerland or the UK*"
+            - manual:
+                id: permanent_leave_to_remain
+                kind: exception
+                plain_english: >-
+                  You can also qualify with permanent leave to remain in the Republic of Ireland,
+                  granted before applications close.
+                basis: official
+                source: SRC-UVERSITY-SCHOL
+                locator: "Are you eligible?"
+                quote: "Non-EEA citizens, resident on the island of Ireland, must have received permanent leave to remain by the closing date for applications."
+        - any:
+            - condition:
+                id: lived_in_roi
+                plain_english: You lived in the Republic of Ireland for 3 of the last 5 years.
+                field: residence_last_5_years
+                operator: equals
+                value: roi
+                basis: official
+                source: SRC-UVERSITY-SCHOL
+                locator: "Are you eligible?"
+                quote: "Be resident on the island of Ireland for 3 out of the last 5 years"
+            - manual:
+                id: lived_on_the_island
+                kind: check
+                plain_english: >-
+                  You lived on the island of Ireland, North or South, for 3 of the last 5 years.
+                basis: official
+                source: SRC-UVERSITY-SCHOL
+                locator: "Are you eligible?"
+                quote: "Be resident on the island of Ireland for 3 out of the last 5 years"
+        - manual:
+            id: financial_need
+            kind: check
+            plain_english: >-
+              You need the money, and family income or government support can't cover it.
+            basis: official
+            source: SRC-UVERSITY-SCHOL
+            locator: "Are you eligible?"
+            quote: "Be able to demonstrate a financial need that cannot be met by Government supports or personal/family income."
+        - manual:
+            id: uversity_selects
+            kind: check
+            plain_english: >-
+              Uversity chooses who gets one, from a written application and an interview. It prefers
+              full-time courses.
+            basis: official
+            source: SRC-UVERSITY-SCHOL
+            locator: About the Scholarships
+            quote: "Scholarships are awarded based on online written application, successful interview and on demonstrated financial need."

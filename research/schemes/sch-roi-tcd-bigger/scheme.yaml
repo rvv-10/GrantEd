@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TCD-BIGGER
+name: J. W. Bigger Memorial Scholarship in medicine (Trinity)
+organisation: ORG-TCD
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tcd.ie/media/tcd/calendar/undergraduate-studies/financial-assistance.pdf
+description: >-
+  €1,269.74 for a medical student who has passed second year. Students from Ireland who don't have
+  much money come first.
+description_source:
+  source: SRC-TCD-CAL-FINANCE
+  locator: Medicine, J. W. Bigger Memorial Scholarship
+  quote: "It is awarded annually by the Board, on the nomination of the School of Medicine committee, to a medical student of not more than two years’ standing who has passed the second medical year examination."

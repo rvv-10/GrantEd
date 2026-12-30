@@ -1,0 +1,18 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-DCU-30CLUB-FEC
+name: DCU Engineering and Computing 30% Club Scholarship
+organisation: ORG-DCU
+jurisdiction: ROI
+category: scholarship
+benefit_type: fee_payment
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.dcu.ie/engineeringandcomputing/scholarships-and-awards
+description: Pays the full cost of a part-time master's in engineering or computing for one woman.
+description_source:
+  source: SRC-DCU-FEC-AWARDS
+  locator: 30% Scholarship Club
+  quote: "This scholarship will cover the full cost of a master's programme and will be awarded on a competitive basis."

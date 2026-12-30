@@ -1,0 +1,141 @@
+# DCU Business School 30% Club Scholarship, academic year 2026/27. Drafted by Claude on 2026-12-29 (ADR
+# 0005). DCU doesn't give the year's first and last day, so the dates are SUSI's. That is an
+# interpretation.
+
+scheme: SCH-ROI-DCU-30CLUB-BUS
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-DCU-30CLUB-BUS
+  - SRC-DCU-30CLUB-GUIDE
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: 2026 round
+      opens: not_stated
+      closes: 2026-07-11
+      basis: official
+      source: SRC-DCU-30CLUB-GUIDE
+      locator: MBA & MSc Part Time Programmes, DCU Business School
+      quote: "CLOSING DATE 11 July, 2026"
+    - applies_to: Current round
+      opens: not_stated
+      closes: 2027-08-21
+      basis: official
+      source: SRC-DCU-30CLUB-BUS
+      locator: Date Closes
+      quote: "Date Opens November 2026 Date Closes Aug 21st 2027 Application Status Open"
+  closes_rule: DCU says this round opened in November 2026.
+  closes_rule_source:
+    source: SRC-DCU-30CLUB-BUS
+    locator: Date Opens
+    quote: "Date Opens November 2026"
+  method: Email a CV and a letter to businessscholarships@dcu.ie.
+  method_source:
+    source: SRC-DCU-30CLUB-BUS
+    locator: How To Apply
+    quote: "Applications must be submitted electronically to Ciara Feeney, DCU Business School. Email: businessscholarships@dcu.ie"
+  url: https://business.dcu.ie/scholarships/30-club/
+  required_documents: A CV of up to 3 pages, and a letter of up to 750 words that names your course.
+  required_documents_source:
+    source: SRC-DCU-30CLUB-BUS
+    locator: How To Apply
+    quote: "A letter of application which outlines why the applicant should be considered for the scholarship (word limit = 750 words)."
+
+amounts:
+  - component: fee scholarship
+    amount: 10000
+    amount_type: exact
+    currency: EUR
+    benefit_type: fee_payment
+    paid_to: institution
+    frequency: one_off
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    calculation_note: The page doesn't say how it's split if your course lasts more than a year.
+    source: SRC-DCU-30CLUB-BUS
+    locator: Opening paragraph
+    quote: "This is a €10,000 fee scholarship to be used for part-time postgraduate study."
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_dcu
+            plain_english: You study at Dublin City University (DCU).
+            field: college
+            operator: equals
+            value: dcu
+            basis: official
+            source: SRC-DCU-30CLUB-BUS
+            locator: Entry Requirements / Eligibility
+            quote: "The successful candidate must be female and applying to a part-time postgraduate programme here in DCU Business School"
+        - condition:
+            id: postgraduate
+            plain_english: You're a postgraduate.
+            field: study_level
+            operator: equals
+            value: postgraduate
+            basis: official
+            source: SRC-DCU-30CLUB-BUS
+            locator: Entry Requirements / Eligibility
+            quote: "The successful candidate must be female and applying to a part-time postgraduate programme here in DCU Business School"
+        - condition:
+            id: part_time
+            plain_english: You study part-time.
+            field: study_mode
+            operator: equals
+            value: part_time
+            basis: official
+            source: SRC-DCU-30CLUB-BUS
+            locator: Entry Requirements / Eligibility
+            quote: "The successful candidate must be female and applying to a part-time postgraduate programme here in DCU Business School"
+        - condition:
+            id: is_a_woman
+            plain_english: You identify as female.
+            field: is_woman
+            operator: equals
+            value: true
+            basis: official
+            source: SRC-DCU-30CLUB-BUS
+            locator: Entry Requirements / Eligibility
+            quote: "The successful candidate must be female and applying to a part-time postgraduate programme here in DCU Business School"
+        - manual:
+            id: business_school_course
+            kind: check
+            plain_english: >-
+              You're applying for a course at DCU Business School, and meet its entry
+              requirements.
+            basis: official
+            source: SRC-DCU-30CLUB-BUS
+            locator: How To Apply
+            quote: "Applicants must meet the minimum entry requirements for their programme of interest"
+        - manual:
+            id: one_business_scholarship
+            kind: check
+            plain_english: You can hold only one DCU Business School scholarship at a time.
+            basis: official
+            source: SRC-DCU-30CLUB-BUS
+            locator: How To Apply
+            quote: "Please note students cannot be awarded more than one DCU Business School scholarship at a time."
+        - manual:
+            id: dcu_selects
+            kind: check
+            plain_english: DCU chooses one person, from a CV and a letter.
+            basis: official
+            source: SRC-DCU-30CLUB-BUS
+            locator: Overview
+            quote: "offering one talented female candidate the opportunity to further their career"

@@ -1,0 +1,110 @@
+# Constantia Maxwell Scholarship (Trinity), academic year 2026/27. Drafted by Claude on 2026-12-29
+# (ADR 0005). The page for creative arts gives the general rules. Law and religion have their own
+# dates and forms. The page doesn't give the year's first and last day, so the dates are SUSI's.
+# That is an interpretation.
+
+scheme: SCH-ROI-TCD-MAXWELL
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-TCD-MAXWELL
+  - SRC-TCD-LAW-PG
+  - SRC-TCD-RELIGION-PG
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: MPhil courses that started in 2026/27
+      opens: not_stated
+      closes: 2026-07-01
+      basis: official
+      source: SRC-TCD-MAXWELL
+      locator: Eligibility
+      quote: "officially accepted an offer of a place on one of these courses by 1 July 2026"
+    - applies_to: LL.M. courses that started in 2026/27
+      opens: not_stated
+      closes: 2026-06-30
+      basis: official
+      source: SRC-TCD-LAW-PG
+      locator: Constantia Maxwell Scholarship (for LL.M only)
+      quote: "submit to law.postgraduate@tcd.ie by 30 June 2026"
+  method: >-
+    Accept your offer by the date, and you're considered. Law has a form to email too. Ask your own
+    school, because dates can differ.
+  method_source:
+    source: SRC-TCD-MAXWELL
+    locator: Opening section
+    quote: "Applicants who have accepted an offer to study at Trinity in 2026/27 academic year by 1 July 2026 will be considered"
+  url: https://www.tcd.ie/creativearts/courses/pgt-scholarship/
+  required_documents: not_stated
+
+amounts:
+  - component: scholarship
+    amount: 3000
+    amount_type: exact
+    currency: EUR
+    benefit_type: fee_payment
+    paid_to: institution
+    frequency: one_off
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    calculation_note: The money comes off your tuition fees.
+    source: SRC-TCD-MAXWELL
+    locator: Opening section
+    quote: "The value of the scholarship is a €3,000 contribution towards taught postgraduate (M.Phil. courses) tuition fees"
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_trinity
+            plain_english: You're studying at Trinity College Dublin, or you will be.
+            field: college
+            operator: equals
+            value: tcd
+            basis: official
+            source: SRC-TCD-MAXWELL
+            locator: Eligibility
+            quote: "This scholarship is available to new entrants (EU and Non-EU) to any of our taught M.Phil. courses, for admission in 2026/27."
+        - condition:
+            id: postgraduate
+            plain_english: You're a postgraduate.
+            field: study_level
+            operator: equals
+            value: postgraduate
+            basis: official
+            source: SRC-TCD-MAXWELL
+            locator: Opening section
+            quote: "one taught postgraduate student in each school"
+        - condition:
+            id: first_year
+            plain_english: You're in, or about to start, the first year of your course.
+            field: is_first_year
+            operator: equals
+            value: true
+            basis: official
+            source: SRC-TCD-MAXWELL
+            locator: Eligibility
+            quote: "This scholarship is available to new entrants (EU and Non-EU) to any of our taught M.Phil. courses"
+        - manual:
+            id: arts_course
+            kind: check
+            plain_english: >-
+              You accepted an offer of a taught postgraduate course in arts, humanities or social
+              sciences by your school's date.
+            basis: official
+            source: SRC-TCD-MAXWELL
+            locator: Eligibility
+            quote: "applicants must hold and have officially accepted an offer of a place on one of these courses by 1 July 2026"

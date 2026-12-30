@@ -1,0 +1,104 @@
+# Eileen O'Mara Walsh Scholarship (TU Dublin), academic year 2026/27. Drafted by Claude on
+# 2026-12-29 (ADR 0005). The page announces the 2026 winner but gives no dates or form for the next
+# one. TU Dublin's page doesn't give the year's first and last day, so the dates are SUSI's. That
+# is an interpretation.
+
+scheme: SCH-ROI-TUD-OMARA-WALSH
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-SUSI-LATE
+  - SRC-TUDUBLIN-ARTS-SCHOL
+  - SRC-TUDUBLIN-SCHOL-FAQ
+
+application:
+  windows:
+    - applies_to: Everyone
+      opens: not_stated
+      closes: not_stated
+  closes_rule: The page gives no dates. It has already announced the 2026 winner.
+  closes_rule_source:
+    source: SRC-TUDUBLIN-ARTS-SCHOL
+    locator: The Eileen O’Mara Walsh Scholarship
+    quote: "as the 2026 Scholarship Awardee."
+  method: >-
+    The page doesn't say how to apply. TU Dublin says it emails students who can apply for its
+    scholarships.
+  method_source:
+    source: SRC-TUDUBLIN-SCHOL-FAQ
+    locator: How to apply
+    quote: "Eligible students will receive email notifications regarding the scholarship and will be invited to apply through an online application form."
+  url: https://www.tudublin.ie/connect/tu-dublin-foundation/scholarships/all-scholarships/faculty-of-arts--humanities-scholarships/
+  required_documents: not_stated
+
+amounts:
+  - component: scholarship
+    amount: 4000
+    amount_type: exact
+    currency: EUR
+    benefit_type: scholarship
+    paid_to: student
+    frequency: one_off
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    calculation_note: Paid once. In 2025 two students shared it.
+    source: SRC-TUDUBLIN-ARTS-SCHOL
+    locator: The Eileen O’Mara Walsh Scholarship
+    quote: "Scholarships are valued at €4,000 and will be paid in full to the student by bank transfer from TU Dublin Foundation."
+    paid_to_source:
+      source: SRC-TUDUBLIN-ARTS-SCHOL
+      locator: The Eileen O’Mara Walsh Scholarship
+      quote: "Scholarships are valued at €4,000 and will be paid in full to the student by bank transfer from TU Dublin Foundation."
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_tudublin
+            plain_english: You study at TU Dublin.
+            field: college
+            operator: equals
+            value: tudublin
+            basis: official
+            source: SRC-TUDUBLIN-ARTS-SCHOL
+            locator: The Eileen O’Mara Walsh Scholarship
+            quote: "will be paid in full to the student by bank transfer from TU Dublin Foundation."
+        - condition:
+            id: postgraduate
+            plain_english: You're a postgraduate.
+            field: study_level
+            operator: equals
+            value: postgraduate
+            basis: official
+            source: SRC-TUDUBLIN-ARTS-SCHOL
+            locator: The Eileen O’Mara Walsh Scholarship
+            quote: "The Scholarship will support one student on one of the following 1-year Masters’ in Tourism Management programmes:"
+        - manual:
+            id: on_the_course
+            kind: check
+            plain_english: >-
+              You have a place on the MSc in Tourism Management (TU328, TU329, TU371 or TU372).
+            basis: official
+            source: SRC-TUDUBLIN-ARTS-SCHOL
+            locator: The Eileen O’Mara Walsh Scholarship
+            quote: "Applicants must be accepted into one of the listed courses, and subject to commencing their place on the course, they will receive the award."
+        - manual:
+            id: tudublin_selects
+            kind: check
+            plain_english: One student is chosen.
+            basis: official
+            source: SRC-TUDUBLIN-ARTS-SCHOL
+            locator: The Eileen O’Mara Walsh Scholarship
+            quote: "The Scholarship will support one student on one of the following 1-year Masters’ in Tourism Management programmes:"

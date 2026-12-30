@@ -234,3 +234,441 @@ institutions:
       Chosen for Day 4 by the owner (22 Dec). www.qub.ac.uk refuses automated requests (CloudFront 403),
       so the owner saved 11 QUB pages in a browser on 22 Dec and Claude read those copies
       (via: owner_copy in sources.yaml). All 10 items are filled; nothing is verified yet.
+
+  - id: INST-ROI-DCU
+    organisation: ORG-DCU
+    jurisdiction: ROI
+    provider_type: university
+    publicly_funded:
+      value: true
+      basis: interpretation
+      source: SRC-HEA-HEIS
+      locator: Higher Education Institutions, opening sentence and list
+      quote: "The higher education institutions (HEIs) with whom the HEA works under statute or who are in receipt of core public funding are listed below"
+      note: >-
+        DCU is on this list. The sentence says "under statute or ... core public funding", so being
+        listed doesn't strictly prove core public funding. The same reading as for UCD.
+    checklist:
+      official_website:
+        url: https://www.dcu.ie/
+        source: SRC-DCU-ACCESS
+        locator: Page title; address from the page's own address
+        quote: "DCU's Access Service"
+        note: The page is on www.dcu.ie.
+      student_finance_page:
+        url: https://www.dcu.ie/students/student-financial-assistance-service
+        source: SRC-DCU-FINANCE
+        locator: Opening paragraph
+        quote: "Be sure to review the supports available and reach out to us if you need to."
+        note: >-
+          DCU calls it the Student Financial Assistance Service. Fees are handled by a separate
+          Fees Office (www.dcu.ie/fees).
+      access_office:
+        url: https://www.dcu.ie/access
+        source: SRC-DCU-ACCESS
+        locator: Welcome
+        quote: "DCU upholds a strong tradition of promoting equal access to higher education for students from underrepresented groups."
+        note: >-
+          Contact is access@dcu.ie. Mature students and disabled students have their own services.
+      scholarships_and_bursaries:
+        url: https://www.dcu.ie/scholarships
+        source: SRC-DCU-SCHOL
+        locator: Opening section
+        quote: "Over 4,000 DCU students every year benefit from scholarships, awards and prizes"
+        note: >-
+          The full list (SRC-DCU-SCHOL-LIST) names more than 120 awards. Most have no page with
+          criteria. Each one is screened in award_screening.yaml.
+      hardship_support:
+        url: https://www.dcu.ie/students/safsps
+        source: SRC-DCU-SAF
+        locator: Opening paragraph
+        quote: "providing financial support to students who are experiencing short or long-term financial difficulties while attending higher education."
+        note: >-
+          DCU's route into the national Student Assistance Fund. Closed when read (29 Dec). DCU
+          can also waive repeat fees after illness or pregnancy (SCH-ROI-DCU-REMISSION).
+      disability_support:
+        url: https://www.dcu.ie/disability
+        source: SRC-DCU-DISABILITY-FAQ
+        locator: What financial support is available?
+        quote: "The DLSS does not provide financial assistance to students, however, we do fund supports for students through the Fund for Students with Disabilities."
+        note: The Disability and Learning Support Service. Contact is disability.service@dcu.ie.
+      accommodation_support:
+        url: https://www.dcu.ie/students/dcu-access-service-subsidised-campus-accommodation-scheme
+        source: SRC-DCU-ACCOM
+        locator: What is the DCU Subsidised Accommodation Scheme
+        quote: "DCU offer a small number of en suite rooms free of charge and at 50% discount in the on-campus student residences to new first year students living outside the commuting distance of DCU."
+        note: >-
+          Recorded as SCH-ROI-DCU-ACCOMMODATION. DCU also runs the national fund for Traveller,
+          Roma and care-experienced students (see participation).
+      international_funding:
+        url: https://www.dcu.ie/global/international-faculty-scholarshipsbursaries
+        source: SRC-DCU-SCHOL-NONEU
+        locator: DCU Merit Scholarship for Non-EU Students
+        quote: "DCU offers partial merit-based scholarships to some non-EU students."
+        note: >-
+          For students who pay non-EU fees. There's also an emergency fund for non-EU students
+          (SRC-DCU-ISEF).
+      department_scholarships:
+        url: https://www.dcu.ie/engineeringandcomputing/scholarships-and-awards
+        source: SRC-DCU-FEC-AWARDS
+        locator: Fidelity Women in STEM Scholarship
+        quote: "This scholarship supports women in second and third year pursuing an undergraduate degree"
+        note: >-
+          One example. DCU Business School has four recorded awards, and the Institute of
+          Education gives merit awards for marks (SRC-DCU-IOE-AWARDS).
+      deadlines_and_application_links:
+        url: https://www.dcu.ie/studentrecruitment/McAleese-Scholarship
+        source: SRC-DCU-MCALEESE
+        locator: Undergraduate Application
+        quote: "Applications Open: 15th December 2026 Applications Close: 6th January 2027"
+        note: >-
+          There's no single page of dates. Others for 2027: sport 1 February to 1 May, subsidised
+          rooms 21 May, 30% Club at the Business School 21 August. Sanctuary opens in April.
+    participation:
+      - scheme: SCH-ROI-SAF
+        participates: true
+        source: SRC-HEA-SAF
+        locator: "Which colleges participate in the Student Assistance Fund?"
+        quote: "Atlantic Technological University Dublin City University Maynooth University Munster Technological University South East Technological University Trinity College Dublin Technological University Dublin Technological University of the Shannon"
+      - scheme: SCH-ROI-FSD
+        participates: true
+        source: SRC-HEA-FSD
+        locator: "Which colleges participate in the FSD?"
+        quote: "Atlantic Technological University Dublin City University Maynooth University Munster Technological University"
+      - scheme: SCH-ROI-1916
+        participates: true
+        source: SRC-HEA-PATH2-2627
+        locator: "Table 1: Bursary Allocation by Cluster (2026/27)"
+        quote: "(DCU, MU, DkIT, TUS Midlands)"
+      - scheme: SCH-ROI-SAA
+        participates: true
+        source: SRC-DCU-SAA
+        locator: Opening section
+        quote: "funding is being provided by the Department of Further and Higher Education, Research, Innovation and Science to assist students who are Traveller, Roma or Care Experienced with the cost of accommodation"
+        note: >-
+          DCU's own page for the national fund, with DCU's application form. It closed on 16
+          October 2026.
+    notes: >-
+      Filled in on 29 Dec from DCU's website, which allows automatic visits. Every checklist item
+      is filled; nothing is verified yet. The KickStart Scholarship pages ask for a DCU login, so
+      they weren't read.
+
+  - id: INST-ROI-TCD
+    organisation: ORG-TCD
+    jurisdiction: ROI
+    provider_type: university
+    publicly_funded:
+      value: true
+      basis: interpretation
+      source: SRC-HEA-HEIS
+      locator: Higher Education Institutions, opening sentence and list
+      quote: "The higher education institutions (HEIs) with whom the HEA works under statute or who are in receipt of core public funding are listed below"
+      note: >-
+        Trinity is on this list. The sentence says "under statute or ... core public funding", so being
+        listed doesn't strictly prove core public funding. The same reading as for UCD.
+    checklist:
+      official_website:
+        url: https://www.tcd.ie/
+        source: SRC-TCD-UG-FINANCE
+        locator: Opening section
+        quote: "All undergraduate students can apply for financial assistance once they have completed registration."
+        note: Every Trinity page read is on this site.
+      student_finance_page:
+        url: https://www.tcd.ie/academicregistry/fees-and-payments/grants-and-other-financial-support/
+        source: SRC-TCD-FEES-GRANTS
+        locator: Irish Government Supports for Irish and EU students
+        quote: "Irish, EU, EEA, UK or Swiss national domiciled students can apply directly for a grant towards course fees here"
+        note: Covers SUSI and Student Finance NI. Help in a money crisis is on the hardship page.
+      access_office:
+        url: https://www.tcd.ie/trinityaccess/student-supports/financial-assistance/
+        source: SRC-TCD-TAP-FINANCE
+        locator: Opening section
+        quote: "Below are the different types of financial assistance which TAP students may be eligible for"
+        note: The Trinity Access Programmes (TAP).
+      scholarships_and_bursaries:
+        url: https://www.tcd.ie/seniortutor/undergraduate-students/financial-assistance/benefactions
+        source: SRC-TCD-BENEFACTIONS
+        locator: Opening section
+        quote: "There are a number of Benefactions/Bursaries/Prizes which you may be eligible to apply for."
+        note: >-
+          Undergraduate bursaries. The Calendar (SRC-TCD-CAL-PRIZES, SRC-TCD-CAL-ENTRANCE) lists the
+          scholarships and prizes.
+      hardship_support:
+        url: https://www.tcd.ie/seniortutor/undergraduate-students/financial-assistance/
+        source: SRC-TCD-UG-FINANCE
+        locator: Opening section
+        quote: "All undergraduate students can apply for financial assistance once they have completed registration."
+        note: Postgraduates have their own page (SRC-TCD-PG-FINANCE).
+      disability_support:
+        url: https://www.tcd.ie/disability/support-and-resources/financial-supports-for-disabled-students/
+        source: SRC-TCD-DISABILITY-FINANCE
+        locator: Opening section
+        quote: "This overview highlights the main options and directs you to further information."
+        note: Also lists the loans, laptop loans and childcare grants from the Students' Union.
+      accommodation_support:
+        url: https://www.tcd.ie/trinityaccess/student-supports/financial-assistance/financial-supports-for-traveller-and-roma-students/
+        source: SRC-TCD-TRAVELLER
+        locator: Student Accommodation Assistance
+        quote: "Applications close on the 16th of October 2026."
+        note: >-
+          National money, only for Traveller and Roma students and people who were in care. Disabled
+          students have their own bursary (SRC-TCD-ROOM-BURSARY). No other housing money was found.
+      international_funding:
+        url: https://www.tcd.ie/study/international/scholarships/postgraduate/gexpg.php
+        source: SRC-TCD-GLOBAL-EXCELLENCE
+        locator: Scholarship Eligibility
+        quote: "Applicants must have a non-EU fee status"
+        note: For taught postgraduates. Undergraduates have E3 (SRC-TCD-E3).
+      department_scholarships:
+        url: https://www.tcd.ie/law/programmes/postgraduate/taught-programmes/scholarship-opportunities-mscllm/
+        source: SRC-TCD-LAW-PG
+        locator: Opening section
+        quote: "Constantia Maxwell Scholarship (LL.M) MSc Law and Finance Scholarship"
+        note: >-
+          Business, engineering, economics and theology have awards too (SRC-TCD-MBA-FEES,
+          SRC-TCD-E3, SRC-TCD-ECON-MSC, SRC-TCD-LOYOLA).
+      deadlines_and_application_links:
+        url: https://www.tcd.ie/seniortutor/undergraduate-students/financial-assistance/benefactions
+        source: SRC-TCD-BENEFACTIONS
+        locator: Closing sentence
+        quote: "Applications close at midnight (Irish time) at the end of Monday 11 January 2027."
+        note: >-
+          There's no single list of dates. Still to come in 2027: undergraduate bursaries 11
+          January, religion and law funds 31 January, E3 postgraduate 1 February, 15 March and 1
+          May, Mackay Wilson Fund 31 May, Sanctuary 1 June, MBA 7 June to 31 July.
+    participation:
+      - scheme: SCH-ROI-SAF
+        participates: true
+        source: SRC-HEA-SAF
+        locator: "Which colleges participate in the Student Assistance Fund?"
+        quote: "South East Technological University Trinity College Dublin Technological University Dublin"
+      - scheme: SCH-ROI-FSD
+        participates: true
+        source: SRC-HEA-FSD
+        locator: "Which colleges participate in the FSD?"
+        quote: "Trinity College Dublin Technological University Dublin Technological University of the Shannon: Midlands Midwest"
+      - scheme: SCH-ROI-1916
+        participates: true
+        source: SRC-HEA-PATH2-2627
+        locator: "Table 1: Bursary Allocation by Cluster (2026/27)"
+        quote: "(UCD, TCD, NCAD, IADT, MIE, RCSI University of Medicine and Health Sciences)"
+      - scheme: SCH-ROI-SAA
+        participates: true
+        source: SRC-UCD-SAA
+        locator: Is the Student Accommodation Assistance available in my college?
+        quote: "Technological University Dublin Dublin City University Maynooth University Trinity College Dublin"
+
+  - id: INST-ROI-TUDUBLIN
+    organisation: ORG-TUDUBLIN
+    jurisdiction: ROI
+    provider_type: university
+    publicly_funded:
+      value: true
+      basis: interpretation
+      source: SRC-HEA-HEIS
+      locator: Higher Education Institutions, opening sentence and list
+      quote: "The higher education institutions (HEIs) with whom the HEA works under statute or who are in receipt of core public funding are listed below"
+      note: >-
+        TU Dublin is on this list. The sentence says "under statute or ... core public funding", so being
+        listed doesn't strictly prove core public funding. The same reading as for UCD.
+    checklist:
+      official_website:
+        url: https://www.tudublin.ie/
+        source: SRC-TUDUBLIN-FIN-SUPPORT
+        locator: Data protection
+        quote: "For further information on how TU Dublin uses your personal data"
+        note: Every TU Dublin page read is on this site.
+      student_finance_page:
+        url: https://www.tudublin.ie/for-students/student-services-and-support/financial-support/
+        source: SRC-TUDUBLIN-FIN-SUPPORT
+        locator: Student Assistance Fund
+        quote: "Students are required to log into the SSB (Self Service Banner) portal to apply for financial aid."
+        note: The Financial Aid Service, financial.aid@tudublin.ie.
+      access_office:
+        url: https://www.tudublin.ie/for-students/student-services-and-support/access-support/
+        source: SRC-TUDUBLIN-ACCESS
+        locator: Introduction
+        quote: "This service supports Access Students throughout their undergraduate study at TU Dublin."
+        note: >-
+          access.supports@tudublin.ie. For students under 23 who came in through one of four Access
+          routes.
+      scholarships_and_bursaries:
+        url: https://www.tudublin.ie/connect/tu-dublin-foundation/scholarships/all-scholarships/
+        source: SRC-TUDUBLIN-SCHOL-ALL
+        locator: All Scholarships
+        quote: "Scholarship applications are open during both semesters of the academic year, and registered students will be guided by their lecturers on relevant opportunities."
+        note: >-
+          TU Dublin Foundation runs most of them. TrailblazHER (SRC-TUDUBLIN-TRAILBLAZHER) and
+          sport (SRC-TUDUBLIN-SPORT-SCHOL) have their own pages. All are in award_screening.yaml.
+      hardship_support:
+        url: https://www.tudublin.ie/for-students/student-services-and-support/financial-support/
+        source: SRC-TUDUBLIN-FIN-SUPPORT
+        locator: Opening notice
+        quote: "Applications for the General Student Assistance Fund (SAF) will close on 6th December 2026. They will reopen on Monday, 11th January 2027."
+        note: >-
+          TU Dublin also has the Exceptional Circumstances Fund (SRC-TUDUBLIN-EQUAL-OPPS), and a
+          fund for research students (SRC-TUDUBLIN-RESEARCH-CURRENT).
+      disability_support:
+        url: https://www.tudublin.ie/for-students/student-services-and-support/student-wellbeing/disability-support-service/
+        source: SRC-TUDUBLIN-DISABILITY
+        locator: Introduction
+        quote: "The Disability Support Service provide confidential one-to-one needs assessments to all students registered with the service."
+        note: disability.support@tudublin.ie. You register with the service first.
+      accommodation_support:
+        url: https://www.tudublin.ie/for-students/student-services-and-support/accommodation--living-in-dublin/
+        source: SRC-TUDUBLIN-ACCOMMODATION
+        locator: Introduction
+        quote: "TU Dublin does not currently provide on-campus accommodation."
+        note: >-
+          Advice only: studentaccommodation@tudublin.ie. Help with rent comes from the Student
+          Assistance Fund (SRC-TUDUBLIN-SAF-RENT).
+      international_funding:
+        url: https://www.tudublin.ie/study/international/fees--registration/noneu_scholarships/
+        source: SRC-TUDUBLIN-INTL-SCHOL
+        locator: Scholarships & Funding
+        quote: "TU Dublin will offer three places under the Government of Ireland International Education Scholarship (GOI-IES) for the 2027 intake."
+        note: >-
+          The page also names the Ireland Fellows Programme. It shows no scholarship of TU Dublin's
+          own.
+      department_scholarships:
+        url: https://www.tudublin.ie/connect/tu-dublin-foundation/scholarships/all-scholarships/faculty-of-engineering-built-environment--apprenticeship-scholarships/
+        source: SRC-TUDUBLIN-ENG-SCHOL
+        locator: Introduction
+        quote: "Our scholarships support students pursuing studies in engineering, the built environment, and apprenticeship programmes."
+        note: >-
+          There are pages for arts and humanities (SRC-TUDUBLIN-ARTS-SCHOL) and computing
+          (SRC-TUDUBLIN-COMPUTING-SCHOL) too. None was found for business or sciences.
+      deadlines_and_application_links:
+        url: https://ssb.tudublin.ie/StudentSelfService
+        source: SRC-TUDUBLIN-INTERNSHIP
+        locator: How to apply
+        quote: "Applicants must complete the Student Internship Scholarship Programme using the following link:"
+        note: >-
+          The portal is for the Student Assistance Fund and the internship programme. Each
+          Foundation scholarship has its own form and date, on its faculty's page.
+    participation:
+      - scheme: SCH-ROI-SAF
+        participates: true
+        source: SRC-HEA-SAF
+        locator: "Which colleges participate in the Student Assistance Fund?"
+        quote: "Atlantic Technological University Dublin City University Maynooth University Munster Technological University South East Technological University Trinity College Dublin Technological University Dublin Technological University of the Shannon"
+      - scheme: SCH-ROI-FSD
+        participates: true
+        source: SRC-HEA-FSD
+        locator: "Which colleges participate in the FSD?"
+        quote: "Trinity College Dublin Technological University Dublin Technological University of the Shannon: Midlands Midwest"
+      - scheme: SCH-ROI-1916
+        participates: true
+        source: SRC-HEA-PATH2-2627
+        locator: "Table 1: Bursary Allocation by Cluster (2026/27)"
+        quote: "TU Dublin 51 25"
+      - scheme: SCH-ROI-SAA
+        participates: true
+        source: SRC-UCD-SAA
+        locator: Is the Student Accommodation Assistance available in my college?
+        quote: "Technological University Dublin Dublin City University Maynooth University Trinity College Dublin"
+
+  - id: INST-ROI-MU
+    organisation: ORG-MU
+    jurisdiction: ROI
+    provider_type: university
+    publicly_funded:
+      value: true
+      basis: interpretation
+      source: SRC-HEA-HEIS
+      locator: Higher Education Institutions, opening sentence and list
+      quote: "The higher education institutions (HEIs) with whom the HEA works under statute or who are in receipt of core public funding are listed below"
+      note: >-
+        Maynooth is on this list. The sentence says "under statute or ... core public funding", so being
+        listed doesn't strictly prove core public funding. The same reading as for UCD.
+    checklist:
+      official_website:
+        url: https://www.maynoothuniversity.ie/
+        source: SRC-MU-SCHOL-UG
+        locator: Opening section
+        quote: "Academic and sport scholarships are available for undergraduate students at Maynooth University."
+        note: The page is on www.maynoothuniversity.ie.
+      student_finance_page:
+        url: https://www.maynoothuniversity.ie/student-services/student-budgeting-advice-service
+        source: SRC-MU-BUDGETING
+        locator: Opening section
+        quote: "The Student Budgeting Advice Service is here to support you with any financial queries"
+      access_office:
+        url: https://www.maynoothuniversity.ie/access-office/about-map
+        source: SRC-MU-ACCESS-ABOUT
+        locator: Opening section
+        quote: "MAP supports students from under-represented backgrounds"
+        note: The Maynooth Access Programme (MAP).
+      scholarships_and_bursaries:
+        url: https://www.maynoothuniversity.ie/study-maynooth/undergraduate-studies/scholarships
+        source: SRC-MU-SCHOL-UG
+        locator: Opening section
+        quote: "Take a look below to find out about eligibility requirements, deadlines and making an application."
+        note: Postgraduate awards are on SRC-MU-PG-FUNDING.
+      hardship_support:
+        url: https://www.maynoothuniversity.ie/campus-life/student-budgeting-advice-service/financial-supportfunding
+        source: SRC-MU-FUNDING
+        locator: Student Emergency Fund, What is this Fund?
+        quote: "a fund which is available to assist students who are experiencing unforeseen and immediate financial difficulties as a result of a once-off emergency event"
+        note: >-
+          The same page has a small loan and food vouchers. The Student Assistance Fund is on
+          SRC-MU-SAF.
+      disability_support:
+        url: https://www.maynoothuniversity.ie/disability
+        source: SRC-MU-DISABILITY
+        locator: How to Apply for Disability Supports
+        quote: "If you wish to arrange a meeting you can schedule an appointment with your MAP Student Advisor - Disability"
+        note: Also has a €1,400 a year scholarship (SCH-ROI-MU-DISABILITY).
+      accommodation_support:
+        url: https://www.maynoothuniversity.ie/student-services/student-budgeting-advice-service
+        source: SRC-MU-BUDGETING
+        locator: Financial assistance with accommodation costs
+        quote: "ring-fenced financial assistance for accommodation costs for students from Traveller/Roma backgrounds or students who have experience of the Care of the State system, who are living independently"
+        note: >-
+          National money, only for these groups. No amount or closing date is given. Rooms on campus
+          are on SRC-MU-ACCOMMODATION, but no other housing money was found.
+      international_funding:
+        url: https://www.maynoothuniversity.ie/international/scholarships
+        source: SRC-MU-INTL
+        locator: Opening section
+        quote: "Our International Scholarships provide both financial support and recognition to outstanding students"
+        note: All but the MBA scholarship need non-EU fees.
+      department_scholarships:
+        url: https://www.maynoothuniversity.ie/law/scholarships
+        source: SRC-MU-LAW-SCHOL
+        locator: The Matheson LLP Scholarship in Law
+        quote: "These scholarships are open to students registered in any Year 2 BCL programme or Year 2 of the LLB programme in the 2026/2027 academic year."
+        note: >-
+          Law has the most. Engineering, Music, Economics, Modern Languages, Science and Business
+          have awards too (SRC-MU-EE-SCHOL, SRC-MU-SCHOL-UG, SRC-MU-PG-ECONOMICS,
+          SRC-MU-PG-LANGUAGES, SRC-MU-FSE-SCHOL).
+      deadlines_and_application_links:
+        url: https://www.maynoothuniversity.ie/study-maynooth/undergraduate-studies/scholarships/sport-scholarships
+        source: SRC-MU-SPORT
+        locator: Opening section
+        quote: "The application for a Sports Scholarship at Maynooth University closes on April 1st annually."
+        note: >-
+          There's no single list of dates. Still to come in 2027: teacher training for refugees 11
+          January, disability scholarship March, sport 1 April, languages 30 April, MBA 30 May,
+          Economics 2 July.
+    participation:
+      - scheme: SCH-ROI-SAF
+        participates: true
+        source: SRC-HEA-SAF
+        locator: "Which colleges participate in the Student Assistance Fund?"
+        quote: "Atlantic Technological University Dublin City University Maynooth University Munster Technological University South East Technological University Trinity College Dublin Technological University Dublin Technological University of the Shannon"
+      - scheme: SCH-ROI-FSD
+        participates: true
+        source: SRC-HEA-FSD
+        locator: "Which colleges participate in the FSD?"
+        quote: "Atlantic Technological University Dublin City University Maynooth University Munster Technological University"
+      - scheme: SCH-ROI-1916
+        participates: true
+        source: SRC-HEA-PATH2-2627
+        locator: "Table 1: Bursary Allocation by Cluster (2026/27)"
+        quote: "(DCU, MU, DkIT, TUS Midlands)"
+      - scheme: SCH-ROI-SAA
+        participates: true
+        source: SRC-MU-BUDGETING
+        locator: Financial assistance with accommodation costs
+        quote: "This funding has been made available from the Dormant Accounts Fund. Eligibility rules apply. If you could be eligible for this support, please contact"

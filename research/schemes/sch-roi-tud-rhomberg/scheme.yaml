@@ -1,0 +1,19 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TUD-RHOMBERG
+name: Rhomberg Sersa Rail Group Award (TU Dublin)
+organisation: ORG-TUDUBLIN
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tudublin.ie/connect/tu-dublin-foundation/scholarships/all-scholarships/faculty-of-engineering-built-environment--apprenticeship-scholarships/
+description: >-
+  €5,000 for a student in the final year of a Civil Engineering degree at TU Dublin in 2026/27.
+description_source:
+  source: SRC-TUDUBLIN-ENG-SCHOL
+  locator: Rhomberg Sersa Rail Group Award
+  quote: "An award for €5,000 is open for applications to students entering their final year in 2026/27 of a Civil Engineering degree course at TU Dublin (level 7 or level 8)."

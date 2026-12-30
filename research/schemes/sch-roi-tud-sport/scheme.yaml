@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TUD-SPORT
+name: TU Dublin Sport Scholarship (Athlete Support Programme)
+organisation: ORG-TUDUBLIN
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tudublin.ie/study/undergraduate/scholarships/sports-scholarships/
+description: >-
+  Support for talented athletes at TU Dublin, new or current. It can include money, a fee waiver,
+  help with accommodation, coaching and academic mentoring.
+description_source:
+  source: SRC-TUDUBLIN-SPORT-SCHOL
+  locator: Introduction
+  quote: "The TU Dublin Sport Scholarship can only be awarded where a student has applied for and gained a place on any TU Dublin undergraduate or postgraduate programme."

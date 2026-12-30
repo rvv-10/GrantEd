@@ -2,6 +2,23 @@
 
 GrantEd is a **modular monolith**: one FastAPI application, deployed as one container, with internal modules that have clear boundaries. There are no microservices.
 
+```mermaid
+flowchart LR
+    subgraph students["A student's request"]
+        browser["Browser<br/>(React; holds the answers)"] -->|HTTPS| caddy["Caddy<br/>(front door)"]
+        caddy --> site["Built website"]
+        caddy -->|/api| api["FastAPI"]
+        api --> engine["Eligibility engine<br/>(pure Python)"]
+        api -->|read-only| db[("PostgreSQL")]
+    end
+    subgraph research["How a fact gets in"]
+        pages["Official pages"] -->|read twice by Claude| yaml["research/*.yaml in Git"]
+        pages -->|daily source check| issue["GitHub issue"] --> yaml
+        yaml -->|pull request and CI| main["main"]
+    end
+    main -->|load_research.py| db
+```
+
 ## Two paths through the system
 
 **Runtime path (students)**
@@ -40,6 +57,19 @@ api/v1  →  module services  →  eligibility (pure)
 
 A test (`tests/unit/test_architecture.py`) reads every import and fails if a file breaks these rules, or if two modules depend on each other.
 
+## The API
+
+| Request | What it gives |
+| --- | --- |
+| `GET /api/v1/schemes` | Every published scheme, and the colleges and levels it may fit. Filters: `jurisdiction`, `category` |
+| `GET /api/v1/schemes/{scheme_id}` | One scheme: amounts, dates, rules in plain English and sources |
+| `POST /api/v1/eligibility/questions` | The questions still worth asking, given the answers so far |
+| `POST /api/v1/eligibility/evaluate` | Explained results for a set of answers |
+| `GET /api/v1/admin/review` | For the admin page: every record's status, published or not, and the official pages that changed. Caddy asks for a password |
+| `GET /api/v1/health` | Whether the process is up |
+
+A running API describes itself at `/docs`, where each request can be tried. The website's types are generated from the same description (`frontend/openapi.json`), so the two can't drift apart without CI noticing.
+
 ## One request, end to end
 
 `POST /api/v1/eligibility/evaluate`, from answers to results:
@@ -64,9 +94,15 @@ The cost is a request for each answer instead of one at the end. The alternative
 
 The website does the filtering itself, so a student's college isn't sent to the API while they browse.
 
+## The admin page
+
+`/admin` shows what still needs a person: records that aren't verified, and official pages that changed. It's worked out from the tables, and nothing on it can be changed: that's done in `research/`, through a pull request (ADRs 0002 and 0007).
+
+Caddy asks for a password for the page and its data. It stays locked until someone sets one (`docs/deployment.md`). Only `app/review/` may read unpublished records, and only the admin route may use it, which a test checks.
+
 ## The containers
 
-`docker compose up --build` starts all of it, on a laptop, in CI and (from Day 24) on the server:
+`docker compose up --build` starts all of it, on a laptop, in CI and on the server, which adds `infrastructure/compose.server.yml`:
 
 | Container | What it does |
 | --- | --- |

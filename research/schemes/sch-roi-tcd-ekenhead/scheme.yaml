@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TCD-EKENHEAD
+name: Ekenhead Scholarship (Trinity)
+organisation: ORG-TCD
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tcd.ie/media/tcd/calendar/undergraduate-studies/prizes-and-other-awards.pdf
+description: >-
+  For joint honours students from County Antrim who don't have much money, after their first-year
+  exams.
+description_source:
+  source: SRC-TCD-CAL-PRIZES
+  locator: Ekenhead Scholarship
+  quote: "The award is open to students of limited means, academic merit, natives of the county of Antrim"

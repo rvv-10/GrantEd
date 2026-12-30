@@ -1,0 +1,102 @@
+# TU Dublin Sport Scholarship (Athlete Support Programme), academic year 2026/27. Drafted by Claude
+# on 2026-12-29 (ADR 0005). TU Dublin's page doesn't give the year's first and last day, so the
+# dates are SUSI's. That is an interpretation.
+
+scheme: SCH-ROI-TUD-SPORT
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-SUSI-LATE
+  - SRC-TUDUBLIN-SPORT-SCHOL
+
+application:
+  windows:
+    - applies_to: Everyone, 2026/27
+      opens: 2026-02-01
+      closes: 2026-06-01
+      basis: official
+      source: SRC-TUDUBLIN-SPORT-SCHOL
+      locator: Sport Scholarship Applications
+      quote: "The closing date for receipt of applications is 1 June 2026."
+  opens_source:
+    source: SRC-TUDUBLIN-SPORT-SCHOL
+    locator: Application Process
+    quote: "Applications open to student-athletes on 1 February 2026."
+  method: >-
+    Fill in the Athlete Support Programme form online. New undergraduates also apply for their
+    course through the CAO.
+  method_source:
+    source: SRC-TUDUBLIN-SPORT-SCHOL
+    locator: Application Process
+    quote: "complete an Athlete Support Programme online application form."
+  url: https://www.tudublin.ie/study/undergraduate/scholarships/sports-scholarships/
+  required_documents: not_stated
+
+amounts: not_stated
+amounts_note: >-
+  TU Dublin doesn't publish an amount. It decides each award separately, by achievement, potential
+  and commitment.
+amounts_source:
+  source: SRC-TUDUBLIN-SPORT-SCHOL
+  locator: Benefits may include
+  quote: "Financial Award – the value of each award is assessed on an individual basis"
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_tudublin
+            plain_english: You study at TU Dublin.
+            field: college
+            operator: equals
+            value: tudublin
+            basis: official
+            source: SRC-TUDUBLIN-SPORT-SCHOL
+            locator: Introduction
+            quote: "The TU Dublin Sport Scholarship can only be awarded where a student has applied for and gained a place on any TU Dublin undergraduate or postgraduate programme."
+        - manual:
+            id: sporting_standard
+            kind: check
+            plain_english: You compete at regional or county, national or international standard.
+            basis: official
+            source: SRC-TUDUBLIN-SPORT-SCHOL
+            locator: Criteria
+            quote: "Be of regional/county, national or international standard in your chosen sport."
+        - manual:
+            id: recognised_sport
+            kind: check
+            plain_english: Your sport is recognised by Sport Ireland.
+            basis: official
+            source: SRC-TUDUBLIN-SPORT-SCHOL
+            locator: Criteria
+            quote: "Be competing in a sport that is recognised by Sport Ireland"
+        - manual:
+            id: represents_tudublin
+            kind: check
+            plain_english: You agree to represent TU Dublin in your sport, where possible.
+            basis: official
+            source: SRC-TUDUBLIN-SPORT-SCHOL
+            locator: Criteria
+            quote: "Commit to represent TU Dublin in the appropriate competitive pathway (where possible)."
+        - manual:
+            id: tudublin_selects
+            kind: check
+            plain_english: >-
+              TU Dublin chooses who gets one, and what it includes. To keep it each year, you need
+              good progress in your studies and your sport.
+            basis: official
+            source: SRC-TUDUBLIN-SPORT-SCHOL
+            locator: Sport Scholarships
+            quote: "is assessed on an individual basis and ranks depending on an athlete’s achievements, potential for development and commitment to represent TU Dublin."

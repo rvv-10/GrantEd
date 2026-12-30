@@ -1,0 +1,107 @@
+# TU Dublin graduate fee reduction (taught Masters), academic year 2026/27. Drafted by Claude on
+# 2026-12-29 (ADR 0005). TU Dublin's page doesn't give the year's first and last day, so the dates
+# are SUSI's. That is an interpretation.
+
+scheme: SCH-ROI-TUD-ALUMNI-FEE
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-SUSI-LATE
+  - SRC-TUDUBLIN-PG-FEES
+
+application:
+  windows:
+    - applies_to: Everyone
+      opens: not_stated
+      closes: not_stated
+  closes_rule: There's no separate closing date. You ask for it when you apply for the course.
+  closes_rule_source:
+    source: SRC-TUDUBLIN-PG-FEES
+    locator: TU Dublin graduates
+    quote: "To avail of the graduate fee discount, please make sure you include your TU Dublin qualification when you apply for a Level 9 taught Masters programme."
+  method: Put your TU Dublin qualification on your application for the Masters.
+  method_source:
+    source: SRC-TUDUBLIN-PG-FEES
+    locator: TU Dublin graduates
+    quote: "To avail of the graduate fee discount, please make sure you include your TU Dublin qualification when you apply for a Level 9 taught Masters programme."
+  url: https://www.tudublin.ie/study/postgraduate/fees-funding-scholarships/
+  required_documents: not_stated
+
+amounts: not_stated
+amounts_note: It's 10% of the course fee, so the amount depends on the course.
+amounts_source:
+  source: SRC-TUDUBLIN-PG-FEES
+  locator: TU Dublin graduates
+  quote: "As a TU Dublin graduate, you may be able to avail of a 10% reduction in fees for any of our Level 9 taught Masters programmes."
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_tudublin
+            plain_english: You study at TU Dublin.
+            field: college
+            operator: equals
+            value: tudublin
+            basis: official
+            source: SRC-TUDUBLIN-PG-FEES
+            locator: TU Dublin graduates
+            quote: "As a TU Dublin graduate, you may be able to avail of a 10% reduction in fees for any of our Level 9 taught Masters programmes."
+        - condition:
+            id: postgraduate
+            plain_english: You're a postgraduate.
+            field: study_level
+            operator: equals
+            value: postgraduate
+            basis: official
+            source: SRC-TUDUBLIN-PG-FEES
+            locator: TU Dublin graduates
+            quote: "As a TU Dublin graduate, you may be able to avail of a 10% reduction in fees for any of our Level 9 taught Masters programmes."
+        - condition:
+            id: level_9
+            plain_english: Your course is at NFQ level 9.
+            field: course_nfq_level
+            operator: equals
+            value: 9
+            basis: official
+            source: SRC-TUDUBLIN-PG-FEES
+            locator: TU Dublin graduates
+            quote: "As a TU Dublin graduate, you may be able to avail of a 10% reduction in fees for any of our Level 9 taught Masters programmes."
+        - manual:
+            id: taught_masters
+            kind: check
+            plain_english: Your course is a taught Masters, not a research degree or a diploma.
+            basis: official
+            source: SRC-TUDUBLIN-PG-FEES
+            locator: TU Dublin graduates
+            quote: "As a TU Dublin graduate, you may be able to avail of a 10% reduction in fees for any of our Level 9 taught Masters programmes."
+        - manual:
+            id: tudublin_graduate
+            kind: check
+            plain_english: >-
+              You already have a qualification from TU Dublin, and TU Dublin accepts it for the
+              reduction.
+            basis: official
+            source: SRC-TUDUBLIN-PG-FEES
+            locator: TU Dublin graduates
+            quote: "As a TU Dublin graduate, you may be able to avail of a 10% reduction in fees for any of our Level 9 taught Masters programmes."
+        - manual:
+            id: no_third_party
+            kind: check
+            plain_english: Your course isn't funded by Springboard or another outside body.
+            basis: official
+            source: SRC-TUDUBLIN-PG-FEES
+            locator: TU Dublin graduates
+            quote: "Students who are enrolled on programmes funded by Springboard or any other third party are not eligible for the TU Dublin Alumni Rate."

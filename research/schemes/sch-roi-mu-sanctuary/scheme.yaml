@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-MU-SANCTUARY
+name: University of Sanctuary Scholarship (Maynooth)
+organisation: ORG-MU
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.maynoothuniversity.ie/edi/excellence-exile/university-of-sanctuary
+description: >-
+  A fee waiver, up to €5,000 and help to buy a laptop, for people seeking or given protection in
+  Ireland who can't get state support for their studies.
+description_source:
+  source: SRC-MU-SANCTUARY
+  locator: Who is eligible
+  quote: "Scholarships are open to: (1) International protection applicants in Ireland; and (2) Refugees, beneficiaries of subsidiary protection, and those with leave to remain in Ireland, who do not have access to state support for their studies"

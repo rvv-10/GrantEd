@@ -1,0 +1,19 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TCD-ROWING
+name: Trinity Rowing Scholarship
+organisation: ORG-TCD
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tcd.ie/sport/performance-sport/scholarships/
+description: >-
+  Coaching support and some money for rowers who compete at national or international level.
+description_source:
+  source: SRC-TCD-SPORT
+  locator: Trinity Rowing Scholarships
+  quote: "The scholarships support talented student-athletes to represent Trinity Rowing at national and international competitions"

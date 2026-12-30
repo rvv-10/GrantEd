@@ -1,0 +1,136 @@
+# DCU's scholarships for Access students on postgraduate courses, academic year 2026/27. Drafted by Claude on
+# 2026-12-29 (ADR 0005): the TJ O'Driscoll, Colm Delves and Strain-Goldman Sachs scholarships. The page is
+# undated. DCU doesn't give the year's first and last day, so the dates are SUSI's. That is an interpretation.
+
+scheme: SCH-ROI-DCU-ACCESS-PG
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-DCU-ACCESS-SUPPORT
+  - SRC-DCU-TRUST-SCHOL
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: Everyone
+      opens: not_stated
+      closes: not_stated
+  closes_rule: >-
+    No dates are given. DCU's Access page also says that its Access Postgraduate Scholarship is closed,
+    so ask which ones are running this year.
+  closes_rule_source:
+    source: SRC-DCU-ACCESS-SUPPORT
+    locator: Access Quicklinks
+    quote: "Access Postgraduate Scholarship - Closed"
+  method: DCU's Access Service tells the students who qualify how to apply. Ask them at access@dcu.ie.
+  method_source:
+    source: SRC-DCU-TRUST-SCHOL
+    locator: The TJ O’Driscoll Memorial Postgraduate Scholarship
+    quote: "Application information is provided to qualifying students by DCU Access."
+  url: https://dcuedtrust.ie/memorial-and-endowed-scholarships/
+  required_documents: not_stated
+
+amounts:
+  - component: any master's (TJ O'Driscoll)
+    amount: 2500
+    amount_type: exact
+    currency: EUR
+    benefit_type: scholarship
+    paid_to: student
+    frequency: one_off
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    calculation_note: The page doesn't say if it's paid again in a second year, so count on it once.
+    source: SRC-DCU-TRUST-SCHOL
+    locator: Memorial and Endowed Scholarships
+    quote: "is a financial scholarship of €2,500 for DCU Access students pursuing Master’s-level studies in DCU."
+  - component: master's in the Business School (Colm Delves)
+    amount: 2000
+    amount_type: exact
+    currency: EUR
+    benefit_type: scholarship
+    paid_to: student
+    frequency: one_off
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    calculation_note: The page doesn't say if it's paid again in a second year, so count on it once.
+    source: SRC-DCU-TRUST-SCHOL
+    locator: Memorial and Endowed Scholarships
+    quote: "This scholarship offers financial support of €2,000 to an Access student pursuing a Master’s in DCU Business School."
+  - component: women in science and technology (Strain-Goldman Sachs)
+    amount: 2000
+    amount_type: exact
+    currency: EUR
+    benefit_type: scholarship
+    paid_to: student
+    frequency: one_off
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    calculation_note: One student a year. DCU's Access Service puts students forward.
+    source: SRC-DCU-TRUST-SCHOL
+    locator: Memorial and Endowed Scholarships
+    quote: "this scholarship fund provides financial support of €2,000 to a postgraduate student nominated by DCU Access."
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_dcu
+            plain_english: You study at Dublin City University (DCU).
+            field: college
+            operator: equals
+            value: dcu
+            basis: official
+            source: SRC-DCU-TRUST-SCHOL
+            locator: The TJ O’Driscoll Memorial Postgraduate Scholarship
+            quote: "is a financial scholarship of €2,500 for DCU Access students pursuing Master’s-level studies in DCU."
+        - condition:
+            id: postgraduate
+            plain_english: You're a postgraduate.
+            field: study_level
+            operator: equals
+            value: postgraduate
+            basis: official
+            source: SRC-DCU-TRUST-SCHOL
+            locator: The TJ O’Driscoll Memorial Postgraduate Scholarship
+            quote: "is a financial scholarship of €2,500 for DCU Access students pursuing Master’s-level studies in DCU."
+        - manual:
+            id: dcu_access_student
+            kind: check
+            plain_english: >-
+              You're a DCU Access student. That means you came to DCU through a route for people from
+              disadvantaged backgrounds, such as HEAR.
+            basis: official
+            source: SRC-DCU-TRUST-SCHOL
+            locator: The TJ O’Driscoll Memorial Postgraduate Scholarship
+            quote: "is a financial scholarship of €2,500 for DCU Access students pursuing Master’s-level studies in DCU."
+        - manual:
+            id: course_fits_one
+            kind: check
+            plain_english: >-
+              Your course is a master's. Or you're a woman on any postgraduate course in science,
+              technology, engineering or maths.
+            basis: official
+            source: SRC-DCU-TRUST-SCHOL
+            locator: Strain-Goldman Sachs Endowed Women in STEM Postgraduate Scholarship
+            quote: "was created to support exceptional female Access students studying for a postgraduate degree in the area of STEM"
+        - manual:
+            id: dcu_chooses
+            kind: check
+            plain_english: DCU chooses who gets one. There are only a few each year.
+            basis: official
+            source: SRC-DCU-TRUST-SCHOL
+            locator: Strain-Goldman Sachs Endowed Women in STEM Postgraduate Scholarship
+            quote: "this scholarship fund provides financial support of €2,000 to a postgraduate student nominated by DCU Access."

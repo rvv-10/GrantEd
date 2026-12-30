@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-MU-LANGUAGES
+name: Modern Languages Postgraduate Scholarships 2027 (Maynooth)
+organisation: ORG-MU
+jurisdiction: ROI
+category: scholarship
+benefit_type: fee_payment
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.maynoothuniversity.ie/study-maynooth/postgraduate-studies/fees-funding-scholarships
+description: >-
+  Half of the tuition fees for two master's courses in language at Maynooth, starting in September
+  2027. Two go to Irish and EU students.
+description_source:
+  source: SRC-MU-PG-LANGUAGES
+  locator: Principle
+  quote: "is offering a limited number of Scholarships to support students registering on one of the following full time Masters programmes commencing in September 2027: MA in TESOL and EMI MA in Applied Linguistics and Intercultural Studies"

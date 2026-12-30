@@ -1,0 +1,148 @@
+# DCU University of Sanctuary Scholarship, academic year 2026/27. Drafted by Claude on 2026-12-29 (ADR
+# 0005). DCU doesn't give the year's first and last day, so the dates are SUSI's. That is an
+# interpretation.
+
+scheme: SCH-ROI-DCU-SANCTUARY
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-DCU-SANCTUARY
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: Starting in 2027/28
+      opens: not_stated
+      closes: not_stated
+  closes_rule: >-
+    Closed for 2026/27. Applications for 2027/28 open in April 2027. DCU says they close at the
+    end of July but also that results come in early July, so check the closing date with
+    sanctuary@dcu.ie.
+  closes_rule_source:
+    source: SRC-DCU-SANCTUARY
+    locator: Opening paragraph
+    quote: "The application process for entry in 2027/28 will open in April 2027."
+  method: Apply for your master's first. Then fill in the separate Sanctuary form on DCU's website.
+  method_source:
+    source: SRC-DCU-SANCTUARY
+    locator: The Sanctuary process
+    quote: "The University of Sanctuary application is separate from the programme application."
+  url: https://www.dcu.ie/sanctuary/dcu-university-sanctuary-scholarships
+  required_documents: >-
+    Proof of your legal status, if you're shortlisted. Send it to DCU only; GrantEd never asks for
+    it.
+  required_documents_source:
+    source: SRC-DCU-SANCTUARY
+    locator: The Sanctuary process
+    quote: "Shortlisted applicants will be requested to supply official written evidence of their legal status."
+
+amounts: not_stated
+amounts_note: >-
+  All your fees, and a stipend paid at the start of each semester. The amount changes with DCU's
+  funding.
+amounts_source:
+  source: SRC-DCU-SANCTUARY
+  locator: What does the scholarship cover?
+  quote: "The amount varies depending on funding. The stipend is paid in two instalments — at the beginning of each semester."
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_dcu
+            plain_english: You study at Dublin City University (DCU).
+            field: college
+            operator: equals
+            value: dcu
+            basis: official
+            source: SRC-DCU-SANCTUARY
+            locator: Scholarship eligibility criteria
+            quote: "Have applied for a full-time or part-time taught master's postgraduate course in DCU"
+        - condition:
+            id: postgraduate
+            plain_english: >-
+              You're a postgraduate. DCU has no Sanctuary scholarship for undergraduates.
+            field: study_level
+            operator: equals
+            value: postgraduate
+            basis: official
+            source: SRC-DCU-SANCTUARY
+            locator: Final note
+            quote: "DCU offers postgraduate scholarships only."
+        - condition:
+            id: not_irish_citizen
+            plain_english: You aren't an Irish citizen.
+            field: citizenship
+            operator: not_equals
+            value: irish
+            basis: interpretation
+            source: SRC-DCU-SANCTUARY
+            locator: Scholarship eligibility
+            quote: "Scholarships are open to: International Protection Applicants Applicants with refugee status or Permission to Remain"
+            note: >-
+              DCU doesn't say this in these words. An Irish citizen doesn't need protection or
+              permission to live in Ireland, so can't be in any of these groups.
+        - manual:
+            id: protection_status
+            kind: check
+            plain_english: >-
+              You've applied for international protection in Ireland. Or you have refugee status
+              or permission to remain, and can't get Free Fees or a SUSI grant.
+            basis: official
+            source: SRC-DCU-SANCTUARY
+            locator: Scholarship eligibility
+            quote: "Applicants with refugee status or Permission to Remain who are not eligible for state support, i.e. Free Fees Initiative or Student Universal Support Ireland (SUSI) grant"
+        - manual:
+            id: not_at_deportation_stage
+            kind: check
+            plain_english: You aren't at the deportation order stage.
+            basis: official
+            source: SRC-DCU-SANCTUARY
+            locator: Scholarship eligibility
+            quote: "Individuals at deportation order stage are not eligible to apply"
+        - manual:
+            id: registered_with_justice
+            kind: check
+            plain_english: You're registered with the Department of Justice.
+            basis: official
+            source: SRC-DCU-SANCTUARY
+            locator: Scholarship eligibility criteria
+            quote: "Registered with the Department of Justice"
+        - manual:
+            id: taught_masters
+            kind: check
+            plain_english: You've applied for a taught master's at DCU, full-time or part-time.
+            basis: official
+            source: SRC-DCU-SANCTUARY
+            locator: Scholarship eligibility criteria
+            quote: "Have applied for a full-time or part-time taught master's postgraduate course in DCU"
+        - manual:
+            id: english
+            kind: check
+            plain_english: You can show DCU that your English is good enough.
+            basis: official
+            source: SRC-DCU-SANCTUARY
+            locator: Application process
+            quote: "For all applications, evidence MUST be provided of competence in English."
+        - manual:
+            id: dcu_selects
+            kind: check
+            plain_english: >-
+              A committee chooses. People who have lived in Ireland for over 12 months, are on the
+              priority list, or have no postgraduate degree come first.
+            basis: official
+            source: SRC-DCU-SANCTUARY
+            locator: Scholarship eligibility criteria
+            quote: "Priority will be given to: Applicants who have lived in Ireland for more than 12 months Applicants who are on the International Protection Priority list Applicants who do not have a postgraduate degree"

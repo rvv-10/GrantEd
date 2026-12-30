@@ -1,0 +1,185 @@
+# A&L Goodbody Student Awards in Law (Maynooth), academic year 2026/27. Drafted by Claude on
+# 2026-12-29 (ADR 0005). The scholarship and the bursaries share one application and the same
+# criteria, so this is one record. Maynooth's page doesn't give the year's first and last day, so the
+# dates are SUSI's. That is an interpretation.
+
+scheme: SCH-ROI-MU-ALG
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-MU-LAW-ALG
+  - SRC-MU-LAW-SCHOL
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: Second-year students in 2026/27
+      opens: not_stated
+      closes: 2026-10-12
+      basis: official
+      source: SRC-MU-LAW-ALG
+      locator: Important Information
+      quote: "by 1PM Irish standard time, 12 October 2026"
+  method: >-
+    Fill in the online form on the School of Law and Criminology's scholarships page. You may be
+    asked to an interview.
+  method_source:
+    source: SRC-MU-LAW-ALG
+    locator: Eligibility criteria, 7
+    quote: "Complete the application form before the closing date, and if required, attend an interview with Maynooth University representatives."
+  url: https://www.maynoothuniversity.ie/law/scholarships
+  required_documents: A personal statement. GrantEd never asks for this.
+  required_documents_source:
+    source: SRC-MU-LAW-ALG
+    locator: Eligibility criteria, 5
+    quote: "Provide a personal statement as part of your application"
+
+amounts:
+  - component: scholarship
+    amount: 3000
+    amount_type: exact
+    currency: EUR
+    benefit_type: scholarship
+    paid_to: student
+    frequency: one_off
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    calculation_note: For one student.
+    source: SRC-MU-LAW-ALG
+    locator: Scholarship Overview, 1
+    quote: "One education scholarship available in 2026/27 at €3,000 per student"
+    paid_to_source:
+      source: SRC-MU-LAW-ALG
+      locator: Important Information
+      quote: "Funds will be transferred directly into the student’s bank account by Maynooth University."
+  - component: bursary
+    amount: 1000
+    amount_type: exact
+    currency: EUR
+    benefit_type: scholarship
+    paid_to: student
+    frequency: one_off
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    calculation_note: For two students.
+    source: SRC-MU-LAW-ALG
+    locator: Scholarship Overview, 2
+    quote: "Two education bursaries available in 2026/27 at €1,000 per student"
+    paid_to_source:
+      source: SRC-MU-LAW-ALG
+      locator: Important Information
+      quote: "Funds will be transferred directly into the student’s bank account by Maynooth University."
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_maynooth
+            plain_english: You're studying at Maynooth University, or you will be.
+            field: college
+            operator: equals
+            value: maynooth
+            basis: official
+            source: SRC-MU-LAW-ALG
+            locator: Scholarship Overview
+            quote: "The A&L Goodbody Student Awards in Law at Maynooth University"
+        - condition:
+            id: undergraduate
+            plain_english: You're an undergraduate.
+            field: study_level
+            operator: equals
+            value: undergraduate
+            basis: official
+            source: SRC-MU-LAW-ALG
+            locator: Scholarship Overview
+            quote: "The award aims to support undergraduate students within the School of Law and Criminology"
+        - condition:
+            id: full_time
+            plain_english: You're a full-time student.
+            field: study_mode
+            operator: equals
+            value: full_time
+            basis: official
+            source: SRC-MU-LAW-ALG
+            locator: Eligibility criteria, 1
+            quote: "on a full-time Level 8 qualification within the School of Law and Criminology"
+        - condition:
+            id: nfq_level_8
+            plain_english: Your course is at NFQ level 8 (an honours degree).
+            field: course_nfq_level
+            operator: equals
+            value: 8
+            basis: official
+            source: SRC-MU-LAW-ALG
+            locator: Eligibility criteria, 1
+            quote: "on a full-time Level 8 qualification within the School of Law and Criminology"
+        - condition:
+            id: past_first_year
+            plain_english: You're past the first year of your course.
+            field: is_first_year
+            operator: equals
+            value: false
+            basis: official
+            source: SRC-MU-LAW-ALG
+            locator: Eligibility criteria, 1
+            quote: "Be a registered Year 2 student"
+        - manual:
+            id: second_year_law
+            kind: check
+            plain_english: >-
+              You're in second year of a Bachelor of Civil Law (BCL) or Bachelor of Laws (LLB) at
+              Maynooth.
+            basis: official
+            source: SRC-MU-LAW-SCHOL
+            locator: A&L Goodbody Scholarship and Bursaries in Law
+            quote: "Year 2 of any BCL programme or Year 2 of the LLB programme in 2026/27"
+        - manual:
+            id: first_year_2_1
+            kind: check
+            plain_english: You got a 2.1 or better in first year and had good attendance.
+            basis: official
+            source: SRC-MU-LAW-ALG
+            locator: Eligibility criteria, 2
+            quote: "A minimum academic achievement of a 2.1 at the degree level during year 1."
+        - manual:
+            id: access_programme
+            kind: check
+            plain_english: >-
+              You're registered with the Maynooth Access Programme, or meet the criteria for it on
+              the application form.
+            basis: official
+            source: SRC-MU-LAW-ALG
+            locator: Eligibility criteria, 4
+            quote: "Be registered with the Maynooth Access Programme (or be eligible under the criteria listed on the application form)."
+        - manual:
+            id: free_for_internship
+            kind: check
+            plain_english: >-
+              You can do the summer internship or year-long placement, and the LawStart programme,
+              in 2027.
+            basis: official
+            source: SRC-MU-LAW-ALG
+            locator: Eligibility criteria, 6
+            quote: "Confirm availability to participate in the A&L Goodbody Summer Internship"
+        - manual:
+            id: no_other_scholarship
+            kind: check
+            plain_english: >-
+              You don't get any other scholarship. A SUSI grant or Maynooth Access Programme support
+              is fine.
+            basis: official
+            source: SRC-MU-LAW-ALG
+            locator: Eligibility criteria
+            quote: "Not be in receipt of any other scholarship, excluding any supports such as SUSI grants or Maynooth Access Programme."

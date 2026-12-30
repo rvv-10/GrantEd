@@ -7,12 +7,30 @@
 	persist_config off
 
 	# Caddy keeps no access log. If a request fails, it does log that, but without the request
-	# itself, because that holds the student's IP address (ADR 0001).
+	# itself, because that holds the student's IP address (ADR 0001). The request limit logs that
+	# address on its own, so it goes too.
 	log {
 		format filter {
 			request delete
+			remote_ip delete
 		}
 	}
+}
+
+# What needs the password, for each kind of environment. An unknown one stops Caddy from starting.
+# Everywhere, that's the admin page, because it shows records nobody has published.
+(locked-in-development) {
+	@locked path /admin /admin/* /api/v1/admin /api/v1/admin/*
+}
+
+(locked-in-production) {
+	import locked-in-development
+}
+
+# The real server before launch shows a preview, so everything is locked. Only the health check is
+# open, and it says nothing but "ok".
+(locked-in-staging) {
+	@locked not path /api/v1/health
 }
 
 {$GRANTED_SITE_ADDRESS::80} {
@@ -27,6 +45,42 @@
 		Referrer-Policy no-referrer
 		-Server
 	}
+
+	# One address may send 300 requests in 10 seconds, which keeps about one of the server's two
+	# processors busy, so one visitor can't stop everyone else. It isn't lower because a whole
+	# lecture hall can share one address. It's counted in memory only.
+	# The second part is for people guessing the password, because checking one is slow on purpose.
+	rate_limit {
+		zone api {
+			match {
+				path /api/*
+			}
+			key {remote_host}
+			window 10s
+			events 300
+			ipv6_prefix 64
+		}
+		zone password {
+			match {
+				header Authorization *
+			}
+			key {remote_host}
+			window 10s
+			events 100
+			ipv6_prefix 64
+		}
+	}
+
+	# The password below is random and was never kept, so what's locked stays locked until
+	# GRANTED_ADMIN_PASSWORD_HASH is set. How to set it is in docs/deployment.md.
+	import locked-in-{$GRANTED_ENVIRONMENT:development}
+	basic_auth @locked {
+		admin {$GRANTED_ADMIN_PASSWORD_HASH:$2a$10$0spidUREd87/1.Nz1NeRAeNfgd3N7vrNoR1NQhwfcjTLqjNFtbMb.}
+	}
+
+	# Over HTTPS, tell the browser to never use anything else for this site, for a year.
+	@https protocol https
+	header @https Strict-Transport-Security "max-age=31536000"
 
 	handle /api/* {
 		# A full set of answers is about 2 KB. Without a limit, the API reads any size into memory.

@@ -1,0 +1,109 @@
+# Lucy Gwynn Prize (Trinity), academic year 2026/27. Drafted by Claude on 2026-12-29 (ADR 0005). The
+# page doesn't give the year's first and last day, so the dates are SUSI's. That is an
+# interpretation.
+
+scheme: SCH-ROI-TCD-GWYNN-PRIZE
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-TCD-CAL-PRIZES
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: Third-year students in 2026/27
+      opens: not_stated
+      closes: 2026-11-15
+      basis: interpretation
+      source: SRC-TCD-CAL-PRIZES
+      locator: Lucy Gwynn Prize
+      quote: "should be received by the Senior Lecturer not later than 15 November"
+      note: The Calendar for 2026-27 gives the day and not the year.
+  method: Send your application to the Senior Lecturer. Academic Registry can tell you how.
+  method_source:
+    source: SRC-TCD-CAL-PRIZES
+    locator: Lucy Gwynn Prize
+    quote: "Further application information is available from the Academic Registry."
+  url: https://www.tcd.ie/media/tcd/calendar/undergraduate-studies/prizes-and-other-awards.pdf
+  required_documents: not_stated
+
+amounts:
+  - component: prize
+    amount: 1207
+    amount_type: exact
+    currency: EUR
+    benefit_type: scholarship
+    paid_to: student
+    frequency: one_off
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    source: SRC-TCD-CAL-PRIZES
+    locator: Lucy Gwynn Prize
+    quote: "Value, €1,207."
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_trinity
+            plain_english: You're studying at Trinity College Dublin, or you will be.
+            field: college
+            operator: equals
+            value: tcd
+            basis: official
+            source: SRC-TCD-CAL-PRIZES
+            locator: Lucy Gwynn Prize
+            quote: "a Junior Sophister woman student for distinction in her College course"
+        - condition:
+            id: undergraduate
+            plain_english: You're an undergraduate.
+            field: study_level
+            operator: equals
+            value: undergraduate
+            basis: interpretation
+            source: SRC-TCD-CAL-PRIZES
+            locator: Lucy Gwynn Prize
+            quote: "a Junior Sophister woman student for distinction in her College course"
+            note: Junior Sophister is the third year of an undergraduate degree.
+        - condition:
+            id: past_first_year
+            plain_english: You're past the first year of your course.
+            field: is_first_year
+            operator: equals
+            value: false
+            basis: interpretation
+            source: SRC-TCD-CAL-PRIZES
+            locator: Lucy Gwynn Prize
+            quote: "a Junior Sophister woman student for distinction in her College course"
+            note: Junior Sophister is third year.
+        - condition:
+            id: woman
+            plain_english: You identify as female.
+            field: is_woman
+            operator: equals
+            value: true
+            basis: official
+            source: SRC-TCD-CAL-PRIZES
+            locator: Lucy Gwynn Prize
+            quote: "a Junior Sophister woman student for distinction in her College course"
+            note: GrantEd asks this as an optional question.
+        - manual:
+            id: third_year
+            kind: check
+            plain_english: You're in third year, and have done very well.
+            basis: official
+            source: SRC-TCD-CAL-PRIZES
+            locator: Lucy Gwynn Prize
+            quote: "a Junior Sophister woman student for distinction in her College course"

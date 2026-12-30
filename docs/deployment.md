@@ -1,6 +1,6 @@
 # Deployment
 
-**Status:** planned. Nothing has been created on AWS. This becomes the runbook as each step is done (ADR 0003).
+**Status:** chosen by the owner on 29 Dec 2026. The server's files are written and tested on a development machine. Nothing has been created on AWS. This becomes the runbook as each step is done (ADR 0003).
 
 ## The plan
 
@@ -9,7 +9,7 @@ One small server in Dublin (`eu-west-1`) runs the same containers as a laptop an
 ```
 Browser → HTTPS → EC2 server [ Caddy → API → PostgreSQL ] → nightly backup → S3
                                 ↑
-              images built by GitHub Actions, after the checks pass
+              images stored by GitHub Actions, after the tests pass
 ```
 
 | Choice | Why | Instead of |
@@ -33,32 +33,157 @@ AWS prices for Ireland, read from AWS's own price list on 25 Dec 2026. In US dol
 | Backups in S3 | a few cents |
 | **Total** | **about $14** |
 
-- **New AWS accounts** get $100 in credits, and up to $100 more for trying certain services. The free plan ends after 6 months, or when the credits run out. Someone who has had an AWS account before doesn't qualify.
+- **The first 6 months cost nothing.** The owner has never had an AWS account, so a new one gets $100 in credits, and 6 months of this is about $82. AWS says its free plan can't charge at all.
+- **Then the free plan ends,** and the account closes unless it's upgraded. Credits that are left carry over to a paid account, probably until month 12. Up to $100 more can be earned by trying five services.
+- **Before month 6, choose:** upgrade, or move the same containers to Lightsail (below), or stop.
 - **Cheaper:** Lightsail, AWS's simpler server, is $7 a month for the same memory with the address and disk included. It leaves out much of what this week is meant to teach: roles, security groups and networks.
-- **A domain name** is separate. A `.ie` costs roughly €15 for the first year and €23 a year after that, plus VAT, and needs proof of a connection to Ireland.
+- **A domain name:** name.com gives students a free one for a year with the GitHub Student Developer Pack. Check the renewal price first, and turn off automatic renewal. A `.ie` instead costs roughly €15 for the first year and €23 a year after that, plus VAT, and needs proof of a connection to Ireland.
 
 ## Security
 
 - **The root login is used once,** to turn on two-step sign-in and make an everyday admin user. It never gets access keys.
+- **The containers can't use the server's role.** AWS's address for asking about it is one step too far away for them.
+- **One visitor** can send 300 requests in 10 seconds, or 100 with a password. Caddy counts them in memory, and never logs who.
 - **Only ports 80 and 443 are open.** There's no SSH port: the server is reached through AWS Session Manager, which needs no open port and no key file.
 - **The server's own role** can do two things: be reached by Session Manager, and add files to the one backup bucket. It can't read or delete backups.
 - **The bucket** is private, encrypted and keeps old versions.
 - **GitHub gets no AWS keys.** The server downloads the public images itself.
 - **Secrets** are only the database password, made on the server and never committed.
 
-## Before launch
+## The admin page's password
 
-Nothing is published yet, and production refuses to show unpublished schemes (ADR 0006). So until the owner approves the launch, the site runs as a preview behind a password, set in Caddy. That tests everything on the real server without showing unapproved results to a student.
+On the server, use `set_password.sh` (below). This is for running the containers yourself.
+
+`/admin` is locked until you set a password. Choose a long one and type it when this asks. It prints a scrambled version (a hash), which can't be turned back:
+
+```bash
+docker run --rm -it caddy:2.11-alpine caddy hash-password --algorithm bcrypt --bcrypt-cost 10
+```
+
+Set `GRANTED_ADMIN_PASSWORD_HASH` to what it prints, inside **single quotes** because it has `$` signs in it, and start the containers. The user name is `admin`. The usual cost of 14 would let a stranger tie up a small server just by guessing.
+
+Without containers (`npm run dev`), there's no Caddy, so the page opens with no password on your own computer. **Anywhere else, it needs a lock of its own.** If GrantEd is ever hosted without Caddy, this has to be solved first.
+
+## The three environments
+
+`GRANTED_ENVIRONMENT` decides what the app may show and what Caddy locks. An unknown one stops both.
+
+| | Unpublished schemes | What needs the password |
+| --- | --- | --- |
+| `development` | Shown, as a preview | The admin page |
+| `staging`: the real server before launch | Shown, as a preview | **Everything**, except a health check that only says "ok" |
+| `production` | Refuses to start with the preview on | The admin page |
+
+A public address refuses to start as `development`, and a server refuses the database password that's written in `docker-compose.yml`. Launching is one change, from `staging` to `production` with the preview off, and it needs the owner's go-ahead (ADR 0006).
+
+## How a new version gets there
+
+1. A pull request merges into `main`, and the end-to-end tests run on containers built from it.
+2. If they pass, GitHub stores **those same images**, named after the commit.
+3. Every few minutes the server asks GitHub what `main` is (`infrastructure/scripts/deploy.sh`). When the images are there, it downloads and starts them.
+4. If the new version doesn't start, the server goes back to the one before and leaves that one alone.
+
+The server asks, so GitHub holds no key to it and no port is open for it. The cost is a delay of a few minutes, and a few seconds without an answer while the containers change over.
+
+`sudo infrastructure/scripts/compose.sh ps` shows what's running, and `… logs api` what it logged.
+
+## Setting it up
+
+About an hour, once. **Do parts 1 to 4 in one sitting:** the 6 free months and the domain's free year start as soon as you sign up.
+
+You need an email address, a phone, and a bank card. AWS asks for a card even though the free plan can't charge it.
+
+### 1. The domain (10 minutes)
+
+1. Open the [GitHub Student Developer Pack](https://education.github.com/pack), find name.com, and follow its link.
+2. Pick a name. Check what it costs **after** the free year, and only pick one you'd be happy to pay for or let go.
+3. Turn off automatic renewal.
+
+### 2. The AWS account (15 minutes)
+
+1. Sign up at [aws.amazon.com](https://aws.amazon.com/free). When it asks which plan, choose the **free** one. **If the screen doesn't say the free plan is free, or says you can be charged, stop and tell Claude what it says.**
+2. Sign in, open your name at the top right, then **Security credentials**, and turn on MFA (a code from an app on your phone).
+3. At the top right, change the region to **Europe (Ireland)**.
+
+This account's own login can do anything, so never make access keys for it. For everyday use, make a second user in **IAM Identity Center** or **IAM** with `AdministratorAccess` and its own MFA, and use that from then on.
+
+### 3. Create the server (5 minutes)
+
+Click the **CloudShell** icon (`>_`) at the top. It's a terminal in the browser, already signed in as you. Paste this:
+
+```bash
+git clone https://github.com/rvv-10/GrantEd
+```
+
+Then this, with your own domain and email address:
+
+```bash
+GrantEd/infrastructure/scripts/create_aws.sh your-domain.example you@example.com
+```
+
+It makes everything in the table at the top, and says what each step is for. It ends with an address like `203.0.113.5`. If it stops with a message, fix what it says and run the same line again: it keeps what's already there. If the message isn't clear, send it to Claude.
+
+### 4. Point the domain at the server (5 minutes)
+
+1. At name.com, open the domain's DNS records. Add an **A** record with an empty host (or `@`) and the address from part 3. Delete any other A record that was already there.
+2. Open the email from AWS Notifications and click **Confirm subscription**.
+
+The server installs everything by itself, and gets its HTTPS certificate once the domain points to it. Give it 20 minutes. The first emails may say `granted-busy`: a new server starts slowly, and that one stops by itself.
+
+### 5. Set the password (5 minutes)
+
+In the AWS search box open **EC2**, then **Instances**, tick `granted`, press **Connect**, and choose **Session Manager**. That opens a terminal on the server. Then:
+
+```bash
+sudo /opt/granted/infrastructure/scripts/set_password.sh
+```
+
+Open `https://your-domain.example`. The user name is `admin`.
+
+If it isn't there yet, this shows what the server has done so far:
+
+```bash
+sudo tail -n 30 /var/log/cloud-init-output.log
+```
+
+```bash
+sudo journalctl --unit granted-deploy --lines 30 --no-pager
+```
+
+## Backups
+
+The database is copied every night at 03:20 UTC, to the server and to S3, where copies are kept for 30 days. Losing one matters little: it's a copy of `research/`, so a new server rebuilds it from Git by itself.
+
+To check that last night's backup works, without changing anything:
+
+```bash
+sudo /opt/granted/infrastructure/scripts/restore.sh /var/lib/granted/last.dump
+```
+
+Add `--replace` to use it instead of the database that's running. The old one is kept beside it as `granted_before`. The server can't read S3, so to use an older copy, make a link to it in CloudShell with `aws s3 presign` and download that on the server.
+
+## What tells us something is wrong
+
+| What | How we find out |
+| --- | --- |
+| Money | An email when a month's use reaches $5, $15 and $25, counted as if there were no credits. $5 and $15 are expected or close to it; $25 isn't |
+| The server stops | An email. If AWS's own machine failed, the server moves to another by itself |
+| It's too busy | An email when it has used up its spare processor time. It gets slower. It doesn't cost more |
+| A new version is broken | The server goes back by itself. `journalctl --unit granted-deploy` says why |
+| The website itself is down while the server runs | **Nothing yet.** An uptime check comes with Day 27 |
+
+## Taking it all down
+
+In EC2, terminate the instance and release the Elastic IP address, or the address keeps costing money. Then empty and delete the S3 bucket. The rest costs nothing.
 
 ## Steps
 
-- [ ] Day 23: account, two-step sign-in, budget alerts at $5, $15 and $25, role, bucket, security group and server
-- [ ] Day 24: build and store the images in CI; start the containers; check the API and its logs
-- [ ] Day 25: domain name and HTTPS; the website, behind its password
-- [ ] Day 26: nightly backup, and a restore that's been tried
-- [ ] Day 27: monitoring, log limits, automatic security updates, a look at the bill
+- [x] Before the account (29 Dec): a locked preview, the tested images, updates that undo themselves, backup and restore, a request limit, and the script that creates everything. Implemented, and tested on containers and a pretend AWS (`moto`), never yet on the real one
+- [ ] Days 23–25: the owner does "Setting it up". The site is online, behind its password
+- [ ] Day 26: the first real backup, and a restore of it on the server
+- [ ] Day 27: an uptime check; see that updates, alarms and the request limit work on the real server; a look at the bill
 - [ ] Day 28: the end-to-end tests against the live site
 
 ## Sources
 
-Read on 25 Dec 2026: the AWS price list for `eu-west-1` (EC2, VPC, S3 and Lightsail), [free plan credits](https://aws.amazon.com/about-aws/whats-new/2025/07/aws-free-tier-credits-month-free-plan/), [Lightsail plans](https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-bundles.html), [Session Manager](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html) and [`.ie` prices](https://www.ovhcloud.com/en-ie/domains/tld/ie/). Check the prices again before creating anything.
+Read on 25 and 29 Dec 2026, some only as search results, because AWS's site refuses automatic visits: the AWS price list for `eu-west-1` (EC2, VPC, S3 and Lightsail), [free plan credits](https://aws.amazon.com/about-aws/whats-new/2025/07/aws-free-tier-credits-month-free-plan/), [Lightsail plans](https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-bundles.html), [T3 processor credits](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances-unlimited-mode-concepts.html), [recovery](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-recover.html), [Session Manager](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html) and [`.ie` prices](https://www.ovhcloud.com/en-ie/domains/tld/ie/). Check the prices again before creating anything.

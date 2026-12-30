@@ -1,0 +1,19 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TCD-SIZARSHIP
+name: Sizarship (Trinity)
+organisation: ORG-TCD
+jurisdiction: ROI
+category: scholarship
+benefit_type: service
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tcd.ie/study/undergraduate/scholarships-funding/irish-eu/sizarship.php
+description: >-
+  Free evening meals for your first two years, if you won an Entrance Exhibition and money is tight.
+description_source:
+  source: SRC-TCD-SIZAR
+  locator: Sizarships
+  quote: "Sizars are Entrance Exhibitioners of limited means who have Commons (evening meal) free of charge."

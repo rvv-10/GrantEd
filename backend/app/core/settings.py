@@ -12,7 +12,12 @@ LOCAL_PASSWORD = "local-only"  # the one in docker-compose.yml and README.md
 class Environment(StrEnum):
     DEVELOPMENT = "development"
     TEST = "test"
+    STAGING = "staging"  # the real server before launch: a preview, with the whole site locked
     PRODUCTION = "production"
+
+
+# In both, Caddy keeps students away from anything unpublished (infrastructure/caddy/Caddyfile).
+ON_A_SERVER = (Environment.STAGING, Environment.PRODUCTION)
 
 
 class LogLevel(StrEnum):
@@ -44,32 +49,32 @@ class Settings(BaseSettings):
 
     @field_validator("database_url")
     @classmethod
-    def never_use_the_local_password_in_production(
+    def never_use_the_local_password_on_a_server(
         cls, value: SecretStr, info: ValidationInfo
     ) -> SecretStr:
         is_local_password = urlsplit(value.get_secret_value()).password == LOCAL_PASSWORD
-        if is_local_password and info.data.get("environment") is Environment.PRODUCTION:
+        if is_local_password and info.data.get("environment") in ON_A_SERVER:
             raise ValueError("has the password from docker-compose.yml, which anyone can read")
         return value
 
     @field_validator("site_address")
     @classmethod
-    def a_public_site_is_production(cls, value: str, info: ValidationInfo) -> str:
+    def a_public_site_is_locked_or_production(cls, value: str, info: ValidationInfo) -> str:
         """Someone who sets a domain name but forgets the rest gets an error, not a preview."""
         host = value.rpartition("://")[2]
         is_local = host == "" or host.startswith((":", "localhost"))
-        if not is_local and info.data.get("environment") is not Environment.PRODUCTION:
-            raise ValueError("is a public address, so GRANTED_ENVIRONMENT must be production")
+        if not is_local and info.data.get("environment") not in ON_A_SERVER:
+            raise ValueError(
+                "is a public address, so GRANTED_ENVIRONMENT must be production or staging"
+            )
         return value
 
     @field_validator("preview_verified")
     @classmethod
     def never_preview_in_production(cls, value: bool, info: ValidationInfo) -> bool:
-        if value and info.data.get("environment") not in (
-            Environment.DEVELOPMENT,
-            Environment.TEST,
-        ):
-            raise ValueError("can only be true in development or test")
+        # An environment that isn't valid is missing here, so that refuses a preview too.
+        if value and info.data.get("environment") in (None, Environment.PRODUCTION):
+            raise ValueError("can't be true in production")
         return value
 
 

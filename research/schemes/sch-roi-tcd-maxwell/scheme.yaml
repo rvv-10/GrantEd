@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TCD-MAXWELL
+name: Constantia Maxwell Scholarship (Trinity)
+organisation: ORG-TCD
+jurisdiction: ROI
+category: scholarship
+benefit_type: fee_payment
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tcd.ie/creativearts/courses/pgt-scholarship/
+description: >-
+  €3,000 off the fees for one new taught postgraduate in each school of arts, humanities and social
+  sciences.
+description_source:
+  source: SRC-TCD-MAXWELL
+  locator: Opening section
+  quote: "an award of €3,000 to one taught postgraduate student in each school in the Faculty of Arts, Humanities and Social Sciences (FAHSS)"

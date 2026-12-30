@@ -53,6 +53,7 @@ export function isClosed({ windows }: { windows: Window[] }): boolean {
 const PERIODS: Record<Amount['frequency'], string> = {
   per_academic_year: 'a year',
   per_tax_year: 'a tax year',
+  one_off: 'in total',
 }
 
 export function amountWords({ amount, amount_type, currency, frequency }: Amount): string {

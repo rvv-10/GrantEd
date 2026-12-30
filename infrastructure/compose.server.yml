@@ -1,0 +1,40 @@
+# What's different on the server. It's added to the main file:
+#   docker compose -f docker-compose.yml -f infrastructure/compose.server.yml up
+# infrastructure/scripts/deploy.sh does this. The values come from /etc/granted.conf.
+#
+# `:?` means "stop if it's missing", so a forgotten setting can't start a development preview.
+
+x-server: &server
+  image: ghcr.io/rvv-10/granted-api:${GRANTED_VERSION:?}
+  pull_policy: missing
+  build: !reset null  # the server never builds: it runs the image the tests passed on
+  environment:
+    GRANTED_ENVIRONMENT: ${GRANTED_ENVIRONMENT:?}
+    GRANTED_SITE_ADDRESS: ${GRANTED_SITE_ADDRESS:?}
+    GRANTED_PREVIEW_VERIFIED: ${GRANTED_PREVIEW_VERIFIED:-false}
+    GRANTED_DATABASE_URL: postgresql+psycopg://granted:${GRANTED_DB_PASSWORD:?}@db:5432/granted
+  logging: &logging  # at most 30 MB for each container, so logs can't fill the disk
+    driver: local
+    options:
+      max-size: 10m
+      max-file: "3"
+
+services:
+  db:
+    logging: *logging
+  load:
+    <<: *server
+  api:
+    <<: *server
+  web:
+    image: ghcr.io/rvv-10/granted-web:${GRANTED_VERSION:?}
+    pull_policy: missing
+    build: !reset null
+    environment:
+      GRANTED_ENVIRONMENT: ${GRANTED_ENVIRONMENT:?}
+      GRANTED_SITE_ADDRESS: ${GRANTED_SITE_ADDRESS:?}
+    ports: !override  # on every address, unless GRANTED_BIND says otherwise. Only the tests set it
+      - "${GRANTED_BIND:-}80:80"  # only to send people to HTTPS, and to get the certificate
+      - "${GRANTED_BIND:-}443:443"
+      - "${GRANTED_BIND:-}443:443/udp"  # HTTP/3
+    logging: *logging

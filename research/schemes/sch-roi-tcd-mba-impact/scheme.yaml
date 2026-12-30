@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TCD-MBA-IMPACT
+name: Trinity MBA Social Impact Scholarship
+organisation: ORG-TCD
+jurisdiction: ROI
+category: scholarship
+benefit_type: fee_payment
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tcd.ie/business/programmes/mba/full-time-mba/fees--scholarships/social-impact-scholarships/
+description: >-
+  €10,000 off the fees, for four people with charity or social work behind them who start the
+  Trinity MBA.
+description_source:
+  source: SRC-TCD-MBA-IMPACT
+  locator: Opening section
+  quote: "recognises individuals who are passionate about making a positive difference in society"

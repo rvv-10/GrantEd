@@ -1,0 +1,136 @@
+# DCU Remission of Fees (medical or pregnancy), academic year 2026/27. Drafted by Claude on 2026-12-29
+# (ADR 0005). DCU doesn't give the year's first and last day, so the dates are SUSI's. That is an
+# interpretation.
+
+scheme: SCH-ROI-DCU-REMISSION
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-DCU-FEES-REPEAT
+  - SRC-DCU-REMISSION
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: Repeating in 2026/27
+      opens: not_stated
+      closes: not_stated
+  closes_rule: >-
+    No closing date is given. In late August or early September, DCU emails you to ask for a
+    Fitness to Return letter.
+  closes_rule_source:
+    source: SRC-DCU-REMISSION
+    locator: Remission of Fees Scheme
+    quote: "Please note in late August or early September we will email you requesting a 'Fitness to Return' letter."
+  method: Fill in the Application Form for Remission of Fees Scheme 2026/2027 on DCU's website.
+  method_source:
+    source: SRC-DCU-REMISSION
+    locator: Remission of Fees Scheme
+    quote: "Application Form for Remission of Fees Scheme 2026/2027"
+  url: https://www.dcu.ie/students/remission-fees-scheme-reduced-fees-first-year-students-scheme
+  required_documents: >-
+    Medical documents, and a translation if they aren't in English. Send these to DCU only;
+    GrantEd never asks for them.
+  required_documents_source:
+    source: SRC-DCU-REMISSION
+    locator: Remission of Fees Scheme
+    quote: "please upload the original and a translated document if it is not in an English version."
+
+amounts: not_stated
+amounts_note: >-
+  The repeat fees are waived. DCU doesn't give one figure, because it depends on your credits: the
+  2026/27 repeat fee is €60 a credit, plus a levy and a registration charge. The page doesn't say
+  whether those two charges are waived.
+amounts_source:
+  source: SRC-DCU-FEES-REPEAT
+  locator: Repeat Student Fees
+  quote: "€60.00 per ECTS credit plus €43 Levy plus €234 Registration Charge (all Full Time programmes)"
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_dcu
+            plain_english: You study at Dublin City University (DCU).
+            field: college
+            operator: equals
+            value: dcu
+            basis: official
+            source: SRC-DCU-REMISSION
+            locator: Remission of Fees Scheme
+            quote: "In order to be eligible, students must be in good financial standing with the University and have paid all fees to date."
+        - condition:
+            id: is_repeating
+            plain_english: You're repeating a year or semester.
+            field: is_repeating
+            operator: equals
+            value: true
+            basis: official
+            source: SRC-DCU-REMISSION
+            locator: Remission of Fees Scheme
+            quote: "Students who are repeating a year or semester on medical grounds or due to pregnancy may seek to have their repeat fees waived on medical or pregnancy grounds."
+        - manual:
+            id: medical_or_pregnancy
+            kind: check
+            plain_english: >-
+              You're repeating for medical reasons or because of pregnancy, and can show documents
+              to DCU.
+            basis: official
+            source: SRC-DCU-REMISSION
+            locator: Remission of Fees Scheme
+            quote: "To apply - Complete below online application together with required supporting medical documentation."
+        - manual:
+            id: deferred_full_set
+            kind: check
+            plain_english: >-
+              You deferred, on medical grounds, a full set of exams or assessments in one or both
+              semesters.
+            basis: official
+            source: SRC-DCU-REMISSION
+            locator: Remission of Fees Scheme
+            quote: "only offered in the case that a student has deferred, on medical grounds, a full set of exams / assessments in either or both semesters."
+        - manual:
+            id: fees_paid
+            kind: check
+            plain_english: You paid your full fees last year and owe DCU nothing.
+            basis: official
+            source: SRC-DCU-FEES-REPEAT
+            locator: Medical Remission of Fees
+            quote: "Where full fees have been paid by students in the previous academic year, they may apply for medical remission of fees in their repeat year."
+        - manual:
+            id: only_once
+            kind: check
+            plain_english: You haven't had fees waived this way at DCU before.
+            basis: official
+            source: SRC-DCU-REMISSION
+            locator: Remission of Fees Scheme
+            quote: "Please note that remission is only offered once during a student’s academic career at DCU"
+        - manual:
+            id: same_programme
+            kind: check
+            plain_english: >-
+              You're going back to the same programme. DCU charges the full fee for a new one.
+            basis: official
+            source: SRC-DCU-REMISSION
+            locator: Remission of Fees Scheme
+            quote: "Students intending to return to a \"new programme of study\" will be charged the full published fee."
+        - manual:
+            id: dcu_decides
+            kind: check
+            plain_english: DCU looks at each case individually.
+            basis: official
+            source: SRC-DCU-REMISSION
+            locator: Remission of Fees Scheme
+            quote: "Each case will be examined individually."

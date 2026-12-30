@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TCD-MINCHIN
+name: Minchin Bursary (Trinity)
+organisation: ORG-TCD
+jurisdiction: ROI
+category: bursary
+benefit_type: grant
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tcd.ie/media/tcd/calendar/undergraduate-studies/financial-assistance.pdf
+description: >-
+  For undergraduates who do well in their studies and in sport and need the money. Three are given
+  each year.
+description_source:
+  source: SRC-TCD-CAL-FINANCE
+  locator: Minchin Bursary
+  quote: "the committee will have regard to the criteria of academic merit, athletic prowess, and financial need"

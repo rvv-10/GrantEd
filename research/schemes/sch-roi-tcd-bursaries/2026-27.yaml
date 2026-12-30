@@ -1,0 +1,106 @@
+# Undergraduate bursaries (Trinity), academic year 2026/27. Drafted by Claude on 2026-12-29 (ADR
+# 0005). The guide says that its income limits aren't hard barriers, so income is a check and never
+# a no. The page doesn't give the year's first and last day, so the dates are SUSI's. That is an
+# interpretation.
+
+scheme: SCH-ROI-TCD-BURSARIES
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-TCD-BURSARIES
+  - SRC-TCD-BENEFACTIONS
+  - SRC-TCD-UG-FINANCE
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: Undergraduates in 2026/27
+      opens: not_stated
+      closes: 2027-01-11
+      basis: official
+      source: SRC-TCD-BURSARIES
+      locator: "3 Before you begin"
+      quote: "Applications close at midnight (Irish time) at the end of Monday 11 January 2027."
+  method: >-
+    Fill in one online form, and pick a first and a second choice. If you're not sure which bursary
+    suits you, choose "Unsure" and Trinity decides. Nothing carries over from the Student Assistance
+    Fund, so upload your documents again.
+  method_source:
+    source: SRC-TCD-BURSARIES
+    locator: "1 The bursaries"
+    quote: "You choose a first and a second choice. You will normally receive only one bursary, except in special circumstances."
+  url: https://www.tcd.ie/seniortutor/undergraduate-students/financial-assistance/benefactions
+  required_documents: >-
+    Proof of income for 2025, or your SUSI letter, and three months of bank statements. GrantEd
+    never asks for these.
+  required_documents_source:
+    source: SRC-TCD-BURSARIES
+    locator: "4 The two documents you upload"
+    quote: "One for income and one for your bank. We cannot assess an application without both."
+
+amounts: not_stated
+amounts_note: >-
+  Trinity doesn't publish the amounts. The Lennox Bursary is for certain courses (TR031, TR035,
+  TR060 to TR063), the Purser fund is for students in their last two years, and the Jackie Akerele
+  fund is for student parents.
+amounts_source:
+  source: SRC-TCD-BURSARIES
+  locator: "1 The bursaries"
+  quote: "Student parents facing childcare costs or unforeseen Jackie Akerele Fund difficulties"
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_trinity
+            plain_english: You're studying at Trinity College Dublin, or you will be.
+            field: college
+            operator: equals
+            value: tcd
+            basis: official
+            source: SRC-TCD-BURSARIES
+            locator: "2 Who should apply"
+            quote: "You are a Trinity undergraduate and costs are hard to meet."
+        - condition:
+            id: undergraduate
+            plain_english: You're an undergraduate.
+            field: study_level
+            operator: equals
+            value: undergraduate
+            basis: official
+            source: SRC-TCD-BURSARIES
+            locator: "2 Who should apply"
+            quote: "You are a Trinity undergraduate and costs are hard to meet."
+        - manual:
+            id: financial_need
+            kind: check
+            plain_english: >-
+              You're finding costs hard to meet. As a guide, household income is €66,000 a year or
+              less if your parents support you or you live with a partner, or €33,000 if you're
+              independent.
+            basis: official
+            source: SRC-TCD-BURSARIES
+            locator: "2 Who should apply"
+            quote: "These are guides, not hard barriers There is discretion where a student has very high expenses or extra family members."
+        - manual:
+            id: not_supported_by_tap
+            kind: check
+            plain_english: >-
+              The Trinity Access Programme (TAP) isn't already supporting you. If you came in
+              through HEAR or TAP, ask TAP for help instead.
+            basis: official
+            source: SRC-TCD-UG-FINANCE
+            locator: Opening section
+            quote: "The only exception is a student who enters through HEAR/TAP , as they will receive financial assistance from the Trinity Access Programme."

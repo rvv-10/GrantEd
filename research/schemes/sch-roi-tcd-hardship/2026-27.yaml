@@ -1,0 +1,92 @@
+# Student Hardship Fund (Trinity), academic year 2026/27. Drafted by Claude on 2026-12-29 (ADR
+# 0005). Trinity has one application for this fund, the Student Assistance Fund and most of its
+# older named funds. A committee picks the fund. The page doesn't give the year's first and last
+# day, so the dates are SUSI's. That is an interpretation.
+
+scheme: SCH-ROI-TCD-HARDSHIP
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-TCD-CAL-FINANCE
+  - SRC-TCD-SAF-GUIDE
+  - SRC-TCD-UG-FINANCE
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: Any time during the year
+      opens: not_stated
+      closes: not_stated
+  method: >-
+    Apply online for financial assistance. Trinity then decides which fund pays you. Talk to your
+    tutor or the Student Support Officer first. Postgraduates go to the Postgraduate Advisory
+    Service.
+  method_source:
+    source: SRC-TCD-CAL-FINANCE
+    locator: I General information for applicants, 2
+    quote: "The Financial Assistance Committee, on the advice of the Senior Tutor, will oversee from which fund each maintenance award is made."
+  url: https://www.tcd.ie/seniortutor/undergraduate-students/financial-assistance/
+  required_documents: Proof of income. GrantEd never asks for this.
+  required_documents_source:
+    source: SRC-TCD-CAL-FINANCE
+    locator: Student Hardship Fund
+    quote: "All applications are means-tested, and must be accompanied by supporting income-related documentation."
+
+amounts: not_stated
+amounts_note: Trinity doesn't publish an amount. It can't be used for tuition fees.
+amounts_source:
+  source: SRC-TCD-CAL-FINANCE
+  locator: Student Hardship Fund
+  quote: "The Student Hardship Fund cannot provide assistance with the payment of tuition fees."
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_trinity
+            plain_english: You're studying at Trinity College Dublin, or you will be.
+            field: college
+            operator: equals
+            value: tcd
+            basis: official
+            source: SRC-TCD-CAL-FINANCE
+            locator: Student Hardship Fund
+            quote: "A fund supported by College from which the Financial Assistance Committee can assist any student having a financial crisis."
+        - manual:
+            id: financial_crisis
+            kind: check
+            plain_english: You're in a money crisis. Trinity looks at your income and your costs.
+            basis: official
+            source: SRC-TCD-CAL-FINANCE
+            locator: Student Hardship Fund
+            quote: "All applications are means-tested, and must be accompanied by supporting income-related documentation."
+        - manual:
+            id: good_standing
+            kind: check
+            plain_english: You're in good academic standing.
+            basis: official
+            source: SRC-TCD-CAL-FINANCE
+            locator: I General information for applicants, 1
+            quote: "Financial assistance is not normally given to students who are not in good academic standing."
+        - manual:
+            id: not_supported_by_tap
+            kind: check
+            plain_english: >-
+              The Trinity Access Programme (TAP) isn't already supporting you. If you came in
+              through HEAR or TAP, ask TAP for help instead.
+            basis: official
+            source: SRC-TCD-UG-FINANCE
+            locator: Opening section
+            quote: "The only exception is a student who enters through HEAR/TAP , as they will receive financial assistance from the Trinity Access Programme."

@@ -204,11 +204,11 @@ schemes:
     discretionary: true
     priority: 17
     primary_source: SRC-UCD-SAA
-    triage_status: discovered
+    triage_status: recorded
     notes: >-
-      Discovered 22 Dec (Day 4) on a UCD page. For Traveller, Roma and care-experienced students, up to
-      €6,000 for 2026/27 only. The page describes a national scheme with many participating colleges;
-      find the government's own page before recording it. Not yet in the v1.0 record list.
+      Recorded 29 Dec in research/schemes/sch-roi-saa/ (2026-27). For Traveller, Roma and care-experienced
+      students, up to €6,000 for 2026/27 only. The Government's page refuses automated requests, so the record
+      uses UCD's and DCU's pages about it.
 
   - id: SCH-ROI-UVERSITY
     name: Uversity Scholarships
@@ -220,14 +220,14 @@ schemes:
     discretionary: true
     priority: 18
     primary_source: SRC-UVERSITY-SCHOL
-    triage_status: discovered
+    triage_status: recorded
     notes: >-
-      Discovered 22 Dec (Day 4). An all-island scholarship for adult learners aged 23 or over, with clear
-      published criteria for both NI and ROI residents. Jurisdiction is the provider's (review C8).
-      Applications open 1 February 2027. Not yet in the v1.0 record list.
+      Recorded 29 Dec in research/schemes/sch-roi-uversity/ (2027-28). An all-island scholarship for adult
+      learners aged 23 or over. Applications are open from 1 February to 31 March 2027. Jurisdiction is the
+      provider's (review C8).
 
   - id: SCH-ROI-SUSI-PG
-    name: SUSI Postgraduate grant
+    name: SUSI fee grant (postgraduate)
     jurisdiction: ROI
     benefit_type: fee_payment
     category: government_grant
@@ -235,12 +235,26 @@ schemes:
     applies_to: both
     discretionary: false
     priority: 19
-    primary_source: not_researched
-    triage_status: discovered
+    primary_source: SRC-SUSI-THRESH-PG
+    triage_status: recorded
     notes: >-
-      Discovered 22 Dec while recording the undergraduate grants. A fee contribution of up to €4,500, or
-      up to €6,270 plus maintenance at the special rate, with its own income limits. Also covers
-      postgraduate courses at four colleges in Northern Ireland. Not in the v1.0 record list.
+      Recorded 29 Dec in research/schemes/sch-roi-susi-pg/ (2026-27). Up to €4,500, or up to €6,270 at the
+      special rate. Also covers postgraduate courses at four colleges in Northern Ireland.
+
+  - id: SCH-ROI-SUSI-PG-MAINT
+    name: SUSI maintenance grant (postgraduate)
+    jurisdiction: ROI
+    benefit_type: grant
+    category: government_grant
+    provider: SUSI
+    applies_to: both
+    discretionary: false
+    priority: 21
+    primary_source: SRC-SUSI-THRESH-PG
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec in research/schemes/sch-roi-susi-pg-maint/ (2026-27). A record of its own because the
+      income limits are lower and living in the Republic is required, as for undergraduates.
 
   - id: SCH-ROI-SUSI-PT
     name: SUSI Part-time undergraduate fee grant
@@ -321,3 +335,1559 @@ schemes:
       Recorded 22 Dec in research/schemes/sch-ni-qub-ufaf/ (2026-27 drafted, from the owner's saved
       copy). For ROI, EU and international students, and UK students no UK funding body has
       assessed. No amount published.
+
+  - id: SCH-ROI-DCU-REMISSION
+    name: DCU Remission of Fees (medical or pregnancy)
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: hardship
+    provider: Dublin City University
+    applies_to: current
+    discretionary: true
+    priority: 22
+    primary_source: SRC-DCU-REMISSION
+    triage_status: recorded
+    notes: >-
+      Drafted 29 Dec (2026-27). Repeat fees waived for medical reasons or pregnancy. Form for
+      2026/27 is up; no closing date.
+
+  - id: SCH-ROI-DCU-FIRSTYEAR
+    name: DCU Reduced Fees for First Year Students
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: hardship
+    provider: Dublin City University
+    applies_to: current
+    discretionary: false
+    priority: 23
+    primary_source: SRC-DCU-FEES-TRANSFER
+    triage_status: recorded
+    notes: >-
+      Drafted 29 Dec (2026-27). Lower fee for first years who change course. Closed on 25
+      September 2026. The rate isn't published.
+
+  - id: SCH-ROI-DCU-ACCOMMODATION
+    name: DCU Subsidised Accommodation Scheme (Access)
+    jurisdiction: ROI
+    benefit_type: service
+    category: accommodation
+    provider: Dublin City University
+    applies_to: prospective
+    discretionary: true
+    priority: 24
+    primary_source: SRC-DCU-ACCOM
+    triage_status: recorded
+    notes: >-
+      Drafted 29 Dec (2026-27). Free and half-price rooms for new first years, through ADER. For
+      2027 entry, closes on 21 May 2027.
+
+  - id: SCH-ROI-DCU-ACCESS
+    name: DCU Access Bursary
+    jurisdiction: ROI
+    benefit_type: grant
+    category: bursary
+    provider: Dublin City University
+    applies_to: current
+    discretionary: false
+    priority: 25
+    primary_source: SRC-DCU-ACCESS-SUPPORT
+    triage_status: recorded
+    notes: >-
+      Drafted 29 Dec (2026-27). For students who came in through an access route. No amount or
+      application given.
+
+  - id: SCH-ROI-DCU-SANCTUARY
+    name: DCU University of Sanctuary Scholarship
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Dublin City University
+    applies_to: prospective
+    discretionary: true
+    priority: 26
+    primary_source: SRC-DCU-SANCTUARY
+    triage_status: recorded
+    notes: >-
+      Drafted 29 Dec (2026-27). Taught master's only. Closed for 2026/27; 2027/28 opens in April
+      2027.
+
+  - id: SCH-ROI-DCU-MCALEESE-UG
+    name: DCU McAleese Scholarship (undergraduate)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Dublin City University
+    applies_to: current
+    discretionary: true
+    priority: 27
+    primary_source: SRC-DCU-MCALEESE
+    triage_status: recorded
+    notes: >-
+      Drafted 29 Dec (2026-27). For students from Northern Ireland who started in September 2026.
+      Closes on 6 January 2027. Different money and criteria from the postgraduate one, so it has
+      its own record.
+
+  - id: SCH-ROI-DCU-MCALEESE-PG
+    name: DCU McAleese Scholarship (postgraduate)
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: scholarship
+    provider: Dublin City University
+    applies_to: current
+    discretionary: true
+    priority: 28
+    primary_source: SRC-DCU-MCALEESE
+    triage_status: recorded
+    notes: >-
+      Drafted 29 Dec (2026-27). For students from Northern Ireland who started in September 2026.
+      Closes on 6 January 2027.
+
+  - id: SCH-ROI-DCU-SPORT
+    name: DCU Sport Scholarship
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Dublin City University
+    applies_to: both
+    discretionary: true
+    priority: 29
+    primary_source: SRC-DCU-SPORT
+    triage_status: recorded
+    notes: >-
+      Drafted 29 Dec (2026-27). One form for every sport. For 2027/28, opens on 1 February and
+      closes on 1 May 2027.
+
+  - id: SCH-ROI-DCU-ALUMNI
+    name: DCU 10% Masters Reduced Fee for Alumni
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: scholarship
+    provider: Dublin City University
+    applies_to: both
+    discretionary: false
+    priority: 30
+    primary_source: SRC-DCU-ALUMNI
+    triage_status: recorded
+    notes: >-
+      Drafted 29 Dec (2026-27). Automatic 10% off a taught master's for DCU graduates. Some dates
+      on the page are a year old.
+
+  - id: SCH-ROI-DCU-30CLUB-BUS
+    name: DCU Business School 30% Club Scholarship
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: scholarship
+    provider: Dublin City University
+    applies_to: prospective
+    discretionary: true
+    priority: 31
+    primary_source: SRC-DCU-30CLUB-BUS
+    triage_status: recorded
+    notes: Drafted 29 Dec (2026-27). For one woman on a part-time course. Closes on 21 August 2027.
+
+  - id: SCH-ROI-DCU-30CLUB-FEC
+    name: DCU Engineering and Computing 30% Club Scholarship
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: scholarship
+    provider: Dublin City University
+    applies_to: prospective
+    discretionary: true
+    priority: 32
+    primary_source: SRC-DCU-FEC-AWARDS
+    triage_status: recorded
+    notes: >-
+      Drafted 29 Dec (2026-27). For one woman on a part-time master's. The 2026 round closed on 19
+      June 2026.
+
+  - id: SCH-ROI-DCU-FIDELITY
+    name: DCU Fidelity Women in STEM Scholarship
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Dublin City University
+    applies_to: current
+    discretionary: true
+    priority: 33
+    primary_source: SRC-DCU-FEC-AWARDS
+    triage_status: recorded
+    notes: >-
+      Drafted 29 Dec (2026-27). For women in second and third year of three degrees. No amount,
+      date or way to apply given.
+
+  - id: SCH-ROI-DCU-EXCEL
+    name: DCU Business School Excel Scholarship
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: scholarship
+    provider: Dublin City University
+    applies_to: prospective
+    discretionary: false
+    priority: 34
+    primary_source: SRC-DCU-EXCEL
+    triage_status: recorded
+    notes: >-
+      Drafted 29 Dec (2026-27). Automatic, for graduates of other colleges with a first. The page
+      gives no year.
+
+  - id: SCH-ROI-DCU-THOMPSON
+    name: DCU John Thompson Scholarship
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: scholarship
+    provider: Dublin City University
+    applies_to: prospective
+    discretionary: true
+    priority: 35
+    primary_source: SRC-DCU-THOMPSON
+    triage_status: recorded
+    notes: >-
+      Drafted 29 Dec (2026-27). Full fees for one MSc in Digital Marketing student. The closing
+      date has no year.
+
+  - id: SCH-ROI-DCU-GPA
+    name: DCU Business School Gaelic Players Association Scholarship
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: scholarship
+    provider: Dublin City University
+    applies_to: prospective
+    discretionary: true
+    priority: 36
+    primary_source: SRC-DCU-GPA
+    triage_status: recorded
+    notes: >-
+      Drafted 29 Dec (2026-27). For Gaelic Players Association members. Closed on 14 August 2026,
+      though the page still says open.
+
+  - id: SCH-ROI-MU-EMERGENCY
+    name: Student Emergency Fund (Maynooth)
+    jurisdiction: ROI
+    benefit_type: grant
+    category: hardship
+    provider: Maynooth University
+    applies_to: current
+    discretionary: true
+    priority: 40
+    primary_source: SRC-MU-FUNDING
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec (2026-27 drafted). Ongoing, with no amount or dates published. Students see
+      the budgeting advisor first.
+
+  - id: SCH-ROI-MU-LOAN
+    name: Short Term Loan (Maynooth)
+    jurisdiction: ROI
+    benefit_type: loan
+    category: hardship
+    provider: Maynooth University
+    applies_to: current
+    discretionary: true
+    priority: 41
+    primary_source: SRC-MU-FUNDING
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27 drafted). A repayable loan of at most €50. Ongoing.
+
+  - id: SCH-ROI-MU-FOOD
+    name: Emergency Food Voucher (Maynooth)
+    jurisdiction: ROI
+    benefit_type: grant
+    category: hardship
+    provider: Maynooth University
+    applies_to: current
+    discretionary: true
+    priority: 42
+    primary_source: SRC-MU-FUNDING
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27 drafted). A €30 Aldi card, given on the day. Ongoing.
+
+  - id: SCH-ROI-MU-DISABILITY
+    name: Undergraduate Scholarship for Students with Disabilities (Maynooth)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: disability
+    provider: Maynooth University
+    applies_to: current
+    discretionary: true
+    priority: 43
+    primary_source: SRC-MU-DISABILITY
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec (2026-27 drafted). Opens in February 2027 for this year's first-years. The
+      income limit on the page is last year's.
+
+  - id: SCH-ROI-MU-KICKSTART
+    name: KickStart Scholarship (Maynooth)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Maynooth University
+    applies_to: both
+    discretionary: true
+    priority: 44
+    primary_source: SRC-MU-KICKSTART
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27 drafted). The page gives no amount, dates or way to apply.
+
+  - id: SCH-ROI-MU-SANCTUARY
+    name: University of Sanctuary Scholarship (Maynooth)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Maynooth University
+    applies_to: both
+    discretionary: true
+    priority: 45
+    primary_source: SRC-MU-SANCTUARY
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec (2026-27 drafted). The 2026/27 round is closed. The next is expected in
+      February 2027.
+
+  - id: SCH-ROI-MU-EXILE-PME
+    name: Excellence in Exile Professional Master of Education Scholarship (Maynooth)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Maynooth University
+    applies_to: prospective
+    discretionary: true
+    priority: 46
+    primary_source: SRC-MU-PME-EXILE
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec (2026-27 drafted). New this year. Open from 7 December 2026 to 11 January
+      2027, for September 2027.
+
+  - id: SCH-ROI-MU-ENTRANCE
+    name: Entrance Scholarship (Maynooth)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Maynooth University
+    applies_to: prospective
+    discretionary: false
+    priority: 47
+    primary_source: SRC-MU-SCHOL-UG
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27 drafted). Automatic at 575 CAO points or more.
+
+  - id: SCH-ROI-MU-SPORT
+    name: Sport Scholarships (Maynooth)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Maynooth University
+    applies_to: both
+    discretionary: true
+    priority: 48
+    primary_source: SRC-MU-SPORT
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec (2026-27 drafted). One application for every sport, closing on 1 April each
+      year. No amount published.
+
+  - id: SCH-ROI-MU-GAA-PG
+    name: MUGAA/GPA Enhanced Scholarship for postgraduates (Maynooth)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Maynooth University
+    applies_to: both
+    discretionary: true
+    priority: 49
+    primary_source: SRC-MU-SPORT
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27 drafted). Apply in June. No amount published.
+
+  - id: SCH-ROI-MU-MUSIC-ENTRANCE
+    name: Music Entrance Scholarship, MH103 (Maynooth)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Maynooth University
+    applies_to: prospective
+    discretionary: false
+    priority: 50
+    primary_source: SRC-MU-SCHOL-UG
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27 drafted). Automatic, for one student a year.
+
+  - id: SCH-ROI-MU-MUSIC-SECOND
+    name: Music Scholarship for second-year students (Maynooth)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Maynooth University
+    applies_to: current
+    discretionary: true
+    priority: 51
+    primary_source: SRC-MU-SCHOL-UG
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27 drafted). No amount or dates published.
+
+  - id: SCH-ROI-MU-BARRETT
+    name: W.A. Barrett Scholarship in Engineering (Maynooth)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Maynooth University
+    applies_to: current
+    discretionary: true
+    priority: 52
+    primary_source: SRC-MU-EE-SCHOL
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27 drafted). Closed on 8 November 2026.
+
+  - id: SCH-ROI-MU-ENDRESS
+    name: Endress+Hauser Scholarship in Engineering (Maynooth)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Maynooth University
+    applies_to: current
+    discretionary: true
+    priority: 53
+    primary_source: SRC-MU-EE-SCHOL
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec (2026-27 drafted). The page still shows the 2025/26 round. Ask about 2026/27.
+
+  - id: SCH-ROI-MU-GLENVEAGH
+    name: Glenveagh Scholarship (Maynooth)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Maynooth University
+    applies_to: current
+    discretionary: true
+    priority: 54
+    primary_source: SRC-MU-GLENVEAGH
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27 drafted). Closed on 11 October 2026.
+
+  - id: SCH-ROI-MU-MULLIGAN
+    name: Ivan Mulligan Memorial Scholarship (Maynooth)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Maynooth University
+    applies_to: current
+    discretionary: true
+    priority: 55
+    primary_source: SRC-MU-MULLIGAN
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27 drafted). The leaflet says 29 November with no year.
+
+  - id: SCH-ROI-MU-OCONNOR
+    name: Brigid O'Connor Women in Science Scholarship (Maynooth)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Maynooth University
+    applies_to: current
+    discretionary: true
+    priority: 56
+    primary_source: SRC-MU-SCHOL-UG
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec (2026-27 drafted). For 2026/27. The leaflet says 13 November with no year.
+
+  - id: SCH-ROI-MU-FORAN
+    name: Foran Family Scholarship in Law and Criminology (Maynooth)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Maynooth University
+    applies_to: current
+    discretionary: true
+    priority: 57
+    primary_source: SRC-MU-LAW-FORAN
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27 drafted). Closed on 31 August 2026.
+
+  - id: SCH-ROI-MU-TRACEY
+    name: Tracey Solicitors Scholarship in Law and Criminology (Maynooth)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Maynooth University
+    applies_to: current
+    discretionary: true
+    priority: 58
+    primary_source: SRC-MU-LAW-SCHOL
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec (2026-27 drafted). The web page and the PDF give different closing dates. Both
+      have passed.
+
+  - id: SCH-ROI-MU-MATHESON
+    name: Matheson Scholarship in Law (Maynooth)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Maynooth University
+    applies_to: current
+    discretionary: true
+    priority: 59
+    primary_source: SRC-MU-LAW-MATHESON
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27 drafted). Closed on 12 October 2026.
+
+  - id: SCH-ROI-MU-ALG
+    name: A&L Goodbody Student Awards in Law (Maynooth)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Maynooth University
+    applies_to: current
+    discretionary: true
+    priority: 60
+    primary_source: SRC-MU-LAW-ALG
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec (2026-27 drafted). One application for the scholarship and the bursaries.
+      Closed on 12 October 2026.
+
+  - id: SCH-ROI-MU-LAW-PG
+    name: School of Law and Criminology Postgraduate Scholarship (Maynooth)
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: scholarship
+    provider: Maynooth University
+    applies_to: prospective
+    discretionary: true
+    priority: 61
+    primary_source: SRC-MU-LAW-SCHOL
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27 drafted). Closed on 9 July 2026.
+
+  - id: SCH-ROI-MU-MASTERS
+    name: Taught Master's Scholarships 2027 (Maynooth)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Maynooth University
+    applies_to: prospective
+    discretionary: true
+    priority: 62
+    primary_source: SRC-MU-PG-FUNDING
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec (2026-27 drafted). Opens in February 2027. Maynooth's own page about it
+      couldn't be read.
+
+  - id: SCH-ROI-MU-LANGUAGES
+    name: Modern Languages Postgraduate Scholarships 2027 (Maynooth)
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: scholarship
+    provider: Maynooth University
+    applies_to: prospective
+    discretionary: true
+    priority: 63
+    primary_source: SRC-MU-PG-LANGUAGES
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec (2026-27 drafted). Closes on 30 April 2027, for September 2027. Half of
+      tuition fees.
+
+  - id: SCH-ROI-MU-MBA
+    name: MBA Excellence Scholarship (Maynooth)
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: scholarship
+    provider: Maynooth University
+    applies_to: prospective
+    discretionary: true
+    priority: 64
+    primary_source: SRC-MU-PG-MBA
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27 drafted). Closes on 30 May 2027, for 2027/28.
+
+  - id: SCH-ROI-MU-30CLUB
+    name: 30% Club Scholarship (Maynooth)
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: scholarship
+    provider: Maynooth University
+    applies_to: prospective
+    discretionary: true
+    priority: 65
+    primary_source: SRC-MU-PG-30CLUB
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec (2026-27 drafted). The next round opens in spring 2027. One full-fee
+      scholarship.
+
+  - id: SCH-ROI-MU-ECONOMICS
+    name: Edgeworth Graduate Student Scholarship in Economics (Maynooth)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Maynooth University
+    applies_to: prospective
+    discretionary: true
+    priority: 66
+    primary_source: SRC-MU-PG-ECONOMICS
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec (2026-27 drafted). Closes on 2 July 2027 for Irish and EU students. Non-EU
+      students come first.
+
+  - id: SCH-ROI-TUD-ECF
+    name: TU Dublin Exceptional Circumstances Fund
+    jurisdiction: ROI
+    benefit_type: grant
+    category: hardship
+    provider: Technological University Dublin
+    applies_to: current
+    discretionary: true
+    priority: 70
+    primary_source: SRC-TUDUBLIN-EQUAL-OPPS
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec in research/schemes/sch-roi-tud-ecf/ (2026-27 drafted). The Foundation's
+      emergency fund. Separate from the Student Assistance Fund. The page doesn't say how to apply.
+
+  - id: SCH-ROI-TUD-RESEARCH-FUND
+    name: TU Dublin Graduate Research Student Assistance Fund
+    jurisdiction: ROI
+    benefit_type: grant
+    category: hardship
+    provider: Technological University Dublin
+    applies_to: current
+    discretionary: true
+    priority: 71
+    primary_source: SRC-TUDUBLIN-RESEARCH-CURRENT
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec in research/schemes/sch-roi-tud-research-fund/ (2026-27 drafted). Hardship
+      fund for research students only. Its terms are in a Word file, so they aren't registered as a
+      source.
+
+  - id: SCH-ROI-TUD-SPORT
+    name: TU Dublin Sport Scholarship (Athlete Support Programme)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Technological University Dublin
+    applies_to: both
+    discretionary: true
+    priority: 72
+    primary_source: SRC-TUDUBLIN-SPORT-SCHOL
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec in research/schemes/sch-roi-tud-sport/ (2026-27 drafted). Closed for 2026/27
+      on 1 June 2026. No amount published.
+
+  - id: SCH-ROI-TUD-INTERNSHIP
+    name: TU Dublin Student Internship Scholarship Programme
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Technological University Dublin
+    applies_to: current
+    discretionary: true
+    priority: 73
+    primary_source: SRC-TUDUBLIN-INTERNSHIP
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec in research/schemes/sch-roi-tud-internship/ (2026-27 drafted). €1,000 for 100
+      hours of work and a short course. TU Dublin calls it a scholarship. Closes in mid-January
+      2027, date to be confirmed.
+
+  - id: SCH-ROI-TUD-ALUMNI-FEE
+    name: TU Dublin graduate fee reduction (taught Masters)
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: bursary
+    provider: Technological University Dublin
+    applies_to: both
+    discretionary: false
+    priority: 74
+    primary_source: SRC-TUDUBLIN-PG-FEES
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec in research/schemes/sch-roi-tud-alumni-fee/ (2026-27 drafted). A percentage,
+      so no euro amount. The page says graduates "may" get it.
+
+  - id: SCH-ROI-TUD-LINESIGHT
+    name: Linesight Scholarship (TU Dublin)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Technological University Dublin
+    applies_to: current
+    discretionary: true
+    priority: 75
+    primary_source: SRC-TUDUBLIN-ENG-SCHOL
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec in research/schemes/sch-roi-tud-linesight/ (2026-27 drafted). An application
+      form is linked, but no dates or year are given.
+
+  - id: SCH-ROI-TUD-HENDERSON
+    name: Henderson Park Scholarship (TU Dublin)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Technological University Dublin
+    applies_to: current
+    discretionary: true
+    priority: 76
+    primary_source: SRC-TUDUBLIN-ENG-SCHOL
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec in research/schemes/sch-roi-tud-henderson/ (2026-27 drafted). Closed for
+      2026/27 on 30 November 2026.
+
+  - id: SCH-ROI-TUD-INTEL
+    name: Intel Awards Programme (TU Dublin)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Technological University Dublin
+    applies_to: current
+    discretionary: true
+    priority: 77
+    primary_source: SRC-TUDUBLIN-ENG-SCHOL
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec in research/schemes/sch-roi-tud-intel/ (2026-27 drafted). Closed for 2026/27
+      on 30 November 2026. Separate from the Intel TrailblazHER scholarships.
+
+  - id: SCH-ROI-TUD-INTEL-TRAILBLAZHER
+    name: Intel TrailblazHER Scholarships (TU Dublin)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Technological University Dublin
+    applies_to: current
+    discretionary: true
+    priority: 78
+    primary_source: SRC-TUDUBLIN-TRAILBLAZHER
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec in research/schemes/sch-roi-tud-intel-trailblazher/ (2026-27 drafted). Closed
+      for 2026 on 18 November. One undergraduate and one postgraduate a year.
+
+  - id: SCH-ROI-TUD-ESB-TRAILBLAZHER
+    name: ESB TrailblazHER Scholarship (TU Dublin)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Technological University Dublin
+    applies_to: current
+    discretionary: true
+    priority: 79
+    primary_source: SRC-TUDUBLIN-ENG-SCHOL
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec in research/schemes/sch-roi-tud-esb-trailblazher/ (2026-27 drafted). The 2026
+      call closed on 20 March 2026. No 2027 call yet.
+
+  - id: SCH-ROI-TUD-JONES
+    name: Jones Engineering Awards (TU Dublin)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Technological University Dublin
+    applies_to: current
+    discretionary: true
+    priority: 80
+    primary_source: SRC-TUDUBLIN-ENG-SCHOL
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec in research/schemes/sch-roi-tud-jones/ (2026-27 drafted). Closed for 2026/27
+      on 30 November 2026.
+
+  - id: SCH-ROI-TUD-SCHNEIDER
+    name: Schneider Electric Awards for Women in Engineering (TU Dublin)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Technological University Dublin
+    applies_to: current
+    discretionary: true
+    priority: 81
+    primary_source: SRC-TUDUBLIN-ENG-SCHOL
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec in research/schemes/sch-roi-tud-schneider/ (2026-27 drafted). Closed for
+      2026/27 on 6 November 2026.
+
+  - id: SCH-ROI-TUD-WALLACE
+    name: Wallace Family Scholarship for Engineering (TU Dublin)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Technological University Dublin
+    applies_to: current
+    discretionary: true
+    priority: 82
+    primary_source: SRC-TUDUBLIN-ENG-SCHOL
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec in research/schemes/sch-roi-tud-wallace/ (2026-27 drafted). Closed for 2026
+      on 30 October 2026. The page's wording on the amount is unclear.
+
+  - id: SCH-ROI-TUD-ELLIOTT
+    name: Noel Elliott Senior Scholarship (TU Dublin)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Technological University Dublin
+    applies_to: current
+    discretionary: true
+    priority: 83
+    primary_source: SRC-TUDUBLIN-ENG-SCHOL
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec in research/schemes/sch-roi-tud-elliott/ (2026-27 drafted). Open for 2026/27
+      with no closing date. Interviews were in late November 2026.
+
+  - id: SCH-ROI-TUD-BARRETT
+    name: Seamus Barrett Scholarship (TU Dublin)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Technological University Dublin
+    applies_to: both
+    discretionary: true
+    priority: 84
+    primary_source: SRC-TUDUBLIN-ENG-SCHOL
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec in research/schemes/sch-roi-tud-barrett/ (2026-27 drafted). A form is linked,
+      but the last students named are from 2020. Ask if it still runs before verifying.
+
+  - id: SCH-ROI-TUD-RHOMBERG
+    name: Rhomberg Sersa Rail Group Award (TU Dublin)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Technological University Dublin
+    applies_to: current
+    discretionary: true
+    priority: 85
+    primary_source: SRC-TUDUBLIN-ENG-SCHOL
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec in research/schemes/sch-roi-tud-rhomberg/ (2026-27 drafted). No closing date.
+      Interviews were planned for November 2026.
+
+  - id: SCH-ROI-TUD-SIRUS
+    name: Sirus Awards for Engineering (TU Dublin)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Technological University Dublin
+    applies_to: current
+    discretionary: true
+    priority: 86
+    primary_source: SRC-TUDUBLIN-ENG-SCHOL
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec in research/schemes/sch-roi-tud-sirus/ (2026-27 drafted). Open for 2026 with
+      no closing date. Interviews were planned for 2 November 2026.
+
+  - id: SCH-ROI-TUD-FORTIVUM
+    name: Fortivum Scholarship (TU Dublin)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Technological University Dublin
+    applies_to: current
+    discretionary: true
+    priority: 87
+    primary_source: SRC-TUDUBLIN-ENG-SCHOL
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec in research/schemes/sch-roi-tud-fortivum/ (2026-27 drafted). Closed for
+      2026/27 on 27 November 2026.
+
+  - id: SCH-ROI-TUD-JOHN-PAUL
+    name: John Paul Construction Award (TU Dublin)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Technological University Dublin
+    applies_to: current
+    discretionary: false
+    priority: 88
+    primary_source: SRC-TUDUBLIN-ENG-SCHOL
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec in research/schemes/sch-roi-tud-john-paul/ (2026-27 drafted). A prize for
+      results, with no application. The last winner named is from 2025.
+
+  - id: SCH-ROI-TUD-OMARA-WALSH
+    name: Eileen O'Mara Walsh Scholarship (TU Dublin)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Technological University Dublin
+    applies_to: both
+    discretionary: true
+    priority: 89
+    primary_source: SRC-TUDUBLIN-ARTS-SCHOL
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec in research/schemes/sch-roi-tud-omara-walsh/ (2026-27 drafted). The 2026
+      winner is announced. No dates or form for the next one.
+
+  - id: SCH-ROI-TUD-LEE-HOTELS
+    name: Lee Hotels Scholarship (TU Dublin)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Technological University Dublin
+    applies_to: current
+    discretionary: true
+    priority: 90
+    primary_source: SRC-TUDUBLIN-ARTS-SCHOL
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec in research/schemes/sch-roi-tud-lee-hotels/ (2026-27 drafted). Due to open in
+      the first semester of 2026/27. No closing date or form.
+
+  - id: SCH-ROI-TUD-PANELTO
+    name: Panelto Scholarship (TU Dublin)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Technological University Dublin
+    applies_to: current
+    discretionary: true
+    priority: 91
+    primary_source: SRC-TUDUBLIN-ARTS-SCHOL
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec in research/schemes/sch-roi-tud-panelto/ (2026-27 drafted). Closed when read.
+      The last winner named is for 2025/26.
+
+  - id: SCH-ROI-TUD-MARIA-WALLACE
+    name: Maria Wallace Foundation Scholarship (TU Dublin)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Technological University Dublin
+    applies_to: both
+    discretionary: true
+    priority: 92
+    primary_source: SRC-TUDUBLIN-FASHION-MSC
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec in research/schemes/sch-roi-tud-maria-wallace/ (2027-28 drafted). For people
+      starting in September 2027, so it's a 2027-28 record. Two pages disagree on when it opens.
+
+  - id: SCH-ROI-TUD-HUAWEI
+    name: Huawei Maths & Tech4Her Scholarship (TU Dublin)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Technological University Dublin
+    applies_to: current
+    discretionary: true
+    priority: 93
+    primary_source: SRC-TUDUBLIN-COMPUTING-SCHOL
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec in research/schemes/sch-roi-tud-huawei/ (2026-27 drafted). Closed when read.
+      The last winners named are for 2025/26.
+
+  # Found on 29 Dec, when the DCU Educational Trust and NUI sites could be read.
+  - id: SCH-ROI-NUI-DONOGHUE
+    name: NUI Denis Donoghue Award
+    jurisdiction: ROI
+    benefit_type: grant
+    category: scholarship
+    provider: National University of Ireland
+    applies_to: current
+    discretionary: true
+    priority: 94
+    primary_source: SRC-NUI-DONOGHUE-REGS
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec (2026-27). For Maynooth, UCD and the other NUI colleges. Closed on 23 October 2026.
+
+  - id: SCH-ROI-NUI-DISABILITY
+    name: NUI Grant Scheme for Students with Disabilities
+    jurisdiction: ROI
+    benefit_type: grant
+    category: disability
+    provider: National University of Ireland
+    applies_to: current
+    discretionary: true
+    priority: 95
+    primary_source: SRC-NUI-DISABILITY
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec (2026-27). First-year undergraduates at NUI colleges. No amount or dates are given.
+
+  - id: SCH-ROI-DCU-ACCESS-PG
+    name: DCU scholarships for Access students doing a postgraduate course
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Dublin City University
+    applies_to: both
+    discretionary: true
+    priority: 96
+    primary_source: SRC-DCU-TRUST-SCHOL
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec (2026-27). Three named scholarships in one record, because DCU Access handles them together.
+
+  - id: SCH-ROI-TCD-BURSARIES
+    name: Undergraduate bursaries (Trinity)
+    jurisdiction: ROI
+    benefit_type: grant
+    category: bursary
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 97
+    primary_source: SRC-TCD-BURSARIES
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec (2026-27). Four funds in one record, because one form covers them. The
+      Calendar gives older closing dates (31 October) for some; the 2026/27 guide is newer.
+
+  - id: SCH-ROI-TCD-HARDSHIP
+    name: Student Hardship Fund (Trinity)
+    jurisdiction: ROI
+    benefit_type: grant
+    category: hardship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 98
+    primary_source: SRC-TCD-CAL-FINANCE
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27). Same application as the Student Assistance Fund (SCH-ROI-SAF).
+
+  - id: SCH-ROI-TCD-LEVY-WAIVER
+    name: Student levy waiver (Trinity)
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: hardship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: false
+    priority: 99
+    primary_source: SRC-TCD-WAIVERS
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-DISABILITY-ROOMS
+    name: Disabled Student Accommodation Bursary (Trinity)
+    jurisdiction: ROI
+    benefit_type: grant
+    category: accommodation
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 100
+    primary_source: SRC-TCD-ROOM-BURSARY
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-TAP-SCHOLARSHIP
+    name: TAP Student Scholarship Fund (Trinity)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 101
+    primary_source: SRC-TCD-TAP-SCHOL
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-LAIDLAW
+    name: "Laidlaw Trailblazers: Women in Leadership (Trinity)"
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 102
+    primary_source: SRC-TCD-LAIDLAW
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-TRAVELLER
+    name: Gisele Schmidt Scholars Fund for Travellers (Trinity)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 103
+    primary_source: SRC-TCD-CAL-PRIZES
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-SANCTUARY
+    name: University of Sanctuary Undergraduate Scholarship (Trinity)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: prospective
+    discretionary: true
+    priority: 104
+    primary_source: SRC-TCD-SANCTUARY
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-TITANIC
+    name: Titanic Belfast – Trinity Undergraduate Scholarship
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 105
+    primary_source: SRC-TCD-TITANIC
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-FOUNDATION
+    name: Foundation and Non-Foundation Scholarship (Trinity)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 106
+    primary_source: SRC-TCD-SCHOL
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-SIZARSHIP
+    name: Sizarship (Trinity)
+    jurisdiction: ROI
+    benefit_type: service
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 107
+    primary_source: SRC-TCD-SIZAR
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-REID
+    name: Reid Entrance Exhibition (Trinity)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 108
+    primary_source: SRC-TCD-REID-FORM
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec (2026-27). Trinity's own pages disagree on the amount and the closing date
+      (Q-011).
+
+  - id: SCH-ROI-TCD-KINSELLA
+    name: Kinsella Scholarship for engineering students (Trinity)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 109
+    primary_source: SRC-TCD-CAL-PRIZES
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-EKENHEAD
+    name: Ekenhead Scholarship (Trinity)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 110
+    primary_source: SRC-TCD-CAL-PRIZES
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-GWYNN-PRIZE
+    name: Lucy Gwynn Prize (Trinity)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 111
+    primary_source: SRC-TCD-CAL-PRIZES
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-RELIGION
+    name: Bradshaw and Downes Exhibitions for religion students (Trinity)
+    jurisdiction: ROI
+    benefit_type: grant
+    category: bursary
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 112
+    primary_source: SRC-TCD-CAL-FINANCE
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27). Two awards with the same form, date and rules.
+
+  - id: SCH-ROI-TCD-LAW-FUND
+    name: Law Students' Quatercentenary Fund (Trinity)
+    jurisdiction: ROI
+    benefit_type: grant
+    category: hardship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 113
+    primary_source: SRC-TCD-CAL-FINANCE
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-BEGLEY
+    name: Begley Studentships in medicine (Trinity)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 114
+    primary_source: SRC-TCD-CAL-FINANCE
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-BIGGER
+    name: J. W. Bigger Memorial Scholarship in medicine (Trinity)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 115
+    primary_source: SRC-TCD-CAL-FINANCE
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-TEMPLE
+    name: Temple Scholarship for women in medicine (Trinity)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 116
+    primary_source: SRC-TCD-CAL-FINANCE
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-PLUNKETT
+    name: Nóirín Plunkett Scholarship (Trinity)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 117
+    primary_source: SRC-TCD-CAL-FINANCE
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-BOLAND-BUDD
+    name: Ann Boland and Ann Budd Scholarship (Trinity)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 118
+    primary_source: SRC-TCD-CAL-FINANCE
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-SKEFFINGTON
+    name: Owen Sheehy Skeffington Maintenance Grant for French (Trinity)
+    jurisdiction: ROI
+    benefit_type: grant
+    category: bursary
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 119
+    primary_source: SRC-TCD-CAL-FINANCE
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-SPORT
+    name: Trinity Sport Scholarship
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 120
+    primary_source: SRC-TCD-SPORT
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-GAA-FOOTBALL
+    name: Trinity GAA Football Scholarship
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 121
+    primary_source: SRC-TCD-SPORT
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-GAA-GPA
+    name: Trinity GAA/GPA Enhanced Sport Scholarship
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 122
+    primary_source: SRC-TCD-SPORT
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-ROWING
+    name: Trinity Rowing Scholarship
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 123
+    primary_source: SRC-TCD-SPORT
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-EUROPEAN
+    name: European Excellence Postgraduate Scholarship (Trinity)
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 124
+    primary_source: SRC-TCD-EU-EXCELLENCE
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-E3
+    name: E3 Balanced Solutions Postgraduate Scholarship (Trinity)
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: prospective
+    discretionary: true
+    priority: 125
+    primary_source: SRC-TCD-E3
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-MAXWELL
+    name: Constantia Maxwell Scholarship (Trinity)
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 126
+    primary_source: SRC-TCD-MAXWELL
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-LAW-FINANCE
+    name: MSc Law and Finance Scholarship (Trinity)
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 127
+    primary_source: SRC-TCD-LAW-FINANCE
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-ECONOMICS
+    name: MSc in Economics Scholarship (Trinity)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 128
+    primary_source: SRC-TCD-ECON-MSC
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-CLANCY
+    name: Bridget Clancy Scholarship in theology (Trinity)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 129
+    primary_source: SRC-TCD-LOYOLA
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-LOYOLA
+    name: Loyola Institute scholarships in Christian Theology (Trinity)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 130
+    primary_source: SRC-TCD-LOYOLA
+    triage_status: recorded
+    notes: >-
+      Recorded 29 Dec (2026-27). Five awards on one page, in one record. The forms are Word files
+      and were not read.
+
+  - id: SCH-ROI-TCD-MBA-MERIT
+    name: Trinity MBA Merit Scholarship
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: prospective
+    discretionary: true
+    priority: 131
+    primary_source: SRC-TCD-MBA-MERIT
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-MBA-30CLUB
+    name: Trinity MBA 30% Club Scholarship for Women in Leadership
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: prospective
+    discretionary: true
+    priority: 132
+    primary_source: SRC-TCD-MBA-30CLUB
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-MBA-MCDERMOTT
+    name: Dr Séamus McDermott Entrepreneurial Scholarship (Trinity MBA)
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: prospective
+    discretionary: true
+    priority: 133
+    primary_source: SRC-TCD-MBA-MCDERMOTT
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-MBA-IMPACT
+    name: Trinity MBA Social Impact Scholarship
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: prospective
+    discretionary: true
+    priority: 134
+    primary_source: SRC-TCD-MBA-IMPACT
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-MBA-ALUMNI
+    name: Trinity MBA Alumni Bursary
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: prospective
+    discretionary: true
+    priority: 135
+    primary_source: SRC-TCD-MBA-ALUMNI
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-MBA-CUNNINGHAM
+    name: Tom Cunningham Trust Scholarship (Trinity MBA)
+    jurisdiction: ROI
+    benefit_type: fee_payment
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: prospective
+    discretionary: true
+    priority: 136
+    primary_source: SRC-TCD-MBA-CUNNINGHAM
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-MINCHIN
+    name: Minchin Bursary (Trinity)
+    jurisdiction: ROI
+    benefit_type: grant
+    category: bursary
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 137
+    primary_source: SRC-TCD-CAL-FINANCE
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).
+
+  - id: SCH-ROI-TCD-MACKAY-WILSON
+    name: Mackay Wilson Fund (Trinity)
+    jurisdiction: ROI
+    benefit_type: grant
+    category: bursary
+    provider: Trinity College Dublin
+    applies_to: current
+    discretionary: true
+    priority: 138
+    primary_source: SRC-TCD-CAL-FINANCE
+    triage_status: recorded
+    notes: Recorded 29 Dec (2026-27).

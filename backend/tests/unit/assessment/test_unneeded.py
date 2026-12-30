@@ -64,9 +64,9 @@ def student(chance: random.Random) -> tuple[dict, dict]:
     share = chance.random()
     answers = {name: answer(name, chance) for name in ORDER if chance.random() < share}
     facts = {}
-    if answers.get("college") in ("ucd", "qub"):
+    if answers.get("college", "other") != "other":
         facts = {name: chance.random() < 0.5 for name in COLLEGE_FACTS if chance.random() < 0.8}
-        facts["study_jurisdiction"] = "ROI" if answers["college"] == "ucd" else "NI"
+        facts["study_jurisdiction"] = "NI" if answers["college"] == "qub" else "ROI"
     return answers, facts
 
 

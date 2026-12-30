@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TUD-ESB-TRAILBLAZHER
+name: ESB TrailblazHER Scholarship (TU Dublin)
+organisation: ORG-TUDUBLIN
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tudublin.ie/explore/about-the-university/equality-and-diversity/edi-initiatives-in-tu-dublin/trailblazher/scholarships--awards/
+description: >-
+  €3,000 a year for three years, for a woman in the first year of a listed engineering degree at TU
+  Dublin.
+description_source:
+  source: SRC-TUDUBLIN-ENG-SCHOL
+  locator: ESB TrailblazHER Scholarship
+  quote: "The ESB TrailblazHER Scholarship supports female-identifying students whilst at TU Dublin through financial assistance of €3,000 per year for three years."

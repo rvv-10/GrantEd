@@ -1,0 +1,96 @@
+# John Paul Construction Award (TU Dublin), academic year 2026/27. Drafted by Claude on 2026-12-29
+# (ADR 0005). A prize for results, with no application. The last winner named is from 2025. TU
+# Dublin's page doesn't give the year's first and last day, so the dates are SUSI's. That is an
+# interpretation.
+
+scheme: SCH-ROI-TUD-JOHN-PAUL
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-SUSI-LATE
+  - SRC-TUDUBLIN-ENG-SCHOL
+  - SRC-TUDUBLIN-SCHOL-FAQ
+
+application:
+  windows:
+    - applies_to: No application needed
+      opens: not_applicable
+      closes: not_applicable
+  method: The page doesn't mention an application. It goes to the student with the best results.
+  method_source:
+    source: SRC-TUDUBLIN-ENG-SCHOL
+    locator: John Paul Construction Awards
+    quote: "The €1,000 award is based on \"Best Academic Performance\" of a student in their 2nd year in the School of Surveying and Construction Management."
+  url: https://www.tudublin.ie/connect/tu-dublin-foundation/scholarships/all-scholarships/faculty-of-engineering-built-environment--apprenticeship-scholarships/
+  required_documents: not_stated
+
+amounts:
+  - component: prize
+    amount: 1000
+    amount_type: exact
+    currency: EUR
+    benefit_type: scholarship
+    paid_to: student
+    frequency: one_off
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    calculation_note: Paid once.
+    source: SRC-TUDUBLIN-ENG-SCHOL
+    locator: John Paul Construction Awards
+    quote: "The €1,000 award is based on \"Best Academic Performance\" of a student in their 2nd year in the School of Surveying and Construction Management."
+    paid_to_source:
+      source: SRC-TUDUBLIN-SCHOL-FAQ
+      locator: What is an award?
+      quote: "An award is a once-off monetary award of fixed value, presented to a student in recognition of academic excellence in a specific area of study."
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_tudublin
+            plain_english: You study at TU Dublin.
+            field: college
+            operator: equals
+            value: tudublin
+            basis: official
+            source: SRC-TUDUBLIN-ENG-SCHOL
+            locator: John Paul Construction Awards
+            quote: "The TU Dublin School of Surveying and Construction Management is delighted to support the John Paul Construction Award."
+        - condition:
+            id: past_first_year
+            plain_english: You're past the first year of your course.
+            field: is_first_year
+            operator: equals
+            value: false
+            basis: official
+            source: SRC-TUDUBLIN-ENG-SCHOL
+            locator: John Paul Construction Awards
+            quote: "The John Paul Construction Award is open to 2nd year students in Quantity Surveying and Construction Economics."
+        - manual:
+            id: on_the_course
+            kind: check
+            plain_english: You're in second year of Quantity Surveying and Construction Economics.
+            basis: official
+            source: SRC-TUDUBLIN-ENG-SCHOL
+            locator: John Paul Construction Awards
+            quote: "The John Paul Construction Award is open to 2nd year students in Quantity Surveying and Construction Economics."
+        - manual:
+            id: best_results
+            kind: check
+            plain_english: You have the best results in your year.
+            basis: official
+            source: SRC-TUDUBLIN-ENG-SCHOL
+            locator: John Paul Construction Awards
+            quote: "\"Best Academic Performance\" of a student in their 2nd year"

@@ -1,5 +1,6 @@
 /** What only Caddy does, so these need the containers: E2E_SITE=http://localhost:8080 */
 import { expect, test } from '@playwright/test'
+import { expectNoKnownProblems } from './steps.ts'
 
 test.skip(!process.env.E2E_SITE, 'needs the containers')
 
@@ -35,4 +36,31 @@ test('a new release is picked up, and a file that’s gone isn’t answered with
   const gone = await request.get('/assets/gone.js')
   expect(gone.status()).toBe(404)
   expect(gone.headers()['cache-control']).toBeUndefined()
+})
+
+test('the admin page needs the password, however its address is written', async ({ request }) => {
+  for (const path of [
+    '/admin',
+    '/ADMIN/',
+    '/%61dmin',
+    '/api/v1/admin/review',
+    '/api/v1/%61dmin/review',
+    '/api/v1//admin/review',
+  ]) {
+    expect((await request.get(path)).status(), path).toBe(401)
+  }
+})
+
+test.describe('with the admin password', () => {
+  const password = process.env.E2E_ADMIN_PASSWORD
+  test.skip(!password, 'needs the containers’ admin password')
+  test.use({ httpCredentials: { username: 'admin', password: password ?? '' } })
+
+  test('the admin page shows every record', async ({ page }) => {
+    await page.goto('/admin')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Research review')
+    const records = page.getByRole('table', { name: 'All records' })
+    await expect(records.getByRole('row', { name: /Rent Tax Credit/ })).toHaveCount(2)
+    await expectNoKnownProblems(page)
+  })
 })

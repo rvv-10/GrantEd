@@ -1,0 +1,32 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-SUSI-PG
+name: SUSI fee grant (postgraduate)
+organisation: ORG-SUSI
+jurisdiction: ROI
+category: government_grant
+benefit_type: fee_payment
+discretionary: false
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.susi.ie/eligibility-criteria/income/postgraduate-income-thresholds-and-grant-award-rates/
+description: >-
+  A grant towards the fees of a full-time postgraduate course in the Republic of Ireland, or at four
+  colleges in Northern Ireland. SUSI pays the college directly.
+description_source:
+  source: SRC-SUSI-GLOSSARY
+  locator: Postgraduate Fee Contribution
+  quote: "A contribution towards the cost of attending a postgraduate course, payable directly to the student’s college."
+
+# Shown as notes on the card in v1.0, not evaluated by the engine (R7).
+relationships:
+  - type: stacks_with
+    related_scheme: SCH-ROI-SUSI-PG-MAINT
+    plain_english: >-
+      The same application also covers the maintenance grant for living costs, which has lower income
+      limits.
+    basis: official
+    source: SRC-SUSI-THRESH-PG
+    locator: Postgraduate Fee Contribution and Maintenance Grant
+    quote: "Postgraduate fee contribution grant of up to €4,500 plus a maintenance grant."

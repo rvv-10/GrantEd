@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TCD-LEVY-WAIVER
+name: Student levy waiver (Trinity)
+organisation: ORG-TCD
+jurisdiction: ROI
+category: hardship
+benefit_type: fee_payment
+discretionary: false
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tcd.ie/seniortutor/undergraduate-students/financial-assistance/waivers
+description: >-
+  Trinity's student levies and charges, cancelled or refunded for this year if you already get its
+  financial assistance or your household lives on social welfare.
+description_source:
+  source: SRC-TCD-PG-FINANCE
+  locator: Student Levies & Charges (SLC) Waiver
+  quote: "Postgraduate students can apply for a waiver or refund of the Student Levies & Charges (SLC)."

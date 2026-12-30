@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-DCU-FIRSTYEAR
+name: DCU Reduced Fees for First Year Students
+organisation: ORG-DCU
+jurisdiction: ROI
+category: hardship
+benefit_type: fee_payment
+discretionary: false
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.dcu.ie/fees/first-year-internal-transfer-fees
+description: >-
+  A lower fee for DCU first years who switch course and start first year again. They can't get
+  Free Fees for that repeated year.
+description_source:
+  source: SRC-DCU-FEES-TRANSFER
+  locator: Opening paragraph
+  quote: "may apply for a reduced internal transfer fee rate for their repeat of First year. As a repeat year, students are not eligible for HEA Free Fees Initiative."

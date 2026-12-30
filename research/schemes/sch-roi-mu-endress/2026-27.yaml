@@ -1,0 +1,123 @@
+# Endress+Hauser Scholarship in Engineering (Maynooth), academic year 2026/27. Drafted by Claude on
+# 2026-12-29 (ADR 0005). The department's page still shows the round for 2025/26. The undergraduate
+# scholarships page for 2027 still lists the award, so it seems to be running, but nothing gives a
+# date for 2026/27. Maynooth's page doesn't give the year's first and last day, so the dates are
+# SUSI's. That is an interpretation.
+
+scheme: SCH-ROI-MU-ENDRESS
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-MU-EE-SCHOL
+  - SRC-MU-SCHOL-UG
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: Second-year engineering students in 2026/27
+      opens: not_stated
+      closes: not_stated
+  closes_rule: >-
+    No date is given for 2026/27. The page still shows last year's, 19 October 2025. Check with the
+    department.
+  closes_rule_source:
+    source: SRC-MU-EE-SCHOL
+    locator: Endress+Hauser Scholarship
+    quote: "Application deadline: Applications close at 11:55pm on Sunday, October 19th."
+  method: Apply through the Electronic Engineering scholarships page.
+  method_source:
+    source: SRC-MU-EE-SCHOL
+    locator: Opening list
+    quote: "Industry Scholarships available to Department of Electronic Engineering students @Maynooth University include: Endress+Hauser Scholarship in Engineering"
+  url: https://www.maynoothuniversity.ie/electronic-engineering/scholarships
+  required_documents: not_stated
+
+amounts:
+  - component: scholarship
+    amount: 4000
+    amount_type: exact
+    currency: EUR
+    benefit_type: scholarship
+    paid_to: student
+    frequency: per_academic_year
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    calculation_note: €12,000 in all, over 3 years. The figure is from the 2025/26 round.
+    source: SRC-MU-EE-SCHOL
+    locator: Endress+Hauser Scholarship
+    quote: "Successful recipients will receive €4,000 PER YEAR to help cover costs like accommodation, study materials, and living expenses (€12,000 in total over 3 years)"
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_maynooth
+            plain_english: You're studying at Maynooth University, or you will be.
+            field: college
+            operator: equals
+            value: maynooth
+            basis: official
+            source: SRC-MU-SCHOL-UG
+            locator: The Endress + Hauser Scholarship (MU)
+            quote: "supports high-achieving students in the Department of Electronic Engineering at Maynooth University"
+        - condition:
+            id: undergraduate
+            plain_english: You're an undergraduate.
+            field: study_level
+            operator: equals
+            value: undergraduate
+            basis: interpretation
+            source: SRC-MU-EE-SCHOL
+            locator: Endress+Hauser Scholarship
+            quote: "second-year students enrolled in BE Electronic Engineering and BSc Robotics and Intelligent Devices"
+            note: Both courses are bachelor's degrees.
+        - condition:
+            id: full_time
+            plain_english: You're a full-time student.
+            field: study_mode
+            operator: equals
+            value: full_time
+            basis: official
+            source: SRC-MU-SCHOL-UG
+            locator: The Endress + Hauser Scholarship (MU)
+            quote: "Open to full-time second-year students"
+        - condition:
+            id: past_first_year
+            plain_english: You're past the first year of your course.
+            field: is_first_year
+            operator: equals
+            value: false
+            basis: official
+            source: SRC-MU-SCHOL-UG
+            locator: The Endress + Hauser Scholarship (MU)
+            quote: "Open to full-time second-year students"
+        - manual:
+            id: second_year_engineering
+            kind: check
+            plain_english: >-
+              You're in second year of Electronic Engineering or Robotics and Intelligent Devices.
+            basis: official
+            source: SRC-MU-SCHOL-UG
+            locator: The Endress + Hauser Scholarship (MU)
+            quote: "Open to full-time second-year students enrolled in BE Electronic Engineering and BSc Robotics and Intelligent Devices."
+        - manual:
+            id: high_achieving
+            kind: check
+            plain_english: You have strong results.
+            basis: official
+            source: SRC-MU-EE-SCHOL
+            locator: Endress+Hauser Scholarship
+            quote: "supports high-achieving students"
+            note: The page doesn't say what grade counts as strong.

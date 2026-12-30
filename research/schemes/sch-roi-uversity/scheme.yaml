@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-UVERSITY
+name: Uversity Scholarships for adult learners
+organisation: ORG-UVERSITY
+jurisdiction: ROI
+category: charitable
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.uversity.org/the-scholarships/
+description: >-
+  Scholarships from a charity for adults aged 23 or over who are starting their first bachelor's degree,
+  anywhere on the island of Ireland. Also includes online workshops.
+description_source:
+  source: SRC-UVERSITY-SCHOL
+  locator: About the Scholarships
+  quote: "Scholarships enable successful candidates to pursue a degree, in any discipline, in selected institutions on the island of Ireland."

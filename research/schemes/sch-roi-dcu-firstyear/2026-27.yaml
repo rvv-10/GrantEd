@@ -1,0 +1,112 @@
+# DCU Reduced Fees for First Year Students, academic year 2026/27. Drafted by Claude on 2026-12-29 (ADR
+# 0005). DCU doesn't give the year's first and last day, so the dates are SUSI's. That is an
+# interpretation.
+
+scheme: SCH-ROI-DCU-FIRSTYEAR
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-DCU-FEES-TRANSFER
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: Starting first year again in 2026/27
+      opens: not_stated
+      closes: 2026-09-25
+      basis: official
+      source: SRC-DCU-FEES-TRANSFER
+      locator: Closing Date
+      quote: "Closing Date: 25th September 2026(No applications will be accepted after this date)"
+  method: Fill in the Reduced Rate Internal Transfer Request Form on DCU's website.
+  method_source:
+    source: SRC-DCU-FEES-TRANSFER
+    locator: Reduced Rate Internal Transfer Request Form
+    quote: "Reduced Rate Internal Transfer Request Form Student Name Student ID Number"
+  url: https://www.dcu.ie/fees/first-year-internal-transfer-fees
+  required_documents: not_stated
+  late_applications: DCU doesn't accept late applications.
+  late_applications_source:
+    source: SRC-DCU-FEES-TRANSFER
+    locator: Closing Date
+    quote: "(No applications will be accepted after this date)"
+
+amounts: not_stated
+amounts_note: >-
+  DCU says there's a reduced rate but doesn't publish it on the pages read. Ask the Fees Office.
+amounts_source:
+  source: SRC-DCU-FEES-TRANSFER
+  locator: Opening paragraph
+  quote: "may apply for a reduced internal transfer fee rate for their repeat of First year."
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_dcu
+            plain_english: You study at Dublin City University (DCU).
+            field: college
+            operator: equals
+            value: dcu
+            basis: official
+            source: SRC-DCU-FEES-TRANSFER
+            locator: Opening paragraph
+            quote: "Currently registered first year DCU students (Undergraduate only) who have been successful in the internal transfer process may apply"
+        - condition:
+            id: undergraduate
+            plain_english: You're an undergraduate.
+            field: study_level
+            operator: equals
+            value: undergraduate
+            basis: official
+            source: SRC-DCU-FEES-TRANSFER
+            locator: Opening paragraph
+            quote: "Currently registered first year DCU students (Undergraduate only) who have been successful in the internal transfer process may apply"
+        - condition:
+            id: first_year
+            plain_english: You're in the first year of your new course.
+            field: is_first_year
+            operator: equals
+            value: true
+            basis: official
+            source: SRC-DCU-FEES-TRANSFER
+            locator: Opening paragraph
+            quote: "may apply for a reduced internal transfer fee rate for their repeat of First year."
+        - manual:
+            id: changed_course
+            kind: check
+            plain_english: >-
+              You were a registered first year at DCU, and moved to another first year there by
+              internal transfer or a new CAO application.
+            basis: official
+            source: SRC-DCU-FEES-TRANSFER
+            locator: Opening paragraph
+            quote: "This rate applies also to registered first year DCU students who have reapplied through the CAO."
+        - manual:
+            id: no_withdrawal_or_break
+            kind: check
+            plain_english: You haven't withdrawn from DCU or had a break in your registration.
+            basis: official
+            source: SRC-DCU-FEES-TRANSFER
+            locator: This rate is not applicable to first year students
+            quote: "Who have withdrawn from DCU. Who have a break in their Registration (ie 24/25 to 26/27)"
+        - manual:
+            id: no_repeat_of_old_course
+            kind: check
+            plain_english: You haven't already repeated a year of your original course.
+            basis: official
+            source: SRC-DCU-FEES-TRANSFER
+            locator: This rate is not applicable to first year students
+            quote: "Or have done a repeat year in the original progamme"

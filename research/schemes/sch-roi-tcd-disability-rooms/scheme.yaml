@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TCD-DISABILITY-ROOMS
+name: Disabled Student Accommodation Bursary (Trinity)
+organisation: ORG-TCD
+jurisdiction: ROI
+category: accommodation
+benefit_type: grant
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tcd.ie/disability/support-and-resources/application-for-rooms/disabled-student-accommodation-bursary/
+description: >-
+  Money towards the cost of a room in Trinity's own accommodation, for disabled students with a
+  lower income.
+description_source:
+  source: SRC-TCD-ROOM-BURSARY
+  locator: Opening section
+  quote: "The purpose of this Bursary is to contribute money towards the accommodations costs of disabled students who meet the eligibility criteria below."

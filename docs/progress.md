@@ -23,6 +23,7 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 - [x] Commit scaffold: ADRs 0001–0003, PR template, folder structure (PR #1). README written on Day 7
 - [x] Commit Claude Code setup: CLAUDE.md, .claude/settings.json, skills, this file (PR #1)
 - [x] Protect `main` (confirmed via GitHub API, 21 Dec)
+- [x] The owner made `frontend` and `e2e` required checks on `main`, next to `validate-research` and `backend` (29 Dec, confirmed through the GitHub API)
 - [x] GitHub task tracking: milestones and issues instead of a Project board (22 Dec). Week 2 is issues 6–13; the remaining research is issue 14
 - [x] Daily Git workflow (22 Dec): owner set `main` to 0 approvals + auto-merge + delete merged branches; CI `validate-research` added; workflow written into CLAUDE.md; ADR 0006 (Claude records the owner's verification on explicit chat confirmation). The owner made `validate-research` a required check on `main` (22 Dec)
 - [x] Foundation cross-review: spreadsheet + foundation PDF + repo (22 Dec). Owner answered Q1–Q4 → ADR 0004 (status model, missing-value markers), ADR 0005 (Claude checks, owner signs off, tracking moves into Git)
@@ -73,7 +74,9 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 - [x] Day 22 (25 Dec): the whole app in containers, started with one command
 - [ ] Day 23, in two parts:
   - [x] The plan, costs and permissions (25 Dec): `docs/deployment.md`
-  - [ ] The AWS account, budget alerts, role, bucket and server. Waiting for the owner's decision on cost
+  - [x] The server's files (29 Dec): a locked preview, the tested images stored for the server, and updates that undo themselves
+  - [x] The rest of the preparation (29 Dec): one script that creates everything on AWS, one that sets up the server, backup and restore, a request limit, and the owner's steps
+  - [ ] The AWS account, budget alerts, role, bucket and server. The owner chose this plan on 29 Dec, and the steps are ready in `docs/deployment.md`
 - [ ] Day 24: the API online
 - [ ] Day 25: the website online
 - [ ] Day 26: backups, and a tested restore
@@ -86,40 +89,57 @@ The deployment days wait for the owner, so these came forward.
 
 - [x] Locked Python packages and a weekly check for known security holes (29 Dec)
 - [x] Day 33 (29 Dec): the source checker
+- [x] Days 31–32 (29 Dec): the read-only admin page: which records need attention, every record's status, and the official pages that changed
 - [x] Day 34 (29 Dec): the security and privacy checklist (`docs/security-and-privacy.md`), and a draft privacy notice (`docs/privacy.md`). What waits for the hosting or the owner is listed in both
 
 ## Week 6 (1 – 7 Feb, started early on 29 Dec): testing, documentation and release
 
 - [x] Day 36 (29 Dec): made-up students for every rule, and a test that every requirement is covered
+- [x] Day 39 (29 Dec): documentation: an architecture diagram, the API's addresses, and interview questions with short answers. Deployment steps are written as they're done
+
+## Before launch: more colleges and schemes (owner's plan, 29 Dec)
+
+The owner asked for DCU, TU Dublin and Maynooth funding in v1.0, then approved a plan that starts with this research. Trinity joined it later the same day. Design and security come after it. Claude read the go-ahead as covering three more national schemes that the plan offered: SUSI's postgraduate grant, the accommodation fund for Traveller, Roma and care-experienced students, and Uversity.
+
+- [x] DCU, Maynooth and TU Dublin added as colleges, with the national funds each takes part in (29 Dec)
+- [x] The national schemes recorded, as four records: SUSI's fee and maintenance grants have different rules (29 Dec). Only Uversity is verified
+- [ ] The three universities' own awards: screened and drafted by three agents, then every record reviewed by Claude against its quotes
+  - [x] DCU: 168 awards screened, 15 recorded (29 Dec). Most of the others are only a name on a list, so they're logged as needing evidence
+  - [x] Maynooth: 114 awards screened, 27 recorded (29 Dec)
+  - [x] TU Dublin: 56 awards screened, 24 recorded (29 Dec). One draft was dropped, because its last call was for 2025/26
+- [x] Uversity verified (29 Dec): its page can now be read directly, a week after the first read
+- [x] The DCU Educational Trust's and NUI's own sites read (29 Dec): 32 awards that were only a name are now explained, and 3 more schemes recorded. DCU's list is down from 103 awards needing evidence to 73
+- [ ] Trinity College Dublin, added by the owner on 29 Dec, with the same process as the other three:
+  - [x] Added as a college, with the four national funds it takes part in (29 Dec)
+  - [x] Its funding pages and its Calendar read, and 93 entries screened (29 Dec). Two of them group about 365 small prizes and postgraduate awards
+  - [x] 42 awards recorded, and the 10-item checklist filled (29 Dec). None is verified
+- [ ] Second read of every new page, at least 24 hours after the first, then verification
+  - [x] The three pages on Student Finance NI's fees-only loan (30 Dec). `SCH-NI-TFL` 2026-27 is verified again, with the new rule
 
 ## Status by component
 
 | Component | Status |
 | --- | --- |
-| Research database | Implemented as Git registers and validated in CI: 122 sources, 16 version files (15 schemes), 20 schemes in the inventory. 15 version files are verified by Claude (ADR 0010), at least one for every scheme; `SCH-ROI-RTC` 2027 waits for Revenue's 2027 claim page. Nothing is published |
+| Research database | Implemented as Git registers and validated in CI: 356 sources, 131 version files (130 schemes), 132 schemes in the inventory. 16 version files are verified by Claude (ADR 0010). `SCH-ROI-RTC` 2027 waits for Revenue's 2027 claim page, and everything else recorded on 29 Dec waits for its second read. Nothing is published |
 | Data model | Implemented and tested (Days 9–10): 12 tables, two migrations that can be undone, and a loader that fills them from `research/` |
-| Eligibility engine | Implemented and tested (Day 11): rule models, operators, money bands and `evaluate`, checked against all 19 recorded rule trees, each with its own example students (Day 36) |
-| API | Implemented and tested: health check (Day 8), `POST /api/v1/eligibility/evaluate` (Day 12), `GET /api/v1/schemes` and `/schemes/{id}` (Day 13), and `POST /api/v1/eligibility/questions` (Day 16). Read-only, with no answer in any log or query |
+| Eligibility engine | Implemented and tested (Day 11): rule models, operators, money bands and `evaluate`, checked against all 134 recorded rule trees, each with its own example students (Day 36) |
+| API | Implemented and tested: health check (Day 8), `POST /api/v1/eligibility/evaluate` (Day 12), `GET /api/v1/schemes` and `/schemes/{id}` (Day 13), `POST /api/v1/eligibility/questions` (Day 16), and `GET /api/v1/admin/review` (Days 31–32). Read-only, with no answer in any log or query |
 | Frontend | Home page and error pages (Day 15), the questionnaire (Day 16), the results, with reasons, deadlines, amounts and sources (Days 17–18), and the schemes, with search, filters and a page each (Day 19). Reviewed for phones, keyboard and screen readers (Day 20). Implemented and tested, also end to end in a real browser (Day 21) |
 | Source checker | Implemented and tested, and run once by hand against the 94 pages it can read (29 Dec). The first run on GitHub opened [issue 61](https://github.com/rvv-10/GrantEd/issues/61), with the same three pages |
-| Deployment | Containers implemented and tested, and run by CI (Day 22). AWS designed, nothing created |
+| Deployment | Containers implemented and tested, and run by CI (Day 22). The server's scripts are implemented and tested on containers and a pretend AWS. Nothing is on the real one |
 
 ## Open research questions
 
-The only copy is `research/questions.yaml` (ADR 0005). All are resolved.
+The only copy is `research/questions.yaml` (ADR 0005). One is open: Q-011, how much Trinity's Reid Entrance Exhibition is worth.
 
 ## Waiting for the owner
 
-The AWS part of Week 4 waits for the first of these. Other work goes on.
-
-- **AWS (Day 23):** an account, and a yes to about $14 a month before VAT. New accounts get credits that should cover the first months. See `docs/deployment.md`.
-- **Domain name (Day 25):** which one, if any.
-
+- **One saved page:** UCD's "Student Accommodation Support Fund" page, or gov.ie's questions and answers on student accommodation assistance. Both refuse automatic visits, so `SCH-ROI-SAA` can't be verified without a fresh copy.
+- **AWS account and free student domain (Days 23 and 25):** about an hour, in one sitting. The steps are in `docs/deployment.md`, under "Setting it up".
 - **Privacy, before launch:** a contact address for the notice, and answers to the five legal questions in `docs/privacy.md`.
 - **GitHub settings:** turn on Dependabot alerts, secret scanning, push protection and private vulnerability reporting.
-- **GitHub setting:** make `frontend` and `e2e` required checks on `main`, like `backend`. Claude waits for them anyway, and never changes branch protection.
 - **Before launch (Week 4):** the go-ahead to publish the verified records (ADR 0010).
-- **Scope:** do `SCH-NI-SUPPORTFUNDS`, `SCH-ROI-SAA`, `SCH-ROI-UVERSITY`, `SCH-ROI-SUSI-PG` and `SCH-ROI-SUSI-PT` join v1.0? Until the owner says so, they stay out and are only `discovered`.
+- **Scope:** `SCH-NI-SUPPORTFUNDS` and `SCH-ROI-SUSI-PT` stay `discovered` and wait for v1.1, unless the owner says otherwise.
 
 The judgements behind each verified record are in its `verification` block.
 
@@ -135,17 +155,76 @@ _None yet._
 
 ## Technical debt
 
+- **For the redesign:** once the new records are verified, a typical student sees about 80 of 92 results under "didn't match", nearly all of them awards at other colleges, and the reply grows from about 100 KB to 280 KB. Those need to be left out or folded away. Tried on 29 Dec with every record marked verified in a throwaway database. The questions hardly grow (undergraduates still get about 36, postgraduates 31 instead of 25), and each reply took under a quarter of a second.
 - The website has been tested with one screen reader, Orca on Linux. NVDA, VoiceOver, TalkBack and a real phone are still to do before launch (Week 6).
 
 - Rent Tax Credit 2027 can't be verified yet: its application method is `not_researched`, because Revenue's claim page covers 2026 only. Re-check in January. The amounts are law, but Revenue's amount page hadn't been updated on 23 Dec.
-
-- The fee-only Tuition Fee Loan for Irish citizens living in the Republic is a manual exception in `SCH-NI-TFL`, so those students see "SFNI decides". SFNI's fee-only pages give clear conditions, so it could be a rule of its own. That needs a new question field, and two checks of those pages.
 
 ## Decisions needing an ADR
 
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-30 (the fees-only loan, and the design)
+- **Checked:** Student Finance NI's three pages on the fees-only loan, more than 24 hours after the first read. All unchanged, and every quote is still there
+- **Changed for students:** an Irish citizen from the Republic who studies in Northern Ireland used to be told "SFNI decides". Now the Tuition Fee Loan has a clear rule for them, with one new question about where they lived. It's for fees only, and they apply on a paper form
+- **Verified:** `SCH-NI-TFL` 2026-27 again. Its earlier verification was from before this rule
+- **Owner decided, for the new design:** the "Current" direction, in the pale blue "Ice" colours, with the "Panels" layout, less text and a calendar that works on a phone. Prototypes come first, so nothing has changed in the app
+- **Learned:** why changing a rule must undo its verification until every new page has been read twice
+- **Next task:** 30 Dec, from 20:20 UTC: the second reads for DCU, Maynooth, TU Dublin and the national schemes, then Trinity
+
+### 2026-12-29 (Trinity College Dublin)
+- **Owner decided:** Trinity joins the college research, with the same process as the other three. They also made `frontend` and `e2e` required checks on `main`
+- **Screened:** 93 entries: 67 are open to students from the Republic or Northern Ireland, 18 need evidence and 8 are only for others. **Recorded:** 42 awards, from hardship funds to MBA scholarships (drafted, not verified). 66 new official pages
+- **For students from Northern Ireland:** the Titanic Belfast scholarship is only for them, and the Ekenhead scholarship is only for County Antrim
+- **Decided:** hundreds of exam prizes share one entry, because nobody applies for them. PhD awards are screened and not recorded, as at the other colleges
+- **Decided:** Trinity calls its income limits "guides, not hard barriers", so its bursaries never give a no because of income
+- **Found:** Trinity's own pages disagree with each other. The Reid award is €9,000 on one page and €6,000 on another (Q-011, open). For the MBA scholarship with two closing dates, the record uses the earlier one
+- **Learned:** why a rule book isn't always the newest source; why a limit that the college calls a guide can't be a firm no
+- **Closing soon:** Trinity's undergraduate bursaries, 11 January 2027
+- **Next task:** 30 Dec, from 15:45 UTC: the second reads, SFNI's fees-only pages first. Trinity's come last, late that evening
+
+### 2026-12-29 (three universities and four national schemes)
+- **Owner decided:** DCU, TU Dublin and Maynooth join v1.0, and research comes before design and security
+- **Screened:** 338 awards at the three universities. **Recorded:** 73 new schemes in all, counting SUSI's postgraduate grants, the accommodation fund, Uversity and two NUI grants. All are drafted. Only Uversity is verified. The rest need a second read, at least 24 hours after the first
+- **How:** one agent drafted each university. Claude then read every record against its quotes, and a script looked for every quote on the saved page
+- **Decided:** an award gets a record only where the college publishes who can apply. A name on a list stays in `research/award_screening.yaml`, marked as needing evidence
+- **Found:** many of DCU's named scholarships aren't separate awards. They're paid through its Access Programme, so a student doesn't have to look for them one by one
+- **Fixed:** a prize paid once would have shown as money every year. Amounts can now say `one_off`
+- **Fixed:** the `e2e` check failed at random. Some of GitHub's machines run a program of their own on port 443, which our test of the server also asked for. Found by opening the port 1,200 times on 20 machines and writing down what held it
+- **Learned:** why "we couldn't find who can apply" has to be written down, and not left out; why a yearly amount and a one-time prize can't share one label
+- **Next task:** 30 Dec, from 15:45 UTC: the second reads, SFNI's fees-only pages first
+
+### 2026-12-29 (Day 23, everything ready for AWS)
+- **Built:** a script that creates everything on AWS, one that turns a new Ubuntu server into the GrantEd server, a nightly backup, a restore, and a script to set the password. The owner's steps are in `docs/deployment.md`
+- **Tested:** the AWS script against a pretend AWS (`moto`), running it twice too; the server's setup in an Ubuntu 24.04 container; and in CI, the server's own files over HTTPS, a backup, and a restore in place of the database. Nothing has run on the real AWS
+- **Built:** a limit of 300 requests in 10 seconds from one address. It needs a Caddy add-on, pinned to an exact commit. The first try, 100, stopped our own end-to-end tests, and would have stopped a lecture hall that shares one address
+- **Found:** that add-on writes the visitor's IP address to the log. It's now removed, and CI fails if one appears
+- **Decided:** when the server is busy it gets slower and doesn't cost more. AWS's default is the other way round
+- **Learned:** why a server should be allowed to add a backup but not delete one; why a backup nobody has restored isn't a backup yet
+- **Next task:** 30 Dec, after 15:45 UTC: the second read of SFNI's fees-only pages. The rest of Week 4 waits for the owner's AWS account
+
+### 2026-12-29 (Day 23, getting the server ready)
+- **Owner decided:** one AWS server, as planned, paid for by a new account's credits for the first 6 months, with a free student domain. They've never had an AWS account
+- **Found:** the plan said the server would show a locked preview before launch, but the app refused any preview on a public address. There's now a `staging` environment that may show one, where the whole site needs the password
+- **Built:** the server's settings, storing the images that passed the tests, and an update script that goes back by itself if a new version doesn't start (implemented, tested on a development machine with real containers, a good version and a broken one)
+- **Decided:** the server asks GitHub for new versions, instead of GitHub logging in to the server. So there's no key to steal and no port to open
+- **Learned:** why the image that was tested should be the one that runs; why a missing setting should stop a server and not fall back to a default
+- **Next task:** the backup, the restore and the AWS setup steps
+
+### 2026-12-29 (Days 31–32, the admin page)
+- **Built:** `/admin`, a read-only page with the records that need attention, every record's status, and the official pages that changed (implemented, tested, and opened in a real browser). Today it lists one record: Rent Tax Credit 2027
+- **Decided:** the page is locked until a password is set, so forgetting to set one is safe. Without Caddy there's no lock, so another kind of hosting would need its own
+- **Decided:** nothing can be approved on the page. That stays a pull request (ADR 0002)
+- **Learned:** why a lock should start closed; why a strong password check can itself be used to overload a small server; why a password rule must match every way of writing an address
+- **Next task:** 30 Dec, after 15:45 UTC: the second read of SFNI's fees-only pages (branch `research/fee-only-loan`)
+
+### 2026-12-29 (Day 39, documentation)
+- **Written:** an architecture diagram, a table of the API's addresses, and `docs/interview.md`: the blueprint's interview questions with short answers, what each choice cost, and where to look in the code
+- **Corrected:** lines that described the admin view as if it existed, and install steps that only worked on Mac and Linux
+- **Left:** deployment steps, which are written as each one is done
+- **Next task:** 30 Dec, after 15:45 UTC: the second read of SFNI's fees-only pages (branch `research/fee-only-loan`). After that, the read-only admin view
 
 ### 2026-12-29 (Day 36, example students for every rule)
 - **Built:** made-up students for all 19 rules, with the result each should get worked out from the official quotes. They include every income limit, one euro either side, for the smallest and largest families

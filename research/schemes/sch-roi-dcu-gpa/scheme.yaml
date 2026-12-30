@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-DCU-GPA
+name: DCU Business School Gaelic Players Association Scholarship
+organisation: ORG-DCU
+jurisdiction: ROI
+category: scholarship
+benefit_type: fee_payment
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://business.dcu.ie/scholarships/gaelic-players-association-dcu-masters-scholarship-programme/
+description: >-
+  Four scholarships for members of the Gaelic Players Association: two pay for the Executive MBA
+  in full, and two pay part of a full-time master's.
+description_source:
+  source: SRC-DCU-GPA
+  locator: Opening paragraph
+  quote: "Two fully funded scholarships for the DCU Executive MBA and two partially funded scholarships to full time masters programmes."

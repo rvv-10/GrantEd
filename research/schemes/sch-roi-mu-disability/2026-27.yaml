@@ -1,0 +1,227 @@
+# Undergraduate Scholarship for Students with Disabilities (Maynooth), academic year 2026/27. Drafted
+# by Claude on 2026-12-29 (ADR 0005). The page still gives last year's income year (2024) and points
+# to the 2025/26 rules of the Fund for Students with Disabilities, so income is a check and never a
+# no. Maynooth's page doesn't give the year's first and last day, so the dates are SUSI's. That is an
+# interpretation.
+
+scheme: SCH-ROI-MU-DISABILITY
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-MU-ACCESS-NEWS
+  - SRC-MU-DISABILITY
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: First-year undergraduates in 2026/27
+      opens: not_stated
+      closes: not_stated
+  opens_source:
+    source: SRC-MU-ACCESS-NEWS
+    locator: News of 6 February 2026
+    quote: "The Maynooth University Undergraduate Scholarship for Students with Disabilities is open for applications until 27 February 2026 at 11pm."
+  closes_rule: >-
+    Applications open in February. The upload link for documents closes in March, at 11pm. No days
+    are given for 2027. Last year it closed earlier than that, on 27 February 2026.
+  closes_rule_source:
+    source: SRC-MU-DISABILITY
+    locator: Undergraduate Scholarship for Students with Disabilities, Application Timeline
+    quote: "Feb – applications open; document upload link opens. March – document upload link closes at 11pm."
+  method: >-
+    Register with the Maynooth Access Programme (MAP) and have a needs assessment. When applications
+    open, fill in the online form.
+  method_source:
+    source: SRC-MU-DISABILITY
+    locator: Undergraduate Scholarship for Students with Disabilities, How to apply
+    quote: "When the application window open, complete the MU Undergraduate Scholarship for Students with Disabilities application form."
+  url: https://www.maynoothuniversity.ie/disability
+  required_documents: >-
+    Proof of your family's income and recent statements for your own bank accounts. You don't send
+    medical documents. GrantEd never asks for these.
+  required_documents_source:
+    source: SRC-MU-DISABILITY
+    locator: Undergraduate Scholarship for Students with Disabilities, criteria
+    quote: "Applicants will be required to provide supporting financial documents – proof of your family household income AND recent bank statements for your own bank account/s."
+
+amounts:
+  - component: scholarship
+    amount: 1400
+    amount_type: exact
+    currency: EUR
+    benefit_type: scholarship
+    paid_to: student
+    frequency: per_academic_year
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    calculation_note: >-
+      It's paid for each year of your degree, up to 4 years full-time or 6 years part-time, if you
+      make good progress.
+    source: SRC-MU-DISABILITY
+    locator: Undergraduate Scholarship for Students with Disabilities, opening paragraph
+    quote: "Successful applicants will be awarded a scholarship of €1,400 for each year of their undergraduate degree, subject to satisfactory academic progress and to a maximum cap of 4 years for a full-time degree or 6 years for a part-time degree."
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_maynooth
+            plain_english: You're studying at Maynooth University, or you will be.
+            field: college
+            operator: equals
+            value: maynooth
+            basis: official
+            source: SRC-MU-DISABILITY
+            locator: Undergraduate Scholarship for Students with Disabilities, criteria
+            quote: "You are a registered student at Maynooth University or jointly registered with Maynooth University & St.Patricks' Pontifical University, Maynooth."
+        - condition:
+            id: undergraduate
+            plain_english: You're an undergraduate.
+            field: study_level
+            operator: equals
+            value: undergraduate
+            basis: official
+            source: SRC-MU-DISABILITY
+            locator: Undergraduate Scholarship for Students with Disabilities, criteria
+            quote: "You are a full-time or part-time student on an undergraduate course at level 6 - Level 8, which takes not less than 2 years to complete."
+        - condition:
+            id: first_year
+            plain_english: You're in, or about to start, the first year of your course.
+            field: is_first_year
+            operator: equals
+            value: true
+            basis: official
+            source: SRC-MU-DISABILITY
+            locator: Undergraduate Scholarship for Students with Disabilities, criteria
+            quote: "You are a first-time 1st year."
+        - condition:
+            id: not_repeating
+            plain_english: You're not repeating a year.
+            field: is_repeating
+            operator: equals
+            value: false
+            basis: official
+            source: SRC-MU-DISABILITY
+            locator: Undergraduate Scholarship for Students with Disabilities, criteria
+            quote: "You are not repeating a year of study."
+        - condition:
+            id: nfq_level_6_or_higher
+            plain_english: Your course is at NFQ level 6 or higher.
+            field: course_nfq_level
+            operator: greater_than_or_equal
+            value: 6
+            basis: official
+            source: SRC-MU-DISABILITY
+            locator: Undergraduate Scholarship for Students with Disabilities, criteria
+            quote: "an undergraduate course at level 6 - Level 8"
+        - condition:
+            id: nfq_level_8_or_lower
+            plain_english: Your course is at NFQ level 8 or lower.
+            field: course_nfq_level
+            operator: less_than_or_equal
+            value: 8
+            basis: official
+            source: SRC-MU-DISABILITY
+            locator: Undergraduate Scholarship for Students with Disabilities, criteria
+            quote: "an undergraduate course at level 6 - Level 8"
+        - condition:
+            id: course_2_years
+            plain_english: Your course lasts at least 2 years.
+            field: course_length_years
+            operator: greater_than_or_equal
+            value: 2
+            basis: official
+            source: SRC-MU-DISABILITY
+            locator: Undergraduate Scholarship for Students with Disabilities, criteria
+            quote: "which takes not less than 2 years to complete"
+        - condition:
+            id: disability
+            plain_english: >-
+              You have a disability, long-term health condition, mental-health condition or learning
+              difficulty that affects your studies.
+            field: has_disability_affecting_study
+            operator: equals
+            value: true
+            basis: official
+            source: SRC-MU-DISABILITY
+            locator: Undergraduate Scholarship for Students with Disabilities, opening paragraph
+            quote: "who have a significant disability"
+            note: GrantEd only asks yes or no, never which condition.
+        - manual:
+            id: needs_assessment
+            kind: check
+            plain_english: >-
+              You're registered with the Maynooth Access Programme, and its needs assessment shows
+              you need several supports on an ongoing basis.
+            basis: official
+            source: SRC-MU-DISABILITY
+            locator: Undergraduate Scholarship for Students with Disabilities, criteria
+            quote: "As a result of your needs assessment completed by a MAP Student Advisor, ongoing and multiple supports have been identified as necessary"
+        - manual:
+            id: financial_difficulty
+            kind: check
+            plain_english: >-
+              You're in serious money difficulty and your household income is under the limit. The
+              page still gives last year's limit: under €76,410 in 2024.
+            basis: official
+            source: SRC-MU-DISABILITY
+            locator: Undergraduate Scholarship for Students with Disabilities, criteria
+            quote: "The household income in 2024 must be under €76,410."
+            note: >-
+              The year and the limit may change before applications open in February 2027, so
+              GrantEd doesn't rule anyone out on income.
+        - condition:
+            id: lived_in_ireland
+            plain_english: You lived in the Republic of Ireland for 3 of the last 5 years.
+            field: residence_last_5_years
+            operator: equals
+            value: roi
+            basis: official
+            source: SRC-MU-DISABILITY
+            locator: Undergraduate Scholarship for Students with Disabilities, Residency criteria
+            quote: "Legally resident in Ireland for at least 3 of the last 5 years."
+            note: >-
+              The page takes this from the Fund for Students with Disabilities, which counts years
+              in the Republic only.
+        - any:
+            - condition:
+                id: irish_eu_uk_or_swiss_national
+                plain_english: You're an Irish, EU, EEA, UK or Swiss national.
+                field: citizenship
+                operator: in
+                value: [irish, uk, eu_eea_swiss]
+                basis: official
+                source: SRC-MU-DISABILITY
+                locator: Undergraduate Scholarship for Students with Disabilities, Residency criteria
+                quote: "An Irish National, or a national of another EU member state, the European Economic Area (EEA)*, UK or Switzerland."
+            - manual:
+                id: free_fees_exception
+                kind: exception
+                plain_english: >-
+                  Students from elsewhere who qualify for free or reduced fees may be considered.
+                basis: official
+                source: SRC-MU-DISABILITY
+                locator: Undergraduate Scholarship for Students with Disabilities, Residency criteria
+                quote: "Applicants who are non-EU nationals but who are eligible for free or reduced fees in line with the Free Fees Initiative, may be considered eligible to apply"
+        - manual:
+            id: no_large_scholarship
+            kind: check
+            plain_english: >-
+              You don't have a Tier 1 or Tier 2 1916 Bursary, or another scholarship of €2,000 or
+              more a year. HEAR money and the Student Assistance Fund are fine.
+            basis: official
+            source: SRC-MU-DISABILITY
+            locator: Undergraduate Scholarship for Students with Disabilities, Who is not eligible to apply
+            quote: "other significant Scholarship funds such as the Tier 1 or Tier 2 1916 Bursary or other scholarship of €2,000 or more per year will not be considered for the MU Disability Scholarship"

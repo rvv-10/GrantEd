@@ -1,0 +1,110 @@
+# Modern Languages Postgraduate Scholarships 2027 (Maynooth), academic year 2026/27. Drafted by Claude
+# on 2026-12-29 (ADR 0005). Students apply in 2026/27 for a course that starts in September 2027. The
+# amount's dates are this record's year, because that's the form the data takes. The money comes off
+# 2027/28 fees. Maynooth's page doesn't give the year's first and last day, so the dates are SUSI's.
+# That is an interpretation.
+
+scheme: SCH-ROI-MU-LANGUAGES
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-MU-PG-FUNDING
+  - SRC-MU-PG-LANGUAGES
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: Courses starting in September 2027
+      opens: not_stated
+      closes: 2027-04-30
+      basis: official
+      source: SRC-MU-PG-LANGUAGES
+      locator: Eligibility
+      quote: "The deadline for both of the above actions is 30th April 2027."
+  method: >-
+    Get an offer for the course first. Then fill in the online scholarship form. Do both by the
+    closing date.
+  method_source:
+    source: SRC-MU-PG-FUNDING
+    locator: School of Modern Languages, Literatures and Cultures Scholarships 2027
+    quote: "Students must first secure an offer for one of these programmes and then submit their scholarship application here."
+  url: https://www.maynoothuniversity.ie/study-maynooth/postgraduate-studies/fees-funding-scholarships
+  required_documents: >-
+    Your offer letter and an essay of up to 500 words. GrantEd never asks for these.
+  required_documents_source:
+    source: SRC-MU-PG-LANGUAGES
+    locator: Application Procedure
+    quote: "A copy of your offer letter from Maynooth University"
+
+amounts: not_stated
+amounts_note: >-
+  Half of your tuition fees, taken off what you pay. Maynooth gives a share and not a sum, so there
+  is no figure here.
+amounts_source:
+  source: SRC-MU-PG-LANGUAGES
+  locator: Value
+  quote: "2 scholarships of 50% tuition fee discount for Irish / EU students (i.e. those paying an EU fee rate)"
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_maynooth
+            plain_english: You're studying at Maynooth University, or you will be.
+            field: college
+            operator: equals
+            value: maynooth
+            basis: official
+            source: SRC-MU-PG-LANGUAGES
+            locator: Principle
+            quote: "Maynooth University’s School of Modern Languages, Literatures and Cultures is offering a limited number of Scholarships"
+        - condition:
+            id: postgraduate
+            plain_english: You're a postgraduate.
+            field: study_level
+            operator: equals
+            value: postgraduate
+            basis: official
+            source: SRC-MU-PG-LANGUAGES
+            locator: Principle
+            quote: "one of the following full time Masters programmes"
+        - condition:
+            id: full_time
+            plain_english: You're a full-time student.
+            field: study_mode
+            operator: equals
+            value: full_time
+            basis: official
+            source: SRC-MU-PG-LANGUAGES
+            locator: Condition of Award
+            quote: "The individual in receipt of the Scholarship must be attending the programme on a full time basis."
+        - manual:
+            id: has_offer
+            kind: check
+            plain_english: >-
+              You have an offer for the MA in TESOL and EMI or the MA in Applied Linguistics and
+              Intercultural Studies, starting in September 2027.
+            basis: official
+            source: SRC-MU-PG-LANGUAGES
+            locator: Eligibility
+            quote: "Submit an application for one of the above mentioned programmes and receive an offer (full or conditional)"
+        - manual:
+            id: no_other_maynooth_award
+            kind: check
+            plain_english: You don't take any other Maynooth scholarship or bursary with it.
+            basis: official
+            source: SRC-MU-PG-LANGUAGES
+            locator: Eligibility
+            quote: "These scholarships cannot be combined with any other scholarship or bursary award offered by Maynooth University."

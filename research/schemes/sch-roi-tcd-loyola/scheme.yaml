@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TCD-LOYOLA
+name: Loyola Institute scholarships in Christian Theology (Trinity)
+organisation: ORG-TCD
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tcd.ie/loyola-institute/scholarships/
+description: >-
+  Seven scholarships of €5,000 to €10,160 for the MPhil in Christian Theology, and four of €1,000
+  for the postgraduate certificate.
+description_source:
+  source: SRC-TCD-LOYOLA
+  locator: Loyola Trust Scholarships
+  quote: "Three scholarships to the value of €5000 each"

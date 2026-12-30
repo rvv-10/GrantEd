@@ -1,0 +1,142 @@
+# ESB TrailblazHER Scholarship (TU Dublin), academic year 2026/27. Drafted by Claude on 2026-12-29
+# (ADR 0005). The 2026 call closed in March 2026 and is paid from September 2026. No date is given
+# for a 2027 call. TU Dublin's page doesn't give the year's first and last day, so the dates are
+# SUSI's. That is an interpretation.
+
+scheme: SCH-ROI-TUD-ESB-TRAILBLAZHER
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-SUSI-LATE
+  - SRC-TUDUBLIN-ENG-SCHOL
+  - SRC-TUDUBLIN-TRAILBLAZHER
+
+application:
+  windows:
+    - applies_to: 2026 call
+      opens: not_stated
+      closes: 2026-03-20
+      basis: official
+      source: SRC-TUDUBLIN-ENG-SCHOL
+      locator: "ESB TrailblazHER Scholarship: Key Dates"
+      quote: "Friday 20th March 2026 – Applications closed"
+  closes_rule: The 2026 call is closed, and the page doesn't give a date for the next one.
+  closes_rule_source:
+    source: SRC-TUDUBLIN-TRAILBLAZHER
+    locator: ESB TrailblazHER Scholarship
+    quote: "Applications for the 2026 ESB TrailblazHER Scholarship are now closed."
+  method: >-
+    The form isn't on the page while the call is closed. Email TrailblazHER@tudublin.ie to ask
+    about the next one.
+  method_source:
+    source: SRC-TUDUBLIN-ENG-SCHOL
+    locator: "ESB TrailblazHER Scholarship: Application Support & Accessibility"
+    quote: "If you have queries please contact TrailblazHER@TUDublin.ie"
+  url: https://www.tudublin.ie/explore/about-the-university/equality-and-diversity/edi-initiatives-in-tu-dublin/trailblazher/scholarships--awards/
+  required_documents: not_stated
+
+amounts:
+  - component: scholarship
+    amount: 3000
+    amount_type: exact
+    currency: EUR
+    benefit_type: scholarship
+    paid_to: student
+    frequency: per_academic_year
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    calculation_note: A year, for three years.
+    source: SRC-TUDUBLIN-ENG-SCHOL
+    locator: ESB TrailblazHER Scholarship
+    quote: "through financial assistance of €3,000 per year for three years."
+    paid_to_source:
+      source: SRC-TUDUBLIN-ENG-SCHOL
+      locator: ESB TrailblazHER Scholarship
+      quote: "The scholarship is paid directly to the student and may be used at their discretion"
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_tudublin
+            plain_english: You study at TU Dublin.
+            field: college
+            operator: equals
+            value: tudublin
+            basis: official
+            source: SRC-TUDUBLIN-ENG-SCHOL
+            locator: ESB TrailblazHER Scholarship
+            quote: "The ESB TrailblazHER Scholarship supports female-identifying students whilst at TU Dublin"
+        - condition:
+            id: undergraduate
+            plain_english: You're an undergraduate.
+            field: study_level
+            operator: equals
+            value: undergraduate
+            basis: interpretation
+            source: SRC-TUDUBLIN-ENG-SCHOL
+            locator: ESB TrailblazHER Scholarship
+            quote: "The Scholarship is open to female-identifying students in their first year of one of the following eligible Level 8 programmes:"
+            note: Level 8 programmes are honours degrees.
+        - condition:
+            id: is_a_woman
+            plain_english: You identify as female.
+            field: is_woman
+            operator: equals
+            value: true
+            basis: official
+            source: SRC-TUDUBLIN-ENG-SCHOL
+            locator: ESB TrailblazHER Scholarship
+            quote: "The Scholarship is open to female-identifying students in their first year of one of the following eligible Level 8 programmes:"
+        - condition:
+            id: first_year
+            plain_english: You're in the first year of your course.
+            field: is_first_year
+            operator: equals
+            value: true
+            basis: official
+            source: SRC-TUDUBLIN-ENG-SCHOL
+            locator: ESB TrailblazHER Scholarship
+            quote: "The Scholarship is open to female-identifying students in their first year of one of the following eligible Level 8 programmes:"
+        - manual:
+            id: on_a_listed_course
+            kind: check
+            plain_english: >-
+              You're on one of these level 8 engineering courses: Building (TU825), Electrical and
+              Electronic or Computer and Communications (TU821), Electrical Services and Energy
+              Management (TU802 or TU820), Electronic (TU803 or TU829), General Entry (TU804 or
+              TU805), Manufacturing and Design (TU823), Mechanical (TU809, TU822 or TU828),
+              Mechatronic (TU810) or Sustainable Energy (TU801).
+            basis: official
+            source: SRC-TUDUBLIN-ENG-SCHOL
+            locator: ESB TrailblazHER Scholarship
+            quote: "The Scholarship is open to female-identifying students in their first year of one of the following eligible Level 8 programmes:"
+        - manual:
+            id: passed_semester_1
+            kind: check
+            plain_english: >-
+              You've passed your first semester exams and are on track for second year.
+            basis: official
+            source: SRC-TUDUBLIN-ENG-SCHOL
+            locator: "ESB TrailblazHER Scholarship: Eligibility"
+            quote: "Please note you must have successfully passed your Semester 1 examinations and are on track to continue into Year 2 of your programme."
+        - manual:
+            id: tudublin_selects
+            kind: check
+            plain_english: Applicants are shortlisted and interviewed.
+            basis: official
+            source: SRC-TUDUBLIN-ENG-SCHOL
+            locator: "ESB TrailblazHER Scholarship: Key Dates"
+            quote: "Mid-April 2026 – Shortlisted candidate interviews"

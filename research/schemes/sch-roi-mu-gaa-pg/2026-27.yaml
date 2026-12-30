@@ -1,0 +1,88 @@
+# MUGAA/GPA Enhanced Scholarship for postgraduates (Maynooth), academic year 2026/27. Drafted by
+# Claude on 2026-12-29 (ADR 0005). It has its own application, separate from the other sport
+# scholarships. The page gives no amount and no closing date. Maynooth's page doesn't give the year's
+# first and last day, so the dates are SUSI's. That is an interpretation.
+
+scheme: SCH-ROI-MU-GAA-PG
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-MU-SPORT
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: Postgraduates, every June
+      opens: not_stated
+      closes: not_stated
+  closes_rule: You apply in June every year. No day is given.
+  closes_rule_source:
+    source: SRC-MU-SPORT
+    locator: MUGAA/GPA Enhanced Scholarship Awards
+    quote: "Interested candidates can apply for this award in June yearly by emailing a CV and Cover letter"
+  method: Email a CV and cover letter to the GAA Development Officer.
+  method_source:
+    source: SRC-MU-SPORT
+    locator: MUGAA/GPA Enhanced Scholarship Awards
+    quote: "by emailing a CV and Cover letter"
+  url: https://www.maynoothuniversity.ie/study-maynooth/undergraduate-studies/scholarships/sport-scholarships
+  required_documents: A CV and a cover letter. GrantEd never asks for these.
+  required_documents_source:
+    source: SRC-MU-SPORT
+    locator: MUGAA/GPA Enhanced Scholarship Awards
+    quote: "by emailing a CV and Cover letter"
+
+amounts: not_stated
+amounts_note: The page doesn't give an amount. Ask the GAA Development Officer.
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_maynooth
+            plain_english: You're studying at Maynooth University, or you will be.
+            field: college
+            operator: equals
+            value: maynooth
+            basis: official
+            source: SRC-MU-SPORT
+            locator: MUGAA/GPA Enhanced Scholarship Awards
+            quote: "Eligible members who wish to apply for this scholarship must have successfully acquired a post graduate course offer in Maynooth University."
+        - condition:
+            id: postgraduate
+            plain_english: You're a postgraduate.
+            field: study_level
+            operator: equals
+            value: postgraduate
+            basis: official
+            source: SRC-MU-SPORT
+            locator: MUGAA/GPA Enhanced Scholarship Awards
+            quote: "MUGAA/GPA Enhanced Scholarship Awards (Postgraduate Applicants Only)"
+        - manual:
+            id: gpa_member
+            kind: check
+            plain_english: You're a member of the Gaelic Players Association (GPA).
+            basis: official
+            source: SRC-MU-SPORT
+            locator: MUGAA/GPA Enhanced Scholarship Awards
+            quote: "co-fund 3-4 postgraduate scholarships to GPA members"
+        - manual:
+            id: has_course_offer
+            kind: check
+            plain_english: You have an offer for a postgraduate course at Maynooth.
+            basis: official
+            source: SRC-MU-SPORT
+            locator: MUGAA/GPA Enhanced Scholarship Awards
+            quote: "must have successfully acquired a post graduate course offer in Maynooth University"

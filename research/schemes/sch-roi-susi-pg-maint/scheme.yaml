@@ -1,0 +1,31 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-SUSI-PG-MAINT
+name: SUSI maintenance grant (postgraduate)
+organisation: ORG-SUSI
+jurisdiction: ROI
+category: government_grant
+benefit_type: grant
+discretionary: false
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.susi.ie/eligibility-criteria/income/postgraduate-income-thresholds-and-grant-award-rates/
+description: >-
+  A grant towards day-to-day living costs for full-time postgraduates from lower-income households. It's
+  paid to the student in nine instalments.
+description_source:
+  source: SRC-SUSI-THRESH-PG
+  locator: What is a maintenance grant?
+  quote: "The maintenance grant is a contribution towards day-to-day living costs which is paid directly to eligible students through nine monthly installments over the course of the academic year."
+
+# Shown as notes on the card in v1.0, not evaluated by the engine (R7).
+relationships:
+  - type: stacks_with
+    related_scheme: SCH-ROI-SUSI-PG
+    plain_english: >-
+      The same application also covers the fee grant, which has higher income limits.
+    basis: official
+    source: SRC-SUSI-THRESH-PG
+    locator: Postgraduate Fee Contribution and Maintenance Grant
+    quote: "Postgraduate fee contribution grant of up to €4,500 plus a maintenance grant."

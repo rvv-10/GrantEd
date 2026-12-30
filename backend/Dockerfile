@@ -2,6 +2,9 @@
 # the research is copied in too:  docker compose build
 FROM python:3.12-slim
 
+# Links the image to the repository on GitHub.
+LABEL org.opencontainers.image.source=https://github.com/rvv-10/GrantEd
+
 # Show log lines at once, and don't write .pyc files: the running container can't write anyway.
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
 

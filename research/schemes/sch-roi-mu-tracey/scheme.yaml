@@ -1,0 +1,19 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-MU-TRACEY
+name: Tracey Solicitors Scholarship in Law and Criminology (Maynooth)
+organisation: ORG-MU
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.maynoothuniversity.ie/law/scholarships
+description: >-
+  €3,000 for a final-year Law and Criminology student registered with the Maynooth Access Programme.
+description_source:
+  source: SRC-MU-LAW-SCHOL
+  locator: Tracey Solicitors LLP Scholarship
+  quote: "supporting final-year students in the School of Law and Criminology who are registered with the Maynooth Access Programme"

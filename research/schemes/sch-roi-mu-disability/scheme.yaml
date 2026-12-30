@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-MU-DISABILITY
+name: Undergraduate Scholarship for Students with Disabilities (Maynooth)
+organisation: ORG-MU
+jurisdiction: ROI
+category: disability
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.maynoothuniversity.ie/disability
+description: >-
+  €1,400 a year for first-year undergraduates at Maynooth who have a significant disability and
+  serious money difficulty. It can continue for the rest of your degree.
+description_source:
+  source: SRC-MU-DISABILITY
+  locator: Undergraduate Scholarship for Students with Disabilities, opening paragraph
+  quote: "is for students who are in the first year of their undergraduate degree for the first time, who have a significant disability and who are experiencing financial difficulty."

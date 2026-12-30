@@ -1,0 +1,148 @@
+# Loyola Institute scholarships in Christian Theology (Trinity), academic year 2026/27. Drafted by
+# Claude on 2026-12-29 (ADR 0005). The page says little about who can apply. Each award has its own
+# form. The page doesn't give the year's first and last day, so the dates are SUSI's. That is an
+# interpretation.
+
+scheme: SCH-ROI-TCD-LOYOLA
+academic_year: 2026-27
+tax_year: not_applicable
+valid_from: 2026-09-01
+valid_to: 2027-05-31
+valid_source:
+  basis: interpretation
+  source: SRC-SUSI-LATE
+  locator: Opening sentence
+  quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
+verification_status: researching
+publication_status: unpublished
+questions: []
+
+sources:
+  - SRC-TCD-LOYOLA
+  - SRC-SUSI-LATE
+
+application:
+  windows:
+    - applies_to: Courses that started in 2026/27
+      opens: not_stated
+      closes: 2026-06-10
+      basis: official
+      source: SRC-TCD-LOYOLA
+      locator: Loyola Trust Scholarships
+      quote: "Closing date for scholarship applications Wednesday, 10 th June 2026"
+  method: Apply for the course in the usual way, and send in the form for the scholarship too.
+  method_source:
+    source: SRC-TCD-LOYOLA
+    locator: Loyola Trust Scholarships
+    quote: "one must separately submit an application for the M.Phil. in Christian Theology, using the central Trinity College application system"
+  url: https://www.tcd.ie/loyola-institute/scholarships/
+  required_documents: not_stated
+
+amounts:
+  - component: Dominic Barberi Studentship
+    amount: 10160
+    amount_type: exact
+    currency: EUR
+    benefit_type: scholarship
+    paid_to: student
+    frequency: one_off
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    source: SRC-TCD-LOYOLA
+    locator: The Dominic Barberi Studentship
+    quote: "One scholarship to the value of €10,160."
+  - component: Loyola Trust Scholarship for Teachers
+    amount: 10000
+    amount_type: exact
+    currency: EUR
+    benefit_type: scholarship
+    paid_to: student
+    frequency: one_off
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    source: SRC-TCD-LOYOLA
+    locator: Loyola Trust Scholarship for Teachers
+    quote: "One Scholarship to the value of €10,000."
+  - component: Loyola Trust Scholarship
+    amount: 5000
+    amount_type: exact
+    currency: EUR
+    benefit_type: scholarship
+    paid_to: student
+    frequency: one_off
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    calculation_note: Three are given.
+    source: SRC-TCD-LOYOLA
+    locator: Loyola Trust Scholarships
+    quote: "Three scholarships to the value of €5000 each"
+  - component: Sean O'Riordan Scholarship
+    amount: 5000
+    amount_type: exact
+    currency: EUR
+    benefit_type: scholarship
+    paid_to: student
+    frequency: one_off
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    calculation_note: Two are given.
+    source: SRC-TCD-LOYOLA
+    locator: Sean O'Riordan Scholarship
+    quote: "Two scholarships of 5,000 euro each."
+  - component: postgraduate certificate
+    amount: 1000
+    amount_type: exact
+    currency: EUR
+    benefit_type: scholarship
+    paid_to: student
+    frequency: one_off
+    effective_from: 2026-09-01
+    effective_to: 2027-05-31
+    calculation_note: Four are given, towards the fees.
+    source: SRC-TCD-LOYOLA
+    locator: Loyola Trust Postgraduate Certificate Scholarship
+    quote: "four (part-fee) Postgraduate Certificate scholarships of €1,000 each are available"
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - condition:
+            id: at_trinity
+            plain_english: You're studying at Trinity College Dublin, or you will be.
+            field: college
+            operator: equals
+            value: tcd
+            basis: official
+            source: SRC-TCD-LOYOLA
+            locator: Loyola Trust Scholarships
+            quote: "one must separately submit an application for the M.Phil. in Christian Theology, using the central Trinity College application system"
+        - condition:
+            id: postgraduate
+            plain_english: You're a postgraduate.
+            field: study_level
+            operator: equals
+            value: postgraduate
+            basis: official
+            source: SRC-TCD-LOYOLA
+            locator: Loyola Trust Postgraduate Certificate Scholarship
+            quote: "four (part-fee) Postgraduate Certificate scholarships of €1,000 each are available"
+        - manual:
+            id: course
+            kind: check
+            plain_english: >-
+              You're applying for the MPhil or the postgraduate certificate in Christian Theology.
+            basis: official
+            source: SRC-TCD-LOYOLA
+            locator: Loyola Trust Scholarships
+            quote: "one must separately submit an application for the M.Phil. in Christian Theology"
+        - manual:
+            id: own_form
+            kind: check
+            plain_english: >-
+              You meet the rules on the form for the scholarship you want. The €10,000 one is for
+              teachers.
+            basis: official
+            source: SRC-TCD-LOYOLA
+            locator: Loyola Trust Scholarship for Teachers
+            quote: "SCHOLARSHIP FOR POSTGRADUATE TEACHERS"

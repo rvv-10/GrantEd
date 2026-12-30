@@ -11,10 +11,10 @@ valid_source:
   source: SRC-SFNI-ACADYEAR
   locator: "How to work out your academic year, row: 1 August 2026 to 31 July 2027"
   quote: "The academic year which applies to you depends on your course start date."
-verification_status: researching
+verification_status: verified
 verification:
   verified_by: claude
-  verified_on: 2026-12-25
+  verified_on: 2026-12-30
   judgements:
     - about: [eu_national]
       decision: >-

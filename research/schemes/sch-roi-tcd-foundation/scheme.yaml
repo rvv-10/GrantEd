@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TCD-FOUNDATION
+name: Foundation and Non-Foundation Scholarship (Trinity)
+organisation: ORG-TCD
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tcd.ie/academicregistry/exams/scholarship/
+description: >-
+  Trinity's best-known award, for exams that second-year students can choose to sit in January. It
+  pays your fees and gives you a free room and evening meals for five years.
+description_source:
+  source: SRC-TCD-SCHOL
+  locator: Opening section
+  quote: "This scholarship is a very prestigious and substantial award given to approximately 60 students each year."

@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-MU-MATHESON
+name: Matheson Scholarship in Law (Maynooth)
+organisation: ORG-MU
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.maynoothuniversity.ie/law/scholarships
+description: >-
+  €2,000 and the chance of a paid year-long placement, for a second-year Law student at Maynooth
+  with a 2.1 in first year.
+description_source:
+  source: SRC-MU-LAW-MATHESON
+  locator: Eligibility criteria
+  quote: "The Education Scholarship award will provide €2,000 to support one Year 2 undergraduate student per annum studying the BCL or LLB within the School of Law and Criminology"

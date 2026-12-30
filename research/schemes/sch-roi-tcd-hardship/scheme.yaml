@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TCD-HARDSHIP
+name: Student Hardship Fund (Trinity)
+organisation: ORG-TCD
+jurisdiction: ROI
+category: hardship
+benefit_type: grant
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tcd.ie/seniortutor/undergraduate-students/financial-assistance/
+description: >-
+  Trinity's own fund for students in a money crisis. It can help students the national Student
+  Assistance Fund can't, such as non-EU students and people repeating a year.
+description_source:
+  source: SRC-TCD-SAF-GUIDE
+  locator: "2 Who should apply"
+  quote: "Non- EU students and students repeating a year may be supported through our Hardship Fund."

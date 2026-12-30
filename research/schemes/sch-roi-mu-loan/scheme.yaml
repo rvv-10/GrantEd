@@ -1,0 +1,25 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-MU-LOAN
+name: Short Term Loan (Maynooth)
+organisation: ORG-MU
+jurisdiction: ROI
+category: hardship
+benefit_type: loan
+discretionary: true
+repayable: true
+repayable_source:
+  source: SRC-MU-FUNDING
+  locator: Short Term Loan, What is this Loan?
+  quote: "It is expected that it will be repaid as soon as possible within the academic year"
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.maynoothuniversity.ie/campus-life/student-budgeting-advice-service/financial-supportfunding
+description: >-
+  A small loan, up to €50, for Maynooth students in a sudden emergency. You pay it back within the
+  academic year.
+description_source:
+  source: SRC-MU-FUNDING
+  locator: Short Term Loan, What is this Loan?
+  quote: "The Short Term Loan is intended to help with an unexpected and immediate emergency or crisis."

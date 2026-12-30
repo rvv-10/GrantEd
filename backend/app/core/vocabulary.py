@@ -71,6 +71,7 @@ class PaidTo(StrEnum):
 class Frequency(StrEnum):
     PER_TAX_YEAR = "per_tax_year"
     PER_ACADEMIC_YEAR = "per_academic_year"
+    ONE_OFF = "one_off"  # the whole award, even if it's paid in parts
 
 
 class Claimant(StrEnum):

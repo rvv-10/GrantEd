@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-MU-ECONOMICS
+name: Edgeworth Graduate Student Scholarship in Economics (Maynooth)
+organisation: ORG-MU
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.maynoothuniversity.ie/economics/scholarships
+description: >-
+  €3,500 for students of Maynooth's MSc Economics with a 2.1 or better. It goes to students from
+  outside the EU first, then to Irish and EU students.
+description_source:
+  source: SRC-MU-PG-ECONOMICS
+  locator: Edgeworth Graduate Student Scholarships
+  quote: "The Department of Economics offers partial scholarships worth €3,500 to those beginning the one-year MSc Economics Programme (MU Apply Code: MHH52) in September 2027."

@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-MU-30CLUB
+name: 30% Club Scholarship (Maynooth)
+organisation: ORG-MU
+jurisdiction: ROI
+category: scholarship
+benefit_type: fee_payment
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.maynoothuniversity.ie/study-maynooth/postgraduate-studies/fees-funding-scholarships/30-club-scholarship
+description: >-
+  One full-fee scholarship for a member of the 30% Club to do one of five business master's degrees
+  at Maynooth.
+description_source:
+  source: SRC-MU-PG-30CLUB
+  locator: Main text
+  quote: "Maynooth University will be offering one full-fee scholarship to 30% Club members to undertake study on one of the following Master’s programmes for the 2026/2027 Academic Year."
