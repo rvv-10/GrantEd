@@ -15,6 +15,7 @@ from app.eligibility.rules import (
     ManualNode,
     Node,
     NotNode,
+    Quote,
     Requirement,
 )
 from app.eligibility.truth import Truth, and3, not3, or3
@@ -36,6 +37,8 @@ class Explanation:
     source: str
     locator: str
     quote: str
+    note: str | None = None  # something more a student should know, and where it comes from
+    note_source: Quote | None = None
 
 
 @dataclass(frozen=True)
@@ -254,4 +257,6 @@ def _explain(judged: _Judged, *, could_matter: bool = True) -> Iterator[Explanat
             source=asked.source,
             locator=asked.locator,
             quote=asked.quote,
+            note=asked.note,
+            note_source=asked.note_source,
         )

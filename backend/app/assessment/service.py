@@ -20,7 +20,7 @@ from app.profile.fields import COLLEGE_FACTS
 from app.schemes import repository as schemes
 from app.schemes.models import Scheme, SchemeVersion
 from app.schemes.schemas import Amount, Window, WindowStatus
-from app.schemes.service import describe_amount, describe_window, link_to
+from app.schemes.service import describe_amount, describe_note, describe_window, link_to
 from app.sources import repository as sources
 from app.sources.models import Source
 
@@ -57,7 +57,14 @@ def assess(session: Session, answers: Profile, as_of: date, *, preview: bool) ->
     versions = {version.id for _, version, *_ in judged}
     known = Known(
         links=sources.get_sources(
-            session, {reason.source for *_, found in judged for reason in found.explanations}
+            session,
+            {
+                quoted.source
+                for *_, found in judged
+                for reason in found.explanations
+                for quoted in (reason, reason.note_source)
+                if quoted
+            },
         ),
         providers=institutions.get_organisation_names(session),
         windows=[
@@ -170,6 +177,7 @@ def write_reason(reason: Explanation, links: dict[str, Source]) -> Reason:
         kind=reason.kind,
         result=reason.result.value,
         plain_english=reason.plain_english,
+        note=describe_note(reason, links),
         basis=reason.basis,
         source=link_to(links[reason.source]),
         locator=reason.locator,

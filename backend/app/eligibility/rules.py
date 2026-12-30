@@ -50,7 +50,7 @@ class Requirement(Quote):
     id: Text
     plain_english: Text
     basis: Literal["official", "interpretation"]
-    note: Text | None = None
+    note: Text | None = None  # shown to students only if it has its own source
     note_source: Quote | None = None
 
 

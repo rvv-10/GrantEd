@@ -82,6 +82,7 @@ const CONDITION: Requirement = {
   source: { id: 'SRC-A', title: 'Who can apply', url: 'https://example.org/who' },
   locator: 'Who can apply',
   quote: 'Full-time students can apply.',
+  note: null,
 }
 const { basis, source, locator } = CONDITION
 const fact = (name: string, quote: string) => ({ fact: name, basis, source, locator, quote })
@@ -134,6 +135,7 @@ const YEAR: Version = {
                 id: 'refugee',
                 kind: 'exception',
                 plain_english: 'Refugees.',
+                note: { basis, source, locator, text: 'Ask first.', quote: 'q14' },
                 quote: 'q3',
               },
             ],
@@ -237,6 +239,7 @@ test('a scheme’s page has its rules, amounts, dates and sources', async () => 
   expect(names()).toEqual(['Academic year 2026-27', 'With other schemes', 'Official sources'])
   const [inner] = screen.getAllByText('At least one of these:')
   within(inner.closest('li')!).getByText('Possible exception:')
+  within(inner.closest('li')!).getByText('Ask first.')
   screen.getByText('€1,818.44 a year', { selector: 'li strong' })
   screen.getByText('Last checked on 24 December 2026')
   const related = screen.getByRole('link', { name: "Queen's Bursary" })

@@ -106,7 +106,13 @@ rules:
             source: SRC-HEA-SAF-GUIDE-2627
             locator: "2.1 Student eligibility"
             quote: "International/non-EU fee paying students are not eligible for funding."
-            note: Students from outside the EU who qualify for free or reduced fees can apply.
+            note: >-
+              If you're from outside the EU but qualify for free or reduced fees, your
+              college can still consider you.
+            note_source:
+              source: SRC-HEA-SAF-GUIDE-2627
+              locator: "2.1 Student eligibility"
+              quote: "Students who are non-EU, including UK nationals, but who are eligible for free or reduced fees in line with the criteria for the Free Fees Initiative, may be considered for the SAF"
         - any:
             - condition:
                 id: course_is_a_step_up

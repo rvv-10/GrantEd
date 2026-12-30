@@ -86,6 +86,20 @@ def test_a_result_has_what_a_student_needs_to_act_on_it(client: TestClient) -> N
     assert fund["amounts"] == [] and fund["amounts_note"]
 
 
+def test_a_note_is_shown_with_its_own_source_and_never_without_one(preview: TestClient) -> None:
+    results = assess(preview, STUDENT | {"residence_last_5_years": "uk_eu_eea_swiss"})
+    (reason,) = [
+        reason
+        for reason in results["SCH-ROI-SUSI-MAINT"]["unmet"]
+        if reason["id"] == "lived_in_ireland"
+    ]
+    assert "You can still get its fee grant" in reason["note"]["text"]
+    assert reason["note"]["source"]["id"] == "SRC-SUSI-RESIDENCY" and reason["note"]["quote"]
+    detail = str(preview.get("/api/v1/schemes/SCH-ROI-SUSI-MAINT").json())
+    assert "You can still get its fee grant" in detail
+    assert "is Claude's interpretation" not in detail  # a note for whoever checks the record
+
+
 def test_a_closed_scheme_comes_after_the_others_in_its_group(preview: TestClient) -> None:
     results = preview.post(URL, json=STUDENT).json()["results"]
     waiting = [

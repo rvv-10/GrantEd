@@ -304,8 +304,13 @@ rules:
                 locator: What are the Previous Education and Progression Criteria?
                 quote: "This means that you must be attending an approved course:"
                 note: >-
-                  Some colleges that recruit through the CAO, such as Griffith College and Dublin
-                  Business School, aren't covered.
+                  Some private colleges take applications through the CAO but
+                  aren't covered. SUSI names nine, including American College,
+                  Dorset College, Dublin Business School and Griffith College.
+                note_source:
+                  source: SRC-SUSI-APPROVED-UG-FT
+                  locator: "Prescribed Courses in other Higher Education Institutions"
+                  quote: "Courses in the following institutions offered through the CAO are not eligible for funding."
             - all:
                 - condition:
                     id: study_in_the_uk
@@ -383,8 +388,13 @@ rules:
             locator: Tuition student
             quote: "A tuition student, if they meet all eligibility criteria, is eligible for the fee grant only and will not receive a maintenance grant."
             note: >-
-              A "tuition student" is one who lived in the EU, EEA, UK or Switzerland, but not in the
-              State, for 3 of the last 5 years.
+              If you lived in Northern Ireland, Britain, the EU, the EEA or
+              Switzerland for those 3 years, SUSI calls you a “tuition student”. You
+              can still get its fee grant.
+            note_source:
+              source: SRC-SUSI-RESIDENCY
+              locator: "Tuition student"
+              quote: "A tuition student, if they meet all eligibility criteria, is eligible for the fee grant only and will not receive a maintenance grant."
         - condition:
             id: no_btea_or_vtos
             plain_english: You don't get the Back to Education Allowance or a VTOS payment.

@@ -279,8 +279,13 @@ rules:
                     locator: Nationality and residency
                     quote: "normally live in Northern Ireland"
                     note: >-
-                      Moving to Northern Ireland only to study doesn't count. Students from
-                      elsewhere in the UK apply to their home funding body.
+                      Moving to Northern Ireland to study doesn't count. If
+                      your home is elsewhere in the UK, ask the student
+                      finance body there.
+                    note_source:
+                      source: SRC-SFNI-TFL-WHO
+                      locator: "Resident in another area of the UK but living in Northern Ireland while you study"
+                      quote: "You will not be classed as 'ordinarily resident' in Northern Ireland and will not be eligible for support from Student Finance NI. You should contact your home funding provider for further information on what support is available."
                 - condition:
                     id: three_years_uk_residence
                     plain_english: >-

@@ -367,6 +367,10 @@ def check_rule(where: str, rule: Any, source_ids: set[str]) -> list[str]:
         if key == "condition":
             for message in misuse(body):
                 err(w, message)
+        if body.get("note_source") and not body.get("note"):
+            err(w, "a note_source needs a note")
+        if body.get("note_source") and "SCH-" in str(body.get("note")):
+            err(w, "this note is shown to students, so name the scheme and not its id")
         for quoted in (body, body.get("increase"), body.get("note_source")):
             source = quoted.get("source") if isinstance(quoted, dict) else None
             if isinstance(source, str) and source and source not in source_ids:

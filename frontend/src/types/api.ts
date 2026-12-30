@@ -596,6 +596,24 @@ export interface components {
              */
             unneeded: string[];
         };
+        /** Note */
+        Note: {
+            /**
+             * Basis
+             * @enum {string}
+             */
+            basis: "official" | "interpretation";
+            source: components["schemas"]["SourceLink"];
+            /**
+             * Locator
+             * @description Where on the page to look
+             */
+            locator: string;
+            /** Quote */
+            quote: string;
+            /** Text */
+            text: string;
+        };
         /**
          * PageChange
          * @description An official page that was different from the time before.
@@ -695,6 +713,8 @@ export interface components {
             kind: "condition" | "check" | "exception";
             /** Plain English */
             plain_english: string;
+            /** @description Something more to know, such as who isn't covered */
+            note: components["schemas"]["Note"] | null;
             /**
              * Result
              * @enum {string}
@@ -803,6 +823,8 @@ export interface components {
             kind: "condition" | "check" | "exception";
             /** Plain English */
             plain_english: string;
+            /** @description Something more to know, such as who isn't covered */
+            note: components["schemas"]["Note"] | null;
         };
         /**
          * Result

@@ -8,7 +8,7 @@ from itertools import groupby
 from sqlalchemy.orm import Session
 
 from app.core.vocabulary import Category, Jurisdiction, MissingReason, PublicationStatus
-from app.eligibility.evaluate import Profile, evaluate
+from app.eligibility.evaluate import Explanation, Profile, evaluate
 from app.eligibility.rules import (
     AllNode,
     AnyNode,
@@ -35,6 +35,7 @@ from app.schemes.schemas import (
     Amount,
     ListedScheme,
     MayFit,
+    Note,
     Relationship,
     Requirement,
     Rule,
@@ -199,11 +200,26 @@ def link_to(source: Source) -> SourceLink:
     return SourceLink(id=source.id, title=source.title, url=source.url)
 
 
+def describe_note(asked: RuleRequirement | Explanation, links: dict[str, Source]) -> Note | None:
+    """A note without its own source is for whoever checks the record, so it isn't shown."""
+    if asked.note is None or asked.note_source is None:
+        return None
+    found = asked.note_source
+    return Note(
+        text=asked.note,
+        basis="official",
+        source=link_to(links[found.source]),
+        locator=found.locator,
+        quote=found.quote,
+    )
+
+
 def _requirement(asked: RuleRequirement, links: dict[str, Source]) -> Requirement:
     return Requirement(
         id=asked.id,
         kind=asked.kind if isinstance(asked, Manual) else "condition",
         plain_english=asked.plain_english,
+        note=describe_note(asked, links),
         basis=asked.basis,
         source=link_to(links[asked.source]),
         locator=asked.locator,

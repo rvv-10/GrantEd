@@ -31,6 +31,8 @@ The shape of every file and its fixed lists (category, benefit type, amount type
    - `unknown`: looked, but couldn't determine it. Must list a question from `questions.yaml`.
    - `not_stated`: the official source doesn't publish it
    - `not_applicable`: the field doesn't apply
+
+   A rule's `note` reaches students only if it has a `note_source`, with its own source and quote. Without one, it's for whoever checks the record.
 3. Status is three separate fields (ADR 0004):
    - triage, in `inventory.yaml`
    - `verification_status` (`researching` → `awaiting_verification` → `verified`)

@@ -36,7 +36,7 @@ export function Requirements({ of: node, facts, withQuotes }: Props) {
   return (
     <>
       {KINDS[node.kind] && <strong>{KINDS[node.kind]}</strong>}
-      {node.plain_english}
+      {node.plain_english} {node.note && <span className={styles.note}>{node.note.text}</span>}
       {withQuotes && [node, ...more].map((item, n) => <Source key={n} of={item} withQuote />)}
     </>
   )

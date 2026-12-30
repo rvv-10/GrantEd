@@ -231,7 +231,12 @@ rules:
             locator: What are the Residency Criteria?
             quote: "you must have been resident in the Irish State, the EU, EEA, UK or Swiss Federation for three of the last five years."
             note: >-
-              Living outside the Republic still allows the fee grant, but not the maintenance grant.
+              If you lived outside the Republic for those years, you can still get
+              this grant, but not the maintenance grant.
+            note_source:
+              source: SRC-SUSI-RESIDENCY
+              locator: "Tuition student"
+              quote: "A tuition student, if they meet all eligibility criteria, is eligible for the fee grant only and will not receive a maintenance grant."
         - any:
             - condition:
                 id: course_is_a_step_up
