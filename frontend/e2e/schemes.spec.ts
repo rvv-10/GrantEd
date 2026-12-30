@@ -11,7 +11,7 @@ test('a student finds a scheme, reads its sources and can go and apply', async (
   await page.getByLabel('Search').fill('loans')
   await expectNoKnownProblems(page)
 
-  await page.getByRole('link', { name: 'SFNI Tuition Fee Loan' }).click()
+  await page.getByRole('link', { name: 'SFNI Tuition Fee Loan', exact: true }).click()
   await expect(title(page)).toHaveText('SFNI Tuition Fee Loan')
   await expect(page.locator('q')).toHaveCount(0)
   await page.getByLabel('Show the official words behind everything').check()
