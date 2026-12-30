@@ -1082,6 +1082,43 @@
         ],
         "title": "NextQuestions"
       },
+      "Note": {
+        "properties": {
+          "basis": {
+            "type": "string",
+            "enum": [
+              "official",
+              "interpretation"
+            ],
+            "title": "Basis"
+          },
+          "source": {
+            "$ref": "#/components/schemas/SourceLink"
+          },
+          "locator": {
+            "type": "string",
+            "title": "Locator",
+            "description": "Where on the page to look"
+          },
+          "quote": {
+            "type": "string",
+            "title": "Quote"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          }
+        },
+        "type": "object",
+        "required": [
+          "basis",
+          "source",
+          "locator",
+          "quote",
+          "text"
+        ],
+        "title": "Note"
+      },
       "PageChange": {
         "properties": {
           "source_id": {
@@ -1266,6 +1303,17 @@
             "type": "string",
             "title": "Plain English"
           },
+          "note": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Note"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Something more to know, such as who isn't covered"
+          },
           "result": {
             "type": "string",
             "enum": [
@@ -1285,6 +1333,7 @@
           "id",
           "kind",
           "plain_english",
+          "note",
           "result"
         ],
         "title": "Reason",
@@ -1513,6 +1562,17 @@
           "plain_english": {
             "type": "string",
             "title": "Plain English"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Note"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Something more to know, such as who isn't covered"
           }
         },
         "type": "object",
@@ -1523,7 +1583,8 @@
           "quote",
           "id",
           "kind",
-          "plain_english"
+          "plain_english",
+          "note"
         ],
         "title": "Requirement",
         "description": "One thing the rules ask for. A `check` or `exception` is for someone else to decide."

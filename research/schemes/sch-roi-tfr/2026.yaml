@@ -371,8 +371,7 @@ rules:
             locator: Opening sentence
             quote: "You will receive relief at the standard rate of tax, which is 20%."
             note: >-
-              Revenue doesn't say this in as many words for tuition fees. The law does: the
-              relief reduces Income Tax, and stops when there's none left to reduce.
+              The relief can bring your Income Tax bill down to nothing, but no further.
             note_source:
               source: SRC-ISB-TFR-2001
               locator: "Section 473A(2)"
@@ -610,8 +609,7 @@ rules:
             locator: Opening sentence
             quote: "You will receive relief at the standard rate of tax, which is 20%."
             note: >-
-              Revenue doesn't say this in as many words for tuition fees. The law does: the
-              relief reduces Income Tax, and stops when there's none left to reduce.
+              The relief can bring your Income Tax bill down to nothing, but no further.
             note_source:
               source: SRC-ISB-TFR-2001
               locator: "Section 473A(2)"

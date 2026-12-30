@@ -73,6 +73,7 @@ const REASON: Reason = {
   source: { id: 'SRC-A', title: 'Provider A: who can apply', url: 'https://example.org/who' },
   locator: 'Who can apply',
   quote: 'Full-time students can apply.',
+  note: null,
 }
 const RESULT: Result = {
   scheme_id: 'SCH-A',
@@ -113,7 +114,14 @@ const RESULTS: Assessment = {
       claimant: 'parent',
       group: 'potentially_eligible',
       needs_exception: true,
-      unmet: [{ ...REASON, plain_english: 'You live in Northern Ireland.', result: 'FALSE' }],
+      unmet: [
+        {
+          ...REASON,
+          plain_english: 'You live in Northern Ireland.',
+          result: 'FALSE',
+          note: { ...REASON, text: 'Moving there to study doesn’t count.', quote: 'ordinarily' },
+        },
+      ],
       checks: [{ ...REASON, kind: 'exception', plain_english: 'Refugees can apply too.' }],
     },
     {
@@ -406,6 +414,8 @@ test('the finished answers are sent once, and the results are grouped', async ()
     'Only if an exception applies (1)',
     'Didn’t match',
   ])
+
+  screen.getByText('Moving there to study doesn’t count.')
 
   // Still nothing outside this tab's memory.
   expect(router.state.location).toMatchObject({ pathname: '/results', search: '', state: null })

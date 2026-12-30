@@ -80,12 +80,17 @@ class Amount(BaseModel):
     effective_to: date
 
 
+class Note(Quoted):
+    text: str
+
+
 class Requirement(Quoted):
     """One thing the rules ask for. A `check` or `exception` is for someone else to decide."""
 
     id: str
     kind: Literal["condition", "check", "exception"]
     plain_english: str
+    note: Note | None = Field(description="Something more to know, such as who isn't covered")
 
 
 class RuleGroup(BaseModel):

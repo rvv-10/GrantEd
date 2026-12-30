@@ -104,9 +104,12 @@ rules:
             locator: Appendix 2, Residency
             quote: "a student must be legally resident in Ireland for at least three of the five years up to the day before their approved course commences in an approved HEI."
             note: >-
-              If you don't meet this at the start of the course, you can meet it later. Living in
-              Northern Ireland doesn't count; students from there use Disabled Students' Allowance
-              (SCH-NI-DSA).
+              If you don't meet this when your course starts, you may meet it later
+              on, so ask again at the start of each year.
+            note_source:
+              source: SRC-HEA-FSD
+              locator: "Residency"
+              quote: "If the student does not qualify at the beginning of their course, it is possible for her/him to meet this requirement during the course of her/his studies."
         - any:
             - condition:
                 id: irish_eu_uk_or_swiss_national

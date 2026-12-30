@@ -10,6 +10,11 @@ export function Reasons({ items, withQuotes }: { items: Reason[]; withQuotes?: b
         <li key={reason.id}>
           {reason.plain_english}
           <Source of={reason} withQuote={withQuotes} />
+          {reason.note && (
+            <span className={styles.note}>
+              {reason.note.text} <Source of={reason.note} withQuote={withQuotes} />
+            </span>
+          )}
         </li>
       ))}
     </ul>

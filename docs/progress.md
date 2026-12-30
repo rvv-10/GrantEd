@@ -121,7 +121,7 @@ The owner asked for DCU, TU Dublin and Maynooth funding in v1.0, then approved a
 A read-only audit looked at the site as a real student would. The owner answered its questions and asked for the fixes to start.
 
 - [x] A loan with the wrong application route, and a wrong reason for families just over an income limit (30 Dec)
-- [ ] Notes for students that never reached the page
+- [x] Notes for students that never reached the page (30 Dec)
 - [ ] Clearer income question, and help when someone is close to a limit
 - [ ] "Fits you" kept apart from "you can apply now"
 - [ ] A next step for a student who matches nothing, and other colleges' awards left out of the results
@@ -184,6 +184,13 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-30 (audit fixes: notes that never reached the page)
+- **Found:** the records held 157 notes on their rules, and the site showed none of them. Some are exactly what a student needs, such as "some private colleges aren't covered"
+- **Decided:** a note is shown only if it has its own source and quote. The others are for whoever checks the record. So everything a student reads still comes from an official page
+- **Built:** notes on the results and on each scheme's page (implemented, tested). Eight different ones, on ten records: private colleges SUSI doesn't cover, living outside the Republic, moving to Northern Ireland to study, free fees and the Student Assistance Fund, meeting the residence rule later, and what a tax credit can't do. Rent Tax Credit's were already sourced
+- **Checked:** the eight pages these come from, read again today. The new quotes are all there
+- **Learned:** why "we recorded it" isn't "we told them"
 
 ### 2026-12-30 (audit fixes: the wrong form and the wrong reason)
 - **Owner decided:** when a result is close to a limit or nothing matches, point the student to someone who can help. The tone should be both a fellow student and a careful adviser, in Irish English. Part-time SUSI grants, Northern Ireland's support funds and more universities come in a later version
