@@ -1,0 +1,30 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+# Student Finance NI keeps this apart from the Tuition Fee Loan for students who also get help with living costs
+# (SCH-NI-TFL): it has its own pages and its own form, and there's no online application.
+
+id: SCH-NI-TFL-FEES
+name: SFNI Tuition Fee Loan (fees only)
+organisation: ORG-SFNI
+jurisdiction: NI
+category: government_loan
+benefit_type: loan
+discretionary: false
+year_basis: academic_year
+claimants: [student]
+repayable: true
+repayable_source:
+  source: SRC-SFNI-TFL-WHAT
+  locator: Does it need to be paid back?
+  quote: "Yes - Tuition Fee Loans are repaid. Interest is charged on any amount borrowed from the date the first payment is made to your university or college."
+official_url: https://www.studentfinanceni.co.uk/types-of-finance/undergraduate/full-time/tuition-fee-only-funding-students/tuition-fee-loan/who-can-get-this-loan/
+description: >-
+  A repayable loan for your tuition fees if you study in Northern Ireland but can't get help with
+  living costs from Student Finance NI. It's mostly for Irish citizens from the Republic. The money
+  goes straight to your university or college.
+description_source:
+  source: SRC-SFNI-FEEONLY-WHO
+  locator: "2. Who can get this loan?"
+  quote: "The following can contribute to your eligibility for tuition fee only funding for a full-time undergraduate course."
+
+relationships: []

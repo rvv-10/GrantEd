@@ -15,14 +15,14 @@ The API uses the same list in `backend/app/profile/fields.py`, and a test fails 
 
 | Field | Type | Allowed values | Question | Used by |
 | --- | --- | --- | --- | --- |
-| `study_jurisdiction` | enum | `ROI`, `NI`, `GB`, `other` | Where is your college or university? | SCL, SF, SM, TFR student, TFR parent, TFL, NM, DSA, FSD, SPF, SPM, SAA, UV |
+| `study_jurisdiction` | enum | `ROI`, `NI`, `GB`, `other` | Where is your college or university? | SCL, SF, SM, TFR student, TFR parent, TFL, TFLF, NM, DSA, FSD, SPF, SPM, SAA, UV |
 | `study_level` | enum | `undergraduate`, `postgraduate` | What level is your course? | SCL, SF, SM, TFR student, TFR parent, DSA, SAF, 1916, FSD, CNF, TA, QB, SPF, SPM, UV, DCU, MU, TUD, TCD, NUI |
-| `study_mode` | enum | `full_time`, `part_time` | Do you study full-time or part-time? | SCL, SF, SM, TFR student, TFR parent, TFL, NM, DSA, FSD, CNF, QB, SPF, SPM, DCU, MU, TUD, TCD |
-| `course_qualification` | enum | `first_degree`, `foundation_degree`, `cert_he`, `dip_he`, `hnc`, `hnd`, `pgce_or_ite`, `graduate_entry_medicine`, `other` | What will your course lead to? | SCL, TFL, NM, DSA, QB, UV |
+| `study_mode` | enum | `full_time`, `part_time` | Do you study full-time or part-time? | SCL, SF, SM, TFR student, TFR parent, TFL, TFLF, NM, DSA, FSD, CNF, QB, SPF, SPM, DCU, MU, TUD, TCD |
+| `course_qualification` | enum | `first_degree`, `foundation_degree`, `cert_he`, `dip_he`, `hnc`, `hnd`, `pgce_or_ite`, `graduate_entry_medicine`, `other` | What will your course lead to? | SCL, TFL, TFLF, NM, DSA, QB, UV |
 | `institution_publicly_funded` | boolean | `true`, `false` | Not asked. Filled in from `institutions` when the student picks their college | SCL, SM, TFR student, TFR parent, NM, DSA, FSD |
-| `ordinary_residence` | enum | `ROI`, `NI`, `GB`, `other` | Where do you normally live, when you're not away studying? | SCL, TFL, NM, DSA, QB, UFAF, SAA, DCU, TCD |
-| `lived_in_uk_ci_iom_3_years_before_course` | boolean | `true`, `false` | Did you live in the UK, the Channel Islands or the Isle of Man for the 3 years before your course started? | SCL, TFL, NM, DSA |
-| `lived_in_uk_eea_ch_3_years_before_course` | boolean | `true`, `false` | Did you live in the UK, the EEA (which includes Ireland) or Switzerland for the 3 years before your course started? | TFL |
+| `ordinary_residence` | enum | `ROI`, `NI`, `GB`, `other` | Where do you normally live, when you're not away studying? | SCL, TFL, TFLF, NM, DSA, QB, UFAF, SAA, DCU, TCD |
+| `lived_in_uk_ci_iom_3_years_before_course` | boolean | `true`, `false` | Did you live in the UK, the Channel Islands or the Isle of Man for the 3 years before your course started? | SCL, TFL, TFLF, NM, DSA |
+| `lived_in_uk_eea_ch_3_years_before_course` | boolean | `true`, `false` | Did you live in the UK, the EEA (which includes Ireland) or Switzerland for the 3 years before your course started? | TFLF |
 | `rent_payer` | enum | `student`, `parent`, `other`, `nobody` | Who pays your rent? | RTC student, RTC parent |
 | `rental_property_in_state` | boolean | `true`, `false` | Is the home you rent in the Republic of Ireland? | RTC student, RTC parent |
 | `rental_is_sole_residence` | boolean | `true`, `false` | Is it the only home available to you? | RTC student |
@@ -37,13 +37,13 @@ The API uses the same list in `backend/app/profile/fields.py`, and a test fails 
 | `dependent_children` | integer | 0 to 20 | How many dependent children are in your household? | SF, SM, 1916, TA, SPF, SPM |
 | `other_household_students` | integer | 0 to 20 | How many other people in your household are in full-time college or further education (or an approved part-time course) this year? | SF, SM, 1916, TA, SPF, SPM |
 | `household_income_eur` | money | `EUR` | What was your household's total income before tax in the year the scheme looks at (2025, for 2026/27)? | SF, SM, 1916, CNF, TA, SPF, SPM |
-| `citizenship` | enum | `irish`, `uk`, `eu_eea_swiss`, `other` | What's your citizenship? If you have more than one, pick the first that applies | SF, SCL, SM, TFL, NM, DSA, FSD, SPF, SPM, UV, DCU, MU, TCD |
+| `citizenship` | enum | `irish`, `uk`, `eu_eea_swiss`, `other` | What's your citizenship? If you have more than one, pick the first that applies | SF, SCL, SM, TFL, TFLF, NM, DSA, FSD, SPF, SPM, UV, DCU, MU, TCD |
 | `residence_last_5_years` | enum | `roi`, `uk_eu_eea_swiss`, `other` | In the 5 years before your course, where did you live for at least 3 of them? Pick the first one that's true | SF, SM, 1916, FSD, CNF, TA, SPF, SPM, UV, MU |
 | `course_on_susi_approved_list` | boolean | `true`, `false` | Are your course and college on SUSI's approved list? | SF, SM, SPF, SPM |
 | `course_above_highest_award` | boolean | `true`, `false` | Will your course give you a higher qualification than any you already have? | SF, SM, SAF, SPF, SPM |
 | `is_repeating` | boolean | `true`, `false` | Are you repeating any part of your course this year? | SF, SM, TA, SPF, SPM, DCU, MU |
-| `uk_immigration_status` | enum | `settled`, `pre_settled`, `other`, `none` | Do you have settled or pre-settled status in the UK? | SCL, TFL, NM, DSA |
-| `highest_qualification` | enum | `none_from_college`, `below_degree`, `ordinary_degree`, `honours_degree`, `postgraduate` | What's the highest college or university qualification you already have? | SCL, TFR student, TFR parent, TFL, NM, TA, UV |
+| `uk_immigration_status` | enum | `settled`, `pre_settled`, `other`, `none` | Do you have settled or pre-settled status in the UK? | SCL, TFL, TFLF, NM, DSA |
+| `highest_qualification` | enum | `none_from_college`, `below_degree`, `ordinary_degree`, `honours_degree`, `postgraduate` | What's the highest college or university qualification you already have? | SCL, TFR student, TFR parent, TFL, TFLF, NM, TA, UV |
 | `course_length_years` | integer | 0 to 10 | How many years does your course last? Round down, so 18 months is 1 | SM, TFR student, TFR parent, SAF, 1916, FSD, SPF, SPM, SAA, MU |
 | `receives_btea_or_vtos` | boolean | `true`, `false` | Do you get the Back to Education Allowance (BTEA) or a VTOS payment? | SM, SPM |
 | `student_tuition_fees_eur` | money | `EUR` | How much do you pay yourself in tuition fees and student contribution this tax year? Leave out levies and anything a grant, scholarship or employer paid, and count at most €7,000 a course | TFR student |

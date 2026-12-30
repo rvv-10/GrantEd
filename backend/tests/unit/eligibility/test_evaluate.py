@@ -130,6 +130,21 @@ def test_a_way_in_with_something_still_open_is_further_away() -> None:
     assert ids(judge(checked, a=False, b=False).unmet) == ["b"]
 
 
+def test_a_way_in_meant_for_someone_else_is_not_named() -> None:
+    """A family with one child, over the basic limit but under the one for eight children."""
+
+    def under(name: str, limit: int) -> dict:
+        about = {"id": name, "field": "income", "operator": "less_than", "value": limit, **ABOUT}
+        return {"condition": about}
+
+    ways = [under("basic", 100), {"all": [yes("eight_children"), under("higher", 200)]}]
+    for order in (ways, ways[::-1]):
+        found = judge({"any": order}, income=Money.exactly(150), eight_children=False)
+        assert ids(found.unmet) == ["basic"]
+    large = judge({"any": ways}, income=Money.exactly(250), eight_children=True)
+    assert ids(large.unmet) == ["basic", "higher"]
+
+
 def test_nothing_stands_in_the_way_while_an_answer_is_missing() -> None:
     found = judge({"all": [{"any": [yes("a"), yes("b")]}, yes("c")]}, a=False, c=True)
     assert (found.result, ids(found.met), ids(found.unmet)) == (U, ["c"], [])
