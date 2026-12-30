@@ -120,6 +120,7 @@ The owner asked for DCU, TU Dublin and Maynooth funding in v1.0, then approved a
 
 - [x] Approved by the owner on 30 Dec, as the baseline from now on: ["Panels in Ice, refined"](https://claude.ai/artifact/T7S22KTTKjAZoX2ufBiMKr) (a private prototype). A later change touches only what the owner names. Layout, colours, type, photos, panels, spacing, effects, components and phone layout stay as they are
 - [x] Landing-page wording made more student-focused, in five short lines (30 Dec, prototype only)
+- [x] A round of ten refinements from the owner: more space, a flat picture edge, a How it works page, a steady calendar and a Type filter (30 Dec, prototype only)
 - [ ] Built into the app
 
 ## Status by component
@@ -171,6 +172,23 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-30 (ten refinements to the design)
+- **Owner asked for:** a focused round of changes, with everything else left exactly as it was. All of it is in the prototype. The app hasn't changed
+- **Landing page:** more space between and inside the panels, and slightly smaller headings. The picture now ends in a straight line, with three panels of the same size under it. The opening words are warmer, and "There's support out there. Let's find yours." is back from the project's history
+- **New page, How it works:** the three steps, the six kinds of support and "Every reason has a source" moved here. New sections say what we ask, how matching works, what to do with the results, and answer five common questions
+- **Calendar, two causes found and fixed:**
+  - On the results page, the line of text beside the heading took one or two rows depending on the date, so the calendar jumped by 34 pixels. It now keeps its own row
+  - The width of the names column was set on the chart and not on the slider under it. So the slider started 200 pixels too early, and the line jumped away from the pointer. Both now share one value
+- **All schemes:** a shorter search box, and a Type menu that works with the search. A type is part of the address, so a filtered list can be shared, refreshed and reopened. Search words stay out of the address, as decided on Day 19
+- **Small ones:** "Not only for high achievers" under Scholarships, and dates and links on one line in Next dates
+- **Checked:**
+  - Every day of the year on the calendar, at window widths from 700 to 2000, with a mouse and the keyboard: it never moves, and the line stays within a pixel of the pointer
+  - Every type by link, direct address, refresh, back and forward, and together with the search, on a laptop and a phone size
+  - All 26 links, with no console errors. The automated accessibility check found nothing, and text contrast passes
+  - The questions, two scheme pages and the results outside the calendar are pixel for pixel the same as before, at six widths
+- **Limits:** tested mostly in Chromium. Safari's engine was only looked at in two still pictures, and no real phone was used
+- **Learned:** why "it doesn't move here" isn't enough: the jump appeared only at some window widths. Why a shared measurement should be set once, above everything that uses it
 
 ### 2026-12-30 (landing-page wording)
 - **Owner decided:** the design is approved, and it's the baseline for GrantEd. They asked for one refinement: landing-page words that speak more to students, with nothing else touched
