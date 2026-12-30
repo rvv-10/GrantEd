@@ -135,7 +135,7 @@ A read-only audit looked at the site as a real student would. The owner answered
 - [x] A round of ten refinements from the owner: more space, a flat picture edge, a How it works page, a steady calendar and a Type filter (30 Dec, prototype only)
 - [ ] Built into the app, in four parts:
   - [x] The foundation (colours, type, panels, header and footer), the home page and How it works (30 Dec)
-  - [ ] The questions
+  - [x] The questions (30 Dec)
   - [ ] The list of schemes, and a scheme's page
   - [ ] The results
 
@@ -147,7 +147,7 @@ A read-only audit looked at the site as a real student would. The owner answered
 | Data model | Implemented and tested (Days 9–10): 12 tables, two migrations that can be undone, and a loader that fills them from `research/` |
 | Eligibility engine | Implemented and tested (Day 11): rule models, operators, money bands and `evaluate`, checked against all 135 recorded rule trees, each with its own example students (Day 36) |
 | API | Implemented and tested: health check (Day 8), `POST /api/v1/eligibility/evaluate` (Day 12), `GET /api/v1/schemes` and `/schemes/{id}` (Day 13), `POST /api/v1/eligibility/questions` (Day 16), and `GET /api/v1/admin/review` (Days 31–32). Read-only, with no answer in any log or query |
-| Frontend | Home page and error pages (Day 15), the questionnaire (Day 16), the results, with reasons, deadlines, amounts and sources (Days 17–18), and the schemes, with search, filters and a page each (Day 19). Reviewed for phones, keyboard and screen readers (Day 20). Implemented and tested, also end to end in a real browser (Day 21). The new design is on the home page and How it works; the other pages have its colours and type (30 Dec) |
+| Frontend | Home page and error pages (Day 15), the questionnaire (Day 16), the results, with reasons, deadlines, amounts and sources (Days 17–18), and the schemes, with search, filters and a page each (Day 19). Reviewed for phones, keyboard and screen readers (Day 20). Implemented and tested, also end to end in a real browser (Day 21). The new design is on the home page, How it works and the questions; the other pages have its colours and type (30 Dec) |
 | Source checker | Implemented and tested, and run once by hand against the 94 pages it can read (29 Dec). The first run on GitHub opened [issue 61](https://github.com/rvv-10/GrantEd/issues/61), with the same three pages |
 | Deployment | Containers implemented and tested, and run by CI (Day 22). The server's scripts are implemented and tested on containers and a pretend AWS. Nothing is on the real one |
 
@@ -188,6 +188,17 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-30 (the new design, part 2: the questions)
+- **Built** (implemented, tested, and looked at in a real browser at four widths):
+  - One question fills the page, with a tile for each answer. Tapping one sends it, so there's no Continue except after typing a number
+  - "Still possible" beside each question: how many schemes the answers haven't ruled out, by kind. On a phone it's a drawer at the bottom
+  - The lines at the top are the parts, and a finished one takes you back to it
+- **Decided:** the prototype worked out that count in the browser. In the app it comes from the API, because only the engine may judge a rule. It sends numbers and not names
+- **Decided:** when a kind has more than 12 schemes, a bar replaces the dots. That will happen once every record is verified
+- **Kept:** "Not sure" on every question, "Prefer not to say" on the private ones, the help with each question, and answers that survive a failed request
+- **Found by a new test:** smooth scrolling can't keep up with quick tabbing, so the keyboard's place was off the screen for a moment, on every page. Scrolling is now instant while the keyboard is in use
+- **Learned:** why a radio button is wrong for a choice that moves on by itself: the arrow keys choose too
 
 ### 2026-12-30 (the new design, part 1)
 - **Owner said:** start building the approved design into the app

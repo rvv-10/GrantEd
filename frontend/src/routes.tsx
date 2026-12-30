@@ -37,6 +37,12 @@ export const routes: RouteObject[] = [
           },
           { path: '/how-it-works', Component: HowItWorksPage },
           {
+            path: '/assessment',
+            loader: ({ request }) => listQuestions({}, request.signal),
+            shouldRevalidate: () => false, // each answer brings the next questions with it
+            Component: AssessmentPage,
+          },
+          {
             // These pages don't have the new design yet, so they share one panel.
             Component: Sheet,
             children: [
@@ -49,12 +55,6 @@ export const routes: RouteObject[] = [
                 path: '/schemes/:id',
                 loader: ({ params, request }) => readScheme(params.id ?? '', request.signal),
                 Component: SchemePage,
-              },
-              {
-                path: '/assessment',
-                loader: ({ request }) => listQuestions({}, request.signal),
-                shouldRevalidate: () => false, // each answer brings the next questions with it
-                Component: AssessmentPage,
               },
               { path: '/results', Component: ResultsPage }, // the assessment has already fetched them
               {

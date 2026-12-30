@@ -4,12 +4,13 @@ A student who says they don't rent is never asked about their landlord, and nobo
 that here: the engine reports only the questions whose answers could still change a result.
 """
 
+from collections import Counter
 from datetime import date
 
 from sqlalchemy.orm import Session
 
-from app.assessment.schemas import Choice, NextQuestions, Question
-from app.assessment.service import judge, questions_to_ask
+from app.assessment.schemas import Choice, NextQuestions, Question, StillPossible
+from app.assessment.service import Judged, is_ruled_out, judge, questions_to_ask
 from app.eligibility.bands import bands, edges
 from app.eligibility.evaluate import Profile, fields_used, open_fields
 from app.eligibility.operators import Money
@@ -38,7 +39,23 @@ def find_questions(
                 splits = {edge for rule in rules for edge in edges(profile, rule, name, as_of)}
             questions.append(write_question(name, splits))
     facts = college_facts(session, answers.get("college"))
-    return NextQuestions(questions=questions, unneeded=find_unneeded(answers, facts, rules))
+    return NextQuestions(
+        questions=questions,
+        unneeded=find_unneeded(answers, facts, rules),
+        still_possible=count_possible(judged),
+    )
+
+
+def count_possible(judged: list[Judged]) -> list[StillPossible]:
+    """A scheme with a rule for a parent too is possible if either rule still is."""
+    category = {scheme.id: scheme.category for scheme, *_ in judged}
+    possible = {scheme.id for scheme, *_, found in judged if not is_ruled_out(found)}
+    total = Counter(category.values())
+    left = Counter(category[scheme_id] for scheme_id in possible)
+    return [
+        StillPossible(category=name, possible=left[name], total=total[name])
+        for name in sorted(total)
+    ]
 
 
 def find_unneeded(answers: Profile, facts: Profile, rules: list[Node]) -> list[str]:

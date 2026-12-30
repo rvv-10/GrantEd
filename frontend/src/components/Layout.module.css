@@ -122,6 +122,11 @@
   display: none;
 }
 
+/* While answering questions, nothing else asks for attention. */
+.page:has([data-focused]) :is(.start, .footer) {
+  display: none;
+}
+
 .status {
   position: relative;
   z-index: 5;

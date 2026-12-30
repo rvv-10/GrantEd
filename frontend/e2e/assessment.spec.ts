@@ -1,5 +1,7 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 import { answer, expectNoKnownProblems, FRESHER, isFinished, title, start } from './steps.ts'
+
+const ucd = (page: Page) => page.getByRole('button', { name: /UCD/ })
 
 test('a student answers every question and gets explained results', async ({ page }) => {
   const addresses: string[] = []
@@ -50,8 +52,7 @@ test('changing an answer takes back what no longer applies', async ({ page }) =>
   await start(page)
   while (!(await isFinished(page))) await answer(page, FRESHER)
   await page.getByRole('button', { name: /^Change: Which college/ }).click()
-  await page.getByRole('radio', { name: "Queen's University Belfast" }).check()
-  await page.getByRole('button', { name: 'Continue' }).click()
+  await page.getByRole('button', { name: "Queen's University Belfast" }).click()
   await expect(title(page)).not.toHaveText(/^Which college/)
   await page.getByRole('button', { name: 'See results so far' }).click()
   await expect(page.getByRole('article', { name: /^UCD/ })).toHaveCount(0)
@@ -65,7 +66,7 @@ test('the Back button and the skip link keep a student’s place', async ({ page
   await page.goBack()
   await expect(title(page)).toHaveText(/^Which college/)
   await expect(title(page)).toBeFocused()
-  await expect(page.getByRole('radio', { name: /UCD/ })).toBeChecked()
+  await expect(ucd(page)).toHaveAttribute('aria-pressed', 'true')
 
   await page.getByRole('link', { name: 'Skip to main content' }).focus()
   await page.keyboard.press('Enter')
@@ -76,11 +77,39 @@ test('the Back button and the skip link keep a student’s place', async ({ page
 test('a failed request loses nothing', async ({ page }) => {
   await start(page)
   await page.route('**/api/v1/eligibility/questions', (route) => route.abort())
-  await page.getByRole('radio', { name: /UCD/ }).check()
-  await page.getByRole('button', { name: 'Continue' }).click()
+  await ucd(page).click()
   await expect(page.getByRole('alert')).toContainText("We can't reach GrantEd")
   await page.unroute('**/api/v1/eligibility/questions')
-  await expect(page.getByRole('radio', { name: /UCD/ })).toBeChecked()
-  await page.getByRole('button', { name: 'Continue' }).click()
+  await expect(ucd(page)).toHaveAttribute('aria-pressed', 'true')
+  await ucd(page).click()
   await expect(title(page)).toHaveText('What level is your course?')
+})
+
+test('the count of schemes still possible is always in view, and goes down', async ({ page }) => {
+  await start(page)
+  const aside = page.getByRole('complementary', { name: 'Schemes still possible' })
+  const count = async () => Number(/\d+/.exec(await aside.innerText())?.[0])
+  const before = await count()
+  while (!(await isFinished(page))) {
+    await answer(page, FRESHER)
+    await expect(aside).toBeInViewport()
+  }
+  expect(await count()).toBeLessThan(before)
+
+  // On a phone it's a drawer. A keyboard's place must never be hidden behind it.
+  const handle = aside.getByRole('button')
+  if (!(await handle.isVisible())) return
+  await expect(aside.getByText('Grants')).toBeHidden()
+  await handle.click()
+  await expect(aside.getByText('Grants')).toBeVisible()
+  await expectNoKnownProblems(page)
+  await handle.click()
+  await expect(aside.getByText('Grants')).toBeHidden() // it has finished closing
+  await title(page).focus()
+  const drawer = (await aside.boundingBox())!
+  for (let press = 0; press < 12; press++) {
+    await page.keyboard.press('Tab')
+    const box = (await page.locator(':focus').boundingBox())!
+    expect(box.y + box.height).toBeLessThanOrEqual(drawer.y)
+  }
 })

@@ -90,6 +90,14 @@ class Question(BaseModel):
     sensitive: bool = Field(description="Some students would rather not say")
 
 
+class StillPossible(BaseModel):
+    """How many schemes of one category the answers so far haven't ruled out."""
+
+    category: Category
+    possible: int
+    total: int
+
+
 class NextQuestions(BaseModel):
     questions: list[Question] = Field(
         description="The questions still worth asking, in order. An answered one is only here if a "
@@ -97,6 +105,9 @@ class NextQuestions(BaseModel):
     )
     unneeded: list[str] = Field(
         description="Answers that no longer apply, because of an earlier one. Leave them out"
+    )
+    still_possible: list[StillPossible] = Field(
+        description="Counts only, so a page can show the choice narrowing. The results say which"
     )
 
 
