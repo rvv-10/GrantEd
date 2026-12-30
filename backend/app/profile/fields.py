@@ -75,6 +75,10 @@ _ALL = (
         "lived_in_uk_ci_iom_3_years_before_course",
         "Did you live in the UK, the Channel Islands or the Isle of Man for the 3 years before your course started?",
     ),
+    yes_or_no(
+        "lived_in_uk_eea_ch_3_years_before_course",
+        "Did you live in the UK, the EEA (which includes Ireland) or Switzerland for the 3 years before your course started?",
+    ),
     choice("rent_payer", "Who pays your rent?", "student", "parent", "other", "nobody"),
     yes_or_no("rental_property_in_state", "Is the home you rent in the Republic of Ireland?"),
     yes_or_no("rental_is_sole_residence", "Is it the only home available to you?"),

@@ -4,7 +4,7 @@ Each answer says what was decided, why, and where to look. Say it in your own wo
 
 ## GrantEd in 30 seconds
 
-Students in Ireland can get grants, loans, tax credits and hardship funds, but the rules are spread over dozens of official sites. GrantEd asks a few questions, then shows which schemes may fit, why, and the official words behind each rule. It covers 15 schemes in the Republic and Northern Ireland. Python, FastAPI, PostgreSQL and React, as one app.
+Students in Ireland can get grants, loans, tax credits and hardship funds, but the rules are spread over dozens of official sites. GrantEd asks a few questions, then shows which schemes may fit, why, and the official words behind each rule. It has 130 schemes on record in the Republic and Northern Ireland, and shows one only after every official page behind it has been read twice. Python, FastAPI, PostgreSQL and React, as one app.
 
 ## The engine
 
@@ -23,7 +23,7 @@ Students in Ireland can get grants, loans, tax credits and hardship funds, but t
 | Question | Answer | The cost |
 | --- | --- | --- |
 | Why FastAPI? | Pydantic checks every request, and the API's description comes from the same types, so the website's types can be generated | Smaller toolbox than Django: no admin or accounts out of the box |
-| Why PostgreSQL? | The rules between facts are enforced by the database: no overlapping amounts, no fact without a source. Rule trees fit in JSONB | One more thing to run. For 15 schemes a file could do, but wouldn't refuse bad data |
+| Why PostgreSQL? | The rules between facts are enforced by the database: no overlapping amounts, no fact without a source. Rule trees fit in JSONB | One more thing to run. For this few schemes a file could do, but wouldn't refuse bad data |
 | Why one app, not microservices? | One person and one release. Modules have borders, and a test fails if code crosses them | Can't scale or release one part alone. Nothing needs that |
 | Why is the data in Git, not only in a database? | Every change is reviewed, dated and can be undone. The database is a copy that can be rebuilt in seconds | A change needs a pull request, so it isn't instant |
 | Why no Redis or queue? | The only background job is a daily check, and GitHub runs it | If students ever wait on slow work, this changes (ADR 0003) |

@@ -1524,6 +1524,57 @@ sources:
         content_hash: sha256:759e75964225a1330d0783f23795998a5558633332da0575aa14b6a6310dff33
     notes: "Added 22 Dec (Day 5), from a link the owner supplied. How to apply, and the 9-month deadline."
 
+  - id: SRC-SFNI-FEEONLY-WHO
+    title: "Student Finance NI: Tuition Fee Loan for fees-only students, who can get it?"
+    organisation: ORG-SFNI
+    tier: 1
+    jurisdiction: NI
+    url: https://www.studentfinanceni.co.uk/types-of-finance/undergraduate/full-time/tuition-fee-only-funding-students/tuition-fee-loan/who-can-get-this-loan/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:e0f364dcb667c1a9fdacc704e6f9dfac131b5c2c5dd08f7cd24f51e2ed616161
+      - date: 2026-12-30
+        by: claude
+        content_hash: sha256:e0f364dcb667c1a9fdacc704e6f9dfac131b5c2c5dd08f7cd24f51e2ed616161
+    notes: "Added 29 Dec. Who can get a loan for fees only. The main case is an Irish citizen from the Republic studying in Northern Ireland."
+
+  - id: SRC-SFNI-FEEONLY-HOWMUCH
+    title: "Student Finance NI: Tuition Fee Loan for fees-only students, how much can I get?"
+    organisation: ORG-SFNI
+    tier: 1
+    jurisdiction: NI
+    url: https://www.studentfinanceni.co.uk/types-of-finance/undergraduate/full-time/tuition-fee-only-funding-students/tuition-fee-loan/how-much-can-i-get/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:9d3124c76177220b84a6dc6c94dab87e275b8c675a18750e6714b90d72a0448b
+      - date: 2026-12-30
+        by: claude
+        content_hash: sha256:9d3124c76177220b84a6dc6c94dab87e275b8c675a18750e6714b90d72a0448b
+    notes: "Added 29 Dec. Same limit as the other loan for study in Northern Ireland."
+
+  - id: SRC-SFNI-FEEONLY-APPLY
+    title: "Student Finance NI: Tuition Fee Loan for fees-only students, applying"
+    organisation: ORG-SFNI
+    tier: 1
+    jurisdiction: NI
+    url: https://www.studentfinanceni.co.uk/types-of-finance/undergraduate/full-time/tuition-fee-only-funding-students/tuition-fee-loan/applying/
+    source_type: webpage
+    publication_date: not_stated
+    checks:
+      - date: 2026-12-29
+        by: claude
+        content_hash: sha256:52a8634fe09e03efdd456ad7bab392d8201350177c0b88f044980b3c497ccbfc
+      - date: 2026-12-30
+        by: claude
+        content_hash: sha256:52a8634fe09e03efdd456ad7bab392d8201350177c0b88f044980b3c497ccbfc
+    notes: "Added 29 Dec. Fees-only students apply on a paper form, not online."
+
   - id: SRC-SFNI-TFL-WHAT
     title: "Student Finance NI: Tuition Fee Loan, what is it?"
     organisation: ORG-SFNI

@@ -114,12 +114,13 @@ The owner asked for DCU, TU Dublin and Maynooth funding in v1.0, then approved a
   - [x] Its funding pages and its Calendar read, and 93 entries screened (29 Dec). Two of them group about 365 small prizes and postgraduate awards
   - [x] 42 awards recorded, and the 10-item checklist filled (29 Dec). None is verified
 - [ ] Second read of every new page, at least 24 hours after the first, then verification
+  - [x] The three pages on Student Finance NI's fees-only loan (30 Dec). `SCH-NI-TFL` 2026-27 is verified again, with the new rule
 
 ## Status by component
 
 | Component | Status |
 | --- | --- |
-| Research database | Implemented as Git registers and validated in CI: 353 sources, 131 version files (130 schemes), 132 schemes in the inventory. 16 version files are verified by Claude (ADR 0010). `SCH-ROI-RTC` 2027 waits for Revenue's 2027 claim page, and everything else recorded on 29 Dec waits for its second read. Nothing is published |
+| Research database | Implemented as Git registers and validated in CI: 356 sources, 131 version files (130 schemes), 132 schemes in the inventory. 16 version files are verified by Claude (ADR 0010). `SCH-ROI-RTC` 2027 waits for Revenue's 2027 claim page, and everything else recorded on 29 Dec waits for its second read. Nothing is published |
 | Data model | Implemented and tested (Days 9–10): 12 tables, two migrations that can be undone, and a loader that fills them from `research/` |
 | Eligibility engine | Implemented and tested (Day 11): rule models, operators, money bands and `evaluate`, checked against all 134 recorded rule trees, each with its own example students (Day 36) |
 | API | Implemented and tested: health check (Day 8), `POST /api/v1/eligibility/evaluate` (Day 12), `GET /api/v1/schemes` and `/schemes/{id}` (Day 13), `POST /api/v1/eligibility/questions` (Day 16), and `GET /api/v1/admin/review` (Days 31–32). Read-only, with no answer in any log or query |
@@ -159,13 +160,19 @@ _None yet._
 
 - Rent Tax Credit 2027 can't be verified yet: its application method is `not_researched`, because Revenue's claim page covers 2026 only. Re-check in January. The amounts are law, but Revenue's amount page hadn't been updated on 23 Dec.
 
-- The fee-only Tuition Fee Loan for Irish citizens living in the Republic is a manual exception in `SCH-NI-TFL`, so those students see "SFNI decides". SFNI's fee-only pages give clear conditions, so it could be a rule of its own. That needs a new question field, and two checks of those pages.
-
 ## Decisions needing an ADR
 
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-30 (the fees-only loan, and the design)
+- **Checked:** Student Finance NI's three pages on the fees-only loan, more than 24 hours after the first read. All unchanged, and every quote is still there
+- **Changed for students:** an Irish citizen from the Republic who studies in Northern Ireland used to be told "SFNI decides". Now the Tuition Fee Loan has a clear rule for them, with one new question about where they lived. It's for fees only, and they apply on a paper form
+- **Verified:** `SCH-NI-TFL` 2026-27 again. Its earlier verification was from before this rule
+- **Owner decided, for the new design:** the "Current" direction, in the pale blue "Ice" colours, with the "Panels" layout, less text and a calendar that works on a phone. Prototypes come first, so nothing has changed in the app
+- **Learned:** why changing a rule must undo its verification until every new page has been read twice
+- **Next task:** 30 Dec, from 20:20 UTC: the second reads for DCU, Maynooth, TU Dublin and the national schemes, then Trinity
 
 ### 2026-12-29 (Trinity College Dublin)
 - **Owner decided:** Trinity joins the college research, with the same process as the other three. They also made `frontend` and `e2e` required checks on `main`

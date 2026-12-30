@@ -204,6 +204,11 @@ export interface components {
              */
             lived_in_uk_ci_iom_3_years_before_course?: boolean;
             /**
+             * Lived In Uk Eea Ch 3 Years Before Course
+             * @description Did you live in the UK, the EEA (which includes Ireland) or Switzerland for the 3 years before your course started?
+             */
+            lived_in_uk_eea_ch_3_years_before_course?: boolean;
+            /**
              * Rent Payer
              * @description Who pays your rent?
              * @enum {string}

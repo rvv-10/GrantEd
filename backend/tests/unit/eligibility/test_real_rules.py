@@ -58,6 +58,18 @@ LOAN = {
 }
 
 
+FROM_THE_REPUBLIC = {
+    "study_jurisdiction": "NI",
+    "study_mode": "full_time",
+    "course_qualification": "first_degree",
+    "ordinary_residence": "ROI",
+    "citizenship": "irish",
+    "lived_in_uk_ci_iom_3_years_before_course": False,
+    "lived_in_uk_eea_ch_3_years_before_course": True,
+    "highest_qualification": "none_from_college",
+}
+
+
 def without(profile: Profile, name: str) -> Profile:
     return {key: value for key, value in profile.items() if key != name}
 
@@ -108,6 +120,28 @@ def test_the_nine_made_up_students(
     assert found.result is Truth(result)
     assert set(found.unanswered) == unanswered
     assert {check.kind for check in found.manual_checks} == kinds
+
+
+@pytest.mark.parametrize(
+    ("change", "asks_sfni_for_an_exception"),
+    [
+        ({}, False),
+        ({"citizenship": "eu_eea_swiss", "uk_immigration_status": "pre_settled"}, False),
+        ({"citizenship": "eu_eea_swiss", "uk_immigration_status": "none"}, True),
+        ({"study_jurisdiction": "GB"}, True),
+        ({"lived_in_uk_eea_ch_3_years_before_course": False}, True),
+        ({"course_qualification": "graduate_entry_medicine"}, True),
+        ({"highest_qualification": "below_degree"}, False),
+    ],
+)
+def test_a_student_from_the_republic_can_get_the_fees_only_loan(
+    change: Profile, asks_sfni_for_an_exception: bool
+) -> None:
+    rule = parse_rule(RULES["sch-ni-tfl 2026-27 student"])
+    found = evaluate(FROM_THE_REPUBLIC | change, rule, AS_OF)
+    assert found.result is Truth.UNKNOWN  # SFNI still has to accept the course
+    assert found.needs_exception is asks_sfni_for_an_exception
+    assert found.unanswered == ()
 
 
 # --- Random answers ------------------------------------------------------------------------------

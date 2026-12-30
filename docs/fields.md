@@ -22,6 +22,7 @@ The API uses the same list in `backend/app/profile/fields.py`, and a test fails 
 | `institution_publicly_funded` | boolean | `true`, `false` | Not asked. Filled in from `institutions` when the student picks their college | SCL, SM, TFR student, TFR parent, NM, DSA, FSD |
 | `ordinary_residence` | enum | `ROI`, `NI`, `GB`, `other` | Where do you normally live, when you're not away studying? | SCL, TFL, NM, DSA, QB, UFAF, SAA, DCU, TCD |
 | `lived_in_uk_ci_iom_3_years_before_course` | boolean | `true`, `false` | Did you live in the UK, the Channel Islands or the Isle of Man for the 3 years before your course started? | SCL, TFL, NM, DSA |
+| `lived_in_uk_eea_ch_3_years_before_course` | boolean | `true`, `false` | Did you live in the UK, the EEA (which includes Ireland) or Switzerland for the 3 years before your course started? | TFL |
 | `rent_payer` | enum | `student`, `parent`, `other`, `nobody` | Who pays your rent? | RTC student, RTC parent |
 | `rental_property_in_state` | boolean | `true`, `false` | Is the home you rent in the Republic of Ireland? | RTC student, RTC parent |
 | `rental_is_sole_residence` | boolean | `true`, `false` | Is it the only home available to you? | RTC student |

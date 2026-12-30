@@ -386,6 +386,11 @@
             "title": "Lived In Uk Ci Iom 3 Years Before Course",
             "description": "Did you live in the UK, the Channel Islands or the Isle of Man for the 3 years before your course started?"
           },
+          "lived_in_uk_eea_ch_3_years_before_course": {
+            "type": "boolean",
+            "title": "Lived In Uk Eea Ch 3 Years Before Course",
+            "description": "Did you live in the UK, the EEA (which includes Ireland) or Switzerland for the 3 years before your course started?"
+          },
           "rent_payer": {
             "type": "string",
             "enum": [
