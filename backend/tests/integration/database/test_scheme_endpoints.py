@@ -41,7 +41,12 @@ def test_the_list_can_be_filtered(preview: TestClient) -> None:
     northern = listed(preview, jurisdiction="NI")
     assert northern == [scheme for scheme in everything if scheme["jurisdiction"] == "NI"] != []
     both = listed(preview, jurisdiction="ROI", category="hardship")
-    assert [scheme["id"] for scheme in both] == ["SCH-ROI-SAF"]
+    assert both == [
+        scheme
+        for scheme in everything
+        if scheme["jurisdiction"] == "ROI" and scheme["category"] == "hardship"
+    ]
+    assert "SCH-ROI-SAF" in {scheme["id"] for scheme in both}
     assert listed(preview, jurisdiction="NI", category="tax_relief") == []
 
 

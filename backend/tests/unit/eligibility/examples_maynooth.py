@@ -209,7 +209,7 @@ EXAMPLES: Examples = {
     ),
     "sch-roi-mu-30club 2026-27 student": (
         MASTERS,
-        # The page doesn't say it's only for women.
+        # Maynooth doesn't say it's only for women, though the 30% Club does. So it's a check.
         [*ELSEWHERE, ({"study_level": "undergraduate"}, NO), ({"is_woman": False}, FITS)],
     ),
     "sch-roi-mu-economics 2026-27 student": (

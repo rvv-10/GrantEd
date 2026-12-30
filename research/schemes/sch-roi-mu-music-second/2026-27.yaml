@@ -12,7 +12,18 @@ valid_source:
   source: SRC-SUSI-LATE
   locator: Opening sentence
   quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
-verification_status: researching
+verification_status: verified
+verification:
+  verified_by: claude
+  verified_on: 2026-12-30
+  judgements:
+    - about: [valid dates]
+      decision: >-
+        Maynooth doesn't give its year's first and last day, so these are SUSI's months for 2026/27.
+        They only decide which year the record is for.
+    - about: [best_results]
+      decision: >-
+        The page says that results decide it, but not exactly how. So it's a check.
 publication_status: unpublished
 questions: []
 

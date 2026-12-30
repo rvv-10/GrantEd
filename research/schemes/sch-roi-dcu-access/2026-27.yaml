@@ -11,7 +11,24 @@ valid_source:
   source: SRC-SUSI-LATE
   locator: Opening sentence
   quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
-verification_status: researching
+verification_status: verified
+verification:
+  verified_by: claude
+  verified_on: 2026-12-30
+  judgements:
+    - about: [valid dates]
+      decision: >-
+        DCU doesn't give its year's first and last day, so these are SUSI's months for 2026/27. They
+        only decide which year the record is for.
+    - about: [undergraduate]
+      decision: >-
+        The page is about getting ready for undergraduate life, and DCU lists its postgraduate
+        scholarship apart, as closed. So a postgraduate gets a no here, and has a record of their
+        own.
+    - about: [came_through_access_route]
+      decision: >-
+        The page names HEAR and ADER. It doesn't say if mature and further education students get
+        the bursary, so they're told to ask, and nobody is told no.
 publication_status: unpublished
 questions: []
 

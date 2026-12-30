@@ -25,7 +25,7 @@ test.each<[string, Window]>([
   ['Open', { ...WINDOW, closes_on: null }],
   ['Closed on 5 November 2026', closed],
   ['Opens on 1 April 2026', { ...WINDOW, status: 'not_open_yet' }],
-  ['No deadline', { ...unknown, status: 'no_dates' }],
+  ['No application needed', { ...unknown, status: 'no_dates' }],
   ['Closes on 5 November 2026', { ...WINDOW, status: 'check', opens_on: null }],
   ['No closing date', { ...unknown, missing: { closes_on: 'not_applicable' } }],
   ['No dates published: ask the provider', { ...unknown, missing: { closes_on: 'not_stated' } }],

@@ -102,8 +102,8 @@ The deployment days wait for the owner, so these came forward.
 The owner asked for DCU, TU Dublin and Maynooth funding in v1.0, then approved a plan that starts with this research. Trinity joined it later the same day. Design and security come after it. Claude read the go-ahead as covering three more national schemes that the plan offered: SUSI's postgraduate grant, the accommodation fund for Traveller, Roma and care-experienced students, and Uversity.
 
 - [x] DCU, Maynooth and TU Dublin added as colleges, with the national funds each takes part in (29 Dec)
-- [x] The national schemes recorded, as four records: SUSI's fee and maintenance grants have different rules (29 Dec). Only Uversity is verified
-- [ ] The three universities' own awards: screened and drafted by three agents, then every record reviewed by Claude against its quotes
+- [x] The national schemes recorded, as four records: SUSI's fee and maintenance grants have different rules (29 Dec). All but the accommodation fund are verified (30 Dec)
+- [x] The three universities' own awards: screened and drafted by three agents, then every record reviewed by Claude against its quotes
   - [x] DCU: 168 awards screened, 15 recorded (29 Dec). Most of the others are only a name on a list, so they're logged as needing evidence
   - [x] Maynooth: 114 awards screened, 27 recorded (29 Dec)
   - [x] TU Dublin: 56 awards screened, 24 recorded (29 Dec). One draft was dropped, because its last call was for 2025/26
@@ -115,6 +115,9 @@ The owner asked for DCU, TU Dublin and Maynooth funding in v1.0, then approved a
   - [x] 42 awards recorded, and the 10-item checklist filled (29 Dec). None is verified
 - [ ] Second read of every new page, at least 24 hours after the first, then verification
   - [x] The three pages on Student Finance NI's fees-only loan (30 Dec). `SCH-NI-TFL` 2026-27 is verified again, with the new rule
+  - [x] DCU, Maynooth, TU Dublin, NUI and SUSI's postgraduate grants: 165 pages (30 Dec). 71 records verified: 16, 27, 24, 2 and 2
+  - [ ] Trinity: 66 pages, from 22:30 UTC on 30 Dec
+- [ ] Ask what a student studies. Most of the new awards are for one subject, so "Could fit" is still too wide: a nursing student at TU Dublin sees engineering awards
 
 ### Audit fixes (owner's go-ahead, 30 Dec)
 
@@ -143,7 +146,7 @@ A read-only audit looked at the site as a real student would. The owner answered
 
 | Component | Status |
 | --- | --- |
-| Research database | Implemented as Git registers and validated in CI: 356 sources, 132 version files (131 schemes), 133 schemes in the inventory. 17 version files are verified by Claude (ADR 0010). `SCH-ROI-RTC` 2027 waits for Revenue's 2027 claim page, and everything else recorded on 29 Dec waits for its second read. Nothing is published |
+| Research database | Implemented as Git registers and validated in CI: 356 sources, 132 version files (131 schemes), 133 schemes in the inventory. 88 version files are verified by Claude (ADR 0010). Of the other 44, Trinity's 42 wait for their second read, `SCH-ROI-RTC` 2027 for Revenue's 2027 claim page, and `SCH-ROI-SAA` for a page only the owner can save. Nothing is published |
 | Data model | Implemented and tested (Days 9–10): 12 tables, two migrations that can be undone, and a loader that fills them from `research/` |
 | Eligibility engine | Implemented and tested (Day 11): rule models, operators, money bands and `evaluate`, checked against all 135 recorded rule trees, each with its own example students (Day 36) |
 | API | Implemented and tested: health check (Day 8), `POST /api/v1/eligibility/evaluate` (Day 12), `GET /api/v1/schemes` and `/schemes/{id}` (Day 13), `POST /api/v1/eligibility/questions` (Day 16), and `GET /api/v1/admin/review` (Days 31–32). Read-only, with no answer in any log or query |
@@ -178,7 +181,7 @@ _None yet._
 
 ## Technical debt
 
-- Once the new records are verified, the reply with the results grows from about 100 KB to 280 KB. Tried on 29 Dec with every record marked verified in a throwaway database, before other colleges' awards were left out, so it should be measured again. The questions hardly grow (undergraduates still get about 36, postgraduates 31 instead of 25), and each reply took under a quarter of a second.
+- With 88 records verified, the reply with the results is 150 to 210 KB for a student at one of the new colleges, or 21 to 27 KB once Caddy compresses it (30 Dec). With no answers at all it's 368 KB, or 53 KB. Measure again after Trinity.
 - The website has been tested with one screen reader, Orca on Linux. NVDA, VoiceOver, TalkBack and a real phone are still to do before launch (Week 6).
 
 - Rent Tax Credit 2027 can't be verified yet: its application method is `not_researched`, because Revenue's claim page covers 2026 only. Re-check in January. The amounts are law, but Revenue's amount page hadn't been updated on 23 Dec.
@@ -188,6 +191,18 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-30 (71 records verified)
+- **Checked:** the 165 pages of DCU, Maynooth, TU Dublin, NUI and SUSI's postgraduate grants, more than 24 hours after the first read. Every quote we rely on is still there. 34 pages had changed, and none in a fact: a "last updated" label, a menu, and a new list of questions about a PhD award
+- **Verified:** 71 records, after reading each one against its pages again, with a written judgement for every interpretation. 88 of 132 are verified now. Nothing is published
+- **Fixed in the records:**
+  - Maynooth's 30% Club scholarship didn't say that the club's scholarships are for women. It's now something to ask about, because Maynooth's own page doesn't say so
+  - One quote behind DCU's fee remission didn't show that it's about DCU
+- **Found by looking at the results as a TU Dublin student, and fixed:** the first thing "to act on now" was a construction award that nobody applies for. Awards like that now say "No application needed" and aren't in that list, and the closest fit comes first when there's no date
+- **Fixed:** DCU's pages say "Last updated: 2 weeks ago", which changes by itself. The daily check would have reported dozens of them for nothing
+- **Not checked yet:** Trinity's 42 records, the accommodation fund and Rent Tax Credit 2027
+- **Learned:** why correct records can still make a poor page: each award was right, and the order wasn't
+- **Next task:** Trinity's second read (30 Dec, 22:30 UTC), then asking what a student studies
 
 ### 2026-12-30 (the new design, part 4: the results)
 - **Built** (implemented, tested, and compared with the prototype side by side). The approved design is now on every page:

@@ -30,7 +30,7 @@ The shape of every file and its fixed lists (category, benefit type, amount type
    - `not_researched`: nobody has looked yet
    - `unknown`: looked, but couldn't determine it. Must list a question from `questions.yaml`.
    - `not_stated`: the official source doesn't publish it
-   - `not_applicable`: the field doesn't apply
+   - `not_applicable`: the field doesn't apply. When nobody has to apply for a scheme, both dates say this and `applies_to` is `No application needed`
 
    A rule's `note` reaches students only if it has a `note_source`, with its own source and quote. Without one, it's for whoever checks the record.
 3. Status is three separate fields (ADR 0004):

@@ -109,9 +109,13 @@ def read_text(body: bytes) -> str:
     return re.sub(r"\s+", " ", html.unescape(text)).strip()
 
 
+# DCU's pages count up from their last edit, so these words change when nothing else does.
+LAST_UPDATED = re.compile(r"(Last updated:) ?\d+ [a-z]+(?: \d+ [a-z]+)? ago")
+
+
 def fingerprint(text: str) -> str:
     """The `content_hash` recorded in sources.yaml."""
-    return "sha256:" + hashlib.sha256(text.encode()).hexdigest()
+    return "sha256:" + hashlib.sha256(LAST_UPDATED.sub(r"\1", text).encode()).hexdigest()
 
 
 def without_spaces(text: str) -> str:

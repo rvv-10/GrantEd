@@ -14,7 +14,22 @@ valid_source:
   source: SRC-TUDUBLIN-FASHION-MSC
   locator: Duration
   quote: "The course runs for one year full-time September to August"
-verification_status: researching
+verification_status: verified
+verification:
+  verified_by: claude
+  verified_on: 2026-12-30
+  judgements:
+    - about: [valid dates]
+      decision: >-
+        TU Dublin doesn't give its year's first and last day, so these are SUSI's months for
+        2026/27. They only decide which year the record is for.
+    - about: [postgraduate]
+      decision: >-
+        An MSc is a postgraduate course, so an undergraduate gets a no.
+    - about: [closing dates]
+      decision: >-
+        One page says applications open in late 2026, and the other says in 2027. No date is
+        recorded, and the record gives both.
 publication_status: unpublished
 questions: []
 
