@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import type { Amount, Window } from './services/api'
-import { deadline, money, windowWords, worth } from './words'
+import { deadline, howItWorks, money, windowWords, worth } from './words'
 
 const WINDOW: Window = {
   applies_to: 'Everyone',
@@ -20,7 +20,11 @@ test.each<[string, Window]>([
   ['No deadline', { ...unknown, status: 'no_dates' }],
   ['Closes on 5 November 2026', { ...WINDOW, status: 'check', opens_on: null }],
   ['No closing date', { ...unknown, missing: { closes_on: 'not_applicable' } }],
-  ['Dates not given: check with the provider', unknown],
+  ['No dates published: ask the provider', { ...unknown, missing: { closes_on: 'not_stated' } }],
+  [
+    'We couldn’t confirm the dates: ask the provider',
+    { ...unknown, missing: { closes_on: 'unknown' } },
+  ],
 ])('a window reads “%s”', (words, window) => {
   expect(windowWords(window)).toBe(words)
 })
@@ -28,10 +32,10 @@ test.each<[string, Window]>([
 test('several windows are summed up without picking one for the student', () => {
   const later: Window = { ...WINDOW, closes_on: '2027-01-01' }
   expect(deadline([WINDOW, WINDOW])).toBe('Open until 5 November 2026')
-  expect(deadline([WINDOW, later])).toBe('Open, with more than one closing date')
+  expect(deadline([WINDOW, later])).toBe('Open. The next closing date is 5 November 2026')
   expect(deadline([closed, unknown])).toBe('The dates depend on your situation')
   expect(deadline([closed, { ...closed, closes_on: '2026-10-01' }])).toBe('Closed')
-  expect(deadline([])).toBe('Dates not given: check with the provider')
+  expect(deadline([])).toBe('We couldn’t confirm the dates: ask the provider')
 })
 
 const AMOUNT: Amount = {
@@ -66,4 +70,19 @@ test.each<[string | null, Amount[]]>([
 test('money keeps its cents and its currency', () => {
   expect(money('8134.32', 'EUR')).toBe('€8,134.32')
   expect(money('490.00', 'GBP')).toBe('£490')
+})
+
+test('a loan, a tax credit and a payment to the college are never mistaken for cash', () => {
+  const toCollege: Amount = { ...loan, paid_to: 'institution' }
+  expect(howItWorks({ benefit_type: 'loan', discretionary: false }, [loan])[0]).toMatch(
+    /pay it back/,
+  )
+  expect(howItWorks({ benefit_type: 'loan', discretionary: false }, [toCollege])[0]).toMatch(
+    /college/,
+  )
+  expect(howItWorks({ benefit_type: 'tax_credit', discretionary: false }, [])[0]).toMatch(
+    /Income Tax/,
+  )
+  expect(howItWorks({ benefit_type: 'grant', discretionary: false }, [AMOUNT])).toEqual([])
+  expect(howItWorks({ benefit_type: 'grant', discretionary: true }, [AMOUNT])[0]).toMatch(/limited/)
 })

@@ -1,4 +1,5 @@
 import type { Reason } from '../services/api'
+import { Outside } from './Outside'
 import styles from './Source.module.css'
 
 type Quoted = Pick<Reason, 'basis' | 'source' | 'locator' | 'quote'>
@@ -11,7 +12,7 @@ export function Source({ of: item, withQuote }: { of: Quoted; withQuote?: boolea
       <span className={styles.source}>
         {item.basis === 'interpretation' &&
           'This is how GrantEd reads the page, not its own words. '}
-        Source: <a href={item.source.url}>{item.source.title}</a>
+        Source: <Outside to={item.source.url}>{item.source.title}</Outside>
         {withQuote && `, under “${item.locator}”`}
       </span>
     </>

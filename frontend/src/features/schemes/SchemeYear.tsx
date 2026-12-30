@@ -1,3 +1,4 @@
+import { Outside } from '../../components/Outside'
 import { Source } from '../../components/Source'
 import type { Fact, SchemeDetail, Version } from '../../services/api'
 import { amountWords, date, windowWords } from '../../words'
@@ -81,7 +82,7 @@ export function SchemeYear({ version, basis, withQuotes }: Props) {
       <p>{version.application_method ?? 'Not given. Check with the provider.'}</p>
       {version.required_documents && <p>{version.required_documents}</p>}
       <p>
-        <a href={version.application_url}>Where to apply for {version.year}</a>
+        <Outside to={version.application_url}>Where to apply for {version.year}</Outside>
       </p>
       {quotes(loose.filter(isApplying))}
 
@@ -100,7 +101,8 @@ export function SchemeYear({ version, basis, withQuotes }: Props) {
         </>
       )}
       <p className={styles.soft}>
-        Checked against the official pages on {date(version.verified_on)}.
+        An AI assistant (Claude) checked this against the official pages on{' '}
+        {date(version.verified_on)}.
       </p>
     </section>
   )

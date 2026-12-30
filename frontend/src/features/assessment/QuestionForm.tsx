@@ -10,13 +10,14 @@ type Props = {
   answer: Answer | undefined // if they've been here before
   position: number
   left: number // how many could still follow
+  part: string
   onAnswer: (answer: Answer, signal: AbortSignal) => Promise<void>
   onResults: Work | undefined // nothing to work with before the first answer
   onBack: (() => void) | undefined
 }
 
 export function QuestionForm(props: Props) {
-  const { question, answer, position, left, onAnswer, onResults, onBack } = props
+  const { question, answer, position, left, part, onAnswer, onResults, onBack } = props
   const { choices } = question
   const isChoice = choices.length > 0
   const before = answer && 'value' in answer ? answer.value : undefined
@@ -58,7 +59,7 @@ export function QuestionForm(props: Props) {
           <strong>{question.topic}</strong>
           <span>
             Question {position + 1}
-            {left > 0 ? `, with up to ${left} more` : ', the last one'}
+            {left > 0 ? `, ${part}` : ', the last one'}
           </span>
         </p>
         <progress aria-labelledby="progress" value={position} max={position + 1 + left} />
@@ -75,6 +76,12 @@ export function QuestionForm(props: Props) {
       {question.hint && (
         <p id="hint" className={styles.hint}>
           {question.hint}.
+        </p>
+      )}
+
+      {position === 0 && (
+        <p className={styles.hint}>
+          Skip anything you like. After this one, you can see your results at any time.
         </p>
       )}
 

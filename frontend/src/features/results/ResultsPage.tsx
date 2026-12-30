@@ -1,10 +1,12 @@
 import { Link } from 'react-router'
+import { Outside } from '../../components/Outside'
 import { PageHeading } from '../../components/PageHeading'
 import { useProgress } from '../assessment/AssessmentProvider'
 import { remaining } from '../assessment/steps'
 import { inSections, notMatched } from './groups'
 import { ResultCard, type OpenQuestion } from './ResultCard'
 import styles from './Results.module.css'
+import type { Result } from '../../services/api'
 import { date } from '../../words'
 
 /** What the API made of the answers. Like the answers, it's only in this tab's memory. */
@@ -40,10 +42,19 @@ export function ResultsPage() {
       })
   }
 
+  const cards = (found: Result[]) =>
+    found.map((result) => (
+      <ResultCard
+        key={`${result.scheme_id} ${result.year} ${result.claimant}`}
+        result={result}
+        open={describe(result.questions)}
+      />
+    ))
+
   return (
     <>
       <PageHeading title={left > 0 ? 'Your results so far' : 'Your results'} />
-      <p>{notice}</p>
+      <p>{notice} Links to other sites open in a new tab, so your results stay here.</p>
       {results.some(({ published }) => !published) && (
         <p className="preview">
           <strong>Preview:</strong> some of these schemes aren’t published yet.
@@ -71,13 +82,14 @@ export function ResultsPage() {
             {title} ({found.length})
           </h2>
           <p className={styles.soft}>{meaning}</p>
-          {found.map((result) => (
-            <ResultCard
-              key={`${result.scheme_id} ${result.year} ${result.claimant}`}
-              result={result}
-              open={describe(result.questions)}
-            />
-          ))}
+          {section === 'by_exception' ? (
+            <details>
+              <summary>See {found.map(({ name }) => name).join(', ')}</summary>
+              {cards(found)}
+            </details>
+          ) : (
+            cards(found)
+          )}
         </section>
       ))}
 
@@ -122,7 +134,7 @@ export function ResultsPage() {
         </p>
         {money_page && (
           <p>
-            Start here: <a href={money_page.url}>{money_page.college}’s page on money</a>
+            Start here: <Outside to={money_page.url}>{money_page.college}’s page on money</Outside>
           </p>
         )}
       </section>

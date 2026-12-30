@@ -11,8 +11,8 @@ test('a student answers every question and gets explained results', async ({ pag
 
   await page.getByRole('button', { name: 'See my results' }).click()
   await expect(title(page)).toHaveText('Your results')
-  const likely = page.getByRole('region', { name: /^Likely eligible/ })
-  const grant = likely.getByRole('article', { name: 'SUSI maintenance grant (undergraduate)' })
+  const closed = page.getByRole('region', { name: /^Fits you, but closed/ }) // since 5 November 2026
+  const grant = closed.getByRole('article', { name: 'SUSI maintenance grant (undergraduate)' })
   await grant.getByText(/^What fits/).click()
   await expect(grant.getByText('You study full-time.')).toBeVisible()
   await expect(grant.getByRole('link', { name: /^SUSI/ }).first()).toHaveAttribute(

@@ -123,7 +123,7 @@ A read-only audit looked at the site as a real student would. The owner answered
 - [x] A loan with the wrong application route, and a wrong reason for families just over an income limit (30 Dec)
 - [x] Notes for students that never reached the page (30 Dec)
 - [x] Clearer income question, and help when someone is close to a limit (30 Dec)
-- [ ] "Fits you" kept apart from "you can apply now"
+- [x] "Fits you" kept apart from "you can apply now" (30 Dec)
 - [x] A next step for a student who matches nothing, and other colleges' awards left out of the results (30 Dec)
 - [ ] What GrantEd covers, said on the site
 - [ ] Plainer wording, in the English students here use
@@ -184,6 +184,17 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-30 (audit fixes: what you can apply for now)
+- **Built** (implemented, tested, and looked at in a real browser):
+  - A scheme that fits but has closed is in its own section, "Fits you, but closed". A closed SUSI grant used to be under "Likely eligible"
+  - Each card says what kind of help it is: a loan to pay back, money off an Income Tax bill, a payment to the college, or limited places
+  - With several closing dates, it names the next one. A missing date now says whether nobody publishes it or we couldn't confirm it
+  - "Only if an exception applies" is folded, with the names in view
+  - Links to other sites open in a new tab. The results are only in the tab's memory, so following one used to lose them
+  - The questions say "part 2 of 6" and not "with up to 44 more"
+  - "Checked against the official pages" now says who checked: an AI assistant
+- **Learned:** why the worst case is the wrong number to show, even when it's true
 
 ### 2026-12-30 (audit fixes: just over the limit, and who to ask)
 - **Built** (implemented, tested, and looked at in a real browser):

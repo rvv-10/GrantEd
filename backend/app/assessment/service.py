@@ -179,6 +179,7 @@ def describe(
         description=scheme.description,
         provider=known.providers[scheme.organisation_id],
         category=scheme.category,
+        benefit_type=scheme.benefit_type,
         jurisdiction=scheme.jurisdiction,
         year=version.year,
         claimant=claimant,

@@ -30,6 +30,9 @@ export function AssessmentPage() {
     if (isUnplaced) void navigate('/assessment', { replace: true, state: { position } })
   }, [isUnplaced, navigate, position])
 
+  // The number of questions still open is a worst case, and scares people off. The parts don't.
+  const parts = [...new Set([...steps.map((step) => step.question), ...left].map((q) => q.topic))]
+
   function goTo(place: number) {
     void navigate('/assessment', { state: { position: place, focusHeading: true } })
   }
@@ -63,6 +66,7 @@ export function AssessmentPage() {
           answer={earlier?.answer}
           position={position}
           left={(earlier ? steps.length - position : 0) + left.length - 1}
+          part={`part ${parts.indexOf(question.topic) + 1} of ${parts.length}`}
           onAnswer={send}
           onResults={steps.length > 0 ? showResults : undefined}
           onBack={position > 0 ? () => goTo(position - 1) : undefined}

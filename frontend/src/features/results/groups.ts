@@ -1,6 +1,7 @@
 import type { Result } from '../../services/api'
+import { isClosed } from '../../words'
 
-type Section = Result['group'] | 'near_limit' | 'by_exception'
+type Section = Result['group'] | 'fits_but_closed' | 'near_limit' | 'by_exception'
 
 /** `Record` needs every group, so a new one in the API stops the build until it has words. */
 const WORDS: Record<Section, { title: string; meaning: string } | null> = {
@@ -16,6 +17,11 @@ const WORDS: Record<Section, { title: string; meaning: string } | null> = {
   more_information_needed: {
     title: 'More information needed',
     meaning: 'GrantEd can’t tell yet, because of a question that’s still open.',
+  },
+  fits_but_closed: {
+    title: 'Fits you, but closed',
+    meaning:
+      'Your answers fit, but the closing date has gone. Some take late applications. If yours doesn’t, look out for it next year.',
   },
   near_limit: {
     title: 'Over the income limit',
@@ -34,14 +40,18 @@ const WORDS: Record<Section, { title: string; meaning: string } | null> = {
 const ORDER: Section[] = [
   'likely_eligible',
   'potentially_eligible',
+  'fits_but_closed',
   'more_information_needed',
   'near_limit',
   'by_exception',
 ]
 
-function sectionOf({ group, near_limit, needs_exception }: Result): Section {
+function sectionOf(result: Result): Section {
+  const { group, near_limit, needs_exception } = result
   if (near_limit) return 'near_limit'
-  return needs_exception ? 'by_exception' : group
+  if (needs_exception) return 'by_exception'
+  const fits = group === 'likely_eligible' || group === 'potentially_eligible'
+  return fits && isClosed(result) ? 'fits_but_closed' : group
 }
 
 export function inSections(results: Result[]) {
