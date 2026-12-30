@@ -125,7 +125,7 @@ _ALL = (
     ),
     money(
         "household_income_eur",
-        "What was your household's total income before tax in the year the scheme looks at (2025, for 2026/27)?",
+        "What was your household's total income before tax in 2025? Leave out Child Benefit. If you were 23 or over when you started college and live away from your parents, count your own income and your partner's. Otherwise, count your own and your parents' or guardians'. Schemes for 2026/27 look at 2025",
     ),
     choice(
         "citizenship",
@@ -193,7 +193,7 @@ _ALL = (
     ),
     money(
         "household_income_gbp",
-        "What was your household's total income before tax in the tax year the scheme looks at (2024-25, for 2026/27)?",
+        "What was your household's total income before tax in the 2024-25 tax year? Count your parents' income too, unless Student Finance NI classes you as an independent student. Then count your partner's. Schemes for 2026/27 look at 2024-25",
     ),
     yes_or_no(
         "has_disability_affecting_study",
@@ -220,7 +220,7 @@ _ALL = (
     ),
     yes_or_no(
         "household_long_term_welfare_payment",
-        "Did you or anyone in your household get a long-term social welfare payment in the year the scheme looks at (2025, for 2026/27)?",
+        "Did you or anyone in your household get a long-term social welfare payment in 2025? Schemes for 2026/27 look at 2025",
     ),
     from_college("college_in_fsd"),
     choice(

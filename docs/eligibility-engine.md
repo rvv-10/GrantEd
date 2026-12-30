@@ -117,6 +117,8 @@ Each manual node has a `kind`:
 | UNKNOWN with something `unanswered` | **More information needed**, naming the questions |
 | UNKNOWN with only `manual_checks` | **Potentially eligible**: the provider decides. If the answer would be no without an `exception`, "only if an exception applies" |
 | FALSE | **Didn't match**: named at the bottom of the results, with what didn't fit |
+| A no, but a euro less of income would change it | **Over the income limit** (`near_limit`): shown in full, with advice to ask the provider |
+| FALSE from the college alone | Left out, and only counted (`elsewhere`) |
 
 The engine returns the values. Choosing the group is the `assessment` module's job, because `discretionary` belongs to the scheme, not the rule. So does turning a missing fact about the college into a question ("which college?") or, if GrantEd doesn't hold the fact, into a check. Every result says it isn't an official decision.
 

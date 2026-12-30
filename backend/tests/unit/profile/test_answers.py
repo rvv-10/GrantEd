@@ -104,3 +104,21 @@ def test_a_wrong_answer_is_refused_and_never_becomes_unknown(answers: dict, prob
     with pytest.raises(ValidationError) as caught:
         Answers.model_validate(answers)
     assert [error["type"] for error in caught.value.errors()] == [problem]
+
+
+def test_a_question_names_the_year_that_the_newest_records_look_at() -> None:
+    """Income is from an earlier year than the course. New records must change the question too."""
+    files = (DOCUMENT.parents[1] / "research" / "schemes").glob("*/2???-??.yaml")
+    start = max(
+        int(path.stem[:4])
+        for path in files
+        if "field: household_income_" in path.read_text(encoding="utf-8")
+    )
+    this_year = f"Schemes for {start}/{start - 1999} look at"
+    welfare = FIELDS["household_long_term_welfare_payment"].question
+    for question in (FIELDS["household_income_eur"].question, welfare):
+        assert f" in {start - 1}? " in question
+        assert question.endswith(f"{this_year} {start - 1}")
+    tax_year = f"{start - 2}-{start - 2001}"
+    assert f" in the {tax_year} tax year? " in FIELDS["household_income_gbp"].question
+    assert FIELDS["household_income_gbp"].question.endswith(f"{this_year} {tax_year}")

@@ -511,6 +511,14 @@ rules:
                 source: SRC-SUSI-THRESH
                 locator: Full-time undergraduate table, 2026/27, Band 4 row
                 quote: "Band 4 Part Maintenance + Field trip element +100% tuition fees or 100% student contribution Threshold Reckonable income must be under €58,470"
+                note: >-
+                  SUSI doesn't count every payment as income. Child Benefit, for
+                  one, is left out. If you're only just over the limit, ask SUSI
+                  before you rule this out.
+                note_source:
+                  source: SRC-SUSI-INCOME
+                  locator: "What Income is not included in Reckonable Income?"
+                  quote: "Child Benefit, Community Benefit Education Bursary for the New Children's Hospital"
             - all:
                 - condition:
                     id: income_has_4_children
@@ -540,6 +548,14 @@ rules:
                     source: SRC-SUSI-THRESH
                     locator: Full-time undergraduate table, 2026/27, Band 4 row
                     quote: "Reckonable income must be under €64,080"
+                    note: >-
+                      SUSI doesn't count every payment as income. Child
+                      Benefit, for one, is left out. If you're only just over
+                      the limit, ask SUSI before you rule this out.
+                    note_source:
+                      source: SRC-SUSI-INCOME
+                      locator: "What Income is not included in Reckonable Income?"
+                      quote: "Child Benefit, Community Benefit Education Bursary for the New Children's Hospital"
             - all:
                 - condition:
                     id: income_has_8_children
@@ -569,3 +585,11 @@ rules:
                     source: SRC-SUSI-THRESH
                     locator: Full-time undergraduate table, 2026/27, Band 4 row
                     quote: "Reckonable income must be under €69,465"
+                    note: >-
+                      SUSI doesn't count every payment as income. Child
+                      Benefit, for one, is left out. If you're only just over
+                      the limit, ask SUSI before you rule this out.
+                    note_source:
+                      source: SRC-SUSI-INCOME
+                      locator: "What Income is not included in Reckonable Income?"
+                      quote: "Child Benefit, Community Benefit Education Bursary for the New Children's Hospital"

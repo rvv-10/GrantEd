@@ -255,6 +255,7 @@ def add_evidence(
 def read_institution(research: Research, institution: Row) -> None:
     funded = institution["publicly_funded"]
     website = institution["checklist"]["official_website"]
+    money = institution["checklist"]["student_finance_page"]
     research.add(
         "institutions",
         id=institution["id"],
@@ -264,6 +265,7 @@ def read_institution(research: Research, institution: Row) -> None:
         **with_reasons(  # each is a sourced answer, or a marker
             publicly_funded=funded["value"] if isinstance(funded, dict) else funded,
             official_website=website["url"] if isinstance(website, dict) else website,
+            money_page=money["url"] if isinstance(money, dict) else money,
         ),
     )
     answers = {True: "yes", False: "no", "unknown": "unknown"}

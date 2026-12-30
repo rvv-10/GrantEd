@@ -36,7 +36,7 @@ The API uses the same list in `backend/app/profile/fields.py`, and a test fails 
 | `parent_has_income_tax_liability` | boolean | `true`, `false` | Does the parent who pays your rent or fees pay Income Tax in Ireland? | RTC parent, TFR parent |
 | `dependent_children` | integer | 0 to 20 | How many dependent children are in your household? | SF, SM, 1916, TA, SPF, SPM |
 | `other_household_students` | integer | 0 to 20 | How many other people in your household are in full-time college or further education (or an approved part-time course) this year? | SF, SM, 1916, TA, SPF, SPM |
-| `household_income_eur` | money | `EUR` | What was your household's total income before tax in the year the scheme looks at (2025, for 2026/27)? | SF, SM, 1916, CNF, TA, SPF, SPM |
+| `household_income_eur` | money | `EUR` | What was your household's total income before tax in 2025? Leave out Child Benefit. If you were 23 or over when you started college and live away from your parents, count your own income and your partner's. Otherwise, count your own and your parents' or guardians'. Schemes for 2026/27 look at 2025 | SF, SM, 1916, CNF, TA, SPF, SPM |
 | `citizenship` | enum | `irish`, `uk`, `eu_eea_swiss`, `other` | What's your citizenship? If you have more than one, pick the first that applies | SF, SCL, SM, TFL, TFLF, NM, DSA, FSD, SPF, SPM, UV, DCU, MU, TCD |
 | `residence_last_5_years` | enum | `roi`, `uk_eu_eea_swiss`, `other` | In the 5 years before your course, where did you live for at least 3 of them? Pick the first one that's true | SF, SM, 1916, FSD, CNF, TA, SPF, SPM, UV, MU |
 | `course_on_susi_approved_list` | boolean | `true`, `false` | Are your course and college on SUSI's approved list? | SF, SM, SPF, SPM |
@@ -49,14 +49,14 @@ The API uses the same list in `backend/app/profile/fields.py`, and a test fails 
 | `student_tuition_fees_eur` | money | `EUR` | How much do you pay yourself in tuition fees and student contribution this tax year? Leave out levies and anything a grant, scholarship or employer paid, and count at most €7,000 a course | TFR student |
 | `parent_tuition_fees_eur` | money | `EUR` | How much does your parent pay in tuition fees and student contributions this tax year, for you and any other students? Leave out levies and anything a grant, scholarship or employer paid, and count at most €7,000 a course | TFR parent |
 | `age_at_course_start` | integer | 0 to 120 | How old were you on the first day of your course's first academic year? | NM |
-| `household_income_gbp` | money | `GBP` | What was your household's total income before tax in the tax year the scheme looks at (2024-25, for 2026/27)? | NM, QB |
+| `household_income_gbp` | money | `GBP` | What was your household's total income before tax in the 2024-25 tax year? Count your parents' income too, unless Student Finance NI classes you as an independent student. Then count your partner's. Schemes for 2026/27 look at 2024-25 | NM, QB |
 | `has_disability_affecting_study` | boolean | `true`, `false` | Do you have a disability, long-term health condition, mental-health condition or learning difficulty that affects your studies? You can skip this | DSA, FSD, MU, TCD, NUI |
 | `college_in_saf` | boolean | `true`, `false` | Not asked. Filled in from `institutions` when the student picks their college | SAF |
 | `course_nfq_level` | integer | 1 to 10 | What level is your course on the National Framework of Qualifications (NFQ)? An honours degree is 8 | SF, SM, SAF, 1916, FSD, SPF, SPM, SAA, MU, TUD, TCD, NUI |
 | `fee_status` | enum | `free_fees`, `eu`, `international` | What kind of tuition fees are you charged? | SAF, CNF, SAA, DCU, MU, TCD |
 | `college_in_1916` | boolean | `true`, `false` | Not asked. Filled in from `institutions` when the student picks their college | 1916 |
 | `first_time_in_higher_education` | boolean | `true`, `false` | Is your current course your first time in higher education? | SF, SM, 1916, TA |
-| `household_long_term_welfare_payment` | boolean | `true`, `false` | Did you or anyone in your household get a long-term social welfare payment in the year the scheme looks at (2025, for 2026/27)? | 1916 |
+| `household_long_term_welfare_payment` | boolean | `true`, `false` | Did you or anyone in your household get a long-term social welfare payment in 2025? Schemes for 2026/27 look at 2025 | 1916 |
 | `college_in_fsd` | boolean | `true`, `false` | Not asked. Filled in from `institutions` when the student picks their college | FSD |
 | `college` | enum | `dcu`, `maynooth`, `qub`, `tcd`, `tudublin`, `ucd`, `other` | Which college or university are you at, or starting at? | CNF, TA, QB, UFAF, SAA, DCU, MU, TUD, TCD, NUI |
 | `is_first_year` | boolean | `true`, `false` | Are you starting, or in, the first year of your course? | SF, SM, CNF, TA, UV, DCU, MU, TUD, TCD, NUI |
@@ -80,7 +80,7 @@ RTC = Rent Tax Credit. SCL = SFNI Student Contribution Loan. SF = SUSI fee grant
 - **More than one citizenship:** the form lists Irish first, then UK, then EU, EEA or Swiss. Every rule that accepts a later one accepts the earlier ones, so picking the first loses nothing.
 - **`landlord_relationship`** covers the parent's relatives too, because Revenue excludes a parent's claim if the landlord is related to either of them "in any way". If only the parent is related, the answer is `other_relative`.
 - **`money` is a band, not an exact figure** (ADR 0009). The form builds the bands from the limits in the recorded rules, after asking about children and other students, so no band straddles a limit. An exact figure is optional.
-- **`household_income_eur` is only as exact as the question.** SUSI counts *reckonable* income, which leaves out some payments, such as Child Benefit. Results close to a limit must say so.
+- **`household_income_eur` is only as exact as the question.** SUSI counts *reckonable* income, which leaves out some payments, such as Child Benefit. The question's hint follows SUSI's [applicant classes](https://www.susi.ie/eligibility-criteria/income/), the income rules' notes say what isn't counted, and a result just over a limit says to ask (`near_limit`).
 - **`has_disability_affecting_study` is sensitive.** It's only a yes or no, never which condition, the student can skip it, and like every answer it's never stored (ADR 0001). Skipping it gives UNKNOWN, so the scheme still shows as one to check. The owner agreed to it on 22 Dec 2026.
 - **`is_woman` is optional too.** Only UCD Think Again needs it, so ask it only when that scheme could still apply. Skipping it gives UNKNOWN. The owner agreed to it on 22 Dec 2026.
 

@@ -1,5 +1,6 @@
 # Higher-education providers and their research checklist (blueprint §6.3). Started on Day 4, 22 Dec 2026.
-# Shape: docs/database.md. The checklist is for research only and isn't loaded.
+# Shape: docs/database.md. The checklist is for research only,
+# except official_website and student_finance_page, which are loaded. The results link to the second.
 #
 # Each checklist item is either a missing-value marker (ADR 0004) or a mapping with `source`
 # (an id in sources.yaml) and an optional `note`. The page's URL lives in its source entry.

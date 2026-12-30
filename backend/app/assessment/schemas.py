@@ -45,6 +45,10 @@ class Result(BaseModel):
     group: Group
     discretionary: bool = Field(description="Places or funds are limited, so the provider decides")
     needs_exception: bool = Field(description="Only possible if one of the exceptions applies")
+    near_limit: bool = Field(
+        description="Only the income stands in the way, and the answer's lowest figure is the "
+        "first one over the limit"
+    )
     questions: list[str] = Field(description="Unanswered questions that could change the result")
     checks: list[Reason] = Field(description="What's left for the student to check elsewhere")
     met: list[Reason] = Field(description="Conditions that hold, and that the result rests on")
@@ -95,7 +99,16 @@ class NextQuestions(BaseModel):
     )
 
 
+class MoneyPage(BaseModel):
+    college: str
+    url: str
+
+
 class Assessment(BaseModel):
     notice: str = NOTICE
     as_of: date
+    money_page: MoneyPage | None = Field(description="Where their college helps with money")
+    elsewhere: int = Field(
+        description="How many schemes were left out because their college alone rules them out"
+    )
     results: list[Result]

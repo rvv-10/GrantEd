@@ -129,11 +129,46 @@ def test_an_unknown_college_is_a_check_and_not_a_question(client: TestClient) ->
 
 
 def test_one_no_is_not_matched_and_asks_nothing_more(client: TestClient) -> None:
-    result = assess(client, {"college": "qub"})["SCH-ROI-UCD-CNF"]
+    result = assess(client, {"study_mode": "part_time"})["SCH-ROI-UCD-CNF"]
     assert result["group"] == "not_matched"
     assert (result["questions"], result["checks"]) == ([], [])
-    assert [reason["id"] for reason in result["unmet"]] == ["at_ucd"]
+    assert [reason["id"] for reason in result["unmet"]] == ["full_time"]
     assert result["met"] == []
+
+
+def test_a_scheme_for_other_colleges_is_counted_and_left_out(client: TestClient) -> None:
+    everything = client.post(URL, json={"study_mode": "part_time"}).json()
+    at_queens = client.post(URL, json={"study_mode": "part_time", "college": "qub"}).json()
+    left_out = {r["scheme_id"] for r in everything["results"]} - {
+        r["scheme_id"] for r in at_queens["results"]
+    }
+    assert everything["elsewhere"] == 0 and "SCH-ROI-UCD-CNF" in left_out
+    assert at_queens["elsewhere"] == len(left_out)
+
+
+def test_a_student_is_pointed_to_their_own_college(client: TestClient) -> None:
+    page = client.post(URL, json={"college": "dcu"}).json()["money_page"]
+    assert page["college"] == "Dublin City University"
+    assert page["url"].startswith("https://www.dcu.ie/")
+    for answers in ({}, {"college": "other"}):
+        assert client.post(URL, json=answers).json()["money_page"] is None
+
+
+@pytest.mark.parametrize(
+    ("income", "near"),
+    [
+        ({"low": 0, "high": 58470}, False),  # under the limit
+        ({"low": 58470, "high": 60000}, True),  # the first band over it
+        ({"low": 60000, "high": None}, False),  # a band with another one in between
+    ],
+)
+def test_only_the_first_band_over_the_limit_is_near_it(
+    preview: TestClient, income: dict, near: bool
+) -> None:
+    grants = assess(preview, FIRST_YEAR | {"household_income_eur": income})
+    assert grants["SCH-ROI-SUSI-MAINT"]["near_limit"] is near
+    part_time = FIRST_YEAR | {"household_income_eur": income, "study_mode": "part_time"}
+    assert not assess(preview, part_time)["SCH-ROI-SUSI-MAINT"]["near_limit"]
 
 
 def test_a_wrong_answer_is_refused_with_the_reason(client: TestClient) -> None:
