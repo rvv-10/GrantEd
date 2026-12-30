@@ -79,7 +79,7 @@ A running API describes itself at `/docs`, where each request can be tried. The 
 3. **The route** asks for a read-only database session, the settings and today's date in Ireland, then calls the assessment service.
 4. **The service** gets the visible rules, the college facts and the sources from the repositories. No query contains an answer.
 5. **The engine** judges each rule tree: TRUE, FALSE or UNKNOWN, with a reason for every condition.
-6. **The service** turns that into a group, the questions still worth asking, and what's left to check with the provider.
+6. **The service** turns that into a group, a mark for each line of the rule, the questions still worth asking, and what's left to check with the provider.
 7. **The response** is sent and the answers are gone. Nothing was stored.
 
 ## How the next question is chosen

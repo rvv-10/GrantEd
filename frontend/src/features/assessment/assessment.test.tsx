@@ -538,6 +538,7 @@ const LOAN: SchemeDetail = {
   category: 'government_loan',
   benefit_type: 'loan',
   discretionary: false,
+  repayable: true,
   years: ['2026-27'],
   published: true,
   year_basis: 'academic_year',

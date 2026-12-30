@@ -1,12 +1,14 @@
 import { expect, test, type Page } from '@playwright/test'
 import {
   answer,
+  expectItFits,
   expectNoKnownProblems,
   FRESHER,
   isFinished,
   openAll,
   start,
   title,
+  withoutMotion,
 } from './steps.ts'
 
 const ucd = (page: Page) => page.getByRole('button', { name: /UCD/ })
@@ -52,6 +54,7 @@ test('a student answers every question and gets explained results', async ({ pag
 })
 
 test('a student who skips everything is told what’s missing, never yes or no', async ({ page }) => {
+  await withoutMotion(page)
   await start(page)
   while (!(await isFinished(page))) {
     const before = (await title(page).textContent()) ?? ''
@@ -69,6 +72,7 @@ test('a student who skips everything is told what’s missing, never yes or no',
 })
 
 test('changing an answer takes back what no longer applies', async ({ page }) => {
+  await withoutMotion(page)
   await start(page)
   while (!(await isFinished(page))) await answer(page, FRESHER)
   await page.getByRole('button', { name: /^Change: Which college/ }).click()
@@ -76,8 +80,10 @@ test('changing an answer takes back what no longer applies', async ({ page }) =>
   await expect(title(page)).not.toHaveText(/^Which college/)
   await page.getByRole('button', { name: 'See results so far' }).click()
   await expect(page).toHaveTitle('Your results so far | GrantEd')
-  await expect(page.getByRole('link', { name: /Queen's Bursary/ }).first()).toBeVisible()
+  await openAll(page) // it's under “didn't match”, with the reason
+  await expect(page.getByRole('link', { name: /Queen's Bursary/ })).not.toHaveCount(0)
   await expect(page.getByRole('link', { name: /^UCD/ })).toHaveCount(0)
+  await expectItFits(page)
 })
 
 test('the Back button and the skip link keep a student’s place', async ({ page }) => {

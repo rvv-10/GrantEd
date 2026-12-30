@@ -58,14 +58,6 @@
   grid-column: 1 / -1;
 }
 
-.later > :first-child:not(:last-child) {
-  grid-column: span 4;
-}
-
-.later > :last-child:not(:first-child) {
-  grid-column: span 8;
-}
-
 .later .cards,
 .closed {
   flex: 1;
@@ -98,7 +90,25 @@
   margin-top: 0.6rem;
 }
 
+@media (min-width: 46.01rem) {
+  .later > :first-child:not(:last-child) {
+    grid-column: span 5;
+  }
+
+  .later > :last-child:not(:first-child) {
+    grid-column: span 7;
+  }
+}
+
 @media (min-width: 64.01rem) {
+  .later > :first-child:not(:last-child) {
+    grid-column: span 4;
+  }
+
+  .later > :last-child:not(:first-child) {
+    grid-column: span 8;
+  }
+
   /* Two or three cards fill the row. */
   .cards:has(> :nth-child(3):last-child) {
     grid-template-columns: repeat(3, 1fr);
@@ -112,14 +122,6 @@
 @media (max-width: 64rem) {
   .cards {
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
-  }
-
-  .later > :first-child:not(:last-child) {
-    grid-column: span 5;
-  }
-
-  .later > :last-child:not(:first-child) {
-    grid-column: span 7;
   }
 
   .later .cards {
@@ -138,9 +140,5 @@
 
   .photo {
     left: 20%;
-  }
-
-  .later > section:nth-child(n) {
-    grid-column: 1 / -1;
   }
 }

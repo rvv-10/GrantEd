@@ -68,6 +68,9 @@ export async function start(page: Page) {
   await expect(title(page)).toHaveText(/^Which college/)
 }
 
+/** Skips the half second in which one page fades into the next, for tests with 40 questions. */
+export const withoutMotion = (page: Page) => page.emulateMedia({ reducedMotion: 'reduce' })
+
 /** Everything that's folded, at once, so it can be read and checked. */
 export async function openAll(page: Page) {
   await page
@@ -81,4 +84,15 @@ export async function expectNoKnownProblems(page: Page) {
   expect(violations.map(({ id, nodes }) => [id, nodes.map(({ target }) => target)])).toEqual([])
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
   expect(overflow, 'wider than the screen').toBeLessThanOrEqual(0)
+}
+
+/** On a small phone, a big screen and everything between, and then with text at 200%. */
+export async function expectItFits(page: Page) {
+  for (const width of [320, 390, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 })
+    await expectNoKnownProblems(page)
+  }
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.evaluate(() => (document.documentElement.style.fontSize = '32px'))
+  await expectNoKnownProblems(page)
 }

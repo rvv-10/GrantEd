@@ -172,6 +172,19 @@ Every condition is judged, but not every one explains the result. SUSI's rule ha
 
 If a student needs an exception, `unmet` is worked out as if no exception applied, so it names what they need the exception for. A test on every real rule removes the `unmet` conditions and checks that the "no" is gone.
 
+### One mark for each line
+
+A scheme's page has one line for each requirement, so the reply marks each one, in the same order (`lines`):
+
+| Mark | When |
+| --- | --- |
+| `yes` | The line is TRUE |
+| `no` | The line is FALSE |
+| `open` | UNKNOWN, and an answer would settle it |
+| `ask` | UNKNOWN, and only the provider or the college can settle it |
+
+The engine keeps the shape of the rule tree in its `outcome`, and the `assessment` module turns it into marks. The website matches them to the lines it shows, and never judges a rule.
+
 ## Errors
 
 | Problem | What happens |

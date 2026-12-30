@@ -213,7 +213,9 @@
   }
 
   .header {
-    grid-template-columns: 1fr auto;
+    display: flex;
+    flex-wrap: wrap; /* with very large text, the menu goes under the logo */
+    justify-content: space-between;
     padding-block: 0.5rem;
   }
 
@@ -222,7 +224,7 @@
   }
 
   .nav a {
-    padding-inline: 0.95rem;
+    padding-inline: min(0.95rem, 4.2vw); /* tighter with very large text */
   }
 
   .long {
@@ -257,12 +259,7 @@
   }
 }
 
-/* Very large text: the menu goes under the logo instead of off the screen. */
 @media (max-width: 18rem) {
-  .header {
-    grid-template-columns: 1fr;
-  }
-
   .nav a {
     white-space: normal;
   }
