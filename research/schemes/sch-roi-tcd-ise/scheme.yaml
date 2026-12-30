@@ -1,0 +1,20 @@
+# Permanent identity of the scheme (ADR 0002). Year-specific facts live in the version files.
+# Shape: docs/database.md.
+
+id: SCH-ROI-TCD-ISE
+name: Irish School of Ecumenics Trust Scholarships (Trinity)
+organisation: ORG-TCD
+jurisdiction: ROI
+category: scholarship
+benefit_type: scholarship
+discretionary: true
+year_basis: academic_year
+claimants: [student]
+official_url: https://www.tcd.ie/religion/postgraduate-scholarships/
+description: >-
+  €2,000 for one new full-time student on each of four master's courses in peace studies, conflict
+  resolution, social justice and interfaith relations.
+description_source:
+  source: SRC-TCD-RELIGION-PG
+  locator: Irish School of Ecumenics Trust Scholarships
+  quote: "The Irish School of Ecumenics Trust will make the following scholarships available"

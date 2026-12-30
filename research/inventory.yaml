@@ -1803,6 +1803,21 @@ schemes:
       Recorded 29 Dec (2026-27). Five awards on one page, in one record. The forms are Word files
       and were not read.
 
+  - id: SCH-ROI-TCD-ISE
+    name: Irish School of Ecumenics Trust Scholarships (Trinity)
+    jurisdiction: ROI
+    benefit_type: scholarship
+    category: scholarship
+    provider: Trinity College Dublin
+    applies_to: prospective
+    discretionary: true
+    priority: 139
+    primary_source: SRC-TCD-RELIGION-PG
+    triage_status: recorded
+    notes: >-
+      Recorded 30 Dec (2026-27), from the religion school's page. The Trust's own page only says that
+      scholarships exist.
+
   - id: SCH-ROI-TCD-MBA-MERIT
     name: Trinity MBA Merit Scholarship
     jurisdiction: ROI

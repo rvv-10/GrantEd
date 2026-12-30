@@ -13,7 +13,24 @@ valid_source:
   source: SRC-SUSI-LATE
   locator: Opening sentence
   quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
-verification_status: researching
+verification_status: verified
+verification:
+  verified_by: claude
+  verified_on: 2026-12-30
+  judgements:
+    - about: [valid dates]
+      decision: >-
+        Trinity doesn't give its year's first and last day, so these are SUSI's months for 2026/27.
+        They only decide which year the record is for.
+    - about: [closing dates]
+      decision: >-
+        The Calendar still gives 31 October for three of these funds. The guide for 2026/27 gives 11
+        January 2027 for one form that covers them all. It's newer and more exact, so the record
+        uses that.
+    - about: [financial_need]
+      decision: >-
+        The guide calls its income limits "guides, not hard barriers". So they're something to
+        check, and nobody is told no because of income.
 publication_status: unpublished
 questions: []
 

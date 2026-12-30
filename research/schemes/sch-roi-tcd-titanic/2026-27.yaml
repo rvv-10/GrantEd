@@ -12,7 +12,23 @@ valid_source:
   source: SRC-SUSI-LATE
   locator: Opening sentence
   quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
-verification_status: researching
+verification_status: verified
+verification:
+  verified_by: claude
+  verified_on: 2026-12-30
+  judgements:
+    - about: [valid dates]
+      decision: >-
+        Trinity doesn't give its year's first and last day, so these are SUSI's months for 2026/27.
+        They only decide which year the record is for.
+    - about: [closing dates]
+      decision: >-
+        The page gives Friday 27 November and no year. The ceremony is in January 2027, and 27
+        November is a Friday in 2026.
+    - about: [from_ni]
+      decision: >-
+        Trinity asks where a student lived before the course. GrantEd asks where they normally live
+        when they're not away studying, which is the same place for a first-year student.
 publication_status: unpublished
 questions: []
 

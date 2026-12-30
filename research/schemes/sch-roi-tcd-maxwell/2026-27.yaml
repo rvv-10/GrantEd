@@ -13,7 +13,23 @@ valid_source:
   source: SRC-SUSI-LATE
   locator: Opening sentence
   quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
-verification_status: researching
+verification_status: verified
+verification:
+  verified_by: claude
+  verified_on: 2026-12-30
+  judgements:
+    - about: [valid dates]
+      decision: >-
+        Trinity doesn't give its year's first and last day, so these are SUSI's months for 2026/27.
+        They only decide which year the record is for.
+    - about: [closing dates]
+      decision: >-
+        Creative arts gives 1 July 2026, law 30 June and religion 17 July. They're recorded apart,
+        and students are told to ask their own school.
+    - about: [law_conditions]
+      decision: >-
+        Only law's page asks for full-time study and no other award. So it's a check for law
+        students, and a part-time student isn't told no.
 publication_status: unpublished
 questions: []
 
@@ -39,9 +55,16 @@ application:
       source: SRC-TCD-LAW-PG
       locator: Constantia Maxwell Scholarship (for LL.M only)
       quote: "submit to law.postgraduate@tcd.ie by 30 June 2026"
+    - applies_to: Master's in religion, theology and peace studies that started in 2026/27
+      opens: not_stated
+      closes: 2026-07-17
+      basis: official
+      source: SRC-TCD-RELIGION-PG
+      locator: Constantia Maxwell Scholarship 2026-27
+      quote: "must submit a personal statement, no later than 17th July 2026"
   method: >-
-    Accept your offer by the date, and you're considered. Law has a form to email too. Ask your own
-    school, because dates can differ.
+    Accept your offer by the date, and you're considered. Law also has a form to email, and religion
+    asks for a personal statement. Ask your own school, because dates can differ.
   method_source:
     source: SRC-TCD-MAXWELL
     locator: Opening section
@@ -108,3 +131,13 @@ rules:
             source: SRC-TCD-MAXWELL
             locator: Eligibility
             quote: "applicants must hold and have officially accepted an offer of a place on one of these courses by 1 July 2026"
+        - manual:
+            id: law_conditions
+            kind: check
+            plain_english: >-
+              If your course is an LL.M. in law, you study full-time and hold no other grant or award.
+              Ask your own school if it has rules like these.
+            basis: official
+            source: SRC-TCD-LAW-PG
+            locator: Constantia Maxwell Scholarship (for LL.M only)
+            quote: "The holder must not be a simultaneous holder of other grants, or funding or other awards"
