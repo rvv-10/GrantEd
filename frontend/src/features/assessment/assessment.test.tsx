@@ -423,6 +423,8 @@ test('the finished answers are sent once, and the results are grouped', async ()
 
   screen.getByText('Moving there to study doesn’t count.')
 
+  screen.getByText('Moving there to study doesn’t count.')
+
   // Still nothing outside this tab's memory.
   expect(router.state.location).toMatchObject({ pathname: '/results', search: '', state: null })
   expect(localStorage).toHaveLength(0)
