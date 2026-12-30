@@ -23,6 +23,11 @@ verification:
       decision: >-
         Maynooth doesn't give its year's first and last day, so these are SUSI's months for 2026/27.
         They only decide which year the record is for.
+    - about: [subject_area]
+      decision: >-
+        The subject areas are GrantEd's own. Every area that the course could sensibly come under is
+        accepted, and only a clearly different one gets a no. A student whose course is a mix is
+        told to choose "Not sure". The exact course is still a separate check.
 publication_status: unpublished
 questions: []
 
@@ -113,6 +118,16 @@ rules:
             source: SRC-MU-PG-ECONOMICS
             locator: Edgeworth Graduate Student Scholarships
             quote: "those beginning the one-year MSc Economics Programme"
+        - condition:
+            id: subject_area
+            plain_english: You study economics or something close.
+            field: study_area
+            operator: in
+            value: [business, social]
+            basis: interpretation
+            source: SRC-MU-PG-ECONOMICS
+            locator: Edgeworth Graduate Student Scholarships
+            quote: "Two-year MSc Economics students (MU Apply Code: MHH70) and part-time MSc Economics students (MU ApplyCode: MHH53) who have excelled in the first year of their programme are also eligible to apply for the scholarship in their second year."
         - manual:
             id: msc_economics
             kind: check

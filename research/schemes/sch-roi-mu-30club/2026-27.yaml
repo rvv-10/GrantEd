@@ -26,6 +26,11 @@ verification:
       decision: >-
         The 30% Club says its scholarships are for women, and Maynooth's page doesn't. So it's a
         check, and a man isn't told no.
+    - about: [subject_area]
+      decision: >-
+        The subject areas are GrantEd's own. Every area that the course could sensibly come under is
+        accepted, and only a clearly different one gets a no. A student whose course is a mix is
+        told to choose "Not sure". The exact course is still a separate check.
 publication_status: unpublished
 questions: []
 
@@ -110,6 +115,16 @@ rules:
             source: SRC-DCU-30CLUB-GUIDE
             locator: Cover
             quote: "to better equip future female leaders"
+        - condition:
+            id: subject_area
+            plain_english: You study business, design or something close.
+            field: study_area
+            operator: in
+            value: [business, creative, engineering]
+            basis: interpretation
+            source: SRC-MU-PG-30CLUB
+            locator: Main text
+            quote: "1. MSc Strategy & Innovation 2. MSc Design Innovation 3. MSc Finance 4. MSc in Consumer Insights and Branding Strategy 5. Master of Business Administration (MBA)"
         - manual:
             id: listed_masters
             kind: check

@@ -24,6 +24,11 @@ verification:
     - about: [undergraduate]
       decision: >-
         GrantEd says no only to a postgraduate. The course is a level 8 bachelor's degree.
+    - about: [subject_area]
+      decision: >-
+        The subject areas are GrantEd's own. Every area that the course could sensibly come under is
+        accepted, and only a clearly different one gets a no. A student whose course is a mix is
+        told to choose "Not sure". The exact course is still a separate check.
 publication_status: unpublished
 questions: []
 
@@ -106,6 +111,16 @@ rules:
             source: SRC-TUDUBLIN-ENG-SCHOL
             locator: Sirus Awards
             quote: "NB - Students must be registered as a full-time student on TU825/3 (BEng (Hons) Building Engineering) by the start of the new academic year 2026-2027 in order to be eligible for interview."
+        - condition:
+            id: subject_area
+            plain_english: You study engineering or something close.
+            field: study_area
+            operator: equals
+            value: engineering
+            basis: interpretation
+            source: SRC-TUDUBLIN-ENG-SCHOL
+            locator: Sirus Awards
+            quote: "Students must be registered as a full-time student on TU825/3 (BEng (Hons) Building Engineering)"
         - manual:
             id: moving_to_tu825
             kind: check

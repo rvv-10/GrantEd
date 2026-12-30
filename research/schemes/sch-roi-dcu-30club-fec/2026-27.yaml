@@ -21,6 +21,11 @@ verification:
       decision: >-
         DCU doesn't give its year's first and last day, so these are SUSI's months for 2026/27. They
         only decide which year the record is for.
+    - about: [subject_area]
+      decision: >-
+        The subject areas are GrantEd's own. Every area that the course could sensibly come under is
+        accepted, and only a clearly different one gets a no. A student whose course is a mix is
+        told to choose "Not sure". The exact course is still a separate check.
 publication_status: unpublished
 questions: []
 
@@ -101,6 +106,16 @@ rules:
             source: SRC-DCU-FEC-AWARDS
             locator: 30% Scholarship Club
             quote: "by offering a scholarship to an eligible female."
+        - condition:
+            id: subject_area
+            plain_english: You study computing, engineering or something close.
+            field: study_area
+            operator: in
+            value: [computing, engineering]
+            basis: interpretation
+            source: SRC-DCU-30CLUB-GUIDE
+            locator: Faculty of Engineering and Computing Masters
+            quote: "MSc in Computing (with Major options) MEng in Mechanical and Manufacturing Engineering (with Major options) MEng in Electronic and Computer Engineering (with Major options)"
         - manual:
             id: right_masters
             kind: check

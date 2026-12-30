@@ -26,6 +26,11 @@ verification:
       decision: >-
         DCU doesn't say how to apply or how students are chosen. So the record says to ask, and
         nobody gets a firm yes.
+    - about: [subject_area]
+      decision: >-
+        The subject areas are GrantEd's own. Every area that the course could sensibly come under is
+        accepted, and only a clearly different one gets a no. A student whose course is a mix is
+        told to choose "Not sure". The exact course is still a separate check.
 publication_status: unpublished
 questions: []
 
@@ -102,6 +107,16 @@ rules:
             source: SRC-DCU-FEC-AWARDS
             locator: Fidelity Women in STEM Scholarship
             quote: "This scholarship supports women in second and third year pursuing an undergraduate degree"
+        - condition:
+            id: subject_area
+            plain_english: You study computing, data or something close.
+            field: study_area
+            operator: in
+            value: [business, computing, science]
+            basis: interpretation
+            source: SRC-DCU-FEC-AWARDS
+            locator: Fidelity Women in STEM Scholarship
+            quote: "in Computer Science, Computing for Business, or Data Science/Data Science and Artificial Intelligence at DCU."
         - manual:
             id: right_degree
             kind: check

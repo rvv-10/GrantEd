@@ -34,6 +34,11 @@ verification:
       decision: >-
         The overview page says 30 June 2027, and the scholarship's own page says 31 July. The record
         uses the earlier one, so nobody misses it, and gives both.
+    - about: [subject_area]
+      decision: >-
+        The subject areas are GrantEd's own. Every area that the course could sensibly come under is
+        accepted, and only a clearly different one gets a no. A student whose course is a mix is
+        told to choose "Not sure". The exact course is still a separate check.
 publication_status: unpublished
 questions: []
 
@@ -120,6 +125,16 @@ rules:
             source: SRC-TCD-MBA-MERIT
             locator: Terms and Conditions, Eligibility of Incoming Students
             quote: "Scholarships are awarded exclusively to incoming students before the commencement of their MBA programme."
+        - condition:
+            id: subject_area
+            plain_english: You study business or something close.
+            field: study_area
+            operator: equals
+            value: business
+            basis: interpretation
+            source: SRC-TCD-MBA-MERIT
+            locator: Terms and Conditions, Eligible Programmes
+            quote: "The scholarship is open to successful applicants who have secured admission to one of the following Trinity Business School programmes: Full-time MBA Executive MBA Flexible Executive MBA"
         - manual:
             id: mba_place
             kind: check

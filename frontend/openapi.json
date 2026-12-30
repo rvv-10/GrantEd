@@ -639,6 +639,24 @@
             "type": "boolean",
             "title": "Studies By Distance Learning",
             "description": "Do you study by distance learning?"
+          },
+          "study_area": {
+            "type": "string",
+            "enum": [
+              "arts",
+              "business",
+              "computing",
+              "creative",
+              "education",
+              "engineering",
+              "health",
+              "hospitality",
+              "law",
+              "science",
+              "social"
+            ],
+            "title": "Study Area",
+            "description": "What do you study, or plan to study? If your course mixes two of these, or none fits, choose “Not sure” so you don't miss anything"
           }
         },
         "additionalProperties": false,

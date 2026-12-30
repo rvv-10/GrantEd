@@ -24,6 +24,11 @@ verification:
     - about: [undergraduate]
       decision: >-
         GrantEd says no only to a postgraduate. Level 7 and level 8 degrees are undergraduate.
+    - about: [subject_area]
+      decision: >-
+        The subject areas are GrantEd's own. Every area that the course could sensibly come under is
+        accepted, and only a clearly different one gets a no. A student whose course is a mix is
+        told to choose "Not sure". The exact course is still a separate check.
 publication_status: unpublished
 questions: []
 
@@ -97,6 +102,16 @@ rules:
             locator: Rhomberg Sersa Rail Group Award
             quote: "An award for €5,000 is open for applications to students entering their final year in 2026/27 of a Civil Engineering degree course at TU Dublin (level 7 or level 8)."
             note: Level 7 and level 8 degrees are undergraduate.
+        - condition:
+            id: subject_area
+            plain_english: You study engineering or something close.
+            field: study_area
+            operator: equals
+            value: engineering
+            basis: interpretation
+            source: SRC-TUDUBLIN-ENG-SCHOL
+            locator: Rhomberg Sersa Rail Group Award
+            quote: "An award for €5,000 is open for applications to students entering their final year in 2026/27 of a Civil Engineering degree course at TU Dublin (level 7 or level 8)."
         - manual:
             id: final_year_civil
             kind: check

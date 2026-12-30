@@ -117,7 +117,7 @@ The owner asked for DCU, TU Dublin and Maynooth funding in v1.0, then approved a
   - [x] The three pages on Student Finance NI's fees-only loan (30 Dec). `SCH-NI-TFL` 2026-27 is verified again, with the new rule
   - [x] DCU, Maynooth, TU Dublin, NUI and SUSI's postgraduate grants: 165 pages (30 Dec). 71 records verified: 16, 27, 24, 2 and 2
   - [x] Trinity: 66 pages (30 Dec). 42 of its 43 records verified. The Reid award waits for an answer to Q-011
-- [ ] Ask what a student studies. Most of the new awards are for one subject, so "Could fit" is still too wide: a nursing student at TU Dublin sees engineering awards
+- [x] Ask what a student studies (30 Dec), because most of the new awards are for one subject. A nursing student at TU Dublin now has 15 schemes that could fit, not 27
 
 ### Audit fixes (owner's go-ahead, 30 Dec)
 
@@ -181,7 +181,8 @@ _None yet._
 
 ## Technical debt
 
-- With 130 records verified, the reply with the results is about 240 KB for a Trinity student, or 29 KB compressed (30 Dec). With no answers at all it's 486 KB, or 69 KB. Asking what a student studies should make it smaller.
+- With 130 records verified, the reply with the results is about 240 KB for a Trinity student, or 29 KB compressed (30 Dec). With no answers at all it's 486 KB, or 69 KB. Asking what a student studies barely changed it, because a scheme that doesn't match is sent too, with the reason.
+- CI's end-to-end tests take about 9 minutes and stop at 15. Most of that is opening every scheme's page, so it grows with each new record (30 Dec).
 - The website has been tested with one screen reader, Orca on Linux. NVDA, VoiceOver, TalkBack and a real phone are still to do before launch (Week 6).
 
 - Rent Tax Credit 2027 can't be verified yet: its application method is `not_researched`, because Revenue's claim page covers 2026 only. Re-check in January. The amounts are law, but Revenue's amount page hadn't been updated on 23 Dec.
@@ -191,6 +192,15 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-30 (what a student studies)
+- **Built** (implemented, tested, and looked at in a real browser): one new question, "What do you study, or plan to study?", with 11 broad areas. 66 awards at DCU, Maynooth, TU Dublin and Trinity now use it
+- **What changes for students:** at TU Dublin, an undergraduate in nursing has 15 schemes that could fit, not 27. At Trinity, an undergraduate in law has 26, not 34
+- **Decided:** the areas are broad, and each award accepts every area its courses could sensibly come under. So a no is given only when the subject is clearly different, and the exact course is still something to check
+- **Decided:** there's no "something else". A student whose course is a mix, or fits none, is told to choose "Not sure", so nothing is hidden from them
+- **Checked:** the areas are our own, so each verified record has a written judgement for them. The quotes are on the pages read today, and 19 of them had to be a different one, because the obvious quote didn't name the subject
+- **Learned:** why a wrong "no" is worse than one card too many, and how that decides how wide each area should be
+- **Next task:** the security review, once the owner says the security skill can be used
 
 ### 2026-12-30 (Trinity verified)
 - **Checked:** Trinity's 66 pages, more than 24 hours after the first read. None had changed, and every quote we rely on is still there

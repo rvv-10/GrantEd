@@ -21,6 +21,7 @@ from tests.unit.eligibility import (
     examples_dcu,
     examples_maynooth,
     examples_nui,
+    examples_subjects,
     examples_trinity,
     examples_tudublin,
 )
@@ -523,6 +524,7 @@ EXAMPLES: Examples = {
 
 for college in (examples_dcu, examples_maynooth, examples_nui, examples_trinity, examples_tudublin):
     EXAMPLES |= college.EXAMPLES
+EXAMPLES = examples_subjects.with_subjects(EXAMPLES)
 
 
 def judge(name: str, change: Profile) -> Evaluation:

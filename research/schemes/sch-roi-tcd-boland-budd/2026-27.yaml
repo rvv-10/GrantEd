@@ -25,6 +25,11 @@ verification:
       decision: >-
         GrantEd says no only to a postgraduate. The Calendar describes a four-year degree course
         that TAP students start.
+    - about: [subject_area]
+      decision: >-
+        The subject areas are GrantEd's own. Every area that the course could sensibly come under is
+        accepted, and only a clearly different one gets a no. A student whose course is a mix is
+        told to choose "Not sure". The exact course is still a separate check.
 publication_status: unpublished
 questions: []
 
@@ -102,6 +107,16 @@ rules:
             source: SRC-TCD-TAP-FINANCE
             locator: Opening section
             quote: "Trinity Access Programme students are those students who are currently enrolled in undergraduate courses and who have entered Trinity through one of the following alternative admissions routes"
+        - condition:
+            id: subject_area
+            plain_english: You study languages or something close.
+            field: study_area
+            operator: equals
+            value: arts
+            basis: interpretation
+            source: SRC-TCD-CAL-FINANCE
+            locator: Languages, Literatures and Cultural Studies, Ann Boland and Ann Budd Memorial Scholarship
+            quote: "a four year course in the School of Languages, Literatures and Cultural Studies"
         - manual:
             id: languages
             kind: check

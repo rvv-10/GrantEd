@@ -30,6 +30,11 @@ verification:
       decision: >-
         Only law's page asks for full-time study and no other award. So it's a check for law
         students, and a part-time student isn't told no.
+    - about: [subject_area]
+      decision: >-
+        The subject areas are GrantEd's own. Only the subjects that the page leaves out get a no. A
+        student whose course is a mix is told to choose "Not sure". The exact course is still a
+        separate check.
 publication_status: unpublished
 questions: []
 
@@ -121,6 +126,16 @@ rules:
             source: SRC-TCD-MAXWELL
             locator: Eligibility
             quote: "This scholarship is available to new entrants (EU and Non-EU) to any of our taught M.Phil. courses"
+        - condition:
+            id: subject_area
+            plain_english: You don't study engineering, science, medicine or another health subject.
+            field: study_area
+            operator: not_in
+            value: [engineering, health, science]
+            basis: interpretation
+            source: SRC-TCD-MAXWELL
+            locator: Eligibility
+            quote: "one taught postgraduate student in each school in the Faculty of Arts, Humanities and Social Sciences (FAHSS)"
         - manual:
             id: arts_course
             kind: check

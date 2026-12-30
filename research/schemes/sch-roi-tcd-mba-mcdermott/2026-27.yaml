@@ -33,6 +33,11 @@ verification:
       decision: >-
         The page says "resident in Ireland" and doesn't say if that takes in Northern Ireland. So
         it's a check, and nobody is told no because of it.
+    - about: [subject_area]
+      decision: >-
+        The subject areas are GrantEd's own. Every area that the course could sensibly come under is
+        accepted, and only a clearly different one gets a no. A student whose course is a mix is
+        told to choose "Not sure". The exact course is still a separate check.
 publication_status: unpublished
 questions: []
 
@@ -121,6 +126,16 @@ rules:
             locator: Opening section
             quote: "We are looking for proven entrepreneurs, social entrepreneurs and SME owners or managers who are resident in Ireland"
             note: The page doesn't say whether "Ireland" takes in Northern Ireland.
+        - condition:
+            id: subject_area
+            plain_english: You study business or something close.
+            field: study_area
+            operator: equals
+            value: business
+            basis: interpretation
+            source: SRC-TCD-MBA-MCDERMOTT
+            locator: Terms and Conditions, Eligible Programmes
+            quote: "The scholarship is open to successful applicants who have secured admission to one of the following Trinity Business School programmes: Full-time MBA Executive MBA Flexible Executive MBA"
         - manual:
             id: mba_place
             kind: check

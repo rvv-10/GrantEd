@@ -29,6 +29,11 @@ verification:
       decision: >-
         The page gives only the months, September and October 2026. No day is recorded, and the
         record says that it has closed.
+    - about: [subject_area]
+      decision: >-
+        The subject areas are GrantEd's own. Only the subjects that the page leaves out get a no. A
+        student whose course is a mix is told to choose "Not sure". The exact course is still a
+        separate check.
 publication_status: unpublished
 questions: []
 
@@ -135,6 +140,16 @@ rules:
             source: SRC-TCD-LAIDLAW
             locator: Eligibility Criteria
             quote: "Applicants must come from socio economic groups which are under-represented in higher education"
+        - condition:
+            id: subject_area
+            plain_english: You don't study medicine, nursing or another health subject.
+            field: study_area
+            operator: not_equals
+            value: health
+            basis: interpretation
+            source: SRC-TCD-LAIDLAW
+            locator: Eligibility Criteria
+            quote: "Students will be selected from STEM / Business / Law / Arts undergraduate courses and the Foundation Course. Health Science subjects are excluded."
         - manual:
             id: course
             kind: check

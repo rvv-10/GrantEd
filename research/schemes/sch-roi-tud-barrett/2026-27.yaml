@@ -26,6 +26,11 @@ verification:
       decision: >-
         The page says three students in one place and two in another. The record gives both, and the
         amount is the same either way.
+    - about: [subject_area]
+      decision: >-
+        The subject areas are GrantEd's own. Every area that the course could sensibly come under is
+        accepted, and only a clearly different one gets a no. A student whose course is a mix is
+        told to choose "Not sure". The exact course is still a separate check.
 publication_status: unpublished
 questions: []
 
@@ -95,6 +100,16 @@ rules:
             source: SRC-TUDUBLIN-ENG-SCHOL
             locator: The Seamus Barrett Scholarship
             quote: "who hail from “West of the River Shannon”."
+        - condition:
+            id: subject_area
+            plain_english: You study architecture, planning or something close.
+            field: study_area
+            operator: in
+            value: [engineering, science, social]
+            basis: interpretation
+            source: SRC-TUDUBLIN-ENG-SCHOL
+            locator: The Seamus Barrett Scholarship
+            quote: "TU835 Bachelor of Science (Hons) Environmental Planning and Management"
         - manual:
             id: on_a_listed_course
             kind: check

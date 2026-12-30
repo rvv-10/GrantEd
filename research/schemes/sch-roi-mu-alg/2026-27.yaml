@@ -22,6 +22,11 @@ verification:
       decision: >-
         Maynooth doesn't give its year's first and last day, so these are SUSI's months for 2026/27.
         They only decide which year the record is for.
+    - about: [subject_area]
+      decision: >-
+        The subject areas are GrantEd's own. Every area that the course could sensibly come under is
+        accepted, and only a clearly different one gets a no. A student whose course is a mix is
+        told to choose "Not sure". The exact course is still a separate check.
 publication_status: unpublished
 questions: []
 
@@ -143,6 +148,16 @@ rules:
             source: SRC-MU-LAW-ALG
             locator: Eligibility criteria, 1
             quote: "Be a registered Year 2 student"
+        - condition:
+            id: subject_area
+            plain_english: You study law or something close.
+            field: study_area
+            operator: equals
+            value: law
+            basis: interpretation
+            source: SRC-MU-LAW-SCHOL
+            locator: A&L Goodbody Scholarship and Bursaries in Law
+            quote: "Year 2 of any BCL programme or Year 2 of the LLB programme in 2026/27"
         - manual:
             id: second_year_law
             kind: check

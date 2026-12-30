@@ -21,6 +21,11 @@ verification:
       decision: >-
         Trinity doesn't give its year's first and last day, so these are SUSI's months for 2026/27.
         They only decide which year the record is for.
+    - about: [subject_area]
+      decision: >-
+        The subject areas are GrantEd's own. Only the subjects that the page leaves out get a no. A
+        student whose course is a mix is told to choose "Not sure". The exact course is still a
+        separate check.
 publication_status: unpublished
 questions: []
 
@@ -114,6 +119,16 @@ rules:
             source: SRC-TCD-EU-EXCELLENCE
             locator: Scholarship Eligibility
             quote: "Applicants must have an EU fee status, and their tuition fees must be billed at an EU rate."
+        - condition:
+            id: subject_area
+            plain_english: You don't study computing or engineering.
+            field: study_area
+            operator: not_in
+            value: [computing, engineering]
+            basis: interpretation
+            source: SRC-TCD-EU-EXCELLENCE
+            locator: Scholarship Eligibility
+            quote: "Business, engineering, natural sciences, and computer science and statistics courses are exempt from this scholarship programme."
         - manual:
             id: taught_course
             kind: check

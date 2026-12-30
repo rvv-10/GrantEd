@@ -26,6 +26,11 @@ verification:
       decision: >-
         Each award has its own form, and the forms weren't read. The page gives few rules, so
         students are told to check the form, and nobody gets a firm yes.
+    - about: [subject_area]
+      decision: >-
+        The subject areas are GrantEd's own. Every area that the course could sensibly come under is
+        accepted, and only a clearly different one gets a no. A student whose course is a mix is
+        told to choose "Not sure". The exact course is still a separate check.
 publication_status: unpublished
 questions: []
 
@@ -139,6 +144,16 @@ rules:
             source: SRC-TCD-LOYOLA
             locator: Loyola Trust Postgraduate Certificate Scholarship
             quote: "four (part-fee) Postgraduate Certificate scholarships of €1,000 each are available"
+        - condition:
+            id: subject_area
+            plain_english: You study theology or something close.
+            field: study_area
+            operator: equals
+            value: arts
+            basis: interpretation
+            source: SRC-TCD-LOYOLA
+            locator: Loyola Trust Scholarships
+            quote: "one must separately submit an application for the M.Phil. in Christian Theology"
         - manual:
             id: course
             kind: check

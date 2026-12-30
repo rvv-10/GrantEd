@@ -25,6 +25,11 @@ verification:
       decision: >-
         GrantEd says no only to a postgraduate. The same page calls the course a Bachelor of Science
         (Hons).
+    - about: [subject_area]
+      decision: >-
+        The subject areas are GrantEd's own. Every area that the course could sensibly come under is
+        accepted, and only a clearly different one gets a no. A student whose course is a mix is
+        told to choose "Not sure". The exact course is still a separate check.
 publication_status: unpublished
 questions: []
 
@@ -107,6 +112,16 @@ rules:
             source: SRC-TUDUBLIN-ENG-SCHOL
             locator: Linesight Scholarship
             quote: "The Scholarship, managed by TU Dublin Foundation, is open to all 1st year students on the below programme:"
+        - condition:
+            id: subject_area
+            plain_english: You study quantity surveying or something close.
+            field: study_area
+            operator: in
+            value: [business, engineering]
+            basis: interpretation
+            source: SRC-TUDUBLIN-ENG-SCHOL
+            locator: Linesight Scholarship
+            quote: "Quantity Surveying and Construction Economics (TU837)"
         - manual:
             id: on_the_course
             kind: check

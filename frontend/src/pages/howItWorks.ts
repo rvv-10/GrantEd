@@ -2,7 +2,7 @@
 export const ASKED = [
   {
     what: 'Your college and course',
-    why: 'Where you study, at what level, full-time or part-time, and whether it’s your first year.',
+    why: 'Where and what you study, at what level, full-time or part-time, and whether it’s your first year.',
   },
   {
     what: 'Where you normally live',

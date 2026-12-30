@@ -1,7 +1,7 @@
 """Made-up students for TU Dublin's own awards (see test_example_students.py).
 
-Most awards name a few courses, or a year other than the first. No question asks about those yet, so
-the records leave them as checks, and the examples test only what a student is asked.
+Most awards name a few courses, or a year other than the first. A student is asked
+only for a broad subject area (examples_subjects.py), so the records leave the rest as checks.
 """
 
 from app.eligibility.evaluate import Profile

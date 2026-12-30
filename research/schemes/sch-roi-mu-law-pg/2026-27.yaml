@@ -21,6 +21,11 @@ verification:
       decision: >-
         Maynooth doesn't give its year's first and last day, so these are SUSI's months for 2026/27.
         They only decide which year the record is for.
+    - about: [subject_area]
+      decision: >-
+        The subject areas are GrantEd's own. Every area that the course could sensibly come under is
+        accepted, and only a clearly different one gets a no. A student whose course is a mix is
+        told to choose "Not sure". The exact course is still a separate check.
 publication_status: unpublished
 questions: []
 
@@ -114,6 +119,16 @@ rules:
             source: SRC-MU-LAW-SCHOL
             locator: School of Law and Criminology Postgraduate Scholarship 2026-2027
             quote: "Be an incoming postgraduate student"
+        - condition:
+            id: subject_area
+            plain_english: You study law, criminology or something close.
+            field: study_area
+            operator: in
+            value: [law, social]
+            basis: interpretation
+            source: SRC-MU-LAW-SCHOL
+            locator: School of Law and Criminology Postgraduate Scholarship 2026-2027
+            quote: "LLM Global Legal Studies, LLM International Business Law, LLM International Justice, Dual LLM, MA Comparative Criminology and Criminal Justice"
         - manual:
             id: law_masters
             kind: check

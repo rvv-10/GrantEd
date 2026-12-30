@@ -10,6 +10,7 @@ export const FRESHER: [question: RegExp, answer: string][] = [
   [/^Where do you normally live/, 'Republic of Ireland'],
   [/citizenship/, 'Irish'],
   [/^In the 5 years before/, 'The Republic of Ireland'],
+  [/^What do you study/, 'Science or maths'],
   [/lead to\?/, 'A degree, such as a BA or BSc'],
   [/NFQ/, '8'],
   [/^How many years/, '4'],

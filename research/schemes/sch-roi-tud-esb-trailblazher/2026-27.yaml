@@ -26,6 +26,11 @@ verification:
       decision: >-
         GrantEd says no only to a postgraduate. Every course on the list is at level 8, and the
         award starts in first year.
+    - about: [subject_area]
+      decision: >-
+        The subject areas are GrantEd's own. Every area that the course could sensibly come under is
+        accepted, and only a clearly different one gets a no. A student whose course is a mix is
+        told to choose "Not sure". The exact course is still a separate check.
 publication_status: unpublished
 questions: []
 
@@ -122,6 +127,16 @@ rules:
             source: SRC-TUDUBLIN-ENG-SCHOL
             locator: ESB TrailblazHER Scholarship
             quote: "The Scholarship is open to female-identifying students in their first year of one of the following eligible Level 8 programmes:"
+        - condition:
+            id: subject_area
+            plain_english: You study engineering or something close.
+            field: study_area
+            operator: in
+            value: [computing, engineering]
+            basis: interpretation
+            source: SRC-TUDUBLIN-ENG-SCHOL
+            locator: ESB TrailblazHER Scholarship
+            quote: "one of the following eligible Level 8 programmes: Building Engineering (TU825)"
         - manual:
             id: on_a_listed_course
             kind: check

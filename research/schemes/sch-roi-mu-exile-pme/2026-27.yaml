@@ -28,6 +28,11 @@ verification:
         The page doesn't give a year for the course. It's the call for the applications that opened
         in December 2026, so the course starts in 2027. It's a check, so nobody is told no because
         of it.
+    - about: [subject_area]
+      decision: >-
+        The subject areas are GrantEd's own. Every area that the course could sensibly come under is
+        accepted, and only a clearly different one gets a no. A student whose course is a mix is
+        told to choose "Not sure". The exact course is still a separate check.
 publication_status: unpublished
 questions: []
 
@@ -122,6 +127,16 @@ rules:
             source: SRC-MU-PME-EXILE
             locator: Opening section
             quote: "Professional Master of Education (PME) two-year Level 9 full-time degree"
+        - condition:
+            id: subject_area
+            plain_english: You study teaching or something close.
+            field: study_area
+            operator: equals
+            value: education
+            basis: interpretation
+            source: SRC-MU-PME-EXILE
+            locator: Closing date
+            quote: "Maynooth University Excellence in Exile Professional Master of Education Scholarship"
         - manual:
             id: pme_in_2027
             kind: check

@@ -24,6 +24,11 @@ verification:
     - about: [best_results]
       decision: >-
         The page says that results decide it, but not exactly how. So it's a check.
+    - about: [subject_area]
+      decision: >-
+        The subject areas are GrantEd's own. Every area that the course could sensibly come under is
+        accepted, and only a clearly different one gets a no. A student whose course is a mix is
+        told to choose "Not sure". The exact course is still a separate check.
 publication_status: unpublished
 questions: []
 
@@ -81,6 +86,16 @@ rules:
             source: SRC-MU-SCHOL-UG
             locator: Maynooth University Music Scholarship for second year students
             quote: "Maynooth University Music Scholarship for second year students"
+        - condition:
+            id: subject_area
+            plain_english: You study music or something close.
+            field: study_area
+            operator: in
+            value: [arts, creative]
+            basis: interpretation
+            source: SRC-MU-SCHOL-UG
+            locator: Maynooth University Music Scholarship for second year students
+            quote: "This scholarship is for current Music students in MH103 and MH101"
         - manual:
             id: second_year_music
             kind: check

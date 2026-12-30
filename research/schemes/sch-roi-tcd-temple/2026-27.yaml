@@ -28,6 +28,11 @@ verification:
       decision: >-
         The Calendar says "in the region of €2,000". It's recorded as up to €2,000, and the note
         says that it could be a little more or less.
+    - about: [subject_area]
+      decision: >-
+        The subject areas are GrantEd's own. Every area that the course could sensibly come under is
+        accepted, and only a clearly different one gets a no. A student whose course is a mix is
+        told to choose "Not sure". The exact course is still a separate check.
 publication_status: unpublished
 questions: []
 
@@ -94,6 +99,16 @@ rules:
             locator: Medicine, Temple Scholarship
             quote: "a female medical student(s) from Ireland or the UK"
             note: GrantEd asks this as an optional question.
+        - condition:
+            id: subject_area
+            plain_english: You study medicine or something close.
+            field: study_area
+            operator: equals
+            value: health
+            basis: interpretation
+            source: SRC-TCD-CAL-FINANCE
+            locator: Medicine, Temple Scholarship
+            quote: "a female medical student(s) from Ireland or the UK who is in difficult financial circumstances to take up or continue their studies"
         - manual:
             id: medicine
             kind: check

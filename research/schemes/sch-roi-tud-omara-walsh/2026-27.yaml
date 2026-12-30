@@ -22,6 +22,11 @@ verification:
       decision: >-
         TU Dublin doesn't give its year's first and last day, so these are SUSI's months for
         2026/27. They only decide which year the record is for.
+    - about: [subject_area]
+      decision: >-
+        The subject areas are GrantEd's own. Every area that the course could sensibly come under is
+        accepted, and only a clearly different one gets a no. A student whose course is a mix is
+        told to choose "Not sure". The exact course is still a separate check.
 publication_status: unpublished
 questions: []
 
@@ -93,6 +98,16 @@ rules:
             source: SRC-TUDUBLIN-ARTS-SCHOL
             locator: The Eileen O’Mara Walsh Scholarship
             quote: "The Scholarship will support one student on one of the following 1-year Masters’ in Tourism Management programmes:"
+        - condition:
+            id: subject_area
+            plain_english: You study tourism or something close.
+            field: study_area
+            operator: in
+            value: [business, hospitality]
+            basis: interpretation
+            source: SRC-TUDUBLIN-ARTS-SCHOL
+            locator: The Eileen O’Mara Walsh Scholarship
+            quote: "one student on one of the following 1-year Masters’ in Tourism Management programmes"
         - manual:
             id: on_the_course
             kind: check

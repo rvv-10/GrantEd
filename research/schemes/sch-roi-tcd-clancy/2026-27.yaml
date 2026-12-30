@@ -28,6 +28,11 @@ verification:
       decision: >-
         It has to be taken up in 2026/27, by someone applying for the course. So a student already
         past first year gets a no.
+    - about: [subject_area]
+      decision: >-
+        The subject areas are GrantEd's own. Every area that the course could sensibly come under is
+        accepted, and only a clearly different one gets a no. A student whose course is a mix is
+        told to choose "Not sure". The exact course is still a separate check.
 publication_status: unpublished
 questions: []
 
@@ -127,6 +132,16 @@ rules:
             source: SRC-TCD-LOYOLA
             locator: The Bridget Clancy Scholarship
             quote: "This scholarship is for women who are Irish nationals."
+        - condition:
+            id: subject_area
+            plain_english: You study theology or something close.
+            field: study_area
+            operator: equals
+            value: arts
+            basis: interpretation
+            source: SRC-TCD-LOYOLA
+            locator: The Bridget Clancy Scholarship
+            quote: "Both full-time and part-time applicants to the M.Phil. in Christian Theology will be eligible."
         - manual:
             id: course
             kind: check
