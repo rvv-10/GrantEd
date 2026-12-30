@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { expectNoKnownProblems, title } from './steps.ts'
+import { expectNoKnownProblems, openAll, title } from './steps.ts'
 
 test('a student finds a scheme, reads its sources and can go and apply', async ({ page }) => {
   await page.goto('/schemes')
@@ -39,10 +39,18 @@ test('every scheme has a page that works', async ({ page, request }) => {
     await page.goto(`/schemes/${id}`)
     await expect(title(page)).toHaveText(name)
     // The official words are part of the page, so they're checked too.
-    await page
-      .locator('main details')
-      .evaluateAll((folds: HTMLDetailsElement[]) => folds.forEach((fold) => (fold.open = true)))
+    await openAll(page)
     await expectNoKnownProblems(page)
   }
   expect(errors).toEqual([])
+})
+
+test('on a phone, each group of schemes has the whole width', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/schemes')
+  const groups = page.locator('main section', { has: page.getByRole('heading', { level: 2 }) })
+  await expect(groups.first()).toBeVisible()
+  for (const group of await groups.all()) {
+    expect((await group.boundingBox())?.width).toBeGreaterThan(350)
+  }
 })

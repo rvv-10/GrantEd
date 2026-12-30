@@ -2,7 +2,7 @@
 
 The GrantEd website: React, TypeScript and Vite.
 
-**Status:** a home page and pages for errors and unknown addresses (Day 15), the questionnaire (Day 16), the results (Days 17 and 18), and the schemes with search, filters and a page each (Day 19). Reviewed on phones, by keyboard and with a screen reader (Day 20). The new design is on every page (30 Dec) except the results, which have its colours and type and get their new layout next. All tested. Not deployed.
+**Status:** a home page and pages for errors and unknown addresses (Day 15), the questionnaire (Day 16), the results (Days 17 and 18), and the schemes with search, filters and a page each (Day 19). Reviewed on phones, by keyboard and with a screen reader (Day 20). The new design is on every page (30 Dec). All tested. Not deployed.
 
 ## Run it
 
@@ -100,11 +100,12 @@ The owner approved it as a prototype on 30 Dec 2026, called "Panels in Ice, refi
 
 ## How the results are shown
 
-- **Four sections:** likely, potentially, more information needed, and "only if an exception applies". The last one is separate because a Dublin student would otherwise see Northern Irish loans among the real matches.
-- **Each card starts with** whether applications are open and what the scheme is worth. Then what's still to check, and the reasons with the official words behind them.
-- **Amounts are the recorded range,** never an estimate for this student.
-- **"Open" appears only if the recorded dates show it.** `words.ts` turns dates and amounts into words.
-- **Schemes that didn't match** are named at the bottom, with what didn't fit.
+- **What to act on comes first.** The heading counts it, and names three at most. Then the student's own calendar, and the same cards and groups as in All schemes. `found.ts` works out all of it from the API's reply.
+- **"Looks like a fit" or "Could fit".** The first needs every answer to agree. "6 of 7 matched" counts the lines of the rule, which come from the API with a mark each: the website never judges one.
+- **A scheme's own page says why.** After the questions, each line there says matched, not matched, for the provider or not answered. Below the count are the questions that would settle it.
+- **What isn't a match is still explained.** "Over the income limit" stays open, with advice to ask first. "Only if an exception applies" and "didn't match" are folded, with what didn't fit. Other colleges' awards are left out and only counted.
+- **"Open" appears only if the recorded dates show it,** and amounts are the recorded ones, never an estimate for this student.
+- **Nothing here is in the address,** not even the type. The filters are kept in the tab's memory, apart from the ones in All schemes.
 
 ## How the schemes are browsed
 

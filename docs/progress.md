@@ -133,11 +133,11 @@ A read-only audit looked at the site as a real student would. The owner answered
 - [x] Approved by the owner on 30 Dec, as the baseline from now on: ["Panels in Ice, refined"](https://claude.ai/artifact/T7S22KTTKjAZoX2ufBiMKr) (a private prototype). A later change touches only what the owner names. Layout, colours, type, photos, panels, spacing, effects, components and phone layout stay as they are
 - [x] Landing-page wording made more student-focused, in five short lines (30 Dec, prototype only)
 - [x] A round of ten refinements from the owner: more space, a flat picture edge, a How it works page, a steady calendar and a Type filter (30 Dec, prototype only)
-- [ ] Built into the app, in four parts:
+- [x] Built into the app, in four parts:
   - [x] The foundation (colours, type, panels, header and footer), the home page and How it works (30 Dec)
   - [x] The questions (30 Dec)
   - [x] The list of schemes, and a scheme's page (30 Dec)
-  - [ ] The results
+  - [x] The results, and a scheme's page after the questions (30 Dec)
 
 ## Status by component
 
@@ -147,7 +147,7 @@ A read-only audit looked at the site as a real student would. The owner answered
 | Data model | Implemented and tested (Days 9–10): 12 tables, two migrations that can be undone, and a loader that fills them from `research/` |
 | Eligibility engine | Implemented and tested (Day 11): rule models, operators, money bands and `evaluate`, checked against all 135 recorded rule trees, each with its own example students (Day 36) |
 | API | Implemented and tested: health check (Day 8), `POST /api/v1/eligibility/evaluate` (Day 12), `GET /api/v1/schemes` and `/schemes/{id}` (Day 13), `POST /api/v1/eligibility/questions` (Day 16), and `GET /api/v1/admin/review` (Days 31–32). Read-only, with no answer in any log or query |
-| Frontend | Home page and error pages (Day 15), the questionnaire (Day 16), the results, with reasons, deadlines, amounts and sources (Days 17–18), and the schemes, with search, filters and a page each (Day 19). Reviewed for phones, keyboard and screen readers (Day 20). Implemented and tested, also end to end in a real browser (Day 21). The new design is on every page except the results, which have its colours and type (30 Dec) |
+| Frontend | Home page and error pages (Day 15), the questionnaire (Day 16), the results, with reasons, deadlines, amounts and sources (Days 17–18), and the schemes, with search, filters and a page each (Day 19). Reviewed for phones, keyboard and screen readers (Day 20). Implemented and tested, also end to end in a real browser (Day 21). The new design is on every page (30 Dec) |
 | Source checker | Implemented and tested, and run once by hand against the 94 pages it can read (29 Dec). The first run on GitHub opened [issue 61](https://github.com/rvv-10/GrantEd/issues/61), with the same three pages |
 | Deployment | Containers implemented and tested, and run by CI (Day 22). The server's scripts are implemented and tested on containers and a pretend AWS. Nothing is on the real one |
 
@@ -178,7 +178,7 @@ _None yet._
 
 ## Technical debt
 
-- **For the redesign:** once the new records are verified, a typical student sees about 80 of 92 results under "didn't match", nearly all of them awards at other colleges, and the reply grows from about 100 KB to 280 KB. Those need to be left out or folded away. Tried on 29 Dec with every record marked verified in a throwaway database. The questions hardly grow (undergraduates still get about 36, postgraduates 31 instead of 25), and each reply took under a quarter of a second.
+- Once the new records are verified, the reply with the results grows from about 100 KB to 280 KB. Tried on 29 Dec with every record marked verified in a throwaway database, before other colleges' awards were left out, so it should be measured again. The questions hardly grow (undergraduates still get about 36, postgraduates 31 instead of 25), and each reply took under a quarter of a second.
 - The website has been tested with one screen reader, Orca on Linux. NVDA, VoiceOver, TalkBack and a real phone are still to do before launch (Week 6).
 
 - Rent Tax Credit 2027 can't be verified yet: its application method is `not_researched`, because Revenue's claim page covers 2026 only. Re-check in January. The amounts are law, but Revenue's amount page hadn't been updated on 23 Dec.
@@ -188,6 +188,18 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-30 (the new design, part 4: the results)
+- **Built** (implemented, tested, and compared with the prototype side by side). The approved design is now on every page:
+  - The results open with what to act on now, then the student's own year, then the schemes as cards, with the same groups and filters as in the list
+  - Each card says "Looks like a fit" or "Could fit", and how much of the rule matched
+  - After the questions, a scheme's page marks every requirement, and links to the questions that would settle it
+- **Decided:** the prototype worked out those marks in the browser. In the app they come from the API, one for each line of the rule, because only the engine may judge
+- **Decided:** a student who skipped questions reads "could fit so far", never "to act on now". The calendar shows eight schemes at most
+- **Bug found in part 3, and fixed:** on a phone, "Opening soon" and "Closed this year" were squeezed side by side in the list of schemes. The phone rule was there, but a more specific one beat it. A test now measures it
+- **Found by a wider test:** with text at 200%, the menu ran off the screen once "Results" was in it. Fixed
+- **Not tested:** Safari, Firefox or a real phone
+- **Learned:** why "nothing runs off the screen" isn't the same as "it can be read"
 
 ### 2026-12-30 (the new design, part 3: the schemes)
 - **Built** (implemented, tested, and compared with the prototype side by side):

@@ -52,15 +52,6 @@
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
-
-  /* The names the pages that still have the old look use. They go when those pages do. */
-  --ink-soft: #456570;
-  --paper: #ffffff;
-  --wash: #eaf3f5;
-  --line-strong: #6b8b95;
-  --pen: var(--petrol);
-  --pen-dark: #063642;
-  --marker: #9fd6e3;
 }
 
 @media (max-width: 46rem) {

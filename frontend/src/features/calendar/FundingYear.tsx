@@ -62,7 +62,7 @@ export function FundingYear({ title, schemes, surface, narrow, className }: Prop
         </>
       )}
       {undated.length > 0 && (
-        <div className={styles.undated}>
+        <div className={`${styles.undated} ${thisYear.length === 0 ? styles.only : ''}`}>
           <p className="muted">No fixed date</p>
           <ul role="list">
             {undated

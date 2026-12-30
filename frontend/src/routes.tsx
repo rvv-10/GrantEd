@@ -54,11 +54,10 @@ export const routes: RouteObject[] = [
             loader: ({ params, request }) => readScheme(params.id ?? '', request.signal),
             Component: SchemePage,
           },
+          { path: '/results', Component: ResultsPage }, // the assessment has already fetched them
           {
-            // These pages don't have the new design yet, so they share one panel.
-            Component: Sheet,
+            Component: Sheet, // one plain panel. Only the owner sees it
             children: [
-              { path: '/results', Component: ResultsPage }, // the assessment has already fetched them
               {
                 path: '/admin',
                 loader: ({ request }) => readReview(request.signal),

@@ -1,5 +1,15 @@
 import { expect, test, type Page } from '@playwright/test'
-import { answer, expectNoKnownProblems, FRESHER, isFinished, title, start } from './steps.ts'
+import {
+  answer,
+  expectItFits,
+  expectNoKnownProblems,
+  FRESHER,
+  isFinished,
+  openAll,
+  start,
+  title,
+  withoutMotion,
+} from './steps.ts'
 
 const ucd = (page: Page) => page.getByRole('button', { name: /UCD/ })
 
@@ -12,16 +22,24 @@ test('a student answers every question and gets explained results', async ({ pag
   await expectNoKnownProblems(page)
 
   await page.getByRole('button', { name: 'See my results' }).click()
-  await expect(title(page)).toHaveText('Your results')
-  const closed = page.getByRole('region', { name: /^Fits you, but closed/ }) // since 5 November 2026
-  const grant = closed.getByRole('article', { name: 'SUSI maintenance grant (undergraduate)' })
-  await grant.getByText(/^What fits/).click()
-  await expect(grant.getByText('You study full-time.')).toBeVisible()
-  await expect(grant.getByRole('link', { name: /^SUSI/ }).first()).toHaveAttribute(
+  await expect(page).toHaveTitle('Your results | GrantEd')
+  await expect(title(page)).toBeFocused()
+  await expect(page.getByRole('link', { name: /Queen's Bursary/ })).toHaveCount(0)
+  // Everything on the page, folded or not, is checked and fits the screen.
+  await openAll(page)
+  await expectNoKnownProblems(page)
+
+  const closed = page.locator('section', {
+    has: page.getByRole('heading', { name: 'Closed this year' }), // since 5 November 2026
+  })
+  await closed.getByRole('link', { name: 'SUSI maintenance grant (undergraduate)' }).click()
+  await expect(title(page)).toHaveText('SUSI maintenance grant (undergraduate)')
+  await expect(page.getByText(/^\d+ matched$/)).toBeVisible()
+  await page.getByText('You study full-time.').click()
+  await expect(page.getByRole('main').getByRole('link', { name: /SUSI/ }).first()).toHaveAttribute(
     'href',
     /^https:\/\/www\.susi\.ie\//,
   )
-  await expect(page.getByRole('article', { name: /Queen's Bursary/ })).toHaveCount(0)
   await expectNoKnownProblems(page)
 
   // ADR 0001: no answer is kept anywhere but the tab's memory.
@@ -29,11 +47,14 @@ test('a student answers every question and gets explained results', async ({ pag
   const kept = await page.evaluate(() => [localStorage.length, document.cookie])
   expect(kept).toEqual([0, ''])
   expect(await page.evaluate(() => JSON.stringify(history.state))).not.toMatch(/ucd|irish|income/i)
+  await page.getByRole('link', { name: 'My results' }).first().click()
+  await expect(page).toHaveTitle('Your results | GrantEd')
   await page.reload()
   await expect(title(page)).toHaveText('No results to show yet')
 })
 
 test('a student who skips everything is told what’s missing, never yes or no', async ({ page }) => {
+  await withoutMotion(page)
   await start(page)
   while (!(await isFinished(page))) {
     const before = (await title(page).textContent()) ?? ''
@@ -41,21 +62,28 @@ test('a student who skips everything is told what’s missing, never yes or no',
     await expect(title(page)).not.toHaveText(before)
   }
   await page.getByRole('button', { name: 'See my results' }).click()
-  await expect(page.getByRole('heading', { level: 2 })).toHaveText([
-    /^More information needed/,
-    'Stuck? Ask your college',
-  ])
-  await expect(page.getByText('Questions that would settle it').first()).toBeVisible()
+  await expect(title(page)).toHaveText(/could fit so far$/)
+  await expect(page.getByText(/looks like a fit|didn’t match/i)).toHaveCount(0)
+  await expect(page.getByText(/^0 of \d+ matched$/).first()).toBeVisible()
+  await page.getByRole('main').getByRole('link', { name: 'Rent Tax Credit' }).last().click()
+  const question = page.getByRole('link', { name: /pays your rent/ }).first()
+  await question.click()
+  await expect(title(page)).toHaveText(/pays your rent/)
 })
 
 test('changing an answer takes back what no longer applies', async ({ page }) => {
+  await withoutMotion(page)
   await start(page)
   while (!(await isFinished(page))) await answer(page, FRESHER)
   await page.getByRole('button', { name: /^Change: Which college/ }).click()
   await page.getByRole('button', { name: "Queen's University Belfast" }).click()
   await expect(title(page)).not.toHaveText(/^Which college/)
   await page.getByRole('button', { name: 'See results so far' }).click()
-  await expect(page.getByRole('article', { name: /^UCD/ })).toHaveCount(0)
+  await expect(page).toHaveTitle('Your results so far | GrantEd')
+  await openAll(page) // it's under “didn't match”, with the reason
+  await expect(page.getByRole('link', { name: /Queen's Bursary/ })).not.toHaveCount(0)
+  await expect(page.getByRole('link', { name: /^UCD/ })).toHaveCount(0)
+  await expectItFits(page)
 })
 
 test('the Back button and the skip link keep a student’s place', async ({ page }) => {

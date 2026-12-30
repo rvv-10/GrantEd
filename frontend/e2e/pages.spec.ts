@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { expectNoKnownProblems, title } from './steps.ts'
+import { expectItFits, title } from './steps.ts'
 
 const PAGES = [
   '/',
@@ -16,13 +16,7 @@ for (const path of PAGES) {
     page.on('console', (message) => message.type() === 'error' && errors.push(message.text()))
     await page.goto(path)
     await expect(title(page)).toBeVisible()
-    for (const width of [320, 390, 768, 1024, 1440]) {
-      await page.setViewportSize({ width, height: 900 })
-      await expectNoKnownProblems(page)
-    }
-    await page.setViewportSize({ width: 390, height: 844 })
-    await page.evaluate(() => (document.documentElement.style.fontSize = '32px'))
-    await expectNoKnownProblems(page)
+    await expectItFits(page)
     expect(errors).toEqual([])
   })
 }

@@ -1,14 +1,13 @@
 import { expect, test } from 'vitest'
 import type { Amount, Window } from './services/api'
 import {
-  deadline,
+  amountWords,
   headline,
   howItWorks,
   money,
   smallPrint,
   standing,
   windowWords,
-  worth,
 } from './words'
 
 const WINDOW: Window = {
@@ -38,15 +37,6 @@ test.each<[string, Window]>([
   expect(windowWords(window)).toBe(words)
 })
 
-test('several windows are summed up without picking one for the student', () => {
-  const later: Window = { ...WINDOW, closes_on: '2027-01-01' }
-  expect(deadline([WINDOW, WINDOW])).toBe('Open until 5 November 2026')
-  expect(deadline([WINDOW, later])).toBe('Open. The next closing date is 5 November 2026')
-  expect(deadline([closed, unknown])).toBe('The dates depend on your situation')
-  expect(deadline([closed, { ...closed, closes_on: '2026-10-01' }])).toBe('Closed')
-  expect(deadline([])).toBe('We couldn’t confirm the dates: ask the provider')
-})
-
 const AMOUNT: Amount = {
   component: 'grant',
   amount: '5000.00',
@@ -61,19 +51,13 @@ const AMOUNT: Amount = {
 }
 const loan: Amount = { ...AMOUNT, amount: '11750.00', amount_type: 'up_to', benefit_type: 'loan' }
 
-test.each<[string | null, Amount[]]>([
-  [null, []],
-  ['€5,000 a year', [AMOUNT]],
-  ['Up to €11,750 a year, as a loan', [loan]],
-  [
-    '€627.55 to €5,000 a year, depending on your situation',
-    [AMOUNT, { ...AMOUNT, amount: '627.55' }],
-  ],
-  ['Up to €11,750 a year, some of it a loan, depending on your situation', [AMOUNT, loan]],
-  ['€1,000 a tax year', [{ ...AMOUNT, amount: '1000.00', frequency: 'per_tax_year' }]],
-  ['€1,000 in total', [{ ...AMOUNT, amount: '1000.00', frequency: 'one_off' }]],
-])('amounts read “%s”', (words, amounts) => {
-  expect(worth(amounts)).toBe(words)
+test.each<[string, Amount]>([
+  ['€5,000 a year', AMOUNT],
+  ['Up to €11,750 a year', loan],
+  ['€1,000 a tax year', { ...AMOUNT, amount: '1000.00', frequency: 'per_tax_year' }],
+  ['€1,000 in total', { ...AMOUNT, amount: '1000.00', frequency: 'one_off' }],
+])('an amount reads “%s”', (words, amount) => {
+  expect(amountWords(amount)).toBe(words)
 })
 
 test('money keeps its cents and its currency', () => {

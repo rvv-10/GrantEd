@@ -42,8 +42,18 @@ class Explanation:
 
 
 @dataclass(frozen=True)
+class Outcome:
+    """How one node came out. The nodes keep the shape of the rule."""
+
+    result: Truth
+    missing: tuple[str, ...]  # fields whose answer could still change this node
+    items: tuple["Outcome", ...] = ()
+
+
+@dataclass(frozen=True)
 class Evaluation:
     result: Truth
+    outcome: Outcome  # the whole rule, node by node
     explanations: tuple[Explanation, ...]  # every requirement, in the rule's order
     unanswered: tuple[str, ...]  # fields whose answer could still change the result
     manual_checks: tuple[Explanation, ...]  # checks by someone else that could still change it
@@ -79,6 +89,7 @@ def evaluate(profile: Profile, rule: Node, as_of: date) -> Evaluation:
     behind_no = _conditions_behind(no_exceptions) if needs_exception else behind
     return Evaluation(
         result=judged.result,
+        outcome=_outline(judged),
         explanations=explanations,
         unanswered=tuple(dict.fromkeys(unanswered)),  # each field once, in the rule's order
         manual_checks=tuple(e for e in still_open if e.kind != "condition"),
@@ -99,6 +110,11 @@ def _missing(judged: _Judged) -> Iterator[str]:
         yield from judged.missing
         for child in judged.children:
             yield from _missing(child)
+
+
+def _outline(judged: _Judged) -> Outcome:
+    missing = tuple(dict.fromkeys(_missing(judged)))
+    return Outcome(judged.result, missing, tuple(map(_outline, judged.children)))
 
 
 def fields_used(rule: Node) -> set[str]:

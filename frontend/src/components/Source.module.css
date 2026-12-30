@@ -7,9 +7,9 @@
 .quote {
   margin-block: var(--space-1);
   padding-left: var(--space-3);
-  border-left: 3px solid var(--marker);
+  border-left: 3px solid #9fd6e3;
 }
 
 .source {
-  color: var(--ink-soft);
+  color: var(--muted);
 }

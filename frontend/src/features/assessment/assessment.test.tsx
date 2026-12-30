@@ -7,7 +7,9 @@ import type {
   NextQuestions,
   Question,
   Reason,
+  Requirement,
   Result,
+  SchemeDetail,
 } from '../../services/api'
 import { heading, network, open } from '../../testing'
 
@@ -93,6 +95,10 @@ const RESULT: Result = {
   checks: [],
   met: [],
   unmet: [],
+  lines: [
+    { mark: 'yes', lines: [] },
+    { mark: 'ask', lines: [] },
+  ],
   description: 'Help with everyday costs.',
   provider: 'Provider A',
   category: 'hardship',
@@ -433,31 +439,37 @@ test('with nothing published, it says so', async () => {
 
 // --- Results -------------------------------------------------------------------------------------
 
-test('the finished answers are sent once, and the results are grouped', async () => {
+/** The page's title says whose page it is. Its big words say what to do. */
+async function results(words: string, title = 'Your results') {
+  const found = await heading(words)
+  await waitFor(() => expect(document.title).toBe(`${title} | GrantEd`))
+  return found
+}
+
+test('the finished answers are sent once, and what to act on comes first', async () => {
   const { user, router } = await finish()
   const answers = sent().at(-1)
   await user.click(click('See my results'))
-  const title = await heading('Your results')
+  const title = await results('One to act on now')
   await waitFor(() => expect(document.activeElement).toBe(title))
   expect(network.mock.calls.at(-1)?.[0]).toBe('/api/v1/eligibility/evaluate')
   expect(sent().at(-1)).toEqual(answers)
 
-  screen.getByText((words) => words.startsWith(RESULTS.notice))
   const sections = screen.getAllByRole('heading', { level: 2 }).map((item) => item.textContent)
   expect(sections).toEqual([
-    'Likely eligible (1)',
-    'Fits you, but closed (1)',
-    'More information needed (1)',
-    'Only if an exception applies (1)',
-    'Didn’t match',
+    'Your year',
+    'Available now',
+    'Closed this year',
     'Stuck? Ask your college',
   ])
+  const top = within(title.parentElement!)
+  expect(top.getAllByRole('listitem').map((item) => item.textContent)).toEqual([
+    'Fund AAsk your college. It has the datesYour college decides', // Loan C still has a question
+  ])
   screen.getByText(/^We left out 2 schemes that are only for\s+students at other colleges/)
-  screen.getByRole('link', { name: /^College A’s page on money/ })
-
-  screen.getByText('Moving there to study doesn’t count.')
-
-  screen.getByText('Moving there to study doesn’t count.')
+  screen.getByText(/This is guidance, not an official decision\. Worked out on 25 December 2026/)
+  const college = screen.getByRole('link', { name: /^College A’s page on money/ })
+  expect(college.getAttribute('target')).toBe('_blank') // the results are only in this tab
 
   // Still nothing outside this tab's memory.
   expect(router.state.location).toMatchObject({ pathname: '/results', search: '', state: null })
@@ -465,45 +477,147 @@ test('the finished answers are sent once, and the results are grouped', async ()
   expect(sessionStorage).toHaveLength(0)
 })
 
-test('a card says if it’s still open, why it’s there and what’s left to check', async () => {
+test('a card says how well a scheme fits, and how much of it', async () => {
   const { user } = await finish()
   await user.click(click('See my results'))
-  await heading('Your results')
-
-  const grant = within(screen.getByRole('article', { name: 'Grant E' }))
-  grant.getByText('Provider A. Hardship fund, 2026-27')
-  grant.getByText('Closed on 5 November 2026', { selector: 'dd strong' })
-  grant.getByText(/still apply late/)
-  grant.getByText('Your college decides how much.')
-  grant.getByRole('heading', { name: 'Still to check' })
-  grant.getByText(/The college decides/)
-  grant.getByText(/how GrantEd reads the page/)
-  grant.getByText('Full-time students can apply.')
-  expect(grant.getAllByRole('link', { name: /^Provider A: who can apply/ })).toHaveLength(2)
-  grant.getByText(/checked this against the official pages on\s+25 December 2026/)
-  const apply = grant.getByRole('link', { name: /^Where to apply for Grant E/ })
-  expect(apply.getAttribute('target')).toBe('_blank') // the results are only in this tab
-  expect(apply.getAttribute('href')).toBe('https://example.org/a/apply')
-
-  await user.click(screen.getByText('See Credit B')) // folded, because it's a long shot
-  const credit = within(screen.getByRole('article', { name: 'Credit B' }))
-  credit.getByText(/claimed by your parent/)
-  credit.getByText(/comes off an Income Tax bill/)
-  credit.getByRole('heading', { name: 'What doesn’t fit' })
-  credit.getByText('You live in Northern Ireland.')
-  credit.getByRole('heading', { name: 'Exceptions that might apply' })
+  await results('One to act on now')
+  const card = (name: string) =>
+    screen.getByRole('button', { name: `Save ${name}` }).closest('li')?.textContent
+  expect(card('Fund A')).toContain('Looks like a fit1 of 2 matched')
+  expect(card('Loan C')).toContain('Could fit1 of 2 matched')
+  expect(card('Grant E')).toContain('Closed 5 November')
 })
 
-test('a scheme that didn’t match says why, unless a parent can claim it', async () => {
+test('what doesn’t fit says why, with exceptions apart and a parent’s claim first', async () => {
   const { user } = await finish()
   await user.click(click('See my results'))
-  await screen.findByText('See why this one didn’t match')
-  screen.getByText('Bursary D')
-  screen.getByText('What doesn’t fit: You study full-time.')
-  expect(screen.getAllByText('Credit B')).toHaveLength(1)
+  await results('One to act on now')
+
+  const exceptions = screen.getByText('Only if an exception applies').closest('details')!
+  expect(exceptions.open).toBe(false) // folded, because it's a long shot
+  within(exceptions).getByText('Credit B', { selector: 'small' }) // but named
+  within(exceptions).getByText(
+    'What doesn’t fit if your parent claims: You live in Northern Ireland. Moving there to study doesn’t count.',
+  )
+  within(exceptions).getByText('Possible exception: Refugees can apply too.')
+
+  const others = within(screen.getByText('One didn’t match').closest('details')!)
+  others.getByRole('link', { name: 'Bursary D' })
+  others.getByText('What doesn’t fit: You study full-time.')
+  expect(others.queryByText('Credit B')).toBeNull() // the parent's claim could still work
 })
 
-test('a skipped question can be answered from the result it would settle', async () => {
+test('the filters work on the results, and are still there on the way back', async () => {
+  const { user, router } = await finish()
+  await user.click(click('See my results'))
+  await results('One to act on now')
+  expect(screen.queryByLabelText('Type')).toBeNull() // the buttons do that here
+  await user.type(screen.getByLabelText('Search schemes'), 'bursary')
+  expect(screen.queryByRole('heading', { name: 'Available now' })).toBeNull()
+  screen.getByText('One didn’t match')
+  expect(router.state.location.search).toBe('')
+
+  await user.click(screen.getAllByRole('link', { name: /All schemes/ })[0])
+  await heading('Schemes')
+  await user.click(screen.getByRole('link', { name: /My results/ }))
+  await results('One to act on now')
+  expect(screen.getByLabelText<HTMLInputElement>('Search schemes').value).toBe('bursary')
+  await user.type(screen.getByLabelText('Search schemes'), ' zebra')
+  screen.getByText('None of your results match that.')
+  await user.click(click('Clear filters'))
+  screen.getByRole('heading', { name: 'Available now' })
+})
+
+const LINE: Requirement = { ...REASON, kind: 'condition' }
+const LOAN: SchemeDetail = {
+  id: 'SCH-C',
+  name: 'Loan C',
+  description: 'Help with everyday costs.',
+  provider: 'Provider A',
+  jurisdiction: 'ROI',
+  category: 'government_loan',
+  benefit_type: 'loan',
+  discretionary: false,
+  repayable: true,
+  years: ['2026-27'],
+  published: true,
+  year_basis: 'academic_year',
+  official_url: 'https://example.org/c',
+  relationships: [],
+  sources: [],
+  versions: [
+    {
+      year: '2026-27',
+      valid_from: null,
+      valid_to: null,
+      application_method: null,
+      application_url: 'https://example.org/c/apply',
+      required_documents: null,
+      closes_rule: null,
+      late_applications: null,
+      apply_early_note: null,
+      other_funding_note: null,
+      windows: [],
+      amounts: [],
+      amounts_note: 'It depends.',
+      missing: {},
+      rules: [
+        {
+          claimant: 'student',
+          rule: {
+            kind: 'all',
+            items: [
+              LINE,
+              {
+                kind: 'any',
+                items: [
+                  { ...LINE, id: 'a', plain_english: 'You’re 23 or older.' },
+                  { ...LINE, id: 'b', plain_english: 'You have a child.' },
+                ],
+              },
+              { ...LINE, id: 'c', plain_english: 'Your landlord isn’t a council.' },
+              { ...LINE, id: 'd', kind: 'check', plain_english: 'The college decides.' },
+            ],
+          },
+        },
+      ],
+      facts: [],
+      verified_on: '2026-12-25',
+      published: true,
+    },
+  ],
+}
+
+test('a scheme’s page marks each line, and leads to the question that would settle it', async () => {
+  const none = { lines: [] }
+  const loan: Result = {
+    ...RESULT,
+    scheme_id: 'SCH-C',
+    name: 'Loan C',
+    group: 'more_information_needed',
+    questions: ['landlord_is_housing_body'],
+    lines: [
+      { mark: 'yes', ...none },
+      {
+        mark: 'yes',
+        lines: [
+          { mark: 'no', ...none },
+          { mark: 'yes', ...none },
+        ],
+      },
+      { mark: 'open', ...none },
+      { mark: 'ask', ...none },
+    ],
+  }
+  network.mockImplementation(async (url, init) =>
+    Response.json(
+      String(url).endsWith('/evaluate')
+        ? { ...RESULTS, results: [loan] }
+        : String(url).endsWith('/SCH-C')
+          ? LOAN
+          : nextQuestions(JSON.parse(String(init?.body))),
+    ),
+  )
   const { user } = open('/assessment')
   await heading('Who pays your rent?')
   await user.click(click('I do'))
@@ -511,7 +625,20 @@ test('a skipped question can be answered from the result it would settle', async
   await user.click(click('Not sure'))
   await heading('How many children?')
   await user.click(click('See results so far'))
-  await user.click(await screen.findByRole('link', { name: 'Is your landlord a council?' }))
+  await results('One could fit so far', 'Your results so far')
+  await user.click(screen.getAllByRole('link', { name: 'Loan C' })[0])
+  await heading('Loan C')
+
+  const counts = ['2 matched', '1 for the provider', '1 not answered']
+  const legend = within(screen.getByText('matched').closest('ul')!)
+  expect(legend.getAllByRole('listitem').map((item) => item.textContent)).toEqual(counts)
+  screen.getByText('You study full-time.', { normalizer: (text) => text.trim() })
+  // A choice shows the way that fits this student, not the first one.
+  const choice = screen.getByText('or 1 other way').parentElement
+  expect(choice?.textContent).toBe('You have a child. or 1 other way (matched)')
+
+  screen.getByRole('link', { name: 'My results' })
+  await user.click(screen.getByRole('link', { name: 'Is your landlord a council?' }))
   await waitFor(async () =>
     expect(document.activeElement).toBe(await heading('Is your landlord a council?')),
   )
@@ -525,9 +652,9 @@ test('results can be seen early, and the questions carry on from there', async (
   await heading('Is your landlord a council?')
 
   await user.click(click('See results so far'))
-  await heading('Your results so far')
+  await results('One to act on now', 'Your results so far')
   expect(sent().at(-1)).toEqual({ rent_payer: 'student' })
-  screen.getByText(/up to 3 questions left/i)
+  screen.getByText(/up to three questions left/i)
   await user.click(screen.getByRole('link', { name: 'Answer more questions' }))
   await heading('Is your landlord a council?')
 })
@@ -535,12 +662,12 @@ test('results can be seen early, and the questions carry on from there', async (
 test('a new answer clears the old results', async () => {
   const { user, router } = await finish()
   await user.click(click('See my results'))
-  await heading('Your results')
-  await user.click(screen.getByRole('link', { name: 'Check or change your answers' }))
+  await results('One to act on now')
+  await user.click(within(screen.getByRole('main')).getByRole('link', { name: 'Change answers' }))
   await heading('Check your answers')
   await router.navigate(-1)
-  await heading('Your results') // nothing has changed yet
-  await user.click(screen.getByRole('link', { name: 'Check or change your answers' }))
+  await results('One to act on now') // nothing has changed yet
+  await user.click(within(screen.getByRole('main')).getByRole('link', { name: 'Change answers' }))
   await user.click(await screen.findByRole('button', { name: 'Change: How many children?' }))
   await user.clear(await screen.findByRole('textbox'))
   await user.type(screen.getByRole('textbox'), '1{Enter}')
@@ -568,20 +695,22 @@ test('when nothing matches, it says so', async () => {
   network.mockResolvedValueOnce(Response.json({ ...RESULTS, results: none }))
   await user.click(click('See my results'))
   await screen.findByText(/none of the schemes GrantEd checks match/i)
-  expect(screen.queryByRole('article')).toBeNull()
+  await results('No match this time')
+  expect(screen.queryByRole('heading', { name: 'Your year' })).toBeNull()
+  screen.getByText('Five didn’t match')
 })
 
-test('a scheme just over the limit is shown in full, and says to ask', async () => {
+test('a scheme just over the limit has its own section, and says to ask', async () => {
   const { user } = await finish()
-  const over: Result = { ...RESULT, group: 'not_matched', near_limit: true }
+  const over: Result = { ...RESULT, group: 'not_matched', near_limit: true, unmet: [REASON] }
   const other: Result = { ...CREDIT, group: 'not_matched' }
   const reply = { ...RESULTS, results: [over, other], elsewhere: 1, money_page: null }
   network.mockResolvedValueOnce(Response.json(reply))
   await user.click(click('See my results'))
-  const section = await screen.findByRole('region', { name: 'Over the income limit (1)' })
-  within(section).getByText(/ask the provider before you give up on it/)
-  within(section).getByRole('article', { name: 'Fund A' })
-  screen.getByText('See why this one didn’t match')
+  const section = within(await screen.findByRole('region', { name: 'Over the income limit' }))
+  section.getByText(/ask the provider before you give up on\s+it/)
+  section.getByRole('link', { name: 'Fund A' })
+  screen.getByText('One didn’t match')
   screen.getByText(/^We left out 1 scheme that’s only for/)
 })
 
@@ -592,7 +721,7 @@ test('if the results can’t be fetched, the answers stay and trying again works
   await screen.findByText(/isn't available right now.*still here/i)
   screen.getByText('€100 or more')
   await user.click(click('See my results'))
-  await heading('Your results')
+  await results('One to act on now')
 })
 
 test('a reply that arrives after they leave doesn’t pull them back', async () => {

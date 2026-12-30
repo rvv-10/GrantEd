@@ -1,125 +1,359 @@
-.more {
-  max-width: var(--text-width);
-  margin-top: var(--space-4);
-}
-
-.section {
-  max-width: calc(var(--text-width) + 6rem);
-  margin-top: var(--space-6);
-}
-
-h2 + .soft {
-  margin-top: var(--space-2);
-}
-
-.soft {
-  color: var(--ink-soft);
-}
-
-.card {
-  margin-top: var(--space-4);
-  padding: var(--space-4);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius);
-}
-
-.card > p {
-  margin-top: var(--space-2);
-}
-
-.card h4 {
-  margin-top: var(--space-4);
-}
-
-/* The two things to know first: can I still apply, and what's it worth. */
-.key {
+.head {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
-  gap: var(--space-4);
-  margin-top: var(--space-4);
-  padding: var(--space-4);
-  border-radius: var(--radius);
-  background: var(--wash);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gap);
 }
 
-.key dt {
-  color: var(--ink-soft);
+.top {
+  display: flex;
+  flex-direction: column;
+  grid-column: span 7;
+  min-height: 31rem;
+  overflow: hidden;
+}
+
+.top:global(.panel) {
+  padding: clamp(1.4rem, 2.6vw, 2.5rem);
+}
+
+/* With nothing for the calendar, it has the whole row. */
+.top.alone {
+  grid-column: 1 / -1;
+  min-height: 26rem;
+}
+
+.photo {
+  bottom: 30%;
+  left: 30%;
+  z-index: -1;
+  mask:
+    linear-gradient(90deg, transparent, #000 58%) intersect,
+    linear-gradient(0deg, transparent, #000 46%);
+}
+
+.photo img {
+  object-position: 62% 60%;
+}
+
+.top h1 {
+  max-width: 9ch;
+  font-size: clamp(2.3rem, 4.6vw, 4rem);
+  font-weight: 300;
+  letter-spacing: -0.04em;
+}
+
+.meta {
+  margin: 0.6rem 0 2rem;
+  color: var(--muted);
+}
+
+.meta a {
+  padding-block: 0.6rem;
+  color: var(--text);
+  font-weight: 500;
+  text-decoration-color: #9fdcea80;
+  text-underline-offset: 0.3em;
+}
+
+.lead {
+  max-width: 46ch;
+  margin: auto 0 1.4rem;
+  color: #cbe3e9;
+  font-size: 1.0625rem;
+}
+
+.lead + :global(.button) {
+  align-self: start;
+}
+
+.todo {
+  margin-top: auto;
+}
+
+.todo li {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0 1.1rem;
+  align-items: center;
+  min-height: 4.4rem;
+  border-top: 1px solid var(--line);
+}
+
+.todo :global(.kind-icon) {
+  width: 1.9rem;
+  height: 1.9rem;
+}
+
+.todo a {
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+/* The whole row is the link. */
+.todo a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.todo p {
+  color: var(--muted);
   font-size: 0.9375rem;
+  line-height: 1.35;
 }
 
-.key strong {
-  font-weight: 650;
+.todo strong {
+  font-size: 1.5rem;
+  font-weight: 320;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  text-align: right;
 }
 
-.key span {
+.year {
+  display: flex;
+  flex-direction: column;
+  grid-column: span 5;
+}
+
+/* How well one scheme fits, on its card. */
+.fit {
+  margin-top: 0.3rem;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+
+.fit p:first-child {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.fit strong {
+  font-weight: 500;
+}
+
+.fit p:last-child {
+  margin-top: 0.4rem;
+}
+
+.bars {
+  display: flex;
+  gap: 3px;
+  margin-top: 0.45rem;
+
+  --unmet: #cfe0e5;
+}
+
+:global(.petrol) .bars {
+  --unmet: #9fd6e340;
+}
+
+:global(.pane) .bars {
+  --unmet: #bbd3da;
+}
+
+.bars i {
+  flex: 1;
+  height: 4px;
+  border-radius: 99px;
+  background: var(--unmet);
+}
+
+.bars [data-met='true'] {
+  background: var(--icon);
+}
+
+.none {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--gap);
+}
+
+.nearly,
+.fold,
+.ask {
+  margin-top: var(--gap);
+}
+
+.nearly h2,
+.ask h2 {
+  font-size: 1.5rem;
+  font-weight: 380;
+  letter-spacing: -0.028em;
+}
+
+.nearly h2 + p,
+.ask h2 + p {
+  max-width: 70ch;
+  margin-top: 0.35rem;
+}
+
+.fold:global(.panel) {
+  padding-block: 0.4rem;
+}
+
+.fold summary {
+  padding-block: 0.7rem;
+  font-size: 1.0625rem;
+}
+
+.fold small {
   display: block;
-  margin-top: var(--space-1);
+  color: var(--muted);
   font-size: 0.9375rem;
-}
-
-/* The highlighter marks only what's open now. The words say it too. */
-.open {
-  padding-inline: 0.2em;
-  background: var(--marker);
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+  font-weight: 400;
 }
 
 .reasons {
-  margin-top: var(--space-2);
-  padding-left: 1.25rem;
+  margin-top: 0.6rem;
 }
 
 .reasons li {
-  margin-top: var(--space-2);
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 0.2rem 1rem;
+  align-items: center;
+  padding-block: 0.85rem;
+  border-top: 1px solid var(--line);
 }
 
-.reasons li::first-letter {
-  text-transform: uppercase;
+.reasons :global(.kind-icon) {
+  width: 1.6rem;
+  height: 1.6rem;
 }
 
-.reasons li::marker {
-  color: var(--line-strong);
+.reasons h3 {
+  font-weight: 475;
+}
+
+.reasons h3 a {
+  text-decoration: none;
+}
+
+.reasons h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.reasons p {
+  color: var(--muted);
+  font-size: 0.9688rem;
+  line-height: 1.45;
+}
+
+.reasons p + p {
+  margin-top: 0.3rem;
+}
+
+.ask {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem 2rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ask > div {
+  flex: 1 1 24rem;
 }
 
 .note {
-  display: block;
-  color: var(--ink-soft);
+  max-width: 90ch;
+  margin: 1.4rem 0.3rem 0;
+  color: var(--muted);
   font-size: 0.9375rem;
 }
 
-.card details,
-.section > details {
-  margin-top: var(--space-4);
+@media (hover: hover) and (pointer: fine) {
+  .todo a:hover,
+  .reasons h3 a:hover {
+    text-decoration: underline;
+  }
 }
 
-.section details > p {
-  margin-top: var(--space-2);
+@media (max-width: 64rem) {
+  .top,
+  .year {
+    grid-column: 1 / -1;
+  }
+
+  .top {
+    min-height: 27rem;
+  }
 }
 
-.section summary {
-  width: fit-content;
-  padding-block: var(--space-2); /* easier to tap */
-  color: var(--pen);
-  font-weight: 650;
-  cursor: pointer;
-}
+@media (max-width: 46rem) {
+  .top {
+    min-height: 30rem;
+  }
 
-.section summary:hover {
-  color: var(--pen-dark);
-}
+  .top:global(.panel) {
+    padding: 1.25rem;
+  }
 
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 var(--space-4);
-  font-weight: 650;
-}
+  .top h1 {
+    max-width: 7ch;
+  }
 
-.links a {
-  padding-block: var(--space-2); /* easier to tap */
-}
+  .top.alone h1 {
+    max-width: 9ch;
+  }
 
-.ask p {
-  margin-top: var(--space-2);
+  .photo {
+    bottom: auto;
+    left: 24%;
+    height: 9.5rem;
+    mask:
+      linear-gradient(90deg, transparent, #000 60%) intersect,
+      linear-gradient(0deg, transparent 8%, #000 60%);
+  }
+
+  /* The amount goes first, because it's what a thumb stops for. */
+  .todo li {
+    grid-template-columns: auto 1fr;
+    align-content: center;
+    min-height: 4.3rem;
+  }
+
+  .todo :global(.kind-icon) {
+    grid-row: 1 / 3;
+  }
+
+  .todo strong {
+    grid-row: 1;
+    grid-column: 2;
+    font-size: 1.3rem;
+    font-weight: 350;
+    text-align: left;
+  }
+
+  .todo li > div {
+    grid-row: 2;
+    grid-column: 2;
+  }
+
+  .todo p {
+    display: none;
+  }
+
+  .todo a {
+    color: var(--muted);
+    font-weight: 425;
+  }
+
+  .reasons li {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .reasons li > div {
+    grid-column: 2;
+  }
 }
