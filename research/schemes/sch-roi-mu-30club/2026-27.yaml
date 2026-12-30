@@ -1,7 +1,7 @@
 # 30% Club Scholarship (Maynooth), academic year 2026/27. Drafted by Claude on 2026-12-29 (ADR 0005).
 # The scholarship's page still shows the 2026/27 round. The postgraduate funding page says the 2027
-# round opens in Spring 2027. Maynooth's page doesn't give the year's first and last day, so the dates
-# are SUSI's. That is an interpretation.
+# round opens in Spring 2027. The 30% Club's own guide gives the 2026 closing date. Maynooth's page
+# doesn't give the year's first and last day, so the dates are SUSI's. That is an interpretation.
 
 scheme: SCH-ROI-MU-30CLUB
 academic_year: 2026-27
@@ -13,11 +13,24 @@ valid_source:
   source: SRC-SUSI-LATE
   locator: Opening sentence
   quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
-verification_status: researching
+verification_status: verified
+verification:
+  verified_by: claude
+  verified_on: 2026-12-30
+  judgements:
+    - about: [valid dates]
+      decision: >-
+        Maynooth doesn't give its year's first and last day, so these are SUSI's months for 2026/27.
+        They only decide which year the record is for.
+    - about: [meant_for_women]
+      decision: >-
+        The 30% Club says its scholarships are for women, and Maynooth's page doesn't. So it's a
+        check, and a man isn't told no.
 publication_status: unpublished
 questions: []
 
 sources:
+  - SRC-DCU-30CLUB-GUIDE
   - SRC-MU-PG-30CLUB
   - SRC-MU-PG-FUNDING
   - SRC-SUSI-LATE
@@ -26,7 +39,11 @@ application:
   windows:
     - applies_to: Courses that started in September 2026
       opens: not_stated
-      closes: not_stated
+      closes: 2026-06-01
+      basis: official
+      source: SRC-DCU-30CLUB-GUIDE
+      locator: "06, The Maynooth Masters"
+      quote: "CLOSING DATE […] 1 June, 2026"
     - applies_to: Courses starting in September 2027
       opens: not_stated
       closes: not_stated
@@ -83,9 +100,16 @@ rules:
             source: SRC-MU-PG-30CLUB
             locator: Main text
             quote: "one full-fee scholarship to 30% Club members"
-            note: >-
-              The club wants more women in senior management. The page doesn't say the scholarship
-              is only for women, so GrantEd doesn't either.
+        - manual:
+            id: meant_for_women
+            kind: check
+            plain_english: >-
+              The 30% Club says its scholarships are for women. Maynooth's page doesn't say so, so ask
+              Maynooth if you don't identify as female.
+            basis: official
+            source: SRC-DCU-30CLUB-GUIDE
+            locator: Cover
+            quote: "to better equip future female leaders"
         - manual:
             id: listed_masters
             kind: check

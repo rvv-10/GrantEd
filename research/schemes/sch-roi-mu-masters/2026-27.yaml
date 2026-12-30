@@ -13,7 +13,21 @@ valid_source:
   source: SRC-SUSI-LATE
   locator: Opening sentence
   quote: "The online application system for the 2026/27 academic year (September 2026 to May 2027) closed at midnight on 5 November 2026"
-verification_status: researching
+verification_status: verified
+verification:
+  verified_by: claude
+  verified_on: 2026-12-30
+  judgements:
+    - about: [valid dates]
+      decision: >-
+        Maynooth doesn't give its year's first and last day, so these are SUSI's months for 2026/27.
+        They only decide which year the record is for.
+    - about: [irish_or_eu, asks_about_nationality]
+      decision: >-
+        The page says "Irish / EU students" and doesn't explain it. Another Maynooth scholarship
+        uses the same words for everyone who pays the EU fee. So Irish and EU students pass. Everyone
+        else is told to ask, except someone who pays international fees, who gets a no. EEA and Swiss
+        students share an answer with EU students, so they pass too.
 publication_status: unpublished
 questions: []
 
