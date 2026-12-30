@@ -24,7 +24,15 @@ export const routes: RouteObject[] = [
         ErrorBoundary: ErrorPage,
         HydrateFallback: FirstLoad,
         children: [
-          { path: '/', Component: HomePage },
+          {
+            path: '/',
+            // The home page is worth showing without the schemes, so it waits 3 seconds at most.
+            loader: ({ request }) =>
+              listSchemes(AbortSignal.any([request.signal, AbortSignal.timeout(3_000)])).catch(
+                () => [],
+              ),
+            Component: HomePage,
+          },
           {
             path: '/schemes',
             loader: ({ request }) => listSchemes(request.signal),

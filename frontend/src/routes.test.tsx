@@ -1,5 +1,5 @@
 /** The layout, the schemes list, and what happens when something fails. */
-import { screen, waitFor } from '@testing-library/react'
+import { screen, waitFor, within } from '@testing-library/react'
 import { expect, test, vi } from 'vitest'
 import type { ListedScheme } from './services/api'
 import { heading, network, open } from './testing'
@@ -20,11 +20,32 @@ const FUND: ListedScheme = {
   may_fit: { college: ['ucd', 'qub', 'other'], study_level: ['undergraduate', 'postgraduate'] },
 }
 
-test('the home page needs no data and leads to the schemes', async () => {
-  network.mockResolvedValue(Response.json([FUND]))
+test('the home page still works if the schemes can’t be fetched', async () => {
+  network.mockRejectedValue(new TypeError('offline'))
+  open('/')
+  await heading(/more than grants/i)
+  screen.getByRole('link', { name: 'See what fits you' })
+  screen.getByText(/Not here yet: SUSI’s part-time grant/)
+  expect(screen.queryByText('Does any of this sound like you?')).toBeNull()
+})
+
+test('the home page starts from a student’s situation, and shows only schemes that are out', async () => {
+  const rent = { ...FUND, id: 'SCH-ROI-RTC', name: 'Rent Tax Credit' }
+  network.mockImplementation(async () => Response.json([FUND, rent]))
+  const { user } = open('/')
+  const situations = await screen.findByRole('region', { name: 'Does any of this sound like you?' })
+  expect(within(situations).getAllByRole('heading', { level: 3 })).toHaveLength(1)
+  within(situations).getByRole('heading', { name: 'I pay rent' })
+  await user.click(within(situations).getByRole('link', { name: 'Rent Tax Credit' }))
+  await waitFor(() =>
+    expect(network).toHaveBeenLastCalledWith('/api/v1/schemes/SCH-ROI-RTC', expect.anything()),
+  )
+})
+
+test('the home page leads to the schemes', async () => {
+  network.mockImplementation(async () => Response.json([FUND]))
   const { user } = open('/')
   await heading(/more than grants/i)
-  expect(network).not.toHaveBeenCalled()
 
   await user.click(screen.getByRole('link', { name: 'Browse the schemes' }))
   await heading('Schemes')
@@ -34,7 +55,7 @@ test('the home page needs no data and leads to the schemes', async () => {
 })
 
 test('a page change moves focus to the new heading and changes the title', async () => {
-  network.mockResolvedValue(Response.json([FUND]))
+  network.mockImplementation(async () => Response.json([FUND]))
   const { user } = open('/')
   await heading(/more than grants/i)
   expect(document.body).toBe(document.activeElement) // not on the first page
@@ -47,6 +68,7 @@ test('a page change moves focus to the new heading and changes the title', async
 
 test('loading is announced, and the old page stays until the new one is ready', async () => {
   let answer: (response: Response) => void = () => {}
+  network.mockResolvedValueOnce(Response.json([])) // for the home page
   network.mockReturnValue(new Promise((resolve) => (answer = resolve)))
   const { user } = open('/')
   await heading(/more than grants/i)

@@ -171,13 +171,18 @@ const RESULTS: Assessment = {
   ],
 }
 
-const sent = (): Answers[] => network.mock.calls.map(([, init]) => JSON.parse(String(init?.body)))
+const sent = (): Answers[] =>
+  network.mock.calls.flatMap(([, init]) => (init?.body ? [JSON.parse(String(init.body))] : []))
 const click = (name: string | RegExp) => screen.getByRole('button', { name })
 
 beforeEach(() => {
   network.mockImplementation(async (url, init) =>
     Response.json(
-      String(url).endsWith('/evaluate') ? RESULTS : nextQuestions(JSON.parse(String(init?.body))),
+      !init?.body
+        ? [] // the home page's list of schemes
+        : String(url).endsWith('/evaluate')
+          ? RESULTS
+          : nextQuestions(JSON.parse(String(init?.body))),
     ),
   )
 })
@@ -203,11 +208,11 @@ async function finish() {
 
 test('the home page leads to the first question, and nothing is sent with it', async () => {
   const { user } = open('/')
-  await user.click(await screen.findByRole('link', { name: 'Start your assessment' }))
+  await user.click(await screen.findByRole('link', { name: 'See what fits you' }))
   await waitFor(async () =>
     expect(document.activeElement).toBe(await heading('Who pays your rent?')),
   )
-  expect(network.mock.calls[0][0]).toBe('/api/v1/eligibility/questions')
+  expect(network.mock.lastCall?.[0]).toBe('/api/v1/eligibility/questions')
   expect(sent()).toEqual([{}])
   expect(document.title).toBe('Question 1: Your rent | GrantEd')
 })
@@ -359,7 +364,7 @@ test('changing an answer drops the ones it makes pointless and keeps the rest', 
 test('the answers survive a look at another page, and can be cleared', async () => {
   const { user } = await finish()
   await user.click(screen.getByRole('link', { name: 'GrantEd' }))
-  await user.click(await screen.findByRole('link', { name: 'Start your assessment' }))
+  await user.click(await screen.findByRole('link', { name: 'See what fits you' }))
   await heading('Check your answers')
   await user.click(click('Clear my answers and start again'))
   await heading('Who pays your rent?')
@@ -529,7 +534,7 @@ test('a new answer clears the old results', async () => {
 test('the results address on its own leads to the questions', async () => {
   open('/results')
   await heading('No results to show yet')
-  screen.getByRole('link', { name: 'Start your assessment' })
+  screen.getByRole('link', { name: 'See what fits you' })
   expect(network).not.toHaveBeenCalled()
 })
 

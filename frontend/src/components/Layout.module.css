@@ -53,6 +53,12 @@
   background: var(--marker);
 }
 
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+}
+
 .navLink {
   display: inline-block;
   padding-block: var(--space-2);

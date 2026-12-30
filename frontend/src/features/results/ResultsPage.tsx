@@ -21,7 +21,7 @@ export function ResultsPage() {
           the page or changing an answer clears them.
         </p>
         <Link to="/assessment" className="button">
-          {steps.length > 0 ? 'Go back to your answers' : 'Start your assessment'}
+          {steps.length > 0 ? 'Go back to your answers' : 'See what fits you'}
         </Link>
       </>
     )

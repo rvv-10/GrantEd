@@ -48,7 +48,7 @@ export function SchemePage() {
       </dl>
       <p className={styles.links}>
         <Link to="/assessment" className="button">
-          Check if it fits you
+          See what fits you
         </Link>
         <Outside to={scheme.official_url}>Official page</Outside>
       </p>

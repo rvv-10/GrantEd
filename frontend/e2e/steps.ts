@@ -58,7 +58,7 @@ export async function answer(page: Page, answers: typeof FRESHER) {
 
 export async function start(page: Page) {
   await page.goto('/')
-  await page.getByRole('link', { name: 'Start your assessment' }).click()
+  await page.getByRole('link', { name: 'See what fits you' }).click()
   await expect(title(page)).toHaveText(/^Which college/)
 }
 
