@@ -1,4 +1,5 @@
 import { Link, useLoaderData } from 'react-router'
+import { Coverage } from '../../components/Coverage'
 import { PageHeading } from '../../components/PageHeading'
 import { CATEGORIES, JURISDICTIONS } from '../../labels'
 import type { ListedScheme } from '../../services/api'
@@ -37,7 +38,7 @@ export function SchemesPage() {
         {shown.length === schemes.length
           ? `${total}, in alphabetical order.`
           : `Showing ${shown.length} of ${total}.`}
-        {shown.length === 0 && ' Try another word, or fewer filters.'}
+        {shown.length === 0 && ' Try another word, or fewer filters. Your college may know more.'}
       </p>
       {/* The role looks unneeded, but Safari ignores a list that has no bullets. */}
       <ul role="list" className={styles.list}>
@@ -55,6 +56,10 @@ export function SchemesPage() {
           </li>
         ))}
       </ul>
+      <section aria-labelledby="coverage" className={styles.year}>
+        <h2 id="coverage">What’s in this list so far</h2>
+        <Coverage />
+      </section>
     </>
   )
 }

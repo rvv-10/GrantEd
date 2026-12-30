@@ -180,7 +180,11 @@ function answerWith(detail = DETAIL) {
     Response.json(address === '/api/v1/schemes' ? BOTH : detail),
   )
 }
-const names = () => screen.getAllByRole('heading', { level: 2 }).map((item) => item.textContent)
+const names = () =>
+  screen
+    .getAllByRole('heading', { level: 2 })
+    .map((item) => item.textContent)
+    .filter((name) => !name.startsWith('What’s in this list')) // the last one isn't a scheme
 
 test('filters work without the network or the address, and survive a visit to a scheme', async () => {
   answerWith()
@@ -228,7 +232,9 @@ test('only kinds of support that are listed can be chosen, and no match says wha
   const kinds = within(await screen.findByLabelText('Kind of support')).getAllByRole('option')
   expect(kinds.map((kind) => kind.textContent)).toEqual(['Any', 'Government grant', 'Bursary'])
   await user.type(screen.getByLabelText('Search'), 'zebra')
-  screen.getByText('Showing 0 of 2 schemes. Try another word, or fewer filters.')
+  screen.getByText(
+    'Showing 0 of 2 schemes. Try another word, or fewer filters. Your college may know more.',
+  )
 })
 
 test('a scheme’s page has its rules, amounts, dates and sources', async () => {
@@ -266,4 +272,15 @@ test('a scheme that doesn’t exist leads to the list', async () => {
   await heading(/can't find that/)
   screen.getByRole('link', { name: 'See every scheme' })
   expect(screen.queryByRole('button', { name: 'Try again' })).toBeNull()
+})
+
+test.each([
+  ['TCD', 'Sizarship (Trinity)'],
+  ['lone parent', 'Money for childcare'],
+  ['adhd', 'Fund for Students with Disabilities'],
+  ['skint', 'Hardship fund'],
+  ['digs', 'Rent Tax Credit'],
+])('a search for “%s” finds “%s”', (search, name) => {
+  expect(matchesSearch({ ...GRANT, name, description: '' }, search)).toBe(true)
+  expect(matchesSearch({ ...GRANT, name: 'Rowing Prize', description: '' }, search)).toBe(false)
 })

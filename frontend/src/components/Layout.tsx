@@ -34,7 +34,10 @@ export function Layout() {
           <Link to="/" className={styles.brand}>
             Grant<span className={styles.ed}>Ed</span>
           </Link>
-          <nav aria-label="Main">
+          <nav aria-label="Main" className={styles.nav}>
+            <NavLink to="/assessment" className={styles.navLink}>
+              What fits you
+            </NavLink>
             <NavLink to="/schemes" className={styles.navLink}>
               Schemes
             </NavLink>

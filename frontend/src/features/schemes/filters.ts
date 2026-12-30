@@ -37,14 +37,38 @@ function singular(word: string): string {
   return word.length < 4 ? word : word.replace(/ies$/, 'y').replace(/s$/, '')
 }
 
+/** What students type, and the start of the word our schemes use for it. */
+const ALSO: Record<string, string> = {
+  accommodation: 'rent',
+  adhd: 'disabilit',
+  autism: 'disabilit',
+  autistic: 'disabilit',
+  broke: 'hardship',
+  dig: 'rent', // “digs”, without the s
+  disabled: 'disabilit',
+  dyslexia: 'disabilit',
+  dyslexic: 'disabilit',
+  dyspraxia: 'disabilit',
+  emergency: 'hardship',
+  housing: 'rent',
+  kid: 'childcare',
+  mature: 'adult',
+  mu: 'maynooth',
+  nuim: 'maynooth',
+  skint: 'hardship',
+  tcd: 'trinity',
+  tud: 'technological',
+}
+
 /** Every word has to start a word of the scheme, so "rent" doesn't find "parent". */
 export function matchesSearch(scheme: ListedScheme, search: string): boolean {
   const { name, description, provider, category, jurisdiction } = scheme
   const text = [name, description, provider, CATEGORIES[category], JURISDICTIONS[jurisdiction]]
   const found = words(text.join(' '))
-  return words(search)
+  const isFound = (term: string) => found.some((word) => word.startsWith(term))
+  return words(search.replace(/\b(lone|single) parents?\b/i, 'childcare'))
     .map(singular)
-    .every((term) => found.some((word) => word.startsWith(term)))
+    .every((term) => isFound(term) || (Object.hasOwn(ALSO, term) && isFound(ALSO[term])))
 }
 
 export function applyFilters(schemes: ListedScheme[], filters: Filters): ListedScheme[] {

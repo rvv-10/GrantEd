@@ -125,8 +125,8 @@ A read-only audit looked at the site as a real student would. The owner answered
 - [x] Clearer income question, and help when someone is close to a limit (30 Dec)
 - [x] "Fits you" kept apart from "you can apply now" (30 Dec)
 - [x] A next step for a student who matches nothing, and other colleges' awards left out of the results (30 Dec)
-- [ ] What GrantEd covers, said on the site
-- [ ] Plainer wording, in the English students here use
+- [x] What GrantEd covers, said on the site (30 Dec)
+- [x] Plainer wording, in the English students here use (30 Dec)
 
 ### The new design
 
@@ -184,6 +184,18 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-30 (audit fixes: a home page for people who don't know what's out there)
+- **Owner said:** students' real problem is not knowing what's available
+- **Built** (implemented, tested, and looked at in a real browser):
+  - The home page asks "Does any of this sound like you?" with six situations, such as "I missed the SUSI deadline", each leading to a scheme. One shows only if its scheme is visible, so nothing unpublished gets out
+  - "What's in GrantEd so far", on the home page and under the list: the six colleges, and what isn't here yet
+  - Search understands "tcd", "lone parent", "adhd", "digs", "skint" and a few more
+  - "What fits you" is in the menu. "Start your assessment" is gone, because an assessment is something you're graded on
+  - Seven descriptions now say "you" and not "the student"
+- **Decided:** the home page asks for the list of schemes, but waits 3 seconds at most and works without it
+- **Not done:** a way to check one scheme alone, without the other questions, and a description of each page for search engines
+- **Learned:** why "no match" needs "and here's what we don't cover" beside it
 
 ### 2026-12-30 (audit fixes: what you can apply for now)
 - **Built** (implemented, tested, and looked at in a real browser):

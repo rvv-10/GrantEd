@@ -40,6 +40,15 @@
   padding-block: var(--space-2); /* easier to tap */
 }
 
+.section {
+  padding-bottom: var(--space-6);
+}
+
+.section > p,
+.coverage > p {
+  margin-top: var(--space-2);
+}
+
 .promises {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
