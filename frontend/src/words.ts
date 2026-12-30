@@ -63,7 +63,7 @@ export function windowWords({ status, opens_on, closes_on, missing }: Window): s
     case 'not_open_yet':
       return opens_on ? `Opens on ${date(opens_on)}` : 'Not open yet'
     case 'no_dates':
-      return 'No deadline'
+      return 'No application needed'
     case 'check':
       if (closes_on) return `Closes on ${date(closes_on)}`
       if (missing.closes_on === 'not_applicable') return 'No closing date'
@@ -196,7 +196,7 @@ export function standing(
     if (status === 'not_open_yet') {
       return line('soon', opens_on ? `Opens ${shortDate(opens_on, now)}` : 'Not open yet', closes)
     }
-    if (status === 'no_dates') return line('now', 'No deadline')
+    if (status === 'no_dates') return line('now', 'No application needed')
     if (closes) return line('now', closes, 'Check if it’s open yet')
     if (missing.closes_on === 'not_applicable') return line('now', 'No closing date')
   }

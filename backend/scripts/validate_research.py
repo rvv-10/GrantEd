@@ -511,6 +511,9 @@ def check_dates_and_amounts(where: str, v: dict) -> None:
     unique(f"{where} windows", windows, "applies_to")
     for w in windows:
         in_order(where, w.get("opens"), w.get("closes"), f"window '{w.get('applies_to')}'")
+        automatic = w.get("opens") == w.get("closes") == "not_applicable"
+        if automatic != (w.get("applies_to") == "No application needed"):  # the site says so too
+            err(where, "'No application needed' and dates that are both not_applicable go together")
     if v.get("amounts") in ("not_stated", "not_applicable"):
         if not v.get("amounts_note"):
             err(where, "a version with no amounts needs an amounts_note saying why")

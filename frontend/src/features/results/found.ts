@@ -52,6 +52,23 @@ function isBetter(one: Found, other: Found): boolean {
   return order(one) < order(other)
 }
 
+/** How much of the rule the answers already meet, from 0 to 1. */
+const met = ({ best: { lines } }: Found) =>
+  lines.filter(({ mark }) => mark === 'yes').length / Math.max(lines.length, 1)
+
+/** What there's something to do about today: the nearest deadline first, then the closest fit. */
+export function toActOn(found: Found[]): Found[] {
+  return found
+    .filter(
+      ({ standing: { state }, best }) =>
+        state === 'now' && mainWindow(best.windows)?.status !== 'no_dates',
+    )
+    .toSorted(
+      (one, other) =>
+        (one.closes ?? '9').localeCompare(other.closes ?? '9') || met(other) - met(one),
+    )
+}
+
 /** What doesn't fit, each thing once, with anything more the official page says about it. */
 export function whatDoesNotFit({ results }: Found): { who: Result['claimant']; words: string }[] {
   const seen = new Set<string>()

@@ -17,6 +17,7 @@ RTC = "research/schemes/sch-roi-rtc/2026.yaml"
 SCL = "research/schemes/sch-ni-scl/2026-27.yaml"
 SCL_SCHEME = "research/schemes/sch-ni-scl/scheme.yaml"
 RTC_SCHEME = "research/schemes/sch-roi-rtc/scheme.yaml"
+EXCEL = "research/schemes/sch-roi-dcu-excel/2026-27.yaml"
 CNF = "research/schemes/sch-roi-ucd-cnf/2026-27.yaml"
 SOURCES = "research/sources.yaml"
 QUESTIONS = "research/questions.yaml"
@@ -86,6 +87,13 @@ MISTAKES = [
     # versions, dates and amounts (docs/database.md)
     ("wrong year", RTC, "tax_year: 2026", "tax_year: 2025", "matches the file name"),
     ("closes first", SCL, "closes: 2027-05-31", "closes: 2026-01-01", "end date is before"),
+    (
+        "automatic, with a date",
+        EXCEL,
+        "closes: not_applicable",
+        "closes: not_stated",
+        "go together",
+    ),
     ("overlap", RTC, "credit, jointly assessed couple", "credit, single claimant", "overlapping"),
     ("bad category", SCL_SCHEME, "category: government_loan", "category: Loan", "category must be"),
     ("unknown body", SCL_SCHEME, "organisation: ORG-SFNI", "organisation: ORG-X", "unknown org"),

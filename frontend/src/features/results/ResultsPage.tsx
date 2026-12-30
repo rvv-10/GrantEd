@@ -17,7 +17,14 @@ import { SchemeLink } from '../schemes/SchemeCard'
 import { SchemeFilters } from '../schemes/SchemeFilters'
 import { SchemeGroups } from '../schemes/SchemeGroups'
 import { Fit } from './Fit'
-import { findSchemes, forCalendar, whatDoesNotFit, type Fit as FitName, type Found } from './found'
+import {
+  findSchemes,
+  forCalendar,
+  toActOn,
+  whatDoesNotFit,
+  type Fit as FitName,
+  type Found,
+} from './found'
 import styles from './Results.module.css'
 
 /** What the API made of the answers. Like the answers, it's only in this tab's memory. */
@@ -120,10 +127,7 @@ function those(found: Found[], ...fits: FitName[]): Found[] {
 
 /** The first thing to know: how many are worth acting on today, and which ones. */
 function Top({ all, left, isAlone }: { all: Found[]; left: number; isAlone: boolean }) {
-  const now = applyFilters(
-    all.filter(({ standing }) => standing.state === 'now'),
-    { ...NO_FILTERS, sort: 'closing' },
-  )
+  const now = toActOn(all)
   const ready = [...those(now, 'likely'), ...those(now, 'could')]
   const maybe = those(now, 'open')
   const first = (ready.length > 0 ? ready : maybe).slice(0, 3)

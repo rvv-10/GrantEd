@@ -60,7 +60,7 @@
 }
 
 .panel li b {
-  min-width: 1ch;
+  min-width: 2ch; /* so the bars line up */
   font-weight: 450;
   text-align: right;
 }
