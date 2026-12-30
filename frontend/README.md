@@ -2,7 +2,7 @@
 
 The GrantEd website: React, TypeScript and Vite.
 
-**Status:** a home page and pages for errors and unknown addresses (Day 15), the questionnaire (Day 16), the results (Days 17 and 18), and the schemes with search, filters and a page each (Day 19). Reviewed on phones, by keyboard and with a screen reader (Day 20). The new design is on the home page, How it works and the questionnaire (30 Dec). The other pages have its colours and type, and get their new layout next. All tested. Not deployed.
+**Status:** a home page and pages for errors and unknown addresses (Day 15), the questionnaire (Day 16), the results (Days 17 and 18), and the schemes with search, filters and a page each (Day 19). Reviewed on phones, by keyboard and with a screen reader (Day 20). The new design is on every page (30 Dec) except the results, which have its colours and type and get their new layout next. All tested. Not deployed.
 
 ## Run it
 
@@ -109,10 +109,14 @@ The owner approved it as a prototype on 30 Dec 2026, called "Panels in Ice, refi
 ## How the schemes are browsed
 
 - **Search and filters work in the browser.** The whole list is small, so it's fetched once and nothing a student types is sent anywhere.
-- **They aren't in the address.** A search for "disability" would end up in the server's log and the browser's history. `FiltersProvider` keeps them in the tab's memory, so they survive a visit to a scheme and back. The cost is that a filtered list can't be shared as a link.
+- **Only the type is in the address,** as in `/schemes?type=loans`, so a list of one kind can be shared, refreshed and linked to. The rest isn't, because a search for "disability" would end up in the browser's history. `FiltersProvider` keeps it in the tab's memory, so it survives a visit to a scheme and back.
+- **Choosing a type doesn't fetch the list again.** The route's `shouldRevalidate` says that only a new page needs new data.
+- **Saved schemes last until the tab closes.** They're in memory like the answers (ADR 0001), and an empty list of them says so.
+- **What a student can act on comes first:** available now, then opening soon, then closed. `standing` in `words.ts` decides which, from the recorded dates only.
 - **"Your college" and "Your level" come from the rules.** The API judges every rule with only that one answer, and the filter hides a scheme only if the answer alone rules it out.
 - **Search looks at the start of words,** so "rent" doesn't find "parent". It ignores accents, apostrophes and plurals.
-- **A scheme's page shows every recorded quote** when asked. One of a kind the page doesn't know still shows, under "What it is".
+- **A scheme's page holds every recorded quote,** folded until it's asked for. The words behind a requirement open with that requirement. All the others are under "In the official words", even one of a kind the page doesn't know.
+- **One line for each thing that has to be true.** The page walks the same rule tree that the engine judges. Where there are several ways to meet something, the first is on the line and "or 2 other ways" opens the rest.
 
 ## Accessibility
 
@@ -126,7 +130,7 @@ What the code relies on:
 - **The skip link moves focus and nothing else.** Following `#main` added a history entry without a position, which jumped the student to another question.
 - **Answers are buttons with a pressed state,** not radio buttons, because tapping one moves on. Arrow keys would have sent an answer by accident.
 - **On a phone, the count sits in a drawer at the bottom.** `scroll-padding` keeps the keyboard's place above it, and a test tabs through a page to check.
-- **On a narrow screen, the scheme filters fold away.** The button says how many are on, so a hidden filter can't quietly shorten the list.
+- **College, level and place are behind "More filters".** The button says how many are on, so a hidden filter can't quietly shorten the list.
 - **Lists without bullets have `role="list"`,** because [Safari ignores them otherwise](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/list-style#accessibility). The lint rule allows that one role.
 - **Colour is never the only sign.** High-contrast mode replaces every colour, so anything shown by colour also has words or a shape.
 

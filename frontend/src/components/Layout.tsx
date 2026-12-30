@@ -9,6 +9,7 @@ import {
 } from 'react-router'
 import { AssessmentProvider } from '../features/assessment/AssessmentProvider'
 import { FiltersProvider } from '../features/schemes/FiltersProvider'
+import { SavedProvider } from '../features/schemes/SavedProvider'
 import { Edges } from './Edges'
 import { Header, Logo } from './Header'
 import styles from './Layout.module.css'
@@ -28,35 +29,37 @@ export function Layout() {
   return (
     <AssessmentProvider>
       <FiltersProvider>
-        <div className={styles.page}>
-          <a href="#main" className={styles.skip} onClick={skipToMain}>
-            Skip to main content
-          </a>
-          <Edges />
-          <Header />
+        <SavedProvider>
+          <div className={styles.page}>
+            <a href="#main" className={styles.skip} onClick={skipToMain}>
+              Skip to main content
+            </a>
+            <Edges />
+            <Header />
 
-          {/* A screen reader reads out changes in <output>. It has to be here before the words appear. */}
-          <output className={styles.status}>{isLoading && <span>Loading…</span>}</output>
+            {/* A screen reader reads out changes in <output>. It has to be here before the words appear. */}
+            <output className={styles.status}>{isLoading && <span>Loading…</span>}</output>
 
-          <main id="main" ref={main} tabIndex={-1} className={`width ${styles.main}`}>
-            <Outlet />
-          </main>
+            <main id="main" ref={main} tabIndex={-1} className={`width ${styles.main}`}>
+              <Outlet />
+            </main>
 
-          <footer className={`width ${styles.footer}`}>
-            <div className="panel pane">
-              <Logo />
-              <nav aria-label="Footer">
-                <Link to="/assessment">Find my support</Link>
-                <Link to="/schemes">All schemes</Link>
-                <Link to="/how-it-works">How it works</Link>
-              </nav>
-              <p className="muted">
-                Guidance, not a decision. Check the official page before you apply.
-              </p>
-            </div>
-          </footer>
-        </div>
-        <ScrollRestoration />
+            <footer className={`width ${styles.footer}`}>
+              <div className="panel pane">
+                <Logo />
+                <nav aria-label="Footer">
+                  <Link to="/assessment">Find my support</Link>
+                  <Link to="/schemes">All schemes</Link>
+                  <Link to="/how-it-works">How it works</Link>
+                </nav>
+                <p className="muted">
+                  Guidance, not a decision. Check the official page before you apply.
+                </p>
+              </div>
+            </footer>
+          </div>
+          <ScrollRestoration />
+        </SavedProvider>
       </FiltersProvider>
     </AssessmentProvider>
   )

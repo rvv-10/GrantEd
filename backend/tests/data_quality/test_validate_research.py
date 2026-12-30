@@ -82,6 +82,7 @@ MISTAKES = [
     ),
     ("two trees per claimant", RTC, "claimant: parent", "claimant: student", "one rule tree"),
     ("note names an id", RTC, "The law also counts", "SCH-ROI-RTC counts", "name the scheme"),
+    ("question id on the site", SCL, "to be lower.", "to be lower (Q-009).", "our own ids"),
     # versions, dates and amounts (docs/database.md)
     ("wrong year", RTC, "tax_year: 2026", "tax_year: 2025", "matches the file name"),
     ("closes first", SCL, "closes: 2027-05-31", "closes: 2026-01-01", "end date is before"),

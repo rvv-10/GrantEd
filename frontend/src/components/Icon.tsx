@@ -9,6 +9,7 @@ const SIGNS = {
     <path d="M3 3l18 18M7 6h12a2 2 0 0 1 2 2v9M17 18H5a2 2 0 0 1-2-2V8a2 2 0 0 1 1-1.7M3 11h8" />
   ),
   desk: <path d="M4 20h16M5 20V10M19 20V10M9.5 20V10M14.5 20V10M3 10l9-6 9 6z" />,
+  doc: <path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6" />,
   down: <path d="M6 9l6 6 6-6" />,
   lock: (
     <>
@@ -23,6 +24,14 @@ const SIGNS = {
     </>
   ),
   no: <path d="M6 6l12 12M18 6L6 18" />,
+  out: <path d="M8 5h11v11M19 5L6 18" />,
+  save: <path d="M6 4h12v16l-6-4.5L6 20z" />,
+  search: (
+    <>
+      <circle cx="11" cy="11" r="6.5" />
+      <path d="M16 16l5 5" />
+    </>
+  ),
   shield: (
     <>
       <path d="M12 3l8 3v6c0 4.5-3.3 7.8-8 9-4.7-1.2-8-4.5-8-9V6z" />

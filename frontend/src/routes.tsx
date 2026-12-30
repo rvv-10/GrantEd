@@ -43,19 +43,21 @@ export const routes: RouteObject[] = [
             Component: AssessmentPage,
           },
           {
+            path: '/schemes',
+            loader: ({ request }) => listSchemes(request.signal),
+            // Choosing a type changes the address, but not the schemes.
+            shouldRevalidate: ({ currentUrl, nextUrl }) => currentUrl.pathname !== nextUrl.pathname,
+            Component: SchemesPage,
+          },
+          {
+            path: '/schemes/:id',
+            loader: ({ params, request }) => readScheme(params.id ?? '', request.signal),
+            Component: SchemePage,
+          },
+          {
             // These pages don't have the new design yet, so they share one panel.
             Component: Sheet,
             children: [
-              {
-                path: '/schemes',
-                loader: ({ request }) => listSchemes(request.signal),
-                Component: SchemesPage,
-              },
-              {
-                path: '/schemes/:id',
-                loader: ({ params, request }) => readScheme(params.id ?? '', request.signal),
-                Component: SchemePage,
-              },
               { path: '/results', Component: ResultsPage }, // the assessment has already fetched them
               {
                 path: '/admin',

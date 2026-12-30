@@ -1,0 +1,195 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  min-height: 18rem;
+  padding: 1.35rem 1.4rem 1.3rem;
+  transition: transform 220ms var(--ease-out);
+}
+
+.kind {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  min-height: 1.9rem;
+  padding-right: 2.6rem;
+  font-size: 0.9375rem;
+  font-weight: 450;
+  line-height: 1.25;
+}
+
+.kind :global(.kind-icon) {
+  width: 1.7rem;
+  height: 1.7rem;
+}
+
+.card > :global(.save) {
+  position: absolute;
+  top: 0.8rem;
+  right: 0.75rem;
+  z-index: 3;
+}
+
+.amount {
+  margin-top: 1.15rem;
+  font-size: 1.9rem;
+  font-weight: 320;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.print {
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.9688rem;
+  line-height: 1.4;
+}
+
+.card h3 {
+  margin-top: auto;
+  padding-top: 1.2rem;
+  font-size: 1.0625rem;
+}
+
+.card h3 a,
+.lines h3 a {
+  text-decoration: none;
+}
+
+/* The whole card is the link. */
+.card h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: var(--radius-panel);
+}
+
+.card h3 a:focus-visible {
+  outline: 0;
+}
+
+.card:has(h3 a:focus-visible) {
+  outline: 2.5px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: var(--radius-panel);
+}
+
+.standing {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  min-height: 2.6rem;
+  margin-top: 1rem;
+  padding-right: 3.6rem;
+  font-size: 0.9688rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.standing small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+.sign {
+  flex: none;
+  width: 0.8125rem;
+  height: 0.8125rem;
+  overflow: visible;
+  fill: none;
+  stroke: var(--icon);
+  stroke-width: 1.75;
+}
+
+.sign[data-state='now'] circle {
+  fill: var(--lime);
+}
+
+.sign [data-full] {
+  fill: var(--icon);
+}
+
+.lines li {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1.5fr) minmax(0, 1.1fr) minmax(0, 1.1fr) 44px;
+  gap: 0 1rem;
+  align-items: center;
+  min-height: 3.7rem;
+}
+
+.lines li + li {
+  border-top: 1px solid var(--line);
+}
+
+.lines :global(.kind-icon) {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.lines h3 {
+  font-weight: 475;
+}
+
+.lines h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.date {
+  display: flex;
+  gap: 0.55rem;
+  align-items: center;
+  color: var(--muted);
+  font-size: 0.9688rem;
+}
+
+.lines :global(.save) {
+  position: relative;
+  z-index: 2;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    transform: translateY(-3px);
+  }
+
+  .card:hover :global(.go .icon) {
+    rotate: -45deg;
+  }
+}
+
+@media (max-width: 64rem) {
+  .lines li {
+    grid-template-columns: auto minmax(0, 1fr) 44px;
+    padding-block: 0.65rem;
+  }
+
+  .lines li > p {
+    grid-column: 2;
+  }
+
+  .lines :global(.save) {
+    grid-row: 1 / 4;
+    grid-column: 3;
+  }
+}
+
+@media (max-width: 46rem) {
+  .card {
+    min-height: 0;
+    padding: 1.1rem 1.2rem;
+  }
+
+  .amount {
+    margin-top: 0.8rem;
+  }
+
+  .card h3 {
+    padding-top: 1rem;
+  }
+}

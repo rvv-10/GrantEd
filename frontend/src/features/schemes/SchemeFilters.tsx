@@ -1,116 +1,157 @@
-import { useId, useState } from 'react'
-import { CATEGORIES, COLLEGES, JURISDICTIONS, LEVELS } from '../../labels'
+import { useId, useState, type ReactNode } from 'react'
+import { Icon, KindIcon } from '../../components/Icon'
+import { KIND_CODES, kindOf, KINDS, type Kind } from '../../kinds'
+import { COLLEGES, JURISDICTIONS, LEVELS } from '../../labels'
 import type { ListedScheme } from '../../services/api'
-import { countOn, NO_FILTERS, type Filters } from './filters'
+import { countHidden, type Filters } from './filters'
 import { useFilters } from './FiltersProvider'
-import styles from './Schemes.module.css'
+import styles from './SchemeFilters.module.css'
+import { useSaved } from './SavedProvider'
+
+type Props = {
+  schemes: ListedScheme[]
+  kind: Kind | null
+  onKind: (kind: Kind | null) => void
+}
 
 /** The list changes as they choose, so there's no button to press. Nothing is sent anywhere. */
-export function SchemeFilters({ schemes }: { schemes: ListedScheme[] }) {
+export function SchemeFilters({ schemes, kind, onKind }: Props) {
   const [filters, setFilters] = useFilters()
+  const { saved } = useSaved()
   const [isOpen, setIsOpen] = useState(false)
-  const note = useId()
-  const fold = useId()
-  const on = countOn(filters)
+  const more = useId()
   const change = (changed: Partial<Filters>) => setFilters({ ...filters, ...changed })
-  const used = new Set(schemes.map(({ category }) => category))
-  const categories = Object.entries(CATEGORIES).filter(([code]) => used.has(code as never))
+  const used = new Set(schemes.map(kindOf))
+  const kinds = KIND_CODES.filter((code) => used.has(code))
+  const hidden = countHidden(filters)
 
   return (
-    <search>
-      <form className={styles.filters} onSubmit={(event) => event.preventDefault()}>
-        <label className={styles.wide}>
-          Search
+    <search className={`panel pane ${styles.filters}`}>
+      <div className={styles.first}>
+        <label className={styles.search}>
+          <Icon sign="search" />
+          <span className="visually-hidden">Search schemes</span>
           <input
             type="search"
+            placeholder="Search"
+            autoComplete="off"
             value={filters.search}
             onChange={(event) => change({ search: event.target.value })}
           />
         </label>
-        {/* Only a narrow screen has this button. There, the filters would push the schemes off it. */}
+        <Choice
+          label="Type"
+          className={styles.type}
+          value={kind ?? ''}
+          options={[['', 'All types'], ...kinds.map((code) => [code, KINDS[code].name] as const)]}
+          onChange={(code) => onKind((code || null) as Kind | null)}
+        />
+        <Choice
+          label="Status"
+          isLabelHidden
+          value={filters.status}
+          options={[
+            ['', 'Any status'],
+            ['now', 'Available now'],
+            ['soon', 'Opening soon'],
+            ['closed', 'Closed'],
+          ]}
+          onChange={(status) => change({ status } as Partial<Filters>)}
+        />
+        <Choice
+          label="Sort by"
+          isLabelHidden
+          value={filters.sort}
+          options={[
+            ['soonest', 'Soonest'],
+            ['closing', 'Closing date'],
+            ['name', 'A to Z'],
+          ]}
+          onChange={(sort) => change({ sort } as Partial<Filters>)}
+        />
         <button
           type="button"
-          className={styles.fold}
+          className={styles.saved}
+          aria-pressed={filters.onlySaved}
+          onClick={() => change({ onlySaved: !filters.onlySaved })}
+        >
+          <Icon sign="save" />
+          <span>Saved {saved.size}</span>
+        </button>
+      </div>
+      <fieldset className={styles.kinds}>
+        <legend className="visually-hidden">Kind of support</legend>
+        {kinds.map((code) => (
+          <button
+            key={code}
+            type="button"
+            aria-pressed={kind === code}
+            onClick={() => onKind(kind === code ? null : code)}
+          >
+            <KindIcon kind={code} />
+            {KINDS[code].name}
+          </button>
+        ))}
+        <button
+          type="button"
+          className={styles.more}
           aria-expanded={isOpen}
-          aria-controls={fold}
+          aria-controls={more}
           onClick={() => setIsOpen(!isOpen)}
         >
-          Filters{on > 0 && ` (${on} on)`}
+          More filters{hidden > 0 && ` (${hidden} on)`}
+          <Icon sign="down" size={18} />
         </button>
-        <div id={fold} className={isOpen ? styles.more : `${styles.more} ${styles.folded}`}>
-          <Choice
-            label="Kind of support"
-            value={filters.category}
-            options={categories}
-            onChange={(category) => change({ category } as Partial<Filters>)}
-          />
-          <Choice
-            label="Provider is in"
-            value={filters.jurisdiction}
-            options={Object.entries(JURISDICTIONS)}
-            onChange={(jurisdiction) => change({ jurisdiction } as Partial<Filters>)}
-          />
-          <Choice
-            label="Your college"
-            value={filters.college}
-            options={Object.entries(COLLEGES)}
-            describedBy={note}
-            onChange={(college) => change({ college } as Partial<Filters>)}
-          />
-          <Choice
-            label="Your level"
-            value={filters.level}
-            options={Object.entries(LEVELS)}
-            describedBy={note}
-            onChange={(level) => change({ level } as Partial<Filters>)}
-          />
-          <div className={`${styles.wide} ${styles.last}`}>
-            <label className={styles.tick}>
-              <input
-                type="checkbox"
-                checked={filters.hideClosed}
-                onChange={(event) => change({ hideClosed: event.target.checked })}
-              />
-              Hide schemes that have closed
-            </label>
-            <button type="button" className={styles.clear} onClick={() => setFilters(NO_FILTERS)}>
-              Clear filters
-            </button>
-          </div>
-          <p id={note} className={`${styles.wide} ${styles.soft}`}>
-            Your college and level hide a scheme only if its rules say no. What’s left may still
-            have other conditions.
-          </p>
-        </div>
-      </form>
+      </fieldset>
+      <div id={more} className={styles.fold} hidden={!isOpen}>
+        <Choice
+          label="Your college"
+          value={filters.college}
+          options={[['', 'Any'], ...Object.entries(COLLEGES)]}
+          onChange={(college) => change({ college } as Partial<Filters>)}
+        />
+        <Choice
+          label="Your level"
+          value={filters.level}
+          options={[['', 'Any'], ...Object.entries(LEVELS)]}
+          onChange={(level) => change({ level } as Partial<Filters>)}
+        />
+        <Choice
+          label="Provider is in"
+          value={filters.jurisdiction}
+          options={[['', 'Anywhere'], ...Object.entries(JURISDICTIONS)]}
+          onChange={(jurisdiction) => change({ jurisdiction } as Partial<Filters>)}
+        />
+        <p className="muted">
+          Your college and level hide a scheme only if its rules say no. What’s left may still have
+          other conditions.
+        </p>
+      </div>
     </search>
   )
 }
 
 type ChoiceProps = {
-  label: string
+  label: ReactNode
+  isLabelHidden?: boolean
+  className?: string
   value: string
-  options: [string, string][]
-  describedBy?: string
+  options: (readonly [string, string])[]
   onChange: (value: string) => void
 }
 
-function Choice({ label, value, options, describedBy, onChange }: ChoiceProps) {
+function Choice({ label, isLabelHidden, className, value, options, onChange }: ChoiceProps) {
   return (
-    <label>
-      {label}
-      <select
-        value={value}
-        aria-describedby={describedBy}
-        onChange={(event) => onChange(event.target.value)}
-      >
-        <option value="">Any</option>
+    <label className={`${styles.choice} ${className ?? ''}`}>
+      <span className={isLabelHidden ? 'visually-hidden' : undefined}>{label}</span>
+      <select value={value} onChange={(event) => onChange(event.target.value)}>
         {options.map(([code, words]) => (
           <option key={code} value={code}>
             {words}
           </option>
         ))}
       </select>
+      <Icon sign="down" size={18} />
     </label>
   )
 }
