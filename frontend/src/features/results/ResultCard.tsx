@@ -1,10 +1,11 @@
 import { useId } from 'react'
 import { Link } from 'react-router'
+import { Outside } from '../../components/Outside'
 import { CATEGORIES } from '../../labels'
 import type { Result } from '../../services/api'
 import { Reasons } from './Reasons'
 import styles from './Results.module.css'
-import { amountWords, date, deadline, isClosed, windowWords, worth } from '../../words'
+import { amountWords, date, deadline, howItWorks, isClosed, windowWords, worth } from '../../words'
 
 export type OpenQuestion = { name: string; words: string; position: number }
 
@@ -43,6 +44,9 @@ export function ResultCard({ result, open }: { result: Result; open: OpenQuestio
             ) : (
               <span>{result.amounts_note ?? 'No amount is given.'}</span>
             )}
+            {howItWorks(result, amounts).map((words) => (
+              <span key={words}>{words}</span>
+            ))}
           </dd>
         </div>
       </dl>
@@ -135,17 +139,18 @@ export function ResultCard({ result, open }: { result: Result; open: OpenQuestio
         <Link to={`/schemes/${result.scheme_id}`}>
           Full details <span className="visually-hidden">of {name}</span>
         </Link>
-        <a href={result.application_url}>
+        <Outside to={result.application_url}>
           Where to apply <span className="visually-hidden">for {name}</span>
-        </a>
+        </Outside>
         {result.official_url !== result.application_url && (
-          <a href={result.official_url}>
+          <Outside to={result.official_url}>
             Official page <span className="visually-hidden">for {name}</span>
-          </a>
+          </Outside>
         )}
       </p>
       <p className={styles.soft}>
-        Checked against the official pages on {date(result.verified_on)}.
+        An AI assistant (Claude) checked this against the official pages on{' '}
+        {date(result.verified_on)}.
       </p>
     </article>
   )

@@ -6,7 +6,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-from app.core.vocabulary import Category, Jurisdiction
+from app.core.vocabulary import BenefitType, Category, Jurisdiction
 from app.profile.schemas import MoneyBand
 from app.schemes.schemas import Amount, Requirement, Window
 
@@ -39,6 +39,7 @@ class Result(BaseModel):
     description: str
     provider: str
     category: Category
+    benefit_type: BenefitType
     jurisdiction: Jurisdiction
     year: str
     claimant: Literal["student", "parent"]

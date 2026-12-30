@@ -1,4 +1,4 @@
-import type { Amount, Window } from './services/api'
+import type { Amount, Result, Window } from './services/api'
 
 /** Dates have no time, so they're read and written in UTC. Otherwise some would show a day early. */
 const DAY = new Intl.DateTimeFormat('en-IE', { dateStyle: 'long', timeZone: 'UTC' })
@@ -30,17 +30,28 @@ export function windowWords({ status, opens_on, closes_on, missing }: Window): s
     case 'check':
       if (closes_on) return `Closes on ${date(closes_on)}`
       if (missing.closes_on === 'not_applicable') return 'No closing date'
-      return 'Dates not given: check with the provider'
+      return missing.closes_on === 'not_stated'
+        ? 'No dates published: ask the provider'
+        : 'We couldn’t confirm the dates: ask the provider'
   }
+}
+
+/** The next day something closes, of the windows that are open. */
+function nextToClose(windows: Window[]): string | undefined {
+  const dates = windows.map(({ status, closes_on }) => (status === 'open' ? closes_on : null))
+  return dates.filter((day) => day !== null).toSorted()[0] // YYYY-MM-DD, so A to Z is by date
 }
 
 /** One line for the top of a card. With several windows, the dates themselves are listed below. */
 export function deadline(windows: Window[]): string {
-  if (windows.length === 0) return 'Dates not given: check with the provider'
+  if (windows.length === 0) return 'We couldn’t confirm the dates: ask the provider'
   const each = new Set(windows.map(windowWords))
   if (each.size === 1) return [...each][0]
   const has = (status: Window['status']) => windows.some((window) => window.status === status)
-  if (has('open')) return 'Open, with more than one closing date'
+  if (has('open')) {
+    const next = nextToClose(windows)
+    return next ? `Open. The next closing date is ${date(next)}` : 'Open'
+  }
   if (has('not_open_yet')) return 'Not open yet, with more than one opening date'
   if (has('check')) return 'The dates depend on your situation'
   return 'Closed'
@@ -73,4 +84,25 @@ export function worth(amounts: Amount[]): string | null {
     ? `${money(least.amount, least.currency)} to ${amountWords(most)}`
     : amountWords({ ...most, amount_type: 'up_to' })
   return `${range}${repay}, depending on your situation`
+}
+
+/** What kind of help it is, because a loan, a tax credit and a fee payment don't feel like money. */
+export function howItWorks(
+  { benefit_type, discretionary }: Pick<Result, 'benefit_type' | 'discretionary'>,
+  amounts: Amount[],
+): string[] {
+  const toCollege = amounts.length > 0 && amounts.every(({ paid_to }) => paid_to === 'institution')
+  const kinds: Record<Result['benefit_type'], string> = {
+    grant: '',
+    scholarship: toCollege ? 'It goes straight to your college.' : '',
+    loan: toCollege
+      ? 'You pay it back. It goes straight to your college.'
+      : 'It’s a loan, so you pay it back.',
+    tax_credit: 'It comes off an Income Tax bill, so it isn’t paid out like a grant.',
+    tax_relief: 'It comes off an Income Tax bill, so it isn’t paid out like a grant.',
+    fee_payment: 'It goes towards your fees, not into your account.',
+    service: 'It’s support, not money in your account.',
+  }
+  const limited = 'Places or funds are limited, so fitting the rules isn’t a guarantee.'
+  return [kinds[benefit_type], discretionary ? limited : ''].filter(Boolean)
 }

@@ -91,6 +91,7 @@ const RESULT: Result = {
   description: 'Help with everyday costs.',
   provider: 'Provider A',
   category: 'hardship',
+  benefit_type: 'grant',
   jurisdiction: 'ROI',
   windows: [],
   closes_rule: null,
@@ -104,7 +105,13 @@ const RESULT: Result = {
   verified_on: '2026-12-25',
   published: true,
 }
-const CREDIT: Result = { ...RESULT, scheme_id: 'SCH-B', name: 'Credit B', year: '2026' }
+const CREDIT: Result = {
+  ...RESULT,
+  scheme_id: 'SCH-B',
+  name: 'Credit B',
+  year: '2026',
+  benefit_type: 'tax_credit',
+}
 const RESULTS: Assessment = {
   notice: 'This is guidance, not an official decision.',
   as_of: '2026-12-25',
@@ -225,11 +232,11 @@ test('answers of every kind are sent as the API gave them, and shown at the end'
 test('a question that no longer applies is never asked', async () => {
   const { user } = open('/assessment')
   await heading('Who pays your rent?')
-  screen.getByText('Question 1, with up to 3 more')
+  screen.getByText('Question 1, part 1 of 2')
   await user.click(screen.getByLabelText(/i don’t rent/i))
   await user.click(click('Continue'))
   const next = await heading('How many children?')
-  screen.getByText('Question 2, with up to 1 more')
+  screen.getByText('Question 2, part 2 of 2')
   await waitFor(() => expect(document.activeElement).toBe(next))
 })
 
@@ -408,18 +415,18 @@ test('the finished answers are sent once, and the results are grouped', async ()
   expect(network.mock.calls.at(-1)?.[0]).toBe('/api/v1/eligibility/evaluate')
   expect(sent().at(-1)).toEqual(answers)
 
-  screen.getByText(RESULTS.notice)
+  screen.getByText((words) => words.startsWith(RESULTS.notice))
   const sections = screen.getAllByRole('heading', { level: 2 }).map((item) => item.textContent)
   expect(sections).toEqual([
     'Likely eligible (1)',
-    'Potentially eligible (1)',
+    'Fits you, but closed (1)',
     'More information needed (1)',
     'Only if an exception applies (1)',
     'Didn’t match',
     'Stuck? Ask your college',
   ])
   screen.getByText(/^We left out 2 schemes that are only for\s+students at other colleges/)
-  screen.getByRole('link', { name: 'College A’s page on money' })
+  screen.getByRole('link', { name: /^College A’s page on money/ })
 
   screen.getByText('Moving there to study doesn’t count.')
 
@@ -445,13 +452,16 @@ test('a card says if it’s still open, why it’s there and what’s left to ch
   grant.getByText(/The college decides/)
   grant.getByText(/how GrantEd reads the page/)
   grant.getByText('Full-time students can apply.')
-  expect(grant.getAllByRole('link', { name: 'Provider A: who can apply' })).toHaveLength(2)
-  grant.getByText('Checked against the official pages on 25 December 2026.')
-  const apply = grant.getByRole('link', { name: 'Where to apply for Grant E' })
+  expect(grant.getAllByRole('link', { name: /^Provider A: who can apply/ })).toHaveLength(2)
+  grant.getByText(/checked this against the official pages on\s+25 December 2026/)
+  const apply = grant.getByRole('link', { name: /^Where to apply for Grant E/ })
+  expect(apply.getAttribute('target')).toBe('_blank') // the results are only in this tab
   expect(apply.getAttribute('href')).toBe('https://example.org/a/apply')
 
+  await user.click(screen.getByText('See Credit B')) // folded, because it's a long shot
   const credit = within(screen.getByRole('article', { name: 'Credit B' }))
   credit.getByText(/claimed by your parent/)
+  credit.getByText(/comes off an Income Tax bill/)
   credit.getByRole('heading', { name: 'What doesn’t fit' })
   credit.getByText('You live in Northern Ireland.')
   credit.getByRole('heading', { name: 'Exceptions that might apply' })

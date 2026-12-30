@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { Link, useLoaderData } from 'react-router'
+import { Outside } from '../../components/Outside'
 import { PageHeading } from '../../components/PageHeading'
 import { Source } from '../../components/Source'
 import { CATEGORIES, JURISDICTIONS } from '../../labels'
 import type { SchemeDetail } from '../../services/api'
-import { date, deadline, worth } from '../../words'
+import { date, deadline, howItWorks, worth } from '../../words'
 import { SchemeYear } from './SchemeYear'
 import styles from './Schemes.module.css'
 
@@ -38,13 +39,18 @@ export function SchemePage() {
         <div>
           <dt>What it’s worth</dt>
           <dd>{worth(newest.amounts) ?? newest.amounts_note ?? 'No amount is given'}</dd>
+          {howItWorks(scheme, newest.amounts).map((words) => (
+            <dd key={words} className={styles.note}>
+              {words}
+            </dd>
+          ))}
         </div>
       </dl>
       <p className={styles.links}>
         <Link to="/assessment" className="button">
           Check if it fits you
         </Link>
-        <a href={scheme.official_url}>Official page</a>
+        <Outside to={scheme.official_url}>Official page</Outside>
       </p>
       <label className={styles.tick}>
         <input
@@ -93,7 +99,7 @@ export function SchemePage() {
         <ul className={styles.points}>
           {sources.map((source) => (
             <li key={source.id}>
-              <a href={source.url}>{source.title}</a>
+              <Outside to={source.url}>{source.title}</Outside>
               {source.last_checked_on && (
                 <span className={styles.note}>Last checked on {date(source.last_checked_on)}</span>
               )}

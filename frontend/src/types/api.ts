@@ -854,6 +854,7 @@ export interface components {
             /** Provider */
             provider: string;
             category: components["schemas"]["Category"];
+            benefit_type: components["schemas"]["BenefitType"];
             jurisdiction: components["schemas"]["Jurisdiction"];
             /** Year */
             year: string;

@@ -1646,6 +1646,9 @@
           "category": {
             "$ref": "#/components/schemas/Category"
           },
+          "benefit_type": {
+            "$ref": "#/components/schemas/BenefitType"
+          },
           "jurisdiction": {
             "$ref": "#/components/schemas/Jurisdiction"
           },
@@ -1807,6 +1810,7 @@
           "description",
           "provider",
           "category",
+          "benefit_type",
           "jurisdiction",
           "year",
           "claimant",
