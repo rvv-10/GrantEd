@@ -275,7 +275,7 @@ export interface components {
              * @description How many other people in your household are in full-time college or further education (or an approved part-time course) this year?
              */
             other_household_students?: number;
-            /** @description What was your household's total income before tax in the year the scheme looks at (2025, for 2026/27)? */
+            /** @description What was your household's total income before tax in 2025? Leave out Child Benefit. If you were 23 or over when you started college and live away from your parents, count your own income and your partner's. Otherwise, count your own and your parents' or guardians'. Schemes for 2026/27 look at 2025 */
             household_income_eur?: components["schemas"]["MoneyBand"];
             /**
              * Citizenship
@@ -335,7 +335,7 @@ export interface components {
              * @description How old were you on the first day of your course's first academic year?
              */
             age_at_course_start?: number;
-            /** @description What was your household's total income before tax in the tax year the scheme looks at (2024-25, for 2026/27)? */
+            /** @description What was your household's total income before tax in the 2024-25 tax year? Count your parents' income too, unless Student Finance NI classes you as an independent student. Then count your partner's. Schemes for 2026/27 look at 2024-25 */
             household_income_gbp?: components["schemas"]["MoneyBand"];
             /**
              * Has Disability Affecting Study
@@ -360,7 +360,7 @@ export interface components {
             first_time_in_higher_education?: boolean;
             /**
              * Household Long Term Welfare Payment
-             * @description Did you or anyone in your household get a long-term social welfare payment in the year the scheme looks at (2025, for 2026/27)?
+             * @description Did you or anyone in your household get a long-term social welfare payment in 2025? Schemes for 2026/27 look at 2025
              */
             household_long_term_welfare_payment?: boolean;
             /**
@@ -407,6 +407,13 @@ export interface components {
              * Format: date
              */
             as_of: string;
+            /** @description Where their college helps with money */
+            money_page: components["schemas"]["MoneyPage"] | null;
+            /**
+             * Elsewhere
+             * @description How many schemes were left out because their college alone rules them out
+             */
+            elsewhere: number;
             /** Results */
             results: components["schemas"]["Result"][];
         };
@@ -582,6 +589,13 @@ export interface components {
              * @description null means there's no upper end
              */
             high: number | null;
+        };
+        /** MoneyPage */
+        MoneyPage: {
+            /** College */
+            college: string;
+            /** Url */
+            url: string;
         };
         /** NextQuestions */
         NextQuestions: {
@@ -859,6 +873,11 @@ export interface components {
              * @description Only possible if one of the exceptions applies
              */
             needs_exception: boolean;
+            /**
+             * Near Limit
+             * @description Only the income stands in the way, and the answer's lowest figure is the first one over the limit
+             */
+            near_limit: boolean;
             /**
              * Questions
              * @description Unanswered questions that could change the result

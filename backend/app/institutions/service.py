@@ -44,3 +44,12 @@ def college_facts(session: Session, college: str | None) -> dict[str, bool | str
         if answer != Participation.UNKNOWN:
             facts[field] = answer == Participation.YES
     return facts
+
+
+def money_page(session: Session, college: str | None) -> tuple[str, str] | None:
+    """The college's name and its own page about money, if we hold one. Read as above."""
+    names = repository.get_organisation_names(session)
+    for row in repository.list_institutions(session):
+        if row.id == COLLEGES.get(college or "") and row.money_page is not None:
+            return names[row.organisation_id], row.money_page
+    return None

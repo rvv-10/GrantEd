@@ -28,7 +28,7 @@ class Institution(MissingValues, Base):
     __tablename__ = "institutions"
     __table_args__ = (
         one_of("jurisdiction", Jurisdiction),
-        *reason_when_missing("publicly_funded", "official_website"),
+        *reason_when_missing("publicly_funded", "official_website", "money_page"),
         UniqueConstraint("organisation_id", deferrable=True, initially="DEFERRED"),
     )
 
@@ -38,6 +38,7 @@ class Institution(MissingValues, Base):
     provider_type: Mapped[str]
     publicly_funded: Mapped[bool | None]
     official_website: Mapped[str | None]
+    money_page: Mapped[str | None]  # where the college tells its students about money
 
 
 class SchemeInstitution(Base):

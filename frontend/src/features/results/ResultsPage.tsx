@@ -25,7 +25,7 @@ export function ResultsPage() {
     )
   }
 
-  const { results, notice, as_of } = assessment
+  const { results, notice, as_of, money_page, elsewhere } = assessment
   const left = remaining(steps, questions ?? []).length
   const sections = inSections(results)
   const others = notMatched(results)
@@ -60,7 +60,10 @@ export function ResultsPage() {
       </Link>
 
       {sections.length === 0 && (
-        <p className={styles.section}>None of the schemes GrantEd checks match your answers.</p>
+        <p className={styles.section}>
+          None of the schemes GrantEd checks match your answers. That doesn’t mean there’s nothing
+          for you, because GrantEd doesn’t cover everything. Start with your college, below.
+        </p>
       )}
       {sections.map(({ section, title, meaning, found }) => (
         <section key={section} aria-labelledby={section} className={styles.section}>
@@ -91,7 +94,12 @@ export function ResultsPage() {
                   <Link to={`/schemes/${scheme_id}`}>{name}</Link>
                   {claimant === 'parent' && ', claimed by your parent'}
                   <span className={styles.note}>
-                    What doesn’t fit: {unmet.map((reason) => reason.plain_english).join(' ')}
+                    What doesn’t fit:{' '}
+                    {unmet
+                      .flatMap(({ plain_english, note }) =>
+                        [plain_english, note?.text ?? []].flat(),
+                      )
+                      .join(' ')}
                   </span>
                 </li>
               ))}
@@ -99,6 +107,26 @@ export function ResultsPage() {
           </details>
         </section>
       )}
+      {elsewhere > 0 && (
+        <p className={others.length > 0 ? styles.soft : styles.section}>
+          We left out {elsewhere} {elsewhere === 1 ? 'scheme that’s' : 'schemes that are'} only for
+          students at other colleges.
+        </p>
+      )}
+
+      <section aria-labelledby="ask" className={`${styles.section} ${styles.ask}`}>
+        <h2 id="ask">Stuck? Ask your college</h2>
+        <p>
+          The access office or student services is the place to ask about money, and about funds
+          that aren’t listed here. It’s what they’re there for, so don’t be shy.
+        </p>
+        {money_page && (
+          <p>
+            Start here: <a href={money_page.url}>{money_page.college}’s page on money</a>
+          </p>
+        )}
+      </section>
+
       <p className={styles.section}>
         Worked out on {date(as_of)}. <Link to="/schemes">See every scheme</Link>
       </p>

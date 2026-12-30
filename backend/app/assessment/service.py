@@ -10,12 +10,13 @@ from datetime import date
 
 from sqlalchemy.orm import Session
 
-from app.assessment.schemas import Assessment, Group, Reason, Result
-from app.eligibility.evaluate import Evaluation, Explanation, Profile, evaluate
+from app.assessment.schemas import Assessment, Group, MoneyPage, Reason, Result
+from app.eligibility.evaluate import Evaluation, Explanation, Profile, evaluate, fields_used
+from app.eligibility.operators import Money
 from app.eligibility.rules import Node, parse_rule
 from app.eligibility.truth import Truth
 from app.institutions import repository as institutions
-from app.institutions.service import college_facts
+from app.institutions.service import college_facts, money_page
 from app.profile.fields import COLLEGE_FACTS
 from app.schemes import repository as schemes
 from app.schemes.models import Scheme, SchemeVersion
@@ -53,14 +54,24 @@ def judge(
 
 def assess(session: Session, answers: Profile, as_of: date, *, preview: bool) -> Assessment:
     """Reads the database but never writes to it, and logs nothing."""
-    _, judged = judge(session, answers, as_of, preview=preview)
-    versions = {version.id for _, version, *_ in judged}
+    profile, everything = judge(session, answers, as_of, preview=preview)
+    college = {"college": answers["college"]} if "college" in answers else {}
+    college |= college_facts(session, answers.get("college"))
+    judged = [
+        (scheme, version, claimant, tree, found)
+        for scheme, version, claimant, tree, found in everything
+        # An award at another college would bury the reasons that are worth reading.
+        if found.result is not Truth.FALSE
+        or evaluate(college, tree, as_of).result is not Truth.FALSE
+    ]
+    # For every scheme, not only the ones left. Otherwise the queries would give away the college.
+    versions = {version.id for _, version, *_ in everything}
     known = Known(
         links=sources.get_sources(
             session,
             {
                 quoted.source
-                for *_, found in judged
+                for *_, found in everything
                 for reason in found.explanations
                 for quoted in (reason, reason.note_source)
                 if quoted
@@ -78,11 +89,47 @@ def assess(session: Session, answers: Profile, as_of: date, *, preview: bool) ->
         college="college" in answers,
     )
     results = [
-        describe(scheme, version, claimant, found, known)
-        for scheme, version, claimant, _, found in judged
+        describe(
+            scheme,
+            version,
+            claimant,
+            found,
+            known,
+            near_limit=is_just_over(profile, tree, found, as_of),
+        )
+        for scheme, version, claimant, tree, found in judged
     ]
     results.sort(key=usefulness)
-    return Assessment(as_of=as_of, results=results)
+    shown = {scheme.id for scheme, *_ in judged}
+    page = money_page(session, answers.get("college"))
+    return Assessment(
+        as_of=as_of,
+        money_page=MoneyPage(college=page[0], url=page[1]) if page else None,
+        elsewhere=len({scheme.id for scheme, *_ in everything} - shown),
+        results=results,
+    )
+
+
+def is_ruled_out(found: Evaluation) -> bool:
+    return found.result is Truth.FALSE or found.needs_exception
+
+
+def is_just_over(profile: Profile, rule: Node, found: Evaluation, as_of: date) -> bool:
+    """Would a euro less have made the difference?
+
+    An income is a band, and no band straddles a limit (ADR 0009). So this is true for the first
+    band over the limit, if everything else fits. What counts as income is the provider's to work
+    out, so a no this close is worth asking about.
+    """
+    if not is_ruled_out(found):
+        return False
+    for name in ("household_income_eur", "household_income_gbp"):
+        income = profile.get(name)
+        if isinstance(income, Money) and income.low > 0 and name in fields_used(rule):
+            less = {**profile, name: Money(income.low - 1, income.low)}
+            if not is_ruled_out(evaluate(less, rule, as_of)):
+                return True
+    return False
 
 
 def usefulness(result: Result) -> tuple[int, bool, bool]:
@@ -122,6 +169,8 @@ def describe(
     claimant: str,
     found: Evaluation,
     known: Known,
+    *,
+    near_limit: bool,
 ) -> Result:
     questions = questions_to_ask(found.unanswered, college_known=known.college)
     return Result(
@@ -138,6 +187,7 @@ def describe(
         ),
         discretionary=scheme.discretionary,
         needs_exception=found.needs_exception,
+        near_limit=near_limit,
         questions=questions,
         checks=write_reasons(
             (
@@ -168,7 +218,14 @@ def write_reasons(reasons: Iterable[Explanation], links: dict[str, Source]) -> l
     once: dict[str, Explanation] = {}
     for reason in reasons:
         once.setdefault(reason.plain_english, reason)
-    return [write_reason(reason, links) for reason in once.values()]
+    written = [write_reason(reason, links) for reason in once.values()]
+    notes = set()
+    for reason in written:  # the same goes for a note, such as what SUSI counts as income
+        if reason.note and reason.note.text in notes:
+            reason.note = None
+        elif reason.note:
+            notes.add(reason.note.text)
+    return written
 
 
 def write_reason(reason: Explanation, links: dict[str, Source]) -> Reason:

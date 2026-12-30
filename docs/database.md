@@ -44,7 +44,7 @@ PK = primary key. "→" = foreign key. Every column is required unless it says *
 | `scheme_relationships` | "You can't have both", shown as a card note | (`scheme_id`, `related_scheme_id`, `relation_type`) | `note` |
 | `sources` | Every official page or document | `id` text (`SRC-REV-RTC`) | `organisation_id` →, `title`, `url` unique, `tier`, `jurisdiction`, `source_type`, `publication_date`, `missing_values` |
 | `source_checks` | Who read a source, when, and its hash | (`source_id`, `checked_on`, `checked_by`) | `via` *nullable*, `content_hash` *nullable*, `change` *nullable* |
-| `institutions` | Colleges and universities | `id` text (`INST-ROI-UCD`) | `organisation_id` → unique, `jurisdiction`, `provider_type`, `publicly_funded`, `official_website`, `missing_values` |
+| `institutions` | Colleges and universities | `id` text (`INST-ROI-UCD`) | `organisation_id` → unique, `jurisdiction`, `provider_type`, `publicly_funded`, `official_website`, `money_page` (from the checklist's `student_finance_page`), `missing_values` |
 | `scheme_institutions` | Does this college take part in this scheme? | (`scheme_id`, `institution_id`) | `participates` (yes / no / unknown), `source_id` →, `locator`, `quote` |
 
 ## Fixed lists

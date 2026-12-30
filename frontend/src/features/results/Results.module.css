@@ -119,3 +119,7 @@ h2 + .soft {
 .links a {
   padding-block: var(--space-2); /* easier to tap */
 }
+
+.ask p {
+  margin-top: var(--space-2);
+}

@@ -96,6 +96,7 @@ def version(db: Connection) -> int:
             "provider_type": "university",
             "publicly_funded": True,
             "official_website": "https://example.test/",
+            "money_page": "https://example.test/money",
         },
     )
     version_id = db.scalar(insert(SchemeVersion).values(VERSION).returning(SchemeVersion.id))

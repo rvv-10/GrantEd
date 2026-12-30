@@ -122,9 +122,9 @@ A read-only audit looked at the site as a real student would. The owner answered
 
 - [x] A loan with the wrong application route, and a wrong reason for families just over an income limit (30 Dec)
 - [x] Notes for students that never reached the page (30 Dec)
-- [ ] Clearer income question, and help when someone is close to a limit
+- [x] Clearer income question, and help when someone is close to a limit (30 Dec)
 - [ ] "Fits you" kept apart from "you can apply now"
-- [ ] A next step for a student who matches nothing, and other colleges' awards left out of the results
+- [x] A next step for a student who matches nothing, and other colleges' awards left out of the results (30 Dec)
 - [ ] What GrantEd covers, said on the site
 - [ ] Plainer wording, in the English students here use
 
@@ -184,6 +184,18 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-30 (audit fixes: just over the limit, and who to ask)
+- **Built** (implemented, tested, and looked at in a real browser):
+  - A student whose income is the only thing in the way sees that scheme in full, under "Over the income limit", with what SUSI doesn't count and advice to ask first
+  - Everyone's results end with "Stuck? Ask your college", with a link to their own college's page on money
+  - Awards at other colleges are left out, and only counted
+  - The income questions say which year, whose income to count, and to leave out Child Benefit
+- **Decided:** "near the limit" isn't a figure somebody made up. It's true when a euro less of income would change the answer, so it follows from the bands (ADR 0009). With the €120,000 limit, that includes everyone above it, so the wording says "if you're only just over"
+- **Decided:** the person to ask is the college's access office or student services. HEA's page names them for the Student Assistance Fund
+- **Caught by a test:** leaving out other colleges' awards first made the database queries depend on the student's college, so a database log could have told students apart. Every student's queries are the same again
+- **Added:** a test that fails if new records look at a later year than the income question names
+- **Learned:** why a privacy test should compare whole queries and not look for one answer
 
 ### 2026-12-30 (audit fixes: notes that never reached the page)
 - **Found:** the records held 157 notes on their rules, and the site showed none of them. Some are exactly what a student needs, such as "some private colleges aren't covered"

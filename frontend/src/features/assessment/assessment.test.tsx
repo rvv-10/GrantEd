@@ -83,6 +83,7 @@ const RESULT: Result = {
   group: 'likely_eligible',
   discretionary: false,
   needs_exception: false,
+  near_limit: false,
   questions: [],
   checks: [],
   met: [],
@@ -107,6 +108,8 @@ const CREDIT: Result = { ...RESULT, scheme_id: 'SCH-B', name: 'Credit B', year: 
 const RESULTS: Assessment = {
   notice: 'This is guidance, not an official decision.',
   as_of: '2026-12-25',
+  money_page: { college: 'College A', url: 'https://example.org/money' },
+  elsewhere: 2,
   results: [
     RESULT,
     {
@@ -413,7 +416,10 @@ test('the finished answers are sent once, and the results are grouped', async ()
     'More information needed (1)',
     'Only if an exception applies (1)',
     'Didn’t match',
+    'Stuck? Ask your college',
   ])
+  screen.getByText(/^We left out 2 schemes that are only for\s+students at other colleges/)
+  screen.getByRole('link', { name: 'College A’s page on money' })
 
   screen.getByText('Moving there to study doesn’t count.')
 
@@ -526,6 +532,20 @@ test('when nothing matches, it says so', async () => {
   await user.click(click('See my results'))
   await screen.findByText(/none of the schemes GrantEd checks match/i)
   expect(screen.queryByRole('article')).toBeNull()
+})
+
+test('a scheme just over the limit is shown in full, and says to ask', async () => {
+  const { user } = await finish()
+  const over: Result = { ...RESULT, group: 'not_matched', near_limit: true }
+  const other: Result = { ...CREDIT, group: 'not_matched' }
+  const reply = { ...RESULTS, results: [over, other], elsewhere: 1, money_page: null }
+  network.mockResolvedValueOnce(Response.json(reply))
+  await user.click(click('See my results'))
+  const section = await screen.findByRole('region', { name: 'Over the income limit (1)' })
+  within(section).getByText(/ask the provider before you give up on it/)
+  within(section).getByRole('article', { name: 'Fund A' })
+  screen.getByText('See why this one didn’t match')
+  screen.getByText(/^We left out 1 scheme that’s only for/)
 })
 
 test('if the results can’t be fetched, the answers stay and trying again works', async () => {

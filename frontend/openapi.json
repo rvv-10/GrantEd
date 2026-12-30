@@ -475,7 +475,7 @@
           },
           "household_income_eur": {
             "$ref": "#/components/schemas/MoneyBand",
-            "description": "What was your household's total income before tax in the year the scheme looks at (2025, for 2026/27)?"
+            "description": "What was your household's total income before tax in 2025? Leave out Child Benefit. If you were 23 or over when you started college and live away from your parents, count your own income and your partner's. Otherwise, count your own and your parents' or guardians'. Schemes for 2026/27 look at 2025"
           },
           "citizenship": {
             "type": "string",
@@ -565,7 +565,7 @@
           },
           "household_income_gbp": {
             "$ref": "#/components/schemas/MoneyBand",
-            "description": "What was your household's total income before tax in the tax year the scheme looks at (2024-25, for 2026/27)?"
+            "description": "What was your household's total income before tax in the 2024-25 tax year? Count your parents' income too, unless Student Finance NI classes you as an independent student. Then count your partner's. Schemes for 2026/27 look at 2024-25"
           },
           "has_disability_affecting_study": {
             "type": "boolean",
@@ -597,7 +597,7 @@
           "household_long_term_welfare_payment": {
             "type": "boolean",
             "title": "Household Long Term Welfare Payment",
-            "description": "Did you or anyone in your household get a long-term social welfare payment in the year the scheme looks at (2025, for 2026/27)?"
+            "description": "Did you or anyone in your household get a long-term social welfare payment in 2025? Schemes for 2026/27 look at 2025"
           },
           "college": {
             "type": "string",
@@ -657,6 +657,22 @@
             "format": "date",
             "title": "As Of"
           },
+          "money_page": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MoneyPage"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Where their college helps with money"
+          },
+          "elsewhere": {
+            "type": "integer",
+            "title": "Elsewhere",
+            "description": "How many schemes were left out because their college alone rules them out"
+          },
           "results": {
             "items": {
               "$ref": "#/components/schemas/Result"
@@ -668,6 +684,8 @@
         "type": "object",
         "required": [
           "as_of",
+          "money_page",
+          "elsewhere",
           "results"
         ],
         "title": "Assessment"
@@ -1055,6 +1073,24 @@
         ],
         "title": "MoneyBand",
         "description": "Whole euro or pounds: at least `low` and less than `high`. An exact 100 is 100 to 101."
+      },
+      "MoneyPage": {
+        "properties": {
+          "college": {
+            "type": "string",
+            "title": "College"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "college",
+          "url"
+        ],
+        "title": "MoneyPage"
       },
       "NextQuestions": {
         "properties": {
@@ -1638,6 +1674,11 @@
             "title": "Needs Exception",
             "description": "Only possible if one of the exceptions applies"
           },
+          "near_limit": {
+            "type": "boolean",
+            "title": "Near Limit",
+            "description": "Only the income stands in the way, and the answer's lowest figure is the first one over the limit"
+          },
           "questions": {
             "items": {
               "type": "string"
@@ -1772,6 +1813,7 @@
           "group",
           "discretionary",
           "needs_exception",
+          "near_limit",
           "questions",
           "checks",
           "met",

@@ -39,7 +39,10 @@ test('a student who skips everything is told what’s missing, never yes or no',
     await expect(title(page)).not.toHaveText(before)
   }
   await page.getByRole('button', { name: 'See my results' }).click()
-  await expect(page.getByRole('heading', { level: 2 })).toHaveText([/^More information needed/])
+  await expect(page.getByRole('heading', { level: 2 })).toHaveText([
+    /^More information needed/,
+    'Stuck? Ask your college',
+  ])
   await expect(page.getByText('Questions that would settle it').first()).toBeVisible()
 })
 
