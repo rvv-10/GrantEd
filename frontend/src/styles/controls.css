@@ -1,0 +1,152 @@
+/* Buttons and icons. */
+.button {
+  display: inline-flex;
+  gap: 0.65em;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.6rem 1.35rem;
+  border-radius: 99px;
+  background: radial-gradient(62% 70% at 50% 122%, #7cc6d6 0, #7cc6d600 100%), var(--petrol-lit);
+  box-shadow:
+    inset 0 0 0 1px #8fd0de40,
+    0 12px 22px -14px #06242ecc;
+  color: var(--petrol-text);
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  user-select: none;
+  transition:
+    transform 160ms var(--ease-out),
+    filter 200ms ease;
+}
+
+/* The one main button on a petrol panel. */
+.button.lime {
+  background:
+    radial-gradient(60% 75% at 50% 118%, #fbffe8 0, #f4ffc600 100%),
+    linear-gradient(180deg, #d3f765, #b9e63a);
+  box-shadow:
+    inset 0 1px 0 #f6ffd6,
+    0 16px 30px -18px #c8f24b99;
+  color: #0b2a10;
+  font-weight: 600;
+}
+
+.button.large {
+  min-height: 3.75rem;
+  padding-inline: 1.9rem;
+  font-size: 1.125rem;
+}
+
+.button .icon {
+  transition: transform 220ms var(--ease-out);
+}
+
+/* The round arrow in a panel's corner. It's a picture: the link is the panel. */
+.go {
+  display: grid;
+  width: 3.25rem;
+  height: 3.25rem;
+  place-items: center;
+  border-radius: 50%;
+  background:
+    radial-gradient(80% 60% at 50% 112%, #6fbbcc 0, #6fbbcc00 100%),
+    linear-gradient(180deg, #0f4a5a, #072c38);
+  box-shadow: inset 0 0 0 1px #8fd0de33;
+  color: #edf7f9;
+  transition: transform 160ms var(--ease-out);
+}
+
+.petrol .go {
+  background: linear-gradient(180deg, #fff, #eaf4f6);
+  box-shadow:
+    inset 0 0 0 1px #fff,
+    0 6px 14px -8px #06242e66;
+  color: var(--ink);
+}
+
+.go .icon {
+  transition: rotate 220ms var(--ease-out);
+}
+
+.button:active,
+.go:active {
+  transform: scale(0.97);
+}
+
+.icon {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* One drawing for each kind of support: a line, and a light tint of the same colour. */
+.kind-icon {
+  width: 2rem;
+  height: 2rem;
+  color: var(--icon);
+}
+
+.kind-icon .tint {
+  fill: currentColor;
+  fill-opacity: 0.17;
+}
+
+/* The line keeps its thickness at every size, so a small icon is as clear as a big one. */
+.icon * {
+  vector-effect: non-scaling-stroke;
+}
+
+/* A link to another website, with its small arrow. */
+.pill-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.3rem 1rem;
+  border-radius: 99px;
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 0.9688rem;
+  font-weight: 425;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 160ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    filter: brightness(1.09);
+  }
+
+  .button:hover .icon {
+    transform: translateX(3px);
+  }
+
+  .pill-link:hover {
+    background: #d9e9ed;
+  }
+
+  .petrol .pill-link:hover {
+    background: #9fd6e333;
+  }
+}
+
+/* A note that some records aren't published yet. Only seen while developing. */
+.preview {
+  width: fit-content;
+  margin-top: var(--space-4);
+  padding: var(--space-2) var(--space-4);
+  border-radius: 99px;
+  background: #ffffff8f;
+  box-shadow: inset 0 0 0 1px #fff;
+}
+
+@media (max-width: 23rem) {
+  .button {
+    padding-inline: 1rem;
+  }
+}

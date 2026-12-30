@@ -1,23 +1,44 @@
 /*
- * Design tokens: the only place colours, spacing and sizes are chosen.
- * The idea is a pen and a highlighter: blue is for what you can press, and yellow marks the words
- * that matter, as you'd mark an official page yourself. Every text colour passes WCAG AA (4.5:1).
+ * Design tokens: the only place colours, spacing and sizes are chosen. The design is "Panels in
+ * Ice": pale blue panels under one light from the top left.
+ *
+ * Everything sits on a surface, and each surface has a job:
+ *   frost    what you read and act on
+ *   pane     quiet support, such as filters and closed schemes
+ *   glacier  your next move
+ *   petrol   photos and live numbers
+ * A surface sets the colours below for whatever is on it, so nothing has to know where it sits.
+ * Lime is a signal: open now, today, and the one main button on petrol. Nothing else.
+ * Every text colour passes WCAG AA (4.5:1) on its surface.
  */
 :root {
-  --ink: #1b1f3b; /* text: 16:1 on paper */
-  --ink-soft: #4a4f6e; /* second-level text: 8:1 on paper */
-  --paper: #ffffff;
-  --wash: #f2f4fc; /* a quiet background */
-  --line: #d8dcef;
-  --line-strong: #7a80a6; /* edges that carry meaning: 3:1 or more */
-  --pen: #2b3fd6; /* links and buttons: 7:1 on paper */
-  --pen-dark: #1d2ca3;
-  --marker: #ffe45c; /* a background only, never text */
-  --alert: #b3261e; /* beside a mistake, always with words: 6:1 on paper */
-  --alert-wash: #fdeeed;
+  --ink: #06242e;
+  --petrol: #0e4f60;
+  --lime: #c8f24b;
+  --lime-text: #0a2a12;
+  --petrol-lit: linear-gradient(180deg, #104c5c, #072c38); /* selected things, and buttons */
+  --petrol-text: #f2fafb;
 
-  --font-heading: 'Bricolage Grotesque Variable', system-ui, sans-serif;
-  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* On the page itself. The surfaces below change these. */
+  --text: var(--ink);
+  --muted: #36555f;
+  --line: #a9c8d0;
+  --well: #c2dae1; /* a dip in the surface */
+  --icon: var(--petrol);
+  --focus: var(--ink);
+
+  --font: 'Geologica Variable', system-ui, sans-serif;
+  --radius-panel: 32px;
+  --radius: 20px;
+  --gap: 10px; /* between panels */
+  --gap-wide: clamp(0.875rem, 1.25vw, 1.125rem);
+  --gutter: clamp(0.75rem, 1.7vw, 1.5rem);
+  --section: clamp(3.5rem, 6vw, 5.5rem);
+  --notch-gap: 10px; /* between a panel's cut-away corner and what sits in it */
+  --page-width: 92rem;
+  --text-width: 40rem;
+  --glow-width: 46rem; /* the light in the corner of a petrol panel */
+  --glow-height: 26rem;
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -25,10 +46,84 @@
   --space-4: 1.25rem;
   --space-5: 2rem;
   --space-6: 3.5rem;
-  --space-7: 6rem;
 
-  --radius: 0.5rem;
-  --page-width: 66rem;
-  --text-width: 40rem;
-  --gutter: clamp(1rem, 4vw, 2rem);
+  --alert: #b3261e; /* beside a mistake, always with words: 6:1 on frost */
+  --alert-wash: #fdeeed;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* The names the pages that still have the old look use. They go when those pages do. */
+  --ink-soft: #456570;
+  --paper: #ffffff;
+  --wash: #eaf3f5;
+  --line-strong: #6b8b95;
+  --pen: var(--petrol);
+  --pen-dark: #063642;
+  --marker: #9fd6e3;
+}
+
+@media (max-width: 46rem) {
+  :root {
+    --radius-panel: 26px;
+    --radius: 18px;
+    --gap: 8px;
+    --notch-gap: 8px;
+    --glow-width: 15rem;
+    --glow-height: 11rem;
+  }
+}
+
+.frost {
+  --text: #06242e;
+  --muted: #456570;
+  --line: #dce8eb;
+  --well: #eaf3f5;
+  --icon: #0e4f60;
+  --focus: #06242e;
+  --edge: url(#edge-frost);
+  --surface: linear-gradient(180deg, #fff, #f3f9fa);
+}
+
+.pane {
+  --text: #06242e;
+  --muted: #3b5a64;
+  --line: #c0d8df;
+  --well: #d0e3e8;
+  --icon: #0e4f60;
+  --focus: #06242e;
+  --edge: url(#edge-frost);
+  --surface: linear-gradient(180deg, #ebf4f6, #dfecf0);
+}
+
+.glacier {
+  --text: #06242e;
+  --muted: #163f4b;
+  --line: #0b435233;
+  --well: #ffffff52;
+  --icon: #063642;
+  --focus: #06242e;
+  --edge: url(#edge-glacier);
+  --surface:
+    radial-gradient(90% 120% at 0 0, #d5eef4 0, #d5eef400 60%),
+    linear-gradient(165deg, #a5d1dc, #86bcca);
+}
+
+.petrol {
+  --text: #edf7f9;
+  --muted: #b4d3db;
+  --line: #9fd6e31f;
+  --well: #9fd6e31a;
+  --icon: #bfe7f0;
+  --focus: var(--lime);
+  --edge: url(#edge-petrol);
+  --surface:
+    radial-gradient(
+      var(--glow-width) var(--glow-height) at 100% 0,
+      #2a7d92 0,
+      #1b5e7080 32%,
+      #0b394600 72%
+    ),
+    radial-gradient(34rem 20rem at 0 110%, #13505f 0, #0b394600 70%),
+    linear-gradient(180deg, #0a3340, #062430);
 }

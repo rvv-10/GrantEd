@@ -1,0 +1,33 @@
+.panel {
+  display: flex;
+  align-items: flex-end;
+  min-height: 26rem;
+  margin-top: var(--section);
+  padding: clamp(1.75rem, 3.6vw, 3.5rem);
+}
+
+.panel h2 {
+  max-width: 14ch;
+  font-size: clamp(2.1rem, 4.2vw, 3.6rem);
+  font-weight: 300;
+  letter-spacing: -0.042em;
+  line-height: 1.12;
+}
+
+.photo {
+  left: 24%;
+  mask: linear-gradient(90deg, transparent, #000 52%);
+}
+
+@media (max-width: 46rem) {
+  .panel {
+    min-height: 23rem;
+    padding-bottom: 6.6rem;
+  }
+
+  .photo {
+    bottom: 20%;
+    left: 0;
+    mask: linear-gradient(0deg, transparent, #000 74%);
+  }
+}

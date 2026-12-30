@@ -208,7 +208,7 @@ async function finish() {
 
 test('the home page leads to the first question, and nothing is sent with it', async () => {
   const { user } = open('/')
-  await user.click(await screen.findByRole('link', { name: 'See what fits you' }))
+  await user.click((await screen.findAllByRole('link', { name: 'Find my support' }))[0])
   await waitFor(async () =>
     expect(document.activeElement).toBe(await heading('Who pays your rent?')),
   )
@@ -363,8 +363,8 @@ test('changing an answer drops the ones it makes pointless and keeps the rest', 
 
 test('the answers survive a look at another page, and can be cleared', async () => {
   const { user } = await finish()
-  await user.click(screen.getByRole('link', { name: 'GrantEd' }))
-  await user.click(await screen.findByRole('link', { name: 'See what fits you' }))
+  await user.click(screen.getAllByRole('link', { name: 'GrantEd' })[0])
+  await user.click((await screen.findAllByRole('link', { name: 'Find my support' }))[0])
   await heading('Check your answers')
   await user.click(click('Clear my answers and start again'))
   await heading('Who pays your rent?')
@@ -581,7 +581,7 @@ test('a reply that arrives after they leave doesn’t pull them back', async () 
   network.mockImplementation(() => new Promise((resolve) => answers.push(resolve)))
   await user.click(click('See my results'))
   await screen.findByText('Checking…')
-  await user.click(screen.getByRole('link', { name: 'Schemes' }))
+  await user.click(screen.getAllByRole('link', { name: /All schemes/ })[0])
   await waitFor(() => expect(answers).toHaveLength(2))
   expect(network.mock.calls.at(-2)?.[1]?.signal?.aborted).toBe(true)
   answers[1](Response.json([]))

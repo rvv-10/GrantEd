@@ -2,6 +2,7 @@ import { Link, useLocation, useNavigate, useRouteError } from 'react-router'
 import { ApiError } from '../services/api'
 import { MESSAGES } from './messages'
 import { PageHeading } from './PageHeading'
+import { Sheet } from './Sheet'
 
 /** Shown in place of a page that failed. It never shows the technical error. */
 export function ErrorPage() {
@@ -18,7 +19,7 @@ export function ErrorPage() {
   }
 
   return (
-    <>
+    <Sheet>
       <PageHeading title={title} />
       <p>{advice}</p>
       {problem === 'not_found' ? (
@@ -30,6 +31,6 @@ export function ErrorPage() {
           Try again
         </button>
       )}
-    </>
+    </Sheet>
   )
 }

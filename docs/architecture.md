@@ -61,7 +61,7 @@ A test (`tests/unit/test_architecture.py`) reads every import and fails if a fil
 
 | Request | What it gives |
 | --- | --- |
-| `GET /api/v1/schemes` | Every published scheme, and the colleges and levels it may fit. Filters: `jurisdiction`, `category` |
+| `GET /api/v1/schemes` | Every published scheme, what it's worth, and the colleges and levels it may fit. Filters: `jurisdiction`, `category` |
 | `GET /api/v1/schemes/{scheme_id}` | One scheme: amounts, dates, rules in plain English and sources |
 | `POST /api/v1/eligibility/questions` | The questions still worth asking, given the answers so far |
 | `POST /api/v1/eligibility/evaluate` | Explained results for a set of answers |

@@ -976,6 +976,26 @@
           },
           "may_fit": {
             "$ref": "#/components/schemas/MayFit"
+          },
+          "amounts": {
+            "items": {
+              "$ref": "#/components/schemas/Amount"
+            },
+            "type": "array",
+            "title": "Amounts",
+            "description": "Of the newest year"
+          },
+          "amounts_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Amounts Note",
+            "description": "Why no amounts are listed"
           }
         },
         "type": "object",
@@ -992,7 +1012,9 @@
           "years",
           "published",
           "windows",
-          "may_fit"
+          "may_fit",
+          "amounts",
+          "amounts_note"
         ],
         "title": "ListedScheme"
       },

@@ -14,55 +14,63 @@ p,
 ul,
 ol,
 dl,
-dd {
+dd,
+figure,
+blockquote,
+fieldset {
   margin: 0;
   padding: 0;
 }
 
 html {
+  background: #cfe3e9;
   color-scheme: light;
+  scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-body);
-  font-size: 1.0625rem;
-  line-height: 1.6;
+  overflow-x: clip;
+  background: linear-gradient(180deg, #e2eff3 0, #d3e6eb 34rem, #cbe0e6 100%) no-repeat;
+  color: var(--text);
+  caret-color: var(--ink);
+  font-family: var(--font);
+  font-size: 1rem;
+  font-weight: 375;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
   overflow-wrap: anywhere; /* with very large text, a long word breaks instead of being cut off */
 }
 
 h1,
-h2,
-h3,
-h4 {
-  font-family: var(--font-heading);
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  line-height: 1.15;
+h2 {
+  font-weight: 320;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
   text-wrap: balance;
 }
 
 h1 {
-  font-size: clamp(2rem, 1.5rem + 2.4vw, 3rem);
+  font-size: clamp(2rem, 4vw, 3.25rem);
 }
 
 h2 {
-  font-size: 1.5rem;
+  font-size: clamp(1.5rem, 2.15vw, 2rem);
+  line-height: 1.15;
 }
 
-h3 {
-  font-size: 1.1875rem;
-}
-
+h3,
 h4 {
-  font-size: 1.0625rem;
+  font-size: 1rem;
+  font-weight: 550;
+  letter-spacing: -0.012em;
+  line-height: 1.25;
+  text-wrap: balance;
 }
 
-h1 + p {
-  max-width: var(--text-width);
-  margin-top: var(--space-4);
+p {
+  text-wrap: pretty;
 }
 
 /* Very large text on a small screen: a smaller heading, so "Maintenance" still fits on one line. */
@@ -71,70 +79,69 @@ h1 + p {
     font-size: 1.375rem;
   }
 
-  h2,
-  h3,
-  h4 {
+  h2 {
     font-size: 1.1875rem;
   }
 }
 
 a {
-  color: var(--pen);
-  text-underline-offset: 0.18em;
+  color: inherit;
+  text-decoration-color: #0e4f6066;
+  text-underline-offset: 0.3em;
+  touch-action: manipulation;
 }
 
-a:hover {
-  color: var(--pen-dark);
+.petrol a {
+  text-decoration-color: #9fdcea80;
 }
 
-/* The keyboard's position is always clear: ink on light backgrounds, with a yellow halo. */
+button,
+input,
+select {
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+img,
+svg {
+  display: block;
+}
+
+summary {
+  cursor: pointer;
+}
+
+ul[role='list'],
+ol[role='list'] {
+  list-style: none;
+}
+
+::selection {
+  background: var(--petrol);
+  color: #fff;
+}
+
+/* The keyboard's position is always clear: ink on light surfaces, lime on petrol. */
 :focus-visible {
-  outline: 3px solid var(--ink);
-  outline-offset: 2px;
-  box-shadow: 0 0 0 8px var(--marker);
+  outline: 2.5px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 12px;
 }
 
 /* Focus is moved here by the site, not by the student's Tab key, so there's nothing to show. */
 h1:focus,
 main:focus {
   outline: none;
-  box-shadow: none;
-}
-
-mark {
-  color: inherit;
-  background: linear-gradient(transparent 12%, var(--marker) 12% 90%, transparent 90%);
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-  padding-inline: 0.12em;
-}
-
-.button {
-  display: inline-block;
-  margin-top: var(--space-4);
-  padding: var(--space-3) var(--space-4);
-  border: 2px solid var(--pen);
-  border-radius: var(--radius);
-  background: var(--pen);
-  color: var(--paper);
-  font: inherit;
-  font-weight: 650;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.button:hover {
-  border-color: var(--pen-dark);
-  background: var(--pen-dark);
-  color: var(--paper);
-}
-
-/* A note that some records aren't published yet. Only seen while developing. */
-.preview {
-  width: fit-content;
-  margin-top: var(--space-4);
-  padding: var(--space-2) var(--space-3);
-  background: var(--marker);
 }
 
 /* For words that only a screen reader needs. */
@@ -145,4 +152,28 @@ mark {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* The page fades when it changes, and nothing slides. */
+::view-transition-old(root) {
+  animation-duration: 120ms;
+}
+
+::view-transition-new(root) {
+  animation-duration: 260ms;
+  animation-timing-function: var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0s !important;
+    transition: none !important; /* a short one would still be running when Notched measures */
+  }
 }

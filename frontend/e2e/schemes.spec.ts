@@ -22,7 +22,7 @@ test('a student finds a scheme, reads its sources and can go and apply', async (
     /^https:\/\/www\.studentfinanceni\.co\.uk/,
   )
 
-  await page.getByRole('link', { name: 'All schemes' }).click()
+  await page.getByRole('main').getByRole('link', { name: 'All schemes' }).click()
   await expect(page.getByLabel('Search')).toHaveValue('loans') // the filters are still there
 })
 

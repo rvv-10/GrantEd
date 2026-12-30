@@ -560,6 +560,16 @@ export interface components {
              */
             windows: components["schemas"]["Window"][];
             may_fit: components["schemas"]["MayFit"];
+            /**
+             * Amounts
+             * @description Of the newest year
+             */
+            amounts: components["schemas"]["Amount"][];
+            /**
+             * Amounts Note
+             * @description Why no amounts are listed
+             */
+            amounts_note: string | null;
         };
         /**
          * MayFit
