@@ -64,6 +64,13 @@ def test_only_the_visible_words_count() -> None:
     assert read_text(PAGE.replace(b"track()", b"other()").replace(b"p {}", b"p {a}")) == WORDS
 
 
+def test_only_the_age_of_the_last_edit_can_change_unnoticed() -> None:
+    page = "Closes in May. Last updated:{} ago Contact us"
+    assert fingerprint(page.format("2 weeks 1 day")) == fingerprint(page.format("1 month"))
+    assert fingerprint("You applied 2 weeks ago") != fingerprint("You applied 3 weeks ago")
+    assert fingerprint(page) != fingerprint(page.replace("May", "June"))
+
+
 def test_a_page_that_matches_is_not_reported(research: Path) -> None:
     found = run(research, {})
     assert (found.unchanged, found.to_do()) == (1, 0)
