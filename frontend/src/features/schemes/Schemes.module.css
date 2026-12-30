@@ -1,246 +1,146 @@
-.soft {
-  color: var(--ink-soft);
+.top {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 15rem;
+  overflow: hidden;
 }
 
-/* The filters: one column on a phone, two or more when there's room. */
-.filters {
+.top:global(.panel) {
+  padding: clamp(1.4rem, 2.6vw, 2.5rem);
+}
+
+.top h1 {
+  font-size: clamp(2.3rem, 4.6vw, 4rem);
+  font-weight: 300;
+  letter-spacing: -0.04em;
+}
+
+.photo {
+  left: 30%;
+  z-index: -1;
+  mask:
+    linear-gradient(90deg, transparent, #000 58%) intersect,
+    linear-gradient(0deg, transparent, #000 46%);
+}
+
+.photo img {
+  object-position: 50% 38%;
+}
+
+.group {
+  margin: clamp(1.8rem, 3vw, 2.6rem) 0 0.8rem 0.3rem;
+  font-size: 1.5rem;
+  font-weight: 380;
+  letter-spacing: -0.028em;
+}
+
+.untitled {
+  margin-top: var(--gap);
+}
+
+.cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
-  gap: var(--space-4);
-  align-items: end;
-  margin-top: var(--space-5);
-  padding: var(--space-4);
-  border-radius: var(--radius);
-  background: var(--wash);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: var(--gap);
 }
 
-.filters label {
-  font-weight: 650;
+/* What opens next, beside what has closed. Alone, either has the whole width. */
+.later {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0 var(--gap);
 }
 
-.wide {
+.later > section {
+  display: flex;
+  flex-direction: column;
   grid-column: 1 / -1;
 }
 
-/* The wrapper is only for folding: its filters still sit in the grid above. */
-.more {
-  display: contents;
+.later > :first-child:not(:last-child) {
+  grid-column: span 4;
 }
 
-.fold {
-  display: none;
+.later > :last-child:not(:first-child) {
+  grid-column: span 8;
 }
 
-@media (max-width: 48rem) {
-  .folded {
-    display: none;
-  }
-
-  .fold {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    grid-column: 1 / -1;
-    min-height: 3rem;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--pen);
-    font: inherit;
-    font-weight: 650;
-    cursor: pointer;
-  }
-
-  /* An arrow made from borders, so a screen reader has no symbol to read out. */
-  .fold::after {
-    width: 0.625rem;
-    height: 0.625rem;
-    margin-right: var(--space-1);
-    border: solid;
-    border-width: 0 3px 3px 0;
-    content: '';
-    transform: translateY(-25%) rotate(45deg);
-  }
-
-  .fold[aria-expanded='true']::after {
-    transform: translateY(25%) rotate(225deg);
-  }
+.later .cards,
+.closed {
+  flex: 1;
 }
 
-.filters select,
-.filters input[type='search'] {
-  display: block;
-  width: 100%;
-  min-height: 3rem;
-  margin-top: var(--space-1);
-  padding: var(--space-2) var(--space-3);
-  border: 2px solid var(--line-strong);
-  border-radius: var(--radius);
-  background: var(--paper);
-  color: inherit;
-  font: inherit;
-  font-weight: 400;
+.closed:global(.panel) {
+  padding-block: 0.5rem;
 }
 
-.last {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 var(--space-5);
-  align-items: center;
-}
-
-.tick {
-  display: flex;
-  gap: var(--space-3);
-  align-items: center;
-  width: fit-content;
-  min-height: 3rem;
-  font-weight: 650;
-  cursor: pointer;
-}
-
-.tick input {
-  flex: none;
-  width: 1.25rem;
-  height: 1.25rem;
-  margin: 0;
-  accent-color: var(--ink);
-}
-
-.clear {
-  min-height: 3rem;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--pen);
-  font: inherit;
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
-  cursor: pointer;
-}
-
-.clear:hover {
-  color: var(--pen-dark);
-}
-
-.count {
-  margin-top: var(--space-5);
-}
-
-.list {
-  margin-top: var(--space-4);
-  list-style: none;
-}
-
-.list li {
-  padding-block: var(--space-4);
+.closed > p {
+  padding-block: 0.9rem;
   border-top: 1px solid var(--line);
+  font-size: 0.9688rem;
 }
 
-.list h2 {
-  font-size: 1.375rem;
-}
-
-.list h2 a,
-.back a,
-.links a:not(:global(.button)) {
-  display: inline-block;
-  padding-block: var(--space-2); /* easier to tap */
-}
-
-.description {
-  max-width: var(--text-width);
-  margin-block: var(--space-2);
-}
-
-.facts {
-  color: var(--ink-soft);
-  font-size: 0.9375rem;
-  font-weight: 600;
-}
-
-/* One scheme */
-.scheme {
-  max-width: calc(var(--text-width) + 6rem);
-}
-
-.back {
-  margin-bottom: var(--space-4);
-}
-
-.scheme > .soft {
-  margin-top: var(--space-2);
-}
-
-.key {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
-  gap: var(--space-4);
-  margin-top: var(--space-4);
-  padding: var(--space-4);
-  border-radius: var(--radius);
-  background: var(--wash);
-}
-
-.key dt {
-  color: var(--ink-soft);
-  font-size: 0.9375rem;
-}
-
-.key dd {
-  font-weight: 650;
-}
-
-.links {
+.none {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 var(--space-4);
-  align-items: baseline;
-  margin-bottom: var(--space-4);
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--gap);
 }
 
-.year {
-  margin-top: var(--space-6);
+.coverage p {
+  max-width: 70ch;
 }
 
-.year h3 {
-  margin-top: var(--space-5);
+.coverage p + p {
+  margin-top: 0.6rem;
 }
 
-.year h4 {
-  margin-top: var(--space-4);
+@media (min-width: 64.01rem) {
+  /* Two or three cards fill the row. */
+  .cards:has(> :nth-child(3):last-child) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .cards:has(> :nth-child(2):last-child) {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
-.year p {
-  margin-top: var(--space-2);
+@media (max-width: 64rem) {
+  .cards {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  }
+
+  .later > :first-child:not(:last-child) {
+    grid-column: span 5;
+  }
+
+  .later > :last-child:not(:first-child) {
+    grid-column: span 7;
+  }
+
+  .later .cards {
+    grid-template-columns: 1fr;
+  }
 }
 
-.points {
-  margin-top: var(--space-2);
-  padding-left: 1.25rem;
-}
+@media (max-width: 46rem) {
+  .top {
+    min-height: 10rem;
+  }
 
-.points li {
-  margin-top: var(--space-2);
-}
+  .top:global(.panel) {
+    padding: 1.25rem;
+  }
 
-/* Records write a part of an amount in small letters, such as "loan, living with parents". */
-.points li::first-letter {
-  text-transform: uppercase;
-}
+  .photo {
+    left: 20%;
+  }
 
-.points li::marker {
-  color: var(--line-strong);
-}
-
-/* A group inside a group, marked by a line so the nesting still shows on a phone. */
-.points .points {
-  padding-left: 1.125rem;
-  border-left: 2px solid var(--line);
-}
-
-.note {
-  display: block;
-  color: var(--ink-soft);
-  font-size: 0.9375rem;
+  .later > section:nth-child(n) {
+    grid-column: 1 / -1;
+  }
 }

@@ -1,29 +1,32 @@
 import { CATEGORIES, JURISDICTIONS } from '../../labels'
 import type { ListedScheme } from '../../services/api'
-import { isClosed } from '../../words'
+import { kindOf, type Kind } from '../../kinds'
+import { mainWindow, standing, type Standing, type State } from '../../words'
 
-/** '' means "any". */
+/** '' means "any". The kind of support isn't here, because it's in the address. */
 export type Filters = {
   search: string
-  category: ListedScheme['category'] | ''
+  status: State | ''
+  sort: 'soonest' | 'closing' | 'name'
+  onlySaved: boolean
   jurisdiction: ListedScheme['jurisdiction'] | ''
   college: ListedScheme['may_fit']['college'][number] | ''
   level: ListedScheme['may_fit']['study_level'][number] | ''
-  hideClosed: boolean
 }
 
 export const NO_FILTERS: Filters = {
   search: '',
-  category: '',
+  status: '',
+  sort: 'soonest',
+  onlySaved: false,
   jurisdiction: '',
   college: '',
   level: '',
-  hideClosed: false,
 }
 
-/** How many are on, apart from the search box, which is always in view. */
-export function countOn(filters: Filters): number {
-  return Object.values({ ...filters, search: '' }).filter(Boolean).length
+/** How many are on behind "More filters", which hides them. */
+export function countHidden({ jurisdiction, college, level }: Filters): number {
+  return [jurisdiction, college, level].filter(Boolean).length
 }
 
 /** Small letters, no accents or apostrophes: “Féinne” is found by "feinne". */
@@ -71,15 +74,39 @@ export function matchesSearch(scheme: ListedScheme, search: string): boolean {
     .every((term) => isFound(term) || (Object.hasOwn(ALSO, term) && isFound(ALSO[term])))
 }
 
-export function applyFilters(schemes: ListedScheme[], filters: Filters): ListedScheme[] {
-  const { search, category, jurisdiction, college, level, hideClosed } = filters
-  return schemes.filter(
-    (scheme) =>
+export type Placed = { scheme: ListedScheme; standing: Standing; closes: string | null }
+
+/** Each scheme with where it is in its year, which the filters, the order and the cards all need. */
+export function place(schemes: ListedScheme[], now: string): Placed[] {
+  return schemes.map((scheme) => ({
+    scheme,
+    standing: standing(scheme, scheme.years[0], now),
+    closes: mainWindow(scheme.windows)?.closes_on ?? null,
+  }))
+}
+
+export function applyFilters(
+  placed: Placed[],
+  filters: Filters,
+  kind: Kind | null = null,
+  saved: ReadonlySet<string> = new Set(),
+): Placed[] {
+  const { search, status, sort, onlySaved, jurisdiction, college, level } = filters
+  const shown = placed.filter(
+    ({ scheme, standing: { state } }) =>
       matchesSearch(scheme, search) &&
-      (!category || scheme.category === category) &&
+      (!kind || kindOf(scheme) === kind) &&
+      (!status || state === status) &&
+      (!onlySaved || saved.has(scheme.id)) &&
       (!jurisdiction || scheme.jurisdiction === jurisdiction) &&
       (!college || scheme.may_fit.college.includes(college)) &&
-      (!level || scheme.may_fit.study_level.includes(level)) &&
-      !(hideClosed && isClosed(scheme)),
+      (!level || scheme.may_fit.study_level.includes(level)),
   )
+  if (sort === 'name') {
+    return shown.toSorted((one, other) => one.scheme.name.localeCompare(other.scheme.name))
+  }
+  // What has closed is no use to someone in a hurry, so it goes last. So does a missing date.
+  const order = ({ standing: { state }, closes }: Placed) =>
+    `${Number(state === 'closed')}${closes ?? '9'}`
+  return shown.toSorted((one, other) => order(one).localeCompare(order(other)))
 }

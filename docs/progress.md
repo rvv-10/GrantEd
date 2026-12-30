@@ -136,7 +136,7 @@ A read-only audit looked at the site as a real student would. The owner answered
 - [ ] Built into the app, in four parts:
   - [x] The foundation (colours, type, panels, header and footer), the home page and How it works (30 Dec)
   - [x] The questions (30 Dec)
-  - [ ] The list of schemes, and a scheme's page
+  - [x] The list of schemes, and a scheme's page (30 Dec)
   - [ ] The results
 
 ## Status by component
@@ -147,7 +147,7 @@ A read-only audit looked at the site as a real student would. The owner answered
 | Data model | Implemented and tested (Days 9–10): 12 tables, two migrations that can be undone, and a loader that fills them from `research/` |
 | Eligibility engine | Implemented and tested (Day 11): rule models, operators, money bands and `evaluate`, checked against all 135 recorded rule trees, each with its own example students (Day 36) |
 | API | Implemented and tested: health check (Day 8), `POST /api/v1/eligibility/evaluate` (Day 12), `GET /api/v1/schemes` and `/schemes/{id}` (Day 13), `POST /api/v1/eligibility/questions` (Day 16), and `GET /api/v1/admin/review` (Days 31–32). Read-only, with no answer in any log or query |
-| Frontend | Home page and error pages (Day 15), the questionnaire (Day 16), the results, with reasons, deadlines, amounts and sources (Days 17–18), and the schemes, with search, filters and a page each (Day 19). Reviewed for phones, keyboard and screen readers (Day 20). Implemented and tested, also end to end in a real browser (Day 21). The new design is on the home page, How it works and the questions; the other pages have its colours and type (30 Dec) |
+| Frontend | Home page and error pages (Day 15), the questionnaire (Day 16), the results, with reasons, deadlines, amounts and sources (Days 17–18), and the schemes, with search, filters and a page each (Day 19). Reviewed for phones, keyboard and screen readers (Day 20). Implemented and tested, also end to end in a real browser (Day 21). The new design is on every page except the results, which have its colours and type (30 Dec) |
 | Source checker | Implemented and tested, and run once by hand against the 94 pages it can read (29 Dec). The first run on GitHub opened [issue 61](https://github.com/rvv-10/GrantEd/issues/61), with the same three pages |
 | Deployment | Containers implemented and tested, and run by CI (Day 22). The server's scripts are implemented and tested on containers and a pretend AWS. Nothing is on the real one |
 
@@ -188,6 +188,17 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-30 (the new design, part 3: the schemes)
+- **Built** (implemented, tested, and compared with the prototype side by side):
+  - The list, as cards grouped by what a student can do: available now, opening soon, closed this year. With search, type, status, order, and schemes saved for later
+  - A scheme's page: what it's worth and what to do next at the top, then one line for each requirement. Opening a line shows the official words behind it
+- **Decided:** the prototype had no way to filter by college, level or place. The app already did, so those are behind "More filters"
+- **Decided:** what the prototype shortened by hand stays as it's recorded, so some descriptions and requirements are longer than in the prototype
+- **Decided:** saved schemes are only in the tab's memory, like the answers. Refreshing the page clears them
+- **Fixed:** two notes on amounts showed students one of our own question numbers. The validator now refuses that
+- **Tested:** every scheme's page with everything on it opened, by the automated accessibility check, on a laptop and a phone size
+- **Learned:** why the page and the engine should read the same rule tree: a requirement can't be on one and not on the other
 
 ### 2026-12-30 (the new design, part 2: the questions)
 - **Built** (implemented, tested, and looked at in a real browser at four widths):

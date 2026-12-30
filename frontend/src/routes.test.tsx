@@ -68,10 +68,10 @@ test('the home page leads to the schemes', async () => {
   await heading(HOME)
 
   await user.click(header().getByRole('link', { name: /All schemes/ }))
-  await heading('Schemes')
+  await heading('All 1 scheme')
   expect(network.mock.calls[0][0]).toBe('/api/v1/schemes')
-  screen.getByRole('heading', { level: 2, name: 'Example Fund' })
-  screen.getByText(/Hardship fund, Republic of Ireland/)
+  screen.getByRole('heading', { level: 3, name: 'Example Fund' })
+  screen.getByText('Hardship fund')
 })
 
 test('a page change moves focus to the new heading and changes the title', async () => {
@@ -81,9 +81,9 @@ test('a page change moves focus to the new heading and changes the title', async
   expect(document.body).toBe(document.activeElement) // not on the first page
 
   await user.click(header().getByRole('link', { name: /All schemes/ }))
-  const title = await heading('Schemes')
+  const title = await heading('All 1 scheme')
   await waitFor(() => expect(document.activeElement).toBe(title))
-  expect(document.title).toBe('Schemes | GrantEd')
+  expect(document.title).toBe('All schemes | GrantEd')
 })
 
 test('loading is announced, and the old page stays until the new one is ready', async () => {
@@ -113,7 +113,7 @@ test('a scheme that is not published is marked as a preview', async () => {
   network.mockResolvedValue(Response.json([FUND, { ...FUND, id: 'SCH-2', published: false }]))
   open('/schemes')
   await screen.findByText('Preview:')
-  screen.getByText('2 schemes, in alphabetical order.')
+  screen.getByText('Showing 2 of 2 schemes.')
 })
 
 test.each([
@@ -135,7 +135,7 @@ test('trying again works without reloading, and focus follows', async () => {
   network.mockResolvedValueOnce(Response.json([FUND]))
   const { user } = open('/schemes')
   await user.click(await screen.findByRole('button', { name: 'Try again' }))
-  const title = await heading('Schemes')
+  const title = await heading('All 1 scheme')
   await waitFor(() => expect(document.activeElement).toBe(title))
 })
 

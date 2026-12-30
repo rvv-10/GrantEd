@@ -1,0 +1,248 @@
+.filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.6rem;
+  margin-top: var(--gap);
+}
+
+.filters:global(.panel) {
+  padding: 0.75rem;
+  border-radius: 26px;
+}
+
+.first {
+  display: grid;
+  grid-template-columns: minmax(9rem, 21rem) auto auto auto 1fr;
+  gap: 6px;
+}
+
+.search {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  min-height: 2.9rem;
+  padding-inline: 1.1rem;
+  border-radius: 99px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px #6b8b95;
+}
+
+.search :global(.icon) {
+  color: var(--icon);
+}
+
+.search input {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  border: 0;
+  outline: 0; /* the whole box shows it */
+  background: none;
+}
+
+.search input::placeholder {
+  color: #456570;
+  opacity: 1;
+}
+
+.search:focus-within {
+  outline: 2.5px solid var(--focus);
+}
+
+.kinds,
+.fold {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.kinds {
+  border: 0;
+  min-width: 0; /* a fieldset is otherwise as wide as what's in it */
+}
+
+.fold[hidden] {
+  display: none;
+}
+
+.kinds button,
+.choice,
+.saved {
+  display: inline-flex;
+  gap: 0.55rem;
+  align-items: center;
+  min-height: 2.9rem;
+  padding-inline: 1.1rem;
+  border-radius: 99px;
+  background: #ffffff8f;
+  box-shadow: inset 0 0 0 1px #fff;
+  font-size: 0.9688rem;
+  font-weight: 450;
+  transition: background-color 160ms ease;
+}
+
+.kinds button {
+  padding-left: 0.85rem;
+}
+
+.kinds .more {
+  padding-left: 1.1rem;
+}
+
+.kinds :global(.kind-icon) {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.more :global(.icon) {
+  transition: rotate 200ms var(--ease-out);
+}
+
+.more[aria-expanded='true'] :global(.icon) {
+  rotate: 180deg;
+}
+
+.kinds [aria-pressed='true'],
+.saved[aria-pressed='true'] {
+  --icon: #bfe7f0;
+  background: var(--petrol-lit);
+  box-shadow: none;
+  color: var(--petrol-text);
+}
+
+.saved {
+  justify-self: end;
+  white-space: nowrap;
+}
+
+.choice {
+  position: relative;
+  min-width: 0;
+  padding: 0;
+}
+
+.choice > span:not(:global(.visually-hidden)) {
+  flex: none;
+  padding-left: 1.1rem;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.choice select {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.9rem;
+  padding: 0 2.5rem 0 1.1rem;
+  border: 0;
+  border-radius: 99px;
+  background: none;
+  font-weight: 450;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  appearance: none;
+}
+
+.choice > span:not(:global(.visually-hidden)) + select {
+  padding-left: 0.2rem;
+}
+
+.choice :global(.icon) {
+  position: absolute;
+  right: 0.95rem;
+  pointer-events: none;
+}
+
+.fold p {
+  flex-basis: 100%;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.9375rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .kinds button:not([aria-pressed='true']):hover,
+  .saved:not([aria-pressed='true']):hover,
+  .choice:hover {
+    background: #fff;
+  }
+}
+
+@media (forced-colors: active) {
+  .kinds [aria-pressed='true'],
+  .saved[aria-pressed='true'] {
+    outline: 3px solid Highlight;
+  }
+}
+
+@media (max-width: 64rem) {
+  .first {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .search,
+  .type {
+    flex: 1 1 calc(50% - 3px);
+  }
+
+  .saved {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 46rem) {
+  .filters:global(.panel) {
+    padding: 0.6rem;
+  }
+
+  .first {
+    display: grid;
+    grid-template-columns: 1fr 1fr 46px;
+  }
+
+  .search,
+  .type {
+    grid-column: 1 / -1;
+  }
+
+  .saved {
+    position: relative;
+    justify-content: center;
+    padding: 0;
+  }
+
+  /* Only the bookmark fits. The words are still read out. */
+  .saved > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .choice:not(.type) select {
+    padding-inline: 1rem 2rem;
+  }
+
+  .kinds {
+    flex-wrap: nowrap;
+    margin-inline: -0.6rem;
+    padding-inline: 0.6rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .kinds button {
+    flex: none;
+  }
+
+  .fold .choice {
+    flex: 1 1 100%;
+  }
+}
+
+/* Very large text. */
+@media (max-width: 18rem) {
+  .first {
+    grid-template-columns: 1fr;
+  }
+}

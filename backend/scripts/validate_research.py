@@ -101,8 +101,22 @@ def walk(value: Any, path: str = "") -> Iterator[tuple[str, Any, Any, Any]]:
             yield from walk(child, f"{path}[{index}]")
 
 
+SHOWN_TO_STUDENTS = {
+    "description",
+    "plain_english",
+    "calculation_note",
+    "amounts_note",
+    "method",
+    "required_documents",
+    "closes_rule",
+    "late_applications",
+    "apply_early_note",
+    "other_funding_note",
+}
+
+
 def check_values(where: str, data: Any) -> None:
-    """No blank or null anywhere (ADR 0004: use a marker instead), and only safe links."""
+    """No blank anywhere (ADR 0004: use a marker instead), safe links, and no id a student sees."""
     for path, key, value, _ in walk(data):
         if value is None or (isinstance(value, str) and not value.strip()):
             err(where, f"blank value at {path}.{key}" if path else f"blank value at {key}")
@@ -110,6 +124,8 @@ def check_values(where: str, data: Any) -> None:
         is_link = key in ("url", "official_url") and value not in MARKERS
         if is_link and not re.match(r"https://[a-z0-9.-]+(/|$)", str(value)):
             err(where, f"{key} must be an https:// address")
+        if key in SHOWN_TO_STUDENTS and re.search(r"\b(Q-\d|SCH-)", str(value)):
+            err(where, f"{key} is shown to students, so don't use one of our own ids in it")
 
 
 def check_fact(where: str, fact: dict, source_ids: set[str]) -> None:

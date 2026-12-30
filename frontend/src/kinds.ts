@@ -27,6 +27,11 @@ export const KINDS: Record<Kind, { name: string; one: string; about: string; slu
   tax: { name: 'Tax relief', one: 'Tax relief', about: 'Lowers a tax bill', slug: 'tax-relief' },
 }
 
+/** The kind in an address such as /schemes?type=loans. Null if there's none, or it isn't one. */
+export function kindFrom(slug: string | null): Kind | null {
+  return KIND_CODES.find((kind) => KINDS[kind].slug === slug) ?? null
+}
+
 export const KIND_CODES = Object.keys(KINDS) as Kind[]
 
 /** `Record` needs every category, so a new one in the API stops the build until it has a kind. */
