@@ -116,6 +116,12 @@ The owner asked for DCU, TU Dublin and Maynooth funding in v1.0, then approved a
 - [ ] Second read of every new page, at least 24 hours after the first, then verification
   - [x] The three pages on Student Finance NI's fees-only loan (30 Dec). `SCH-NI-TFL` 2026-27 is verified again, with the new rule
 
+### The new design
+
+- [x] Approved by the owner on 30 Dec, as the baseline from now on: ["Panels in Ice, refined"](https://claude.ai/artifact/T7S22KTTKjAZoX2ufBiMKr) (a private prototype). A later change touches only what the owner names. Layout, colours, type, photos, panels, spacing, effects, components and phone layout stay as they are
+- [x] Landing-page wording made more student-focused, in five short lines (30 Dec, prototype only)
+- [ ] Built into the app
+
 ## Status by component
 
 | Component | Status |
@@ -165,6 +171,18 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-30 (landing-page wording)
+- **Owner decided:** the design is approved, and it's the baseline for GrantEd. They asked for one refinement: landing-page words that speak more to students, with nothing else touched
+- **Changed, in the prototype only:**
+  - "Student funding in the Republic and Northern Ireland. Free, no account." → "Rent and fees shouldn't run your life. Free, no account, North and South."
+  - "Support students often miss" → "Does this sound like you?"
+  - "Skip anything you like." → "No paperwork, no pressure." "Skip any question" is still further down the page
+  - "Six kinds of support" → "More than just grants"
+  - Under Scholarships, "You keep it" → "Not only for top marks". Some of the recorded awards go by need or income
+- **Kept:** every other line, including the main heading, "Let's find yours" and the notes on what GrantEd can't decide
+- **Checked:** the old and new pages were compared pixel by pixel at six widths, from 320 to 1920. Nothing moved, nothing outside those five lines changed, and five other pages were identical. The automated accessibility check found no problems, and text contrast still passes
+- **Learned:** why to measure a new line in place before choosing it: several better-sounding ones pushed the page down on a phone
 
 ### 2026-12-30 (the fees-only loan, and the design)
 - **Checked:** Student Finance NI's three pages on the fees-only loan, more than 24 hours after the first read. All unchanged, and every quote is still there
