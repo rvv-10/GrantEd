@@ -1,6 +1,6 @@
 # Launch checklist: Republic of Ireland
 
-**For later.** GrantEd is a portfolio piece behind a password for now ([ADR 0014](decisions/0014-portfolio-piece-first.md)), so this list waits until the owner wants to open it to students. The locked version needs only rows 2, 4 and 5 from the first table, and the technical checks marked "on the real server".
+**For later.** GrantEd is a portfolio piece behind a password for now ([ADR 0014](decisions/0014-portfolio-piece-first.md)), so this list waits until the owner wants to open it to students. The locked version needs only rows 4 and 5 from the first table, and the technical checks marked "on the real server".
 
 **As of 31 Dec 2026. GrantEd isn't ready to open.** Nothing is deployed and nothing is published. This is a list of gaps, written by an AI assistant (Claude). It isn't legal advice, and ticking every box wouldn't prove that GrantEd is compliant.
 
@@ -16,7 +16,7 @@
 | # | What | Why | Blocks |
 | --- | --- | --- | --- |
 | 1 | **How a student finds out who's responsible.** The owner doesn't want their name on the site. The options are under finding 2 in `compliance.md`. No home address without advice (finding 17) | Law: GDPR Article 13(1)(a) | Yes |
-| 2 | **The mailbox:** done, on free Gmail. Still to do: turn on two-step sign-in, and set the sender's name to "GrantEd", because replies show the name on the account | Good practice, Article 32 | Should |
+| 2 | **The mailbox:** done, on free Gmail. The owner turned on two-step sign-in and set the sender's name to "GrantEd Support" (31 Dec) | Good practice, Article 32 | Should |
 | 3 | **Read the privacy notice and the impact assessment,** and accept or change them. That includes keeping the disability question with consent, and 12 months for messages | Law: Articles 5(2) and 35 | Yes |
 | 4 | **The AWS account and domain name,** about an hour (`deployment.md`, "Setting it up") | Nothing can be checked for real without it | Yes |
 | 5 | **One GitHub setting:** Settings, Branches, "Do not allow bypassing the above settings". It was still off today | Good practice, Article 32 | Should |
@@ -63,7 +63,7 @@
 | 🔴 | Knowing when the site is down | Nothing yet | Uptime check, Day 27 |
 | ✅ | Package checks and updates | Weekly, with fixed versions | |
 | ✅ | Common web attacks: injection, scripts, framing | Tested. Two reviews on record | A last look at the live site, Day 28 |
-| 🟡 | Two-step sign-in on GitHub, AWS, the domain and the mailbox | Not something Claude can see | Owner |
+| 🟡 | Two-step sign-in on GitHub, AWS, the domain and the mailbox | On for the mailbox, the owner says. Claude can't see any of them | Owner, for the other three |
 
 ## Product and running it
 

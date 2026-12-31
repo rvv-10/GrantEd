@@ -98,7 +98,7 @@ The deployment days wait for the owner, so these came forward.
   - [x] Answers kept out of swap and crash dumps, "an AI wrote this" on the site, and the packages' licences (31 Dec)
   - [x] A privacy step, consent for the disability question, answers that survive a reload, and the privacy notice (31 Dec, ADRs 0012 and 0013)
   - [x] Drafts of the impact assessment, the procedures and the launch checklist (31 Dec). The owner hasn't accepted them yet
-  - [x] A contact address in the notice, on every scheme's page and in How it works (31 Dec)
+  - [x] A contact address in the notice, on every scheme's page and in How it works (31 Dec). The owner says the mailbox has two-step sign-in, and sends as "GrantEd Support"
   - [ ] The last gaps in the notice, and a check on the live server
 - [x] Day 35 (31 Dec): the integration review: one record followed from a changed page to what a student sees, five made-up students, and every link. Two problems found and fixed
 - [x] A second security review, with Cloudflare's security skill (31 Dec), and its five problems fixed
@@ -178,7 +178,6 @@ The only copy is `research/questions.yaml` (ADR 0005). One is open: Q-011, how m
 ## Waiting for the owner
 
 - **AWS account and free student domain (Days 23 and 25):** about an hour, in one sitting. The steps are in `docs/deployment.md`, under "Setting it up".
-- **The GrantEd mailbox:** two-step sign-in, and "GrantEd" as the sender's name
 - **One GitHub setting:** stop administrators skipping the checks (Settings, Branches, "Do not allow bypassing the above settings"). It was still off on 31 Dec. That day Claude merged PR 106 while it was behind `main`, because administrators may. The combination passed every check afterwards, and the merge script now refuses, but only the setting makes it impossible.
 - **Only if GrantEd opens to students (ADR 0014):** the rest of `docs/launch-checklist.md`, such as who's responsible, the impact assessment, qualified advice, and the go-ahead to publish (ADR 0010). Nothing waits for these now
 - **Scope:** `SCH-NI-SUPPORTFUNDS` and `SCH-ROI-SUSI-PT` stay `discovered` and wait for v1.1, unless the owner says otherwise.
