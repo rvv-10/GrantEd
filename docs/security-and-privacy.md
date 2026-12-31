@@ -11,7 +11,7 @@ GrantEd has no accounts, sessions, payments or uploads. Its one password opens t
 | No answer reaches a log or a database query | Tested (`test_evaluate_endpoint.py`, `test_questions_endpoint.py`). Checked: marked answers sent to both endpoints, correct and broken, with PostgreSQL logging every statement. None was in either log or in the database's files |
 | The API can't write to the database while answering | Tested: its transactions are read-only |
 | A refused request never repeats the answer | Tested. The reply can repeat the *name* of an unknown question, because that's what was wrong |
-| No answer stays in the server's memory | Tested (`test_memory.py`): what's kept is the same whoever asked |
+| No answer stays in the server's memory | Tested (`test_memory_and_crowds.py`): what's kept is the same whoever asked |
 | Nothing in cookies, browser storage or the address | Tested (`assessment.test.tsx`, and end to end) |
 | No IP address in a log | Tested on the running containers, after every end-to-end test. The API logs the handler, status and time only |
 | Skipping is always possible, and sensitive questions offer "Prefer not to say" | Tested end to end |
