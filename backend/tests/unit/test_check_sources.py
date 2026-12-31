@@ -71,6 +71,21 @@ def test_only_the_age_of_the_last_edit_can_change_unnoticed() -> None:
     assert fingerprint(page) != fingerprint(page.replace("May", "June"))
 
 
+def test_a_menu_can_change_unnoticed_but_the_page_under_it_cannot(research: Path) -> None:
+    def page(menu: str, amount: str = "500") -> dict[str, Reply]:
+        words = f"<nav>{menu}</nav><p>The grant is €{amount}.</p><p>Closes in May.</p>"
+        return {"SRC-A": Reply(200, words.encode())}
+
+    save(research, source(words=f"{WORDS}Closes in May."))
+    assert run(research, page("Fees People")).unchanged == 1
+    assert run(research, page("People Fees")).unchanged == 1
+    assert run(research, page("People Fees", "600")).quotes_gone
+    # A menu that never ends would hide everything after it, so then the whole page counts.
+    endless = {"SRC-A": Reply(200, "The grant is €500.<nav>Closes in June.".encode())}
+    save(research, source())
+    assert run(research, endless).pages_changed == ["SRC-A"]
+
+
 def test_a_page_that_matches_is_not_reported(research: Path) -> None:
     found = run(research, {})
     assert (found.unchanged, found.to_do()) == (1, 0)

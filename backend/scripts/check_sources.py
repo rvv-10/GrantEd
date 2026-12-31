@@ -79,16 +79,17 @@ class Findings:
 class VisibleText(HTMLParser):
     SKIP = frozenset({"script", "style", "noscript", "svg", "template"})
 
-    def __init__(self) -> None:
+    def __init__(self, menus: bool) -> None:
         super().__init__()
+        self.skip = self.SKIP if menus else self.SKIP | {"nav"}
         self.parts: list[str] = []
         self.skipping = 0
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        self.skipping += tag in self.SKIP
+        self.skipping += tag in self.skip
 
     def handle_endtag(self, tag: str) -> None:
-        if tag in self.SKIP and self.skipping:
+        if tag in self.skip and self.skipping:
             self.skipping -= 1
 
     def handle_data(self, data: str) -> None:
@@ -96,7 +97,7 @@ class VisibleText(HTMLParser):
             self.parts.append(data)
 
 
-def read_text(body: bytes) -> str:
+def read_text(body: bytes, menus: bool = True) -> str:
     """The words on the page, with single spaces. A new layout or script doesn't change them."""
     if body.startswith(b"%PDF"):
         done = subprocess.run(
@@ -104,8 +105,10 @@ def read_text(body: bytes) -> str:
         )
         text = done.stdout.decode("utf-8", "replace")
     else:
-        page = VisibleText()
+        page = VisibleText(menus)
         page.feed(body.decode("utf-8", "replace"))
+        if page.skipping and not menus:  # a menu with no end would hide the rest of the page
+            return read_text(body)
         text = "".join(page.parts)
     return re.sub(r"\s+", " ", html.unescape(text)).strip()
 
@@ -117,6 +120,14 @@ LAST_UPDATED = re.compile(r"(Last updated:) ?\d+ [a-z]+(?: \d+ [a-z]+)? ago")
 def fingerprint(text: str) -> str:
     """The `content_hash` recorded in sources.yaml."""
     return "sha256:" + hashlib.sha256(LAST_UPDATED.sub(r"\1", text).encode()).hexdigest()
+
+
+def fingerprints(body: bytes) -> set[str]:
+    """
+    Either one means the page is as we know it. The second leaves out the menus, because some of
+    Maynooth's come in a different order on another day. Record that one for such a page.
+    """
+    return {fingerprint(read_text(body)), fingerprint(read_text(body, menus=False))}
 
 
 def without_spaces(text: str) -> str:
@@ -254,7 +265,7 @@ def compare(
         found.only_in_log[name] = f"HTTP {reply.status}" if reply.status else "no answer"
     elif not (text := read_text(reply.body)):
         found.only_in_log[name] = "no text on the page"
-    elif fingerprint(text) == last_hash(source):
+    elif last_hash(source) in fingerprints(reply.body):
         found.unchanged += 1
     elif gone := [where for where, quote in quotes if not is_quoted(quote, text)]:
         found.quotes_gone[name] = list(dict.fromkeys(gone))
