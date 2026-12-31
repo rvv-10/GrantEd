@@ -9,7 +9,7 @@ from collections.abc import Iterable, Sequence
 from sqlalchemy import ColumnElement, Row, select
 from sqlalchemy.orm import Session
 
-from app.core.vocabulary import Category, Jurisdiction, PublicationStatus, VerificationStatus
+from app.core.vocabulary import PublicationStatus, VerificationStatus
 from app.schemes.models import (
     AmountSchedule,
     ApplicationWindow,
@@ -39,8 +39,6 @@ def list_versions(
     *,
     include_verified: bool,
     scheme_id: str | None = None,
-    jurisdiction: Jurisdiction | None = None,
-    category: Category | None = None,
 ) -> Sequence[Row[tuple[Scheme, SchemeVersion]]]:
     """Schemes by name, each with its visible versions, newest first."""
     query = (
@@ -51,10 +49,6 @@ def list_versions(
     )
     if scheme_id is not None:
         query = query.where(Scheme.id == scheme_id)
-    if jurisdiction is not None:
-        query = query.where(Scheme.jurisdiction == jurisdiction)
-    if category is not None:
-        query = query.where(Scheme.category == category)
     return session.execute(query).all()
 
 

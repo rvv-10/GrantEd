@@ -1,12 +1,12 @@
 """The scheme catalogue: what a student can browse without answering anything."""
 
-import re
 from collections.abc import Iterable
 from datetime import date
 from itertools import groupby
 
 from sqlalchemy.orm import Session
 
+from app.core.memory import recall
 from app.core.vocabulary import Category, Jurisdiction, MissingReason, PublicationStatus
 from app.eligibility.evaluate import Explanation, Profile, evaluate
 from app.eligibility.rules import (
@@ -58,9 +58,21 @@ def list_schemes(
     jurisdiction: Jurisdiction | None = None,
     category: Category | None = None,
 ) -> list[ListedScheme]:
-    rows = repository.list_versions(
-        session, include_verified=preview, jurisdiction=jurisdiction, category=category
+    return [
+        scheme
+        for scheme in _all_schemes(session, today, preview=preview)
+        if jurisdiction in (None, scheme.jurisdiction) and category in (None, scheme.category)
+    ]
+
+
+def _all_schemes(session: Session, today: date, *, preview: bool) -> list[ListedScheme]:
+    return recall(
+        session, ("list", preview, today), lambda: _find_schemes(session, today, preview=preview)
     )
+
+
+def _find_schemes(session: Session, today: date, *, preview: bool) -> list[ListedScheme]:
+    rows = repository.list_versions(session, include_verified=preview)
     providers = institutions.get_organisation_names(session)
     ids = [version.id for _, version in rows]
     windows = repository.list_windows(session, ids)
@@ -120,11 +132,18 @@ def get_scheme(
     session: Session, scheme_id: str, today: date, *, preview: bool
 ) -> SchemeDetail | None:
     """None if there's no such scheme, or none that may be shown. The caller can't tell which."""
-    if not re.fullmatch(r"SCH-[A-Z0-9-]+", scheme_id):
-        return None  # PostgreSQL gives an error, not "no rows", for some characters
-    rows = repository.list_versions(session, include_verified=preview, scheme_id=scheme_id)
-    if not rows:
+    # Looked up in the list first, so a made-up id never reaches PostgreSQL or fills the memory.
+    if scheme_id not in {scheme.id for scheme in _all_schemes(session, today, preview=preview)}:
         return None
+    return recall(
+        session,
+        ("scheme", scheme_id, preview, today),
+        lambda: _find_scheme(session, scheme_id, today, preview=preview),
+    )
+
+
+def _find_scheme(session: Session, scheme_id: str, today: date, *, preview: bool) -> SchemeDetail:
+    rows = repository.list_versions(session, include_verified=preview, scheme_id=scheme_id)
     scheme = rows[0][0]
     versions = [version for _, version in rows]
     ids = [version.id for version in versions]

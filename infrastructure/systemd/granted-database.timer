@@ -1,0 +1,9 @@
+[Unit]
+Description=Look for a new PostgreSQL 16 every week, after the backup
+
+[Timer]
+OnCalendar=Sun *-*-* 03:40:00 UTC
+Persistent=true
+
+[Install]
+WantedBy=timers.target

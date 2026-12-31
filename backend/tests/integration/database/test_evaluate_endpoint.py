@@ -10,6 +10,7 @@ from sqlalchemy.exc import DBAPIError
 from sqlalchemy.orm import Session
 
 from app.api.dependencies import today
+from app.core.memory import Memory
 from app.institutions.models import Organisation
 from tests.integration.database.conftest import PUBLISHED
 from tests.integration.database.test_load_research import contents
@@ -265,13 +266,14 @@ def test_postgresql_itself_refuses_a_write_from_the_api(client: TestClient) -> N
 def test_no_answer_is_sent_to_the_database(client: TestClient, url: str) -> None:
     """The queries are the same for every student, so a database log can't tell them apart."""
 
-    def queries_for(answers: dict) -> list[str]:
+    def queries_for(answers: dict, memory: Memory) -> list[str]:
         sent = []
 
         def note(_c: object, _k: object, statement: str, values: object, *_: object) -> None:
             sent.append(f"{statement} {values}")
 
         engine = client.app.state.engine
+        client.app.state.memory = memory
         event.listen(engine, "before_cursor_execute", note)
         try:
             assert client.post(url, json=answers).status_code == 200
@@ -279,8 +281,13 @@ def test_no_answer_is_sent_to_the_database(client: TestClient, url: str) -> None
             event.remove(engine, "before_cursor_execute", note)
         return sent
 
-    assert queries_for(STUDENT)
-    assert queries_for(STUDENT) == queries_for({"college": "qub"}) == queries_for({})
+    students = (STUDENT, {"college": "qub"}, {})
+    first = [queries_for(answers, Memory()) for answers in students]
+    assert len(first[0]) > 3 and first[0] == first[1] == first[2]
+    kept = Memory()
+    queries_for(STUDENT, kept)
+    later = [queries_for(answers, kept) for answers in students]
+    assert len(later[0]) == 1 and later[0] == later[1] == later[2]
 
 
 @TAKES_ANSWERS

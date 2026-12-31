@@ -8,11 +8,12 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.exceptions import RequestValidationError
-from sqlalchemy.exc import OperationalError
+from sqlalchemy.exc import OperationalError, TimeoutError
 
 from app.api.v1.router import router
 from app.core.database import make_engine, make_read_only
 from app.core.logging import configure_logging
+from app.core.memory import Memory
 from app.core.requests import (
     RequestLogMiddleware,
     explain_invalid_request,
@@ -35,8 +36,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app = FastAPI(title="GrantEd API", version="0.1.0", lifespan=close_connections_at_the_end)
     app.state.settings = settings
     app.state.engine = make_read_only(engine)
+    app.state.memory = Memory()
     app.add_middleware(RequestLogMiddleware)
     app.add_exception_handler(RequestValidationError, explain_invalid_request)
     app.add_exception_handler(OperationalError, explain_no_database)
+    app.add_exception_handler(TimeoutError, explain_no_database)  # every connection is in use
     app.include_router(router)
     return app

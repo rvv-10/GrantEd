@@ -21,5 +21,6 @@ COPY research/ ../research/
 # Not root, so someone who broke into the API couldn't change its files.
 USER nobody
 
-# No --reload, and no server header telling a stranger what runs here.
-CMD ["uvicorn", "app.main:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--no-server-header"]
+# Two workers, one for each of the server's processors. No --reload, and no server header telling a
+# stranger what runs here.
+CMD ["uvicorn", "app.main:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--workers", "2", "--no-server-header"]

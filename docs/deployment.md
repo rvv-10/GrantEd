@@ -14,12 +14,12 @@ Browser → HTTPS → EC2 server [ Caddy → API → PostgreSQL ] → nightly ba
 
 | Choice | Why | Instead of |
 | --- | --- | --- |
-| One EC2 `t3.micro` (1 GB of memory) | GrantEd uses about 170 MB: API 89, database 60, Caddy 18. Same kind of processor as CI and most laptops, so the tested image is the one that runs | `t4g.micro`: $1.60 a month cheaper, but needs separate ARM images |
+| One EC2 `t3.micro` (1 GB of memory) | GrantEd uses about 300 MB when busy: API 215, database 60, Caddy 19. Same kind of processor as CI and most laptops, so the tested image is the one that runs | `t4g.micro`: $1.60 a month cheaper, but needs separate ARM images |
 | Database on the same server | It's a copy of `research/` and holds nothing about students, so it can be rebuilt from Git in seconds | RDS: costs more than everything else together, to protect data that's already in Git |
 | Caddy serves the website | One address for the site and the API, and HTTPS it renews by itself | S3 and CloudFront, as in the blueprint: more parts to set up, for a site this small |
 | Images built by GitHub, not on the server | Building the website needs more memory than the server has. The server only downloads what passed the checks | Building on the server |
 
-Measured on 25 Dec with every container on one development machine: 57 full assessments a second, 20 at a time. The real server is smaller, so this is measured again on Day 28.
+Measured on 31 Dec with every container on one development machine, while one address sent as much as it's allowed to: a second visitor waited 0.5 seconds at worst, or 1.5 with the API slowed to half speed. The real server is measured on Day 28.
 
 ## What it costs
 
@@ -43,7 +43,7 @@ AWS prices for Ireland, read from AWS's own price list on 25 Dec 2026. In US dol
 
 - **The root login is used once,** to turn on two-step sign-in and make an everyday admin user. It never gets access keys.
 - **The containers can't use the server's role.** AWS's address for asking about it is one step too far away for them.
-- **One visitor** can send 300 requests in 10 seconds, or 100 with a password. Caddy counts them in memory, and never logs who.
+- **One visitor** can send 600 requests of any kind in 10 seconds. Of those, 300 can be to the API, and 100 can have a password. For questions and results it's 50 in 5 seconds. Caddy counts them in memory, and never logs who.
 - **Only ports 80 and 443 are open.** There's no SSH port: the server is reached through AWS Session Manager, which needs no open port and no key file.
 - **The server's own role** can do two things: be reached by Session Manager, and add files to the one backup bucket. It can't read or delete backups.
 - **The bucket** is private, encrypted and keeps old versions.
@@ -162,14 +162,24 @@ sudo /opt/granted/infrastructure/scripts/restore.sh /var/lib/granted/last.dump
 
 Add `--replace` to use it instead of the database that's running. The old one is kept beside it as `granted_before`. The server can't read S3, so to use an older copy, make a link to it in CloudShell with `aws s3 presign` and download that on the server.
 
+## Updates
+
+| What | When |
+| --- | --- |
+| GrantEd | Every 5 minutes, if `main` has a new version that passed its tests |
+| PostgreSQL 16 | Every Sunday at 03:40 UTC, after the backup. The site is away for a few seconds if there's a new one |
+| Ubuntu | By itself, with a restart at 04:10 UTC if it needs one |
+| Python, Caddy and what's under them | Only when something merges into `main`, because that's when the images are built |
+
 ## What tells us something is wrong
 
 | What | How we find out |
 | --- | --- |
 | Money | An email when a month's use reaches $5, $15 and $25, counted as if there were no credits. $5 and $15 are expected or close to it; $25 isn't |
 | The server stops | An email. If AWS's own machine failed, the server moves to another by itself |
-| It's too busy | An email when it has used up its spare processor time. It gets slower. It doesn't cost more |
-| A new version is broken | The server goes back by itself. `journalctl --unit granted-deploy` says why |
+| It's too busy | An email when it has used up its spare processor time. It gets slower, and the processor doesn't cost more |
+| It sends far too much | An email after half an hour at more than 2 GB every 15 minutes. **This can cost money:** the first 100 GB a month are free, then it's $0.09 a GB. If it isn't real visitors, stop the server in EC2 |
+| A new version is broken | The server goes back by itself, with a new copy of the database, because the broken version may have changed the tables. That one is kept as `granted_newer`. `journalctl --unit granted-deploy` says why |
 | The website itself is down while the server runs | **Nothing yet.** An uptime check comes with Day 27 |
 
 ## Taking it all down
@@ -186,4 +196,4 @@ In EC2, terminate the instance and release the Elastic IP address, or the addres
 
 ## Sources
 
-Read on 25 and 29 Dec 2026, some only as search results, because AWS's site refuses automatic visits: the AWS price list for `eu-west-1` (EC2, VPC, S3 and Lightsail), [free plan credits](https://aws.amazon.com/about-aws/whats-new/2025/07/aws-free-tier-credits-month-free-plan/), [Lightsail plans](https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-bundles.html), [T3 processor credits](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances-unlimited-mode-concepts.html), [recovery](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-recover.html), [Session Manager](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html) and [`.ie` prices](https://www.ovhcloud.com/en-ie/domains/tld/ie/). Check the prices again before creating anything.
+Read on 25 and 29 Dec 2026, some only as search results, because AWS's site refuses automatic visits: the AWS price list for `eu-west-1` (EC2, VPC, S3 and Lightsail, and data transfer on 31 Dec), [free plan credits](https://aws.amazon.com/about-aws/whats-new/2025/07/aws-free-tier-credits-month-free-plan/), [Lightsail plans](https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-bundles.html), [T3 processor credits](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances-unlimited-mode-concepts.html), [recovery](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-recover.html), [Session Manager](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html) and [`.ie` prices](https://www.ovhcloud.com/en-ie/domains/tld/ie/). Check the prices again before creating anything.

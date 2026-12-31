@@ -91,6 +91,7 @@ The deployment days wait for the owner, so these came forward.
 - [x] Day 33 (29 Dec): the source checker
 - [x] Days 31–32 (29 Dec): the read-only admin page: which records need attention, every record's status, and the official pages that changed
 - [x] Day 34 (29 Dec): the security and privacy checklist (`docs/security-and-privacy.md`), and a draft privacy notice (`docs/privacy.md`). What waits for the hosting or the owner is listed in both
+- [x] A second security review, with Cloudflare's security skill (31 Dec), and its five problems fixed
 
 ## Week 6 (1 – 7 Feb, started early on 29 Dec): testing, documentation and release
 
@@ -192,6 +193,21 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-31 (security review, and its five fixes)
+- **Owner said:** use the security skill for a read-only review, then fix all five problems it found
+- **Fixed** (implemented and tested on real containers, not on AWS):
+  - **One visitor could stop the site for everyone.** With one address sending all it's allowed to, a second visitor now waits 0.5 seconds at worst. Before, they got no answer at all
+  - **Downloads had no limit,** though AWS charges for what we send. Now everything has one, and the owner gets an email when far too much is sent
+  - **Undoing a bad update failed if it had changed the database.** The older version now fills a new database. CI makes a bad update on purpose and checks
+  - **PostgreSQL on the server never updated itself.** Now it does, every week
+  - **One official site could stop the daily page check** by asking for a very long wait. It's now skipped, and listed in the issue
+- **How the first was fixed:** the research stays in memory, and is read again only after a new load. A tighter limit covers questions and results, and the API uses both of the server's processors. Replies are identical to the old version's for 150 made-up students
+- **Found by testing the fix:** it wasn't only slow. With enough requests at once, the API locked itself up: threads waited for database connections, and connections waited for threads. A test now sends 120 at a time
+- **Decided:** no answer is ever kept. A test checks that what's in memory is the same whoever asked
+- **Decided:** no limit by the hour, because a whole campus can share one address. So a determined visitor can still cost some money, and the email is what catches it
+- **Still open:** Python and Caddy get security fixes only when something merges. A weekly build comes with the hosting
+- **Learned:** why to test with a second visitor and not only measure the first; how two limited things that wait for each other can stop everything
 
 ### 2026-12-30 (what a student studies)
 - **Built** (implemented, tested, and looked at in a real browser): one new question, "What do you study, or plan to study?", with 11 broad areas. 66 awards at DCU, Maynooth, TU Dublin and Trinity now use it
