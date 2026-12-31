@@ -97,7 +97,7 @@ The three parts are the ones in the [DPC's guidance](https://www.dataprotection.
 
 That would be more private, because no answer would leave it. Two things speak against it for now. The rules would need a second engine in another language, and if the two ever disagreed, a student would get a wrong answer about money. And someone who broke into the site could still read answers, by changing the page.
 
-**Today:** answers are sent, used for a few thousandths of a second and forgotten. They're never stored, and that's tested. **Open, for the owner:** whether they should stop being sent at all (ADR 0013). If so, this assessment changes with it.
+**Today:** answers are sent, used for a few thousandths of a second and forgotten. They're never stored, and that's tested. **The owner decided on 31 Dec 2026 to keep it this way** for v1.0, because a wrong result is the more likely harm. Look again before accounts, or if anything shows that answers aren't being forgotten.
 
 ### Rights
 

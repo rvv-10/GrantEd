@@ -175,7 +175,6 @@ The only copy is `research/questions.yaml` (ADR 0005). One is open: Q-011, how m
   - A name and a contact address for the privacy notice
   - Read and accept the notice, the impact assessment and the procedures. They include keeping the disability question with consent, and 12 months for messages
   - Decide whether to ask a lawyer or data protection adviser
-- **Where the matching happens** (ADR 0013): answers are sent to our API and never stored. The owner decides whether it should move into the browser, so that they're never sent.
 - **One GitHub setting:** stop administrators skipping the checks (Settings, Branches, "Do not allow bypassing the above settings"). It was still off on 31 Dec.
 - **Before launch (Week 4):** the go-ahead to publish the verified records (ADR 0010).
 - **Scope:** `SCH-NI-SUPPORTFUNDS` and `SCH-ROI-SUSI-PT` stay `discovered` and wait for v1.1, unless the owner says otherwise.
@@ -210,7 +209,8 @@ _None right now. The owner's 25 Dec decision to hand verification to Claude is A
 - **Owner decided:** answers are held only in the browser session, and cleared when it ends (ADR 0013)
 - **Removed:** "Save for later" and its 30 days, built the same day. There was nothing to remove on the server: it never stored an answer
 - **Checked** (tested in CI, and by hand on a local copy): the database is the same byte for byte before and after whole questionnaires. Marked answers weren't in the database's files, its log of every statement, or the API's log. During a questionnaire, the browser contacts only GrantEd
-- **Not true, and said so:** "never sent to the server". The API still judges the rules, and that needs the answers for a moment. The owner decides whether to change it
+- **Not true, and said so:** "never sent to the server". The API still judges the rules, and that needs the answers for a moment
+- **Owner decided, later the same day:** "Keep matching on server". That settles the question ADR 0013 left open, so ADR 0001's design stands
 - **Learned:** why "not stored" and "not sent" are two different promises
 
 ### 2026-12-31 (the documents for a launch in the Republic)
