@@ -5,7 +5,7 @@ import { Mark, type Outcome } from '../components/Mark'
 import { PageHeading } from '../components/PageHeading'
 import { Photo } from '../components/Photo'
 import { StartPanel } from '../components/StartPanel'
-import { KIND_CODES, KINDS } from '../kinds'
+import { KINDS, OPEN_KINDS } from '../kinds'
 import styles from './HowItWorksPage.module.css'
 import { ASKED, NEXT_STEPS, OUTCOMES, PROMISES, QUESTIONS, RENT_RULE } from './howItWorks'
 
@@ -58,7 +58,7 @@ export function HowItWorksPage() {
       <section className="section">
         <h2>More than just grants</h2>
         <ul role="list" className={`panel frost ${styles.kinds}`}>
-          {KIND_CODES.map((kind) => (
+          {OPEN_KINDS.map((kind) => (
             <li key={kind}>
               <Link to={`/schemes?type=${KINDS[kind].slug}`}>
                 <KindIcon kind={kind} />

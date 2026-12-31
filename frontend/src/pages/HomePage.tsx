@@ -43,7 +43,7 @@ export function HomePage() {
               Find my support <Icon sign="arrow" />
             </Link>
             <p className={styles.fine}>
-              Free, with no account. For students in the Republic and Northern Ireland.
+              Free, with no account. For students in the Republic of Ireland.
             </p>
             <Link to="/how-it-works" className={styles.how}>
               See how it works

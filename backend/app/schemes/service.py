@@ -6,6 +6,7 @@ from itertools import groupby
 
 from sqlalchemy.orm import Session
 
+from app.core import coverage
 from app.core.memory import recall
 from app.core.vocabulary import Category, Jurisdiction, MissingReason, PublicationStatus
 from app.eligibility.evaluate import Explanation, Profile, evaluate
@@ -86,6 +87,7 @@ def _find_schemes(session: Session, today: date, *, preview: bool) -> list[Liste
         "college": {
             college: {"college": college, **college_facts(session, college)}
             for college in FIELDS["college"].choices
+            if college not in coverage.COLLEGES_FOR_LATER
         },
         "study_level": {level: {"study_level": level} for level in FIELDS["study_level"].choices},
     }

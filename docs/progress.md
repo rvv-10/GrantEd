@@ -204,6 +204,12 @@ _None right now. The owner's 25 Dec decision to hand verification to Claude is A
 
 ## Session log
 
+### 2026-12-31 (the Republic of Ireland first)
+- **Owner decided:** GrantEd opens only in the Republic at first. Northern Ireland comes later (ADR 0011)
+- **Built** (implemented, tested): one file says where GrantEd is open. Seven Northern Irish schemes, two Trinity awards for students from the North, and Queen's are no longer shown anywhere but the admin page. 121 verified schemes are left. The questions about pounds and UK immigration status disappeared by themselves
+- **On the site:** the words say "Republic of Ireland". The home page's "I'm from the North" is now "I'm starting college and money's tight", for the 1916 Bursary. Loans are gone from How it works, because every loan was Northern Irish
+- **Learned:** why a switch needs a test that turns it back on, or nobody knows if it still works
+
 ### 2026-12-31 (three fixes from the assessment)
 - **Built** (implemented, tested on containers in CI, not on AWS):
   - The two containers that see answers can't use swap, and the server saves no crash dumps. Each also has a memory limit, twice what it uses when busy

@@ -1,8 +1,8 @@
 # GrantEd
 
-More than grants. Student financial support discovery and eligibility guidance platform for all third-level students in Ireland.
+More than grants. Student financial support discovery and eligibility guidance for third-level students in the Republic of Ireland.
 
-Students in the Republic of Ireland and Northern Ireland can get grants, loans, tax credits, hardship funds and scholarships, but the rules are spread across dozens of official sites. GrantEd asks a few short questions, then shows which schemes may fit, **why**, and the official source behind each rule. It's free, needs no account, and never makes an official decision.
+Students in the Republic of Ireland can get grants, tax credits, hardship funds and scholarships, but the rules are spread across dozens of official sites. GrantEd asks a few short questions, then shows which schemes may fit, **why**, and the official source behind each rule. It's free, needs no account, and never makes an official decision. Northern Ireland is researched and built too, but it opens later ([ADR 0011](docs/decisions/0011-republic-of-ireland-first.md)).
 
 ## Status
 

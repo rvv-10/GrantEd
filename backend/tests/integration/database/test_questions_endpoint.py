@@ -27,8 +27,8 @@ def test_a_choice_has_words_and_the_value_to_send_back(preview: TestClient) -> N
     assert college["topic"] == "The basics"
     assert {"value": "ucd", "label": "University College Dublin (UCD)"} in college["choices"]
     assert (college["lowest"], college["sensitive"]) == (None, False)
-    age = ask(preview, {})["age_at_course_start"]
-    assert (age["choices"], age["lowest"], age["highest"]) == ([], 0, 120)
+    years = ask(preview, {})["course_length_years"]
+    assert (years["choices"], years["lowest"], years["highest"]) == ([], 0, 10)
 
 
 def test_a_known_college_settles_where_it_is(preview: TestClient) -> None:
@@ -73,7 +73,7 @@ def test_a_changed_answer_names_the_ones_it_makes_pointless(preview: TestClient)
         return preview.post(URL, json=answers).json()["unneeded"]
 
     student = {"college": "ucd", "study_level": "undergraduate", "study_mode": "full_time"}
-    answers = {**student, "ordinary_residence": "ROI", "is_first_year": True, "is_woman": False}
+    answers = {**student, "citizenship": "irish", "is_first_year": True, "is_woman": False}
     assert unneeded(answers) == []
     # Undergraduate becomes postgraduate, so the undergraduate awards no longer matter.
     assert "is_woman" in unneeded({**answers, "study_level": "postgraduate"})

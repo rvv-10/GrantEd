@@ -44,6 +44,8 @@ Source checker (daily GitHub Action) → opens or updates one issue
 
 Nothing reaches the database without a merged PR (ADR 0002). Merging is not verification (ADR 0004). Claude verifies, and only `published` versions reach students, which needs the owner's go-ahead (ADRs 0006, 0010).
 
+Only the Republic of Ireland's schemes are shown for now. `app/core/coverage.py` says so, and the one query that finds schemes reads it (ADR 0011).
+
 ## Dependency rule inside the backend
 
 ```

@@ -183,7 +183,7 @@ test('how it works says who decides, what’s checked and what isn’t here yet'
   open('/how-it-works')
   await heading('How it works')
   screen.getByText(/An AI assistant wrote each scheme’s page/)
-  screen.getByText(/Not here yet: SUSI’s part-time grant/)
+  screen.getByText(/Not here yet: Northern Ireland, SUSI’s part-time grant/)
   expect(network).not.toHaveBeenCalled()
 })
 

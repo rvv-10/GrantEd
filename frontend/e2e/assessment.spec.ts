@@ -24,7 +24,7 @@ test('a student answers every question and gets explained results', async ({ pag
   await page.getByRole('button', { name: 'See my results' }).click()
   await expect(page).toHaveTitle('Your results | GrantEd')
   await expect(title(page)).toBeFocused()
-  await expect(page.getByRole('link', { name: /Queen's Bursary/ })).toHaveCount(0)
+  await expect(page.getByRole('link', { name: /^(DCU|SFNI)/ })).toHaveCount(0)
   // Everything on the page, folded or not, is checked and fits the screen.
   await openAll(page)
   await expectNoKnownProblems(page)
@@ -76,12 +76,12 @@ test('changing an answer takes back what no longer applies', async ({ page }) =>
   await start(page)
   while (!(await isFinished(page))) await answer(page, FRESHER)
   await page.getByRole('button', { name: /^Change: Which college/ }).click()
-  await page.getByRole('button', { name: "Queen's University Belfast" }).click()
+  await page.getByRole('button', { name: /DCU/ }).click()
   await expect(title(page)).not.toHaveText(/^Which college/)
   await page.getByRole('button', { name: 'See results so far' }).click()
   await expect(page).toHaveTitle('Your results so far | GrantEd')
   await openAll(page) // it's under “didn't match”, with the reason
-  await expect(page.getByRole('link', { name: /Queen's Bursary/ })).not.toHaveCount(0)
+  await expect(page.getByRole('link', { name: /^DCU/ })).not.toHaveCount(0)
   await expect(page.getByRole('link', { name: /^UCD/ })).toHaveCount(0)
   await expectItFits(page)
 })

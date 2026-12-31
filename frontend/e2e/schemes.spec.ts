@@ -4,26 +4,26 @@ import { expectNoKnownProblems, openAll, title } from './steps.ts'
 test('a student finds a scheme, reads its sources and can go and apply', async ({ page }) => {
   await page.goto('/schemes')
   await page.getByRole('button', { name: 'More filters' }).click()
-  await page.getByLabel('Your college').selectOption({ label: "Queen's University Belfast" })
+  await page.getByLabel('Your college').selectOption({ label: 'DCU (Dublin City University)' })
   await expect(page.getByRole('link', { name: /^UCD/ })).toHaveCount(0)
-  await page.getByLabel('Type').selectOption({ label: 'Loans' })
-  await page.getByLabel('Search schemes').fill('tuition')
+  await page.getByLabel('Type').selectOption({ label: 'Grants' })
+  await page.getByLabel('Search schemes').fill('susi fee')
   await expectNoKnownProblems(page)
 
-  await page.getByRole('link', { name: 'SFNI Tuition Fee Loan', exact: true }).click()
-  await expect(title(page)).toHaveText('SFNI Tuition Fee Loan')
+  await page.getByRole('link', { name: 'SUSI fee grant (undergraduate)', exact: true }).click()
+  await expect(title(page)).toHaveText('SUSI fee grant (undergraduate)')
   await expect(page.locator('q').first()).toBeHidden()
   await page.getByText('You study full-time.').click()
   await expect(page.locator('q').filter({ visible: true })).not.toHaveCount(0)
   await expectNoKnownProblems(page)
-  await expect(page.getByRole('link', { name: /^Go to studentfinanceni/ })).toHaveAttribute(
+  await expect(page.getByRole('link', { name: /^Go to susi/ })).toHaveAttribute(
     'href',
-    /^https:\/\/www\.studentfinanceni\.co\.uk/,
+    /^https:\/\/www\.susi\.ie/,
   )
 
   await page.getByRole('main').getByRole('link', { name: 'All schemes' }).click()
-  await expect(page).toHaveURL(/\?type=loans$/) // the filters are still there
-  await expect(page.getByLabel('Search schemes')).toHaveValue('tuition')
+  await expect(page).toHaveURL(/\?type=grants$/) // the filters are still there
+  await expect(page.getByLabel('Search schemes')).toHaveValue('susi fee')
 })
 
 test('every scheme has a page that works', async ({ page, request }) => {

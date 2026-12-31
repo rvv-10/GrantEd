@@ -1,7 +1,6 @@
 import { useId } from 'react'
 import { Link } from 'react-router'
 import { Icon } from '../components/Icon'
-import { Island } from '../components/Island'
 import { Notched } from '../components/Notched'
 import { Photo, type PhotoName } from '../components/Photo'
 import type { ListedScheme } from '../services/api'
@@ -9,10 +8,10 @@ import { headline } from '../words'
 import styles from './HomePage.module.css'
 
 /** Help that students often don't know about, starting from the student and not the scheme. */
-const SITUATIONS: { id: string; title: string; photo: PhotoName | 'map' }[] = [
+const SITUATIONS: { id: string; title: string; photo: PhotoName }[] = [
   { id: 'SCH-ROI-RTC', title: 'I pay rent', photo: 'rent' },
   { id: 'SCH-ROI-SAF', title: 'I’ve run out of money', photo: 'family' },
-  { id: 'SCH-NI-SCL', title: 'I’m from the North, studying in the Republic', photo: 'map' },
+  { id: 'SCH-ROI-1916', title: 'I’m starting college and money’s tight', photo: 'campus-dark' },
   { id: 'SCH-ROI-SUSI-MAINT', title: 'I missed the SUSI deadline', photo: 'deadline' },
   { id: 'SCH-ROI-TFR', title: 'My family paid my fees', photo: 'money' },
   { id: 'SCH-ROI-UVERSITY', title: 'I’m 23 or older, on my first degree', photo: 'mature' },
@@ -45,8 +44,7 @@ export function Situations({ schemes }: { schemes: ListedScheme[] }) {
             key={scheme.id}
             as="li"
             surface="glacier"
-            className={photo === 'map' ? styles.mapped : undefined}
-            behind={photo === 'map' ? <Route /> : <Photo name={photo} className={styles.melt} />}
+            behind={<Photo name={photo} className={styles.melt} />}
           >
             <div className={styles.caption}>
               <h3>
@@ -63,19 +61,5 @@ export function Situations({ schemes }: { schemes: ListedScheme[] }) {
         ))}
       </ul>
     </section>
-  )
-}
-
-/** The island, with a dotted line from the North to Dublin. */
-function Route() {
-  return (
-    <span className={styles.map}>
-      <Island lit="both" className={styles.island} />
-      <svg viewBox="0 0 76 98" className={styles.route}>
-        <path d="M52 22Q66 36 57 50" />
-        <circle cx="52" cy="22" r="2.6" />
-        <circle cx="57" cy="50" r="2.6" />
-      </svg>
-    </span>
   )
 }
