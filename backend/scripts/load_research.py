@@ -171,9 +171,8 @@ def read_scheme(research: Research, path: Path) -> None:
             note=link["plain_english"],
         )
     add_evidence(research, scheme, scheme["id"], version=None)
-    for version_path in sorted(path.parent.glob("*.yaml")):
-        if version_path != path:
-            read_version(research, validate_research.load(version_path), scheme)
+    for files in validate_research.files_by_year(path.parent).values():
+        read_version(research, validate_research.in_use(files), scheme)
 
 
 def read_version(research: Research, record: Row, scheme: Row) -> None:

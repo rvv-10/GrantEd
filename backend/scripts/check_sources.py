@@ -160,8 +160,11 @@ def last_hash(source: dict) -> str | None:
 def list_quotes(research: Path) -> Iterator[tuple[str, str, str]]:
     """Each quote behind something a student can see: its source, where we use it, and the words."""
     for path in [research / "institutions.yaml", *sorted(research.glob("schemes/*/*.yaml"))]:
+        record = load(path)
+        if record.get("publication_status") == "archived":
+            continue  # history. Its page may well have moved on to another year
         name = path.relative_to(research).as_posix().removeprefix("schemes/")
-        yield from _quotes_in(load(path), f"{name}: ")
+        yield from _quotes_in(record, f"{name}: ")
 
 
 def _quotes_in(node: Any, where: str) -> Iterator[tuple[str, str, str]]:

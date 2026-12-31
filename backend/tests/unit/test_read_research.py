@@ -8,6 +8,7 @@ import pytest
 import yaml
 
 from scripts.load_research import Research, as_json, quoted_facts, read_research, with_reasons
+from scripts.validate_research import files_by_year, in_use
 
 RESEARCH = Path(__file__).resolve().parents[3] / "research"
 # Every field the loader either stores or leaves in Git on purpose. A new one fails the test below
@@ -23,6 +24,7 @@ KNOWN_FIELDS = {
         *("scheme", "academic_year", "tax_year", "valid_from", "valid_to", "valid_source"),
         *("verification_status", "verification", "publication_status", "publication"),
         *("application", "amounts", "amounts_note", "amounts_source", "rules"),
+        "change_summary",  # Git only: what a correction changed, and why
         *("questions", "sources"),  # Git only: the review trail, and a list evidence repeats
     },
     "application": {
@@ -40,8 +42,12 @@ def research() -> Research:
 
 
 def test_every_quote_in_the_records_becomes_evidence(research: Research) -> None:
-    files = (RESEARCH / "schemes").glob("*/*.yaml")
-    quotes = sum(path.read_text(encoding="utf-8").count(" quote: ") for path in files)
+    quotes = 0
+    for folder in (RESEARCH / "schemes").glob("*/"):
+        files = [(folder / "scheme.yaml", {})]
+        for year in files_by_year(folder).values():
+            files += [(path, record) for path, record in year if record is in_use(year)]
+        quotes += sum(path.read_text(encoding="utf-8").count(" quote: ") for path, _ in files)
     assert len(research.rows["evidence"]) == quotes
 
 

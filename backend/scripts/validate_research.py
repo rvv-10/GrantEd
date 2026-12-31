@@ -462,7 +462,9 @@ def check_claude_verification(where: str, v: dict, sources: dict[str, dict]) -> 
         if source.get("tier") != 1:
             err(where, f"{sid} isn't tier 1, so it can't support a verified fact")
         checks = source.get("checks") or []
-        if checks and checks[-1].get("change") == "under_review":
+        # A published file is frozen, so there the admin page says it, and not a failing check.
+        frozen = v.get("publication_status") in ("published", "archived")
+        if checks and checks[-1].get("change") == "under_review" and not frozen:
             err(where, f"{sid} has a change still under_review")
 
 
@@ -482,6 +484,48 @@ def check_owner_block(where: str, block: Any, by_key: str, on_key: str) -> None:
         err(where, "recorded_by: claude needs the owner's confirmation, copied exactly")
 
 
+def split_name(path: Path) -> tuple[str, int]:
+    """The year, and which file of that year it is: 2026-27.yaml is 1, and 2026-27.2.yaml is 2."""
+    year, _, number = path.stem.partition(".")
+    return year, int(number) if re.fullmatch(r"[1-9]\d*", number) else 1
+
+
+def files_by_year(folder: Path) -> dict[str, list[tuple[Path, dict]]]:
+    """A scheme's version files, oldest first. Each one after the first corrects the one before."""
+    years: dict[str, list[tuple[Path, dict]]] = {}
+    paths = [path for path in folder.glob("*.yaml") if path.name != "scheme.yaml"]
+    for path in sorted(paths, key=split_name):
+        years.setdefault(split_name(path)[0], []).append((path, load(path)))
+    return years
+
+
+def in_use(files: list[tuple[Path, dict]]) -> dict:
+    """The one record of a year that goes into the database: what students see, or else the newest.
+
+    So a correction can be drafted and checked while the published record stays up.
+    """
+    published = [v for _, v in files if v.get("publication_status") == "published"]
+    return published[-1] if published else files[-1][1]
+
+
+def check_corrections(files: list[tuple[Path, dict]]) -> None:
+    """A published file is frozen (ADR 0004), so 2026-27.2.yaml corrects 2026-27.yaml."""
+    for position, (path, v) in enumerate(files):
+        where = str(path.relative_to(ROOT))
+        if not isinstance(v, dict):
+            return
+        number = position + 1
+        year = split_name(path)[0]
+        if path.stem != (year if number == 1 else f"{year}.{number}"):
+            err(where, f"the files of one year are {year}.yaml, {year}.2.yaml, {year}.3.yaml...")
+        if (number > 1) != bool(v.get("change_summary")):
+            err(where, "a correction, and only a correction, needs a change_summary")
+        if number > 1 and files[position - 1][1].get("publication_status") == "unpublished":
+            err(where, f"{files[position - 1][0].name} isn't published, so correct that file")
+    if sum(v.get("publication_status") == "published" for _, v in files) > 1:
+        err(str(files[-1][0].relative_to(ROOT)), "archive the old file when you publish this one")
+
+
 def check_year(where: str, path: Path, v: dict, year_basis: Any) -> None:
     """The version has the year its scheme uses, and the file is named after it."""
     other = {"academic_year": "tax_year", "tax_year": "academic_year"}.get(year_basis)
@@ -489,7 +533,7 @@ def check_year(where: str, path: Path, v: dict, year_basis: Any) -> None:
         return  # reported on scheme.yaml
     year = str(v.get(year_basis))
     pattern = r"\d{4}" if year_basis == "tax_year" else r"\d{4}-\d{2}"
-    if not re.fullmatch(pattern, year) or path.stem != year:
+    if not re.fullmatch(pattern, year) or split_name(path)[0] != year:
         err(where, f"{year_basis} must be a year that matches the file name")
     if v.get(other) != "not_applicable":
         err(where, f"{other} must be not_applicable")
@@ -536,6 +580,7 @@ def check_dates_and_amounts(where: str, v: dict) -> None:
 
 def check_version(
     path: Path,
+    v: Any,
     scheme: dict,
     sources: dict[str, dict],
     questions: dict[str, dict],
@@ -543,7 +588,6 @@ def check_version(
 ) -> None:
     scheme_id = scheme.get("id", "")
     w = str(path.relative_to(ROOT))
-    v = load(path)
     if not isinstance(v, dict):
         return
     check_values(w, v)
@@ -652,9 +696,10 @@ def check_schemes(
         for _, key, _, parent in walk(scheme):
             if key == "quote":
                 check_fact(f"{w}/scheme.yaml", parent, set(sources))
-        for version in sorted(folder.glob("*.yaml")):
-            if version.name != "scheme.yaml":
-                check_version(version, scheme, sources, questions, recorded)
+        for files in files_by_year(folder).values():
+            for version, record in files:
+                check_version(version, record, scheme, sources, questions, recorded)
+            check_corrections(files)
 
 
 def main() -> int:

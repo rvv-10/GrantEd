@@ -14,7 +14,7 @@ Read `research/README.md`, `docs/database.md` (shapes and fixed lists) and `docs
 - **Never invent or infer a rule.** If the source is vague, write `unknown`. Then add an open question to `research/questions.yaml` (the only copy) saying exactly what is unclear.
 - **For every condition, amount and date,** record the source id, a locator (section heading or paragraph) and a short verbatim quote. Mark whether it's an `official` condition or an `interpretation` (your paraphrase).
 - **Every source you read** gets a check entry in `research/sources.yaml` (`{date, by: claude, content_hash}`). No blanks: use the ADR 0004 markers.
-- **Never edit a published version file.** If one exists for that year, create a new version file and write a `change_summary`.
+- **Never edit a published version file.** If one exists for that year, follow "Correcting a published record" in `research/README.md`.
 - **Amounts** always carry `currency`, `benefit_type`, `paid_to` and `effective_from`, `effective_to` and `amount_type` (`exact` or `up_to`). A rate that changes mid-year is two rows, not one.
 - **Tax reliefs:** record who may claim (student, parent or other fee payer). Never present a parent's relief as money paid to the student.
 - **Discretionary decisions** (committees, access offices) are `manual` conditions, never guessed. Give each a `kind`: `check`, or `exception` for another way in (ADR 0008).
