@@ -5,7 +5,7 @@
 ## The idea in three sentences
 
 - `scheme_versions` is the hub. Rules, amounts, deadlines and evidence all attach to one scheme in one year, so a new year never overwrites the last.
-- The database is a **copy** of `research/`. Only `load_research.py` writes to it, and no route does (ADR 0002).
+- The database is a **copy** of `research/`. Only `load_research.py` writes to it, and no route does (ADR 0002). In the containers, the API signs in as `granted_reader`, which can only read.
 - No table holds student answers, accounts or assessments (ADR 0001).
 
 ## Diagram

@@ -9,7 +9,7 @@ GrantEd has no accounts, sessions, payments or uploads. Its one password opens t
 | Claim | How we know |
 | --- | --- |
 | No answer reaches a log or a database query | Tested (`test_evaluate_endpoint.py`, `test_questions_endpoint.py`). Checked: marked answers sent to both endpoints, correct and broken, with PostgreSQL logging every statement. None was in either log or in the database's files |
-| The API can't write to the database while answering | Tested: its transactions are read-only |
+| The API can't write to the database | Tested twice over: its transactions are read-only, and in the containers its own PostgreSQL user may only read (`test_make_reader.py`, and CI tries a delete from inside the API's container) |
 | A refused request never repeats the answer | Tested. The reply can repeat the *name* of an unknown question, because that's what was wrong |
 | No answer stays in the server's memory | Tested (`test_memory_and_crowds.py`): what's kept is the same whoever asked |
 | Nothing in cookies, browser storage or the address | Tested (`assessment.test.tsx`, and end to end) |
@@ -48,10 +48,9 @@ While a request is answered, the answers are in the server's memory. That's stil
 | Build the images again every week, so Python and Caddy get security fixes when nothing merges | Claude | With the hosting |
 | See that the request limit counts each visitor separately on the real server | Claude | Day 27 |
 | See that the browser rule "always use HTTPS" (HSTS) is really sent. Caddy adds it over HTTPS, checked by hand on a local copy | Claude | With the domain name |
-| Give the API its own database user that can only read. Today it's the owner of the tables, held back by read-only transactions | Claude | With the hosting, which may remove the live database |
 | Check what the host itself logs, such as IP addresses, and put it in the privacy notice | Claude | With the hosting |
 | Try the checks above again on the live site | Claude | Day 28 |
 | Publish the privacy notice (draft in `privacy.md`) | Owner: a contact address and approval | Before launch |
-| Make `frontend` and `e2e` required checks, and stop administrators skipping them | Owner, in GitHub's settings | Now |
+| Stop administrators skipping the required checks | Owner, in GitHub's settings | Now |
 | Turn on Dependabot alerts, secret scanning, push protection and private vulnerability reporting | Owner, in GitHub's settings | Now |
 | The legal questions in `privacy.md` | Owner, with someone qualified | Before launch |

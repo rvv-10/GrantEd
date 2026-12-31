@@ -33,6 +33,8 @@ jobs:
           echo "E2E_ADMIN_PASSWORD=$password" >> "$GITHUB_ENV"
           export GRANTED_DB_PASSWORD=$(openssl rand -hex 16)
           echo "GRANTED_DB_PASSWORD=$GRANTED_DB_PASSWORD" >> "$GITHUB_ENV"
+          export GRANTED_DB_READER_PASSWORD=$(openssl rand -hex 16)
+          echo "GRANTED_DB_READER_PASSWORD=$GRANTED_DB_READER_PASSWORD" >> "$GITHUB_ENV"
           hash=$(printf %s "$password" | docker run --rm --interactive caddy:2.11-alpine caddy hash-password --algorithm bcrypt --bcrypt-cost 10)
           echo "GRANTED_ADMIN_PASSWORD_HASH=$hash" >> "$GITHUB_ENV"
           export GRANTED_ADMIN_PASSWORD_HASH=$hash
@@ -46,6 +48,13 @@ jobs:
         working-directory: frontend
         env:
           E2E_SITE: http://localhost:8080
+      - name: The API's database password can't change anything, or open the owner's account
+        run: |
+          docker compose exec -T api env > "$RUNNER_TEMP/env"
+          grep --quiet '^GRANTED_DATABASE_URL=.*//granted_reader:' "$RUNNER_TEMP/env"
+          ! grep --quiet "$GRANTED_DB_PASSWORD" "$RUNNER_TEMP/env"
+          ! docker compose exec -T api python -c 'import os, psycopg; psycopg.connect(os.environ["GRANTED_DATABASE_URL"].replace("+psycopg", "")).execute("DELETE FROM evidence")' 2> "$RUNNER_TEMP/refused"
+          grep 'permission denied for table evidence' "$RUNNER_TEMP/refused"
       - name: No log holds a visitor's address or an answer (ADR 0001)
         run: |
           curl --fail --silent --show-error --output /dev/null --json \
@@ -82,6 +91,7 @@ jobs:
           GRANTED_PREVIEW_VERIFIED=true
           GRANTED_SITE_ADDRESS=localhost
           GRANTED_DB_PASSWORD=$GRANTED_DB_PASSWORD
+          GRANTED_DB_READER_PASSWORD=$GRANTED_DB_READER_PASSWORD
           GRANTED_ADMIN_PASSWORD_HASH='$GRANTED_ADMIN_PASSWORD_HASH'
           CONF
           infrastructure/scripts/compose.sh up --no-build --detach

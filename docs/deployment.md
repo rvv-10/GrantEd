@@ -48,7 +48,7 @@ AWS prices for Ireland, read from AWS's own price list on 25 Dec 2026. In US dol
 - **The server's own role** can do two things: be reached by Session Manager, and add files to the one backup bucket. It can't read or delete backups.
 - **The bucket** is private, encrypted and keeps old versions.
 - **GitHub gets no AWS keys.** The server downloads the public images itself.
-- **Secrets** are only the database password, made on the server and never committed.
+- **Secrets** are only the two database passwords, made on the server and never committed. The API has the one that can only read.
 
 ## The admin page's password
 

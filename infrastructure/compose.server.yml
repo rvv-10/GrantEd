@@ -8,11 +8,11 @@ x-server: &server
   image: ghcr.io/rvv-10/granted-api:${GRANTED_VERSION:?}
   pull_policy: missing
   build: !reset null  # the server never builds: it runs the image the tests passed on
-  environment:
+  environment: &server-environment
     GRANTED_ENVIRONMENT: ${GRANTED_ENVIRONMENT:?}
     GRANTED_SITE_ADDRESS: ${GRANTED_SITE_ADDRESS:?}
     GRANTED_PREVIEW_VERIFIED: ${GRANTED_PREVIEW_VERIFIED:-false}
-    GRANTED_DATABASE_URL: postgresql+psycopg://granted:${GRANTED_DB_PASSWORD:?}@db:5432/granted
+    GRANTED_DATABASE_URL: postgresql+psycopg://granted_reader:${GRANTED_DB_READER_PASSWORD:?}@db:5432/granted
   logging: &logging  # at most 30 MB for each container, so logs can't fill the disk
     driver: local
     options:
@@ -24,6 +24,10 @@ services:
     logging: *logging
   load:
     <<: *server
+    environment:
+      <<: *server-environment
+      GRANTED_DATABASE_URL: postgresql+psycopg://granted:${GRANTED_DB_PASSWORD:?}@db:5432/granted
+      GRANTED_READER_PASSWORD: ${GRANTED_DB_READER_PASSWORD:?}
   api:
     <<: *server
   web:
