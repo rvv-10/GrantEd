@@ -199,7 +199,8 @@ _None right now. The owner's 25 Dec decision to hand verification to Claude is A
 
 ### 2026-12-31 (Firefox and Safari)
 - **Built** (implemented, tested): the end-to-end tests now also run in Firefox and in WebKit, the engine Safari uses. They run when the website changes, and every week. It isn't a required check
-- **Found:** nothing that breaks in either. Five runs of a test ran out of time, because both are slower on GitHub's machines, so a whole test may take 90 seconds there. Each single check still gets 5
+- **Found and fixed:** in Safari, a keyboard couldn't scroll the drawer that shows what's still possible. That matters on a short screen or with large text
+- **Found:** nothing else that breaks in either. Five runs of a test ran out of time, because both are slower on GitHub's machines, so a whole test may take 90 seconds there. Each single check still gets 5
 - **Looked at:** the main pages in WebKit, at a laptop and a phone size. They look as they should, except for a black square at the top left of some. A plain page with a blurred shadow further down gives the same square, so it's WebKit on Linux and not GrantEd
 - **Limits:** WebKit on Linux is close to Safari, but it isn't an iPhone. A real one is still to do, and that corner is the first thing to look at. Firefox's pages were tested but not looked at
 - **Learned:** why a test that's too slow and a page that's broken look the same until you read where it stopped
