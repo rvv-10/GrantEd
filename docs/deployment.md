@@ -71,10 +71,10 @@ Without containers (`npm run dev`), there's no Caddy, so the page opens with no 
 | | Unpublished schemes | What needs the password |
 | --- | --- | --- |
 | `development` | Shown, as a preview | The admin page |
-| `staging`: the real server before launch | Shown, as a preview | **Everything**, except a health check that only says "ok" |
+| `staging`: the real server, until GrantEd opens to students (ADR 0014) | Shown, as a preview | **Everything**, except a health check that only says "ok" |
 | `production` | Refuses to start with the preview on | The admin page |
 
-A public address refuses to start as `development`, and a server refuses the database password that's written in `docker-compose.yml`. Launching is one change, from `staging` to `production` with the preview off, and it needs the owner's go-ahead (ADR 0006).
+A public address refuses to start as `development`, and a server refuses the database password that's written in `docker-compose.yml`. Opening to students is one change, from `staging` to `production` with the preview off, and it needs the owner's go-ahead (ADR 0006).
 
 ## How a new version gets there
 

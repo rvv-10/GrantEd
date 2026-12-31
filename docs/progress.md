@@ -83,6 +83,8 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 - [ ] Day 27: production settings, monitoring and HTTPS
 - [ ] Day 28: end-to-end tests against the live site
 
+The live site is the locked version (`staging`), and stays that way for v1.0 (ADR 0014).
+
 ## Week 5 (25 – 31 Jan, started early on 29 Dec): security and source monitoring
 
 The deployment days wait for the owner, so these came forward.
@@ -176,13 +178,9 @@ The only copy is `research/questions.yaml` (ADR 0005). One is open: Q-011, how m
 ## Waiting for the owner
 
 - **AWS account and free student domain (Days 23 and 25):** about an hour, in one sitting. The steps are in `docs/deployment.md`, under "Setting it up".
-- **Privacy, before launch** (`docs/launch-checklist.md` has the full list, in order):
-  - How a student can find out who's responsible. The owner doesn't want their name on the site, and the options are under finding 2 in `docs/compliance.md`
-  - Two-step sign-in on the GrantEd mailbox, and "GrantEd" as its sender's name
-  - Read and accept the notice, the impact assessment and the procedures. They include keeping the disability question with consent, and 12 months for messages
-  - Decide whether to ask a lawyer or data protection adviser
+- **The GrantEd mailbox:** two-step sign-in, and "GrantEd" as the sender's name
 - **One GitHub setting:** stop administrators skipping the checks (Settings, Branches, "Do not allow bypassing the above settings"). It was still off on 31 Dec. That day Claude merged PR 106 while it was behind `main`, because administrators may. The combination passed every check afterwards, and the merge script now refuses, but only the setting makes it impossible.
-- **Before launch (Week 4):** the go-ahead to publish the verified records (ADR 0010).
+- **Only if GrantEd opens to students (ADR 0014):** the rest of `docs/launch-checklist.md`, such as who's responsible, the impact assessment, qualified advice, and the go-ahead to publish (ADR 0010). Nothing waits for these now
 - **Scope:** `SCH-NI-SUPPORTFUNDS` and `SCH-ROI-SUSI-PT` stay `discovered` and wait for v1.1, unless the owner says otherwise.
 
 The judgements behind each verified record are in its `verification` block.
@@ -210,6 +208,13 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-31 (a portfolio piece first)
+- **Owner decided:** "keep it as a portfolio piece behind a password for now" (ADR 0014). Opening to students comes after v1.0, if they choose to
+- **Changed:** documents only. The server's setup already locks the whole site and shows the verified schemes as a preview (tested on containers, not on AWS)
+- **What it settles:** the owner's name isn't needed on the site. The impact assessment, the notice's gap and the go-ahead to publish wait too
+- **What it doesn't:** the AWS account and the domain are still needed to put it online
+- **Learned:** why duties come from whose data arrives, and not from how big a project is
 
 ### 2026-12-31 (a way to reach us)
 - **Owner decided:** the address is contact.grantedsupport@gmail.com, and their own name shouldn't be on the site at all

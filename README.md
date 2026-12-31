@@ -12,7 +12,7 @@ Students in the Republic of Ireland can get grants, tax credits, hardship funds 
 
 ## Status
 
-In development. Planned end of v1.0: 14 February 2027.
+In development. Planned end of v1.0: 14 February 2027. It will be online as a demo behind a password, and isn't open to students yet ([ADR 0014](docs/decisions/0014-portfolio-piece-first.md)). The pictures above show it, and anyone can [run it themselves](#run-everything-with-docker).
 
 | Part | Status |
 | --- | --- |
