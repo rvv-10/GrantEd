@@ -6,6 +6,7 @@ This file explains every folder in the repo, when it gets content, and the reaso
 
 ```
 GrantEd/
+├── LICENSE                        # MIT. What it does and doesn't cover is in the README
 ├── .github/
 │   ├── pull_request_template.md   # Definition of Done + research re-check (now)
 │   └── workflows/                 # validate-research.yml, backend.yml, frontend.yml, e2e.yml, browsers.yml, audit.yml, source-check.yml
