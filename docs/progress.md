@@ -92,10 +92,11 @@ The deployment days wait for the owner, so these came forward.
 - [x] Days 31–32 (29 Dec): the read-only admin page: which records need attention, every record's status, and the official pages that changed
 - [x] Day 34 (29 Dec): the security and privacy checklist (`docs/security-and-privacy.md`), and a draft privacy notice (`docs/privacy.md`). What waits for the hosting or the owner is listed in both
 - [x] A legal and privacy assessment from official sources (31 Dec): `docs/compliance.md`. It replaces the brief for a lawyer, which the owner decided not to send
-- [ ] The assessment's changes: 21 findings, seven tasks in order
+- [ ] The assessment's changes, for a launch in the Republic only (ADR 0011):
   - [x] Answers kept out of swap and crash dumps, "an AI wrote this" on the site, and the packages' licences (31 Dec)
-  - [ ] The impact assessment, balancing test, record of processing, breach plan and complaints procedure
-  - [ ] The disability question (the owner's decision), the privacy page (a name and address), and a check on the live server
+  - [x] A privacy step, consent for the disability question, answers that survive a reload, and the privacy notice (31 Dec, ADR 0012)
+  - [x] Drafts of the impact assessment, the procedures and the launch checklist (31 Dec). The owner hasn't accepted them yet
+  - [ ] The gaps in the notice, a way to report a mistake, and a check on the live server
 - [x] A second security review, with Cloudflare's security skill (31 Dec), and its five problems fixed
 - [x] The API's own database user, which can only read (31 Dec)
 - [x] Weekly security fixes for Python and Caddy as well as PostgreSQL (31 Dec)
@@ -170,10 +171,10 @@ The only copy is `research/questions.yaml` (ADR 0005). One is open: Q-011, how m
 ## Waiting for the owner
 
 - **AWS account and free student domain (Days 23 and 25):** about an hour, in one sitting. The steps are in `docs/deployment.md`, under "Setting it up".
-- **Privacy, before launch**, from `docs/compliance.md`:
-  - Stop asking about disability (recommended), or keep the question with a consent step
+- **Privacy, before launch** (`docs/launch-checklist.md` has the full list, in order):
   - A name and a contact address for the privacy notice
-  - For Northern Ireland: someone living in the UK who could be GrantEd's representative, and the £52 yearly fee
+  - Read and accept the notice, the impact assessment and the procedures. They include keeping the disability question with consent, 30 days for saved answers and 12 months for messages
+  - Decide whether to ask a lawyer or data protection adviser
 - **One GitHub setting:** stop administrators skipping the checks (Settings, Branches, "Do not allow bypassing the above settings"). It was still off on 31 Dec.
 - **Before launch (Week 4):** the go-ahead to publish the verified records (ADR 0010).
 - **Scope:** `SCH-NI-SUPPORTFUNDS` and `SCH-ROI-SUSI-PT` stay `discovered` and wait for v1.1, unless the owner says otherwise.
@@ -203,6 +204,14 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-31 (the documents for a launch in the Republic)
+- **Written, in draft:** the impact assessment, the privacy procedures, and a launch checklist with every gap found. The legal assessment now follows the Republic-only launch
+- **Changed our mind:** an impact assessment looks required, not only wise. The DPC's rule of thumb is two risk factors, and GrantEd appears to meet three
+- **Found:** Google says it offers no data processing agreement for free Gmail. That's in the checklist, for the owner to weigh
+- **Not done:** nobody has accepted or reviewed these documents. The privacy notice still has gaps that only the owner or a real server can fill
+- **Learned:** why a checklist should say who does each thing, and which ones really stop the launch
+- **Next task:** what the owner answers first. Without that, a full run through the site as a new user
 
 ### 2026-12-31 (the privacy step, saved answers and the privacy notice)
 - **Owner asked for:** a privacy step before the questions, a full privacy notice, and a fix for answers that are never stored

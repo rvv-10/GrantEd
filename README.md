@@ -131,7 +131,7 @@ export GRANTED_TEST_DATABASE_URL=$GRANTED_DATABASE_URL
 
 - [Architecture](docs/architecture.md) and [decisions](docs/decisions/README.md)
 - [Eligibility engine](docs/eligibility-engine.md), [database](docs/database.md) and [question fields](docs/fields.md)
-- [Security and privacy](docs/security-and-privacy.md), with the evidence for each claim, and a [legal and privacy assessment](docs/compliance.md)
+- [Security and privacy](docs/security-and-privacy.md), with the evidence for each claim, a [legal and privacy assessment](docs/compliance.md), and a [launch checklist](docs/launch-checklist.md)
 - [Interview questions](docs/interview.md), with short answers
 - [Research data and its rules](research/README.md)
 - [Repository structure](docs/repository-structure.md)

@@ -1,0 +1,85 @@
+# Launch checklist: Republic of Ireland
+
+**As of 31 Dec 2026. GrantEd isn't ready to open.** Nothing is deployed and nothing is published. This is a list of gaps, written by an AI assistant (Claude). It isn't legal advice, and ticking every box wouldn't prove that GrantEd is compliant.
+
+**How to read it.** *Law* means that a text requires it, on our reading. *Regulator* is official guidance. *Good practice* is neither. Sources are in `compliance.md`, and the evidence for the technical rows is in `security-and-privacy.md`.
+
+- ✅ Done and tested
+- 🟡 Partly done, or done and not yet tried on a real server
+- 🔴 Missing
+- **Blocks** means: don't open until it's done
+
+## What needs the owner, in order
+
+| # | What | Why | Blocks |
+| --- | --- | --- | --- |
+| 1 | **The name to publish** as responsible for GrantEd. Don't publish a home address without advice first (finding 17 in `compliance.md`) | Law: GDPR Article 13(1)(a) | Yes |
+| 2 | **A contact address,** in a mailbox only for GrantEd, with two-step sign-in. Decide between free Gmail and a paid mailbox with a data processing agreement | Law: Articles 13(1)(a) and 28 | Yes |
+| 3 | **Read the privacy notice and the impact assessment,** and accept or change them. That includes keeping the disability question with consent, 30 days for saved answers, and 12 months for messages | Law: Articles 5(2) and 35 | Yes |
+| 4 | **The AWS account and domain name,** about an hour (`deployment.md`, "Setting it up") | Nothing can be checked for real without it | Yes |
+| 5 | **One GitHub setting:** Settings, Branches, "Do not allow bypassing the above settings". It was still off today | Good practice, Article 32 | Should |
+| 6 | **Decide on qualified advice.** The six questions are at the end of `compliance.md` | We can't settle them | Owner's call |
+| 7 | **Five students try it,** with made-up answers. Also a real phone, and NVDA on Windows | Regulator, and it finds real problems | Should |
+| 8 | **The go-ahead to publish and open** | Only the owner can give it (ADR 0006) | Yes |
+
+## Privacy and legal
+
+| | What | Basis | Where it stands | Left to do |
+| --- | --- | --- | --- | --- |
+| 🟡 | Privacy notice | Law: Articles 12 to 14 | On the site, linked from the footer and the privacy step | Rows 1 to 3, and what AWS records. **Blocks** |
+| ✅ | A privacy step before the questions | Law: Article 13 (when data is collected) | Tested. Not used as consent | |
+| 🟡 | A lawful basis for each use | Law: Article 6 | Chosen, with a balancing test | Owner accepts. **Blocks** |
+| ✅ | Consent for health data | Law: Article 9(2)(a), and 16 as the age in the Data Protection Act 2018, s.31 | A separate tick, enforced by the API. Tested | Advice on the wording is worth having |
+| 🟡 | Impact assessment | Law: Article 35, on the DPC's rule of thumb | Draft | Owner accepts. **Blocks** |
+| ✅ | Cookies and browser storage | Law: S.I. 336 of 2011, reg. 5 | No cookies or trackers. Saving on the device is a choice | |
+| ✅ | Analytics | | None, so no consent is needed | Adding any needs a new look first |
+| 🟡 | Requests from people about their data | Law: Articles 12 and 15 to 22 | Procedure drafted | Needs the contact address. **Blocks** |
+| 🟡 | How long things are kept, and deletion | Law: Article 5(1)(e) | Answers done and tested | Owner confirms messages |
+| 🟡 | Breach plan | Law: Articles 33 and 34 | Drafted | Owner reads it |
+| 🟡 | Record of processing | Law: Article 30 | Drafted | Name and mail provider |
+| 🔴 | Contract with AWS | Law: Article 28 | No account yet | Save its terms on the first day. **Blocks** |
+| 🔴 | Contract with the mail provider | Law: Article 28, if it acts for us | Not chosen | Row 2 |
+| ✅ | Privacy by design | Law: Article 25 | Nothing stored on the server, income as a range, questions asked only if they matter | |
+| 🟡 | Users under 18 | Regulator: DPC Fundamentals | Same protection for all, and a part of the notice for them | Ask a tester who's new to college |
+| ✅ | Data protection officer | Law: Article 37 | Not required, in our reading | Look again if GrantEd grows |
+| ✅ | Saying that an AI wrote the pages | Law, if it applies: AI Act Article 50(4) | On every scheme's page | |
+| ✅ | Licences of what we use | Law | `/licences.md` | |
+| 🟡 | Claims about wrong guidance | Needs advice | Careful words, sources, "not a decision" | Row 6 |
+
+## Security
+
+| | What | Where it stands | Left to do |
+| --- | --- | --- | --- |
+| ✅ | Accounts and sessions | None exist. Answers are tied to the student's own browser, with no id to guess | |
+| 🟡 | The admin page | Locked until a password is set. Tested on containers | Owner sets a long password |
+| 🟡 | Database | Holds no student data. The API can only read. No open port. Nightly backup and a tested restore | Try both on the real server |
+| 🟡 | HTTPS | Automatic, checked on a local copy | Check with the real domain. **Blocks** |
+| 🟡 | Encryption of the disk and backups | In the AWS script | Check on the real account |
+| ✅ | API: input checks, size limit, request limits | Tested | See that limits count each visitor on the real server |
+| ✅ | Secrets | None in Git. Production refuses the example password | |
+| ✅ | Logs without personal data | Tested on containers, with marked answers | Repeat on the real server. **Blocks** |
+| 🔴 | Knowing when the site is down | Nothing yet | Uptime check, Day 27 |
+| ✅ | Package checks and updates | Weekly, with fixed versions | |
+| ✅ | Common web attacks: injection, scripts, framing | Tested. Two reviews on record | A last look at the live site, Day 28 |
+| 🟡 | Two-step sign-in on GitHub, AWS, the domain and the mailbox | Not something Claude can see | Owner |
+
+## Product and running it
+
+| | What | Where it stands | Left to do |
+| --- | --- | --- | --- |
+| ✅ | Accuracy | 121 schemes for the Republic, each read twice against official pages by an AI assistant | No person has checked them. A sample by the owner would help |
+| ✅ | Sources and "last checked" dates | On every scheme | |
+| ✅ | Noticing when an official page changes | Every day, with a GitHub issue. 28 of the first 122 pages refused automatic visits | Fresh copies of four pages in launch week |
+| 🔴 | Reporting a mistake | No address yet | A link on every scheme's page, as soon as there is one. **Blocks** |
+| 🟡 | Accessibility | Automated checks on every page, keyboard, one screen reader | A real phone and NVDA. A line on how to ask for help |
+| ✅ | Errors and lost connections | Clear messages. Nothing typed is lost. Tested | |
+| 🟡 | Three browser engines | Tested on every change to the website | iPhone |
+| 🔴 | Deployment | Scripts tested on containers. Nothing on AWS | Row 4, then Days 23 to 28. **Blocks** |
+| 🟡 | Someone to look after it | Owner and Claude | Agree how often to read the issues and the mailbox |
+
+## The last day before opening
+
+1. Every row marked **Blocks** is done.
+2. A marked, made-up answer goes through the live site, and is in no log, table or disk file.
+3. The notice, the impact assessment and this list are read once more against the live site.
+4. The owner says to publish, in chat.

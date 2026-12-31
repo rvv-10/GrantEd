@@ -31,7 +31,7 @@ Students in Ireland can get grants, tax credits and hardship funds, but the rule
 
 ## Privacy and security
 
-**How is personal data protected?** It isn't kept. Answers live in the browser tab and in one request. The API reads the database in read-only transactions, no query contains an answer, and logs hold only the handler, status and time. Tests check it, and CI searches the running containers' logs for a marked answer. → `docs/security-and-privacy.md`
+**How is personal data protected?** It isn't kept. Answers live in one request and in the student's own browser: in the tab, or for 30 days if they ask. Disability needs explicit consent and is never saved. The API reads the database in read-only transactions, no query contains an answer, and logs hold only the handler, status and time. Tests check it, and CI searches the running containers' logs for a marked answer. → `docs/security-and-privacy.md`
 
 **Is that enough for GDPR?** No. Using an answer for a second still counts, and disability is sensitive. An assessment against the law lists what must change before launch. → `docs/compliance.md`
 
