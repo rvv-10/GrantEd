@@ -4,13 +4,15 @@ import { FirstLoad } from './components/FirstLoad'
 import { Layout } from './components/Layout'
 import { Sheet } from './components/Sheet'
 import { AssessmentPage } from './features/assessment/AssessmentPage'
+import { loadAssessment } from './features/assessment/restore'
 import { ResultsPage } from './features/results/ResultsPage'
 import { SchemePage } from './features/schemes/SchemePage'
 import { SchemesPage } from './features/schemes/SchemesPage'
 import { HomePage } from './pages/HomePage'
 import { HowItWorksPage } from './pages/HowItWorksPage'
 import { NotFoundPage } from './pages/NotFoundPage'
-import { listQuestions, listSchemes, readReview, readScheme } from './services/api'
+import { PrivacyPage } from './pages/PrivacyPage'
+import { listSchemes, readReview, readScheme } from './services/api'
 
 /**
  * Which page each address shows. A `loader` runs before its page does, so a page never has to deal
@@ -36,9 +38,10 @@ export const routes: RouteObject[] = [
             Component: HomePage,
           },
           { path: '/how-it-works', Component: HowItWorksPage },
+          { path: '/privacy', Component: PrivacyPage },
           {
             path: '/assessment',
-            loader: ({ request }) => listQuestions({}, request.signal),
+            loader: ({ request }) => loadAssessment(request.signal),
             shouldRevalidate: () => false, // each answer brings the next questions with it
             Component: AssessmentPage,
           },

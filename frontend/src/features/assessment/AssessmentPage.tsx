@@ -1,28 +1,38 @@
 import { useEffect } from 'react'
 import { useLoaderData, useLocation, useNavigate } from 'react-router'
-import { evaluate, listQuestions, type NextQuestions } from '../../services/api'
+import { evaluate, listQuestions } from '../../services/api'
 import { photoFor } from './art'
 import styles from './Assessment.module.css'
-import { NOTHING_YET, useProgress } from './AssessmentProvider'
+import { useAnswers } from './AssessmentProvider'
 import { BackButton, Parts } from './Parts'
+import { PrivacyStep } from './PrivacyStep'
 import { QuestionForm } from './QuestionForm'
+import type { Start } from './restore'
 import { ReviewAnswers } from './ReviewAnswers'
 import { partsOf, remaining, tidy, toAnswers, withAnswer, type Answer } from './steps'
 import { StillPossible } from './StillPossible'
 
 /**
- * One question at a time, then a page to check the answers. The API decides what to ask next.
+ * What happens to the answers, then one question at a time, then a page to check them. The API
+ * decides what to ask next.
  *
  * Each question is an entry in the browser's history, so the Back button goes to the one before.
  * The entry holds only the question's position, never the answer.
  */
 export function AssessmentPage() {
-  const start = useLoaderData<NextQuestions>()
-  const [{ steps, questions, possible }, setProgress] = useProgress()
+  const start = useLoaderData<Start>()
+  const { progress, setProgress, hasSeenNotice, sayNoticeSeen, deleteAnswers } = useAnswers()
   const { state } = useLocation()
   const navigate = useNavigate()
 
-  const left = remaining(steps, questions ?? start.questions)
+  // After a reload, the answers are there but the questions that follow from them aren't.
+  const isRestoring = progress.questions === null && progress.steps.length > 0
+  const restored = isRestoring ? start.kept : null
+  const steps = isRestoring ? (restored?.steps ?? []) : progress.steps
+  const questions = progress.questions ?? (restored?.next ?? start.fresh).questions
+  const possible = progress.possible ?? (restored?.next ?? start.fresh).still_possible
+
+  const left = remaining(steps, questions)
   const position = Math.min(state?.position ?? steps.length, steps.length)
   const earlier = steps.at(position)
   const question = earlier?.question ?? left.at(0)
@@ -40,8 +50,13 @@ export function AssessmentPage() {
   }
 
   function startAgain() {
-    setProgress(NOTHING_YET)
+    deleteAnswers()
     goTo(0)
+  }
+
+  function begin() {
+    sayNoticeSeen()
+    void navigate('/assessment', { replace: true, state: { position, focusHeading: true } })
   }
 
   async function send(answer: Answer, signal: AbortSignal) {
@@ -65,9 +80,25 @@ export function AssessmentPage() {
     void navigate('/results')
   }
 
+  if (!hasSeenNotice && question) {
+    return (
+      <div className={styles.assessment} data-focused>
+        <section className={`panel frost ${styles.sheet}`}>
+          <PrivacyStep hasAnswers={steps.length > 0} onStart={begin} />
+        </section>
+        <StillPossible counts={possible} photo={photoFor(undefined)} />
+      </div>
+    )
+  }
+
   return (
     <div className={styles.assessment} data-focused>
       <section className={`panel frost ${styles.sheet}`}>
+        {isRestoring && !restored && (
+          <p className={styles.notice}>
+            Our questions have changed since your last visit, so we need to ask again. Sorry.
+          </p>
+        )}
         {(question || position > 0) && (
           <div className={styles.top}>
             {position > 0 && <BackButton onClick={() => goTo(position - 1)} />}
@@ -98,7 +129,7 @@ export function AssessmentPage() {
           />
         )}
       </section>
-      <StillPossible counts={possible ?? start.still_possible} photo={photoFor(question)} />
+      <StillPossible counts={possible} photo={photoFor(question)} />
     </div>
   )
 }

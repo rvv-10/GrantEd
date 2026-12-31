@@ -1,0 +1,63 @@
+.notice {
+  max-width: 46rem;
+  line-height: 1.6;
+}
+
+.lead {
+  margin-block: 1.2rem 0.8rem;
+  font-size: 1.1875rem;
+}
+
+.notice section {
+  margin-top: clamp(2rem, 3.4vw, 2.8rem);
+}
+
+.notice h2 {
+  margin-bottom: 0.7rem;
+  font-size: 1.5rem;
+  font-weight: 375;
+}
+
+.notice section > p + p,
+.uses + p {
+  margin-top: 0.8rem;
+}
+
+.notice .yours {
+  padding: 1.1rem 1.4rem;
+  border-radius: var(--radius);
+  background: var(--well);
+}
+
+.yours h2 {
+  margin-bottom: 0.2rem;
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.uses > div {
+  padding-block: 1.1rem;
+  border-top: 1px solid var(--line);
+}
+
+.uses dt {
+  margin-bottom: 0.2rem;
+  font-weight: 550;
+}
+
+.uses dd + dd {
+  margin-top: 0.4rem;
+  color: var(--muted);
+}
+
+.uses b {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.missing {
+  padding: 0.05em 0.35em;
+  border-radius: 6px;
+  background: #ffe9a8;
+  color: var(--ink);
+}

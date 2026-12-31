@@ -12,7 +12,9 @@ GrantEd has no accounts, sessions, payments or uploads. Its one password opens t
 | The API can't write to the database | Tested twice over: its transactions are read-only, and in the containers its own PostgreSQL user may only read (`test_make_reader.py`, and CI tries a delete from inside the API's container) |
 | A refused request never repeats the answer | Tested. The reply can repeat the *name* of an unknown question, because that's what was wrong |
 | No answer stays in the server's memory | Tested (`test_memory_and_crowds.py`): what's kept is the same whoever asked |
-| Nothing in cookies, browser storage or the address | Tested (`assessment.test.tsx`, and end to end) |
+| No cookies, and no answer in the address | Tested (`assessment.test.tsx`, and end to end) |
+| The browser keeps answers only for this tab, unless the student asks for 30 days (ADR 0012) | Tested (`keeping.test.tsx`, and end to end): asking, stopping, deleting, running out, another tab, blocked storage and damaged data |
+| The answer about disability needs explicit consent, and is never saved in the browser | Tested: the API refuses it without consent, and the browser's storage is searched for it |
 | No IP address in a log | Tested on the running containers, after every end-to-end test. The API logs the handler, status and time only |
 | Skipping is always possible, and sensitive questions offer "Prefer not to say" | Tested end to end |
 

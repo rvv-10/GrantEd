@@ -133,6 +133,8 @@ def test_a_whole_questionnaire_ends_and_repeats_nothing(preview: TestClient, see
             skipped.add(question["name"])
         elif question["choices"]:
             answers[question["name"]] = chance.choice(question["choices"])["value"]
+            if question["needs_consent"]:
+                answers["agrees_to_health_use"] = True
         else:
             answers[question["name"]] = chance.randint(question["lowest"], 8)
     assert preview.post(URL, json=answers).json()["unneeded"] == []

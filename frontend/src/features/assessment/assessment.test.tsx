@@ -11,9 +11,16 @@ import type {
   Result,
   SchemeDetail,
 } from '../../services/api'
-import { heading, network, open } from '../../testing'
+import { heading, network, open, seeNotice } from '../../testing'
 
-const plain = { hint: '', choices: [], lowest: null, highest: null, sensitive: false }
+const plain = {
+  hint: '',
+  choices: [],
+  lowest: null,
+  highest: null,
+  sensitive: false,
+  needs_consent: false,
+}
 const yesOrNo = [
   { value: true, label: 'Yes' },
   { value: false, label: 'No' },
@@ -188,6 +195,7 @@ const part = () => screen.getByText('Part').parentElement?.textContent
 const click = (name: string | RegExp) => screen.getByRole('button', { name })
 
 beforeEach(() => {
+  seeNotice()
   network.mockImplementation(async (url, init) =>
     Response.json(
       !init?.body
@@ -236,11 +244,10 @@ test('answers of every kind are sent as the API gave them, and shown at the end'
   })
   const answers = screen.getAllByRole('definition').map((item) => item.textContent)
   expect(answers).toEqual(['I do', 'No', '2', '€100 or more'].flatMap((words) => [words, 'Change']))
-  // The answers are in memory only: not in the address, the history or the browser's storage.
+  // They're not in the address, the history, or anywhere that outlives this tab.
   expect(router.state.location).toMatchObject({ pathname: '/assessment', search: '', hash: '' })
   expect(router.state.location.state).toEqual({ position: 4, focusHeading: true })
   expect(localStorage).toHaveLength(0)
-  expect(sessionStorage).toHaveLength(0)
 })
 
 test('a question that no longer applies is never asked', async () => {
@@ -392,7 +399,7 @@ test('the answers survive a look at another page, and can be cleared', async () 
   await user.click(screen.getAllByRole('link', { name: 'GrantEd' })[0])
   await user.click((await screen.findAllByRole('link', { name: 'Find my support' }))[0])
   await heading('Check your answers')
-  await user.click(click('Clear my answers and start again'))
+  await user.click(click('Delete my answers and start again'))
   await heading('Who pays your rent?')
   expect(click('I do').getAttribute('aria-pressed')).toBe('false')
 })
@@ -474,7 +481,6 @@ test('the finished answers are sent once, and what to act on comes first', async
   // Still nothing outside this tab's memory.
   expect(router.state.location).toMatchObject({ pathname: '/results', search: '', state: null })
   expect(localStorage).toHaveLength(0)
-  expect(sessionStorage).toHaveLength(0)
 })
 
 test('a card says how well a scheme fits, and how much of it', async () => {

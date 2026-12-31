@@ -22,7 +22,7 @@ export type RecordStatus = components['schemas']['Record'] // `Record` is TypeSc
 export type PageChange = components['schemas']['PageChange']
 
 /** Why a request failed, as far as a student needs to know. */
-export type Problem = 'unreachable' | 'unavailable' | 'not_found' | 'unexpected'
+export type Problem = 'unreachable' | 'unavailable' | 'not_found' | 'refused' | 'unexpected'
 
 export class ApiError extends Error {
   readonly problem: Problem
@@ -77,6 +77,7 @@ async function request<T>(path: string, signal: AbortSignal, body?: object): Pro
   }
   if (response.status >= 500) throw new ApiError('unavailable')
   if (response.status === 404) throw new ApiError('not_found')
+  if (response.status === 422) throw new ApiError('refused')
   if (!response.ok) throw new ApiError('unexpected')
   try {
     return (await response.json()) as T

@@ -23,7 +23,7 @@ export const ASKED = [
 ]
 
 export const PROMISES = [
-  { sign: 'shield', text: 'Answers never stored' },
+  { sign: 'shield', text: 'We never keep a copy' },
   { sign: 'card', text: 'No PPS or bank details' },
   { sign: 'skip', text: 'Skip any question' },
   { sign: 'desk', text: 'The provider decides' },
@@ -89,7 +89,7 @@ export const QUESTIONS = [
   },
   {
     title: 'Will my answers still be here tomorrow?',
-    text: 'No. They disappear when you close the tab, and we never keep a copy. Note down any scheme you want to come back to.',
+    text: 'Only if you ask. Closing the tab clears them, unless you choose “Save for later” while you’re answering. Then this browser keeps them for 30 days. GrantEd never has a copy.',
   },
   {
     title: 'How do I know the information is right?',

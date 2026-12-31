@@ -5,7 +5,7 @@ type Saved = { saved: ReadonlySet<string>; toggle: (schemeId: string) => void }
 
 const Context = createContext<Saved | null>(null)
 
-/** Schemes a student marks to look at again. Like the answers, only in this tab's memory. */
+/** Schemes a student marks to look at again. Only in this tab's memory. */
 export function SavedProvider({ children }: { children: ReactNode }) {
   const [saved, setSaved] = useState<ReadonlySet<string>>(new Set())
   const toggle = (schemeId: string) =>

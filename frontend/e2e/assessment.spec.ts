@@ -5,6 +5,7 @@ import {
   expectNoKnownProblems,
   FRESHER,
   isFinished,
+  nextAfter,
   openAll,
   start,
   title,
@@ -42,15 +43,57 @@ test('a student answers every question and gets explained results', async ({ pag
   )
   await expectNoKnownProblems(page)
 
-  // ADR 0001: no answer is kept anywhere but the tab's memory.
+  // ADR 0012: without asking, no answer outlives this tab, and one about health is never written.
   for (const address of addresses) expect(address).toMatch(/^[^?#]+$/)
   const kept = await page.evaluate(() => [localStorage.length, document.cookie])
   expect(kept).toEqual([0, ''])
   expect(await page.evaluate(() => JSON.stringify(history.state))).not.toMatch(/ucd|irish|income/i)
   await page.getByRole('link', { name: 'My results' }).first().click()
   await expect(page).toHaveTitle('Your results | GrantEd')
-  await page.reload()
+  const inTab = await page.evaluate(() => JSON.stringify({ ...sessionStorage }))
+  expect(inTab).toContain('study_level')
+  expect(inTab).not.toMatch(/disability|health/)
+  await page.reload() // the results are worked out again, without that answer
+  await expect(page).toHaveTitle('Your results so far | GrantEd')
+  await page.getByRole('button', { name: 'Delete my answers' }).click()
   await expect(title(page)).toHaveText('No results to show yet')
+  expect(await page.evaluate(() => JSON.stringify({ ...sessionStorage }))).not.toMatch(/ucd/i)
+})
+
+test('answers saved for later are there in a new tab, until they’re deleted', async ({ page }) => {
+  await page.goto('/assessment')
+  await expect(title(page)).toHaveText('Before you start')
+  await expectItFits(page)
+  await page.getByRole('link', { name: 'full privacy notice' }).click()
+  await expect(title(page)).toHaveText('Privacy notice')
+  await expectItFits(page)
+  await start(page)
+  await answer(page, FRESHER)
+  await page.getByRole('button', { name: 'Save for later' }).click()
+  await expectNoKnownProblems(page)
+  await page.getByRole('button', { name: 'Save my answers here' }).click()
+  await expect(page.getByText(/^Your answers are saved in this browser until/)).toBeVisible()
+
+  const later = await page.context().newPage()
+  await page.close()
+  await later.goto('/assessment')
+  await expect(title(later)).toHaveText('What level is your course?')
+  await later.goto('/privacy')
+  await later.getByRole('button', { name: 'Delete my answers' }).click()
+  expect(await later.evaluate(() => localStorage.length)).toBe(0)
+  await later.goto('/assessment')
+  await expect(title(later)).toHaveText(/^Which college/)
+})
+
+test('the question on disability needs a yes of its own', async ({ page }) => {
+  await withoutMotion(page)
+  await start(page)
+  while (!/disability/.test((await title(page).textContent()) ?? '')) await answer(page, FRESHER)
+  await expectItFits(page)
+  await page.getByRole('button', { name: 'No', exact: true }).click()
+  await expect(page.getByRole('alert').filter({ hasText: 'Tick the box' })).toBeVisible()
+  await expect(page.getByRole('checkbox', { name: /I agree/ })).toBeFocused()
+  await expectNoKnownProblems(page)
 })
 
 test('a student who skips everything is told what’s missing, never yes or no', async ({ page }) => {
@@ -59,7 +102,7 @@ test('a student who skips everything is told what’s missing, never yes or no',
   while (!(await isFinished(page))) {
     const before = (await title(page).textContent()) ?? ''
     await page.getByRole('button', { name: 'Not sure' }).click()
-    await expect(title(page)).not.toHaveText(before)
+    await nextAfter(page, before)
   }
   await page.getByRole('button', { name: 'See my results' }).click()
   await expect(title(page)).toHaveText(/could fit so far$/)

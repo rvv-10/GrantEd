@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
 
 /**
- * A link to someone else's website. Answers and results are only in this tab's memory (ADR 0001),
- * so following it in the same tab would lose them.
+ * A link to someone else's website. In a tab of its own, so that a student doesn't lose their
+ * place, or an answer that's never saved (ADR 0012).
  */
 export function Outside(props: { to: string; className?: string; children: ReactNode }) {
   return (
