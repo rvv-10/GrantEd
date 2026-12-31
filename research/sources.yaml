@@ -3676,6 +3676,10 @@ sources:
       - date: 2026-12-30
         by: claude
         content_hash: sha256:2bda8c339e09da557bff94429fd6fe7c07376d4907fc91b150918fdc1a897dec
+      - date: 2026-12-31
+        by: claude
+        content_hash: sha256:7774439a1fe43b1e6a352ac35ee5a517b866c1902e2902926570ad2354ae199a
+        change: none_to_facts
     notes: "W.A. Barrett and Glenveagh are for 2026/27. The Endress+Hauser part still shows 2025/26."
 
   - id: SRC-MU-GLENVEAGH
@@ -3778,6 +3782,10 @@ sources:
       - date: 2026-12-30
         by: claude
         content_hash: sha256:57ba0248892d2387e3f6c1d673edd642fd4881bfbb47f64f7fcd9624650156ba
+        change: none_to_facts
+      - date: 2026-12-31
+        by: claude
+        content_hash: sha256:f69e274341bfc83c677a1664e12f7fd0b54bd4fa9a18a662e2787648931393c1
         change: none_to_facts
     notes: "Mixes 2026/27 awards with closed ones from 2025 and 2025/26."
 
