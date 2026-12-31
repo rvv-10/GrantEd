@@ -37,6 +37,7 @@ While a request is answered, the answers are in the server's memory. That's stil
 
 - Every Python and npm package has a fixed version and a fingerprint. A weekly check looks for known holes: none on 29 Dec.
 - GitHub Actions are pinned to exact commits, get read-only access by default, and don't leave the token on disk.
+- GitHub looks for leaked keys, refuses a push that holds one, and has a private way to report a security hole (turned on by the owner, 31 Dec).
 - No password, key or `.env` file was ever committed (checked: the whole history, with patterns for common keys).
 - PostgreSQL, Python and Caddy get their security fixes every week, even when nothing in GrantEd changes. A version that doesn't start is undone.
 - The containers run with a read-only disk and almost no privileges. The database has no open port.
@@ -51,5 +52,4 @@ While a request is answered, the answers are in the server's memory. That's stil
 | Try the checks above again on the live site | Claude | Day 28 |
 | Publish the privacy notice (draft in `privacy.md`) | Owner: a contact address and approval | Before launch |
 | Stop administrators skipping the required checks | Owner, in GitHub's settings | Now |
-| Turn on Dependabot alerts, secret scanning, push protection and private vulnerability reporting | Owner, in GitHub's settings | Now |
-| The legal questions in `privacy.md` | Owner, with someone qualified | Before launch |
+| The legal questions in `privacy.md` | Owner, with someone qualified (`privacy-brief.md` is ready to send) | Before launch |

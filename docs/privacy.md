@@ -50,7 +50,7 @@ Every one can be skipped, with "Not sure" or "Prefer not to say". Skipping never
 
 ## Questions for someone qualified
 
-The owner needs answers to these before launch. A university law clinic or a college's data protection office may help.
+The owner needs answers to these before launch. `privacy-brief.md` explains each one, with the official guidance and our own view, ready to send. A university law clinic or a college's data protection office may help. The Data Protection Commission also takes [questions from organisations](https://www.dataprotection.ie/en/contact/how-contact-us).
 
 1. What's the lawful basis for using the answers? Does the disability question need separate, explicit consent before it's sent?
 2. Is a full Data Protection Impact Assessment required, or is the table above enough?

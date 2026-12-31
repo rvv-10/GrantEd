@@ -150,7 +150,7 @@ A read-only audit looked at the site as a real student would. The owner answered
 
 | Component | Status |
 | --- | --- |
-| Research database | Implemented as Git registers and validated in CI: 356 sources, 133 version files (132 schemes), 134 schemes in the inventory. 130 version files are verified by Claude (ADR 0010). Of the other three, `SCH-ROI-TCD-REID` waits for an answer from Trinity (Q-011), `SCH-ROI-RTC` 2027 for Revenue's 2027 claim page, and `SCH-ROI-SAA` for a page only the owner can save. Nothing is published |
+| Research database | Implemented as Git registers and validated in CI: 356 sources, 133 version files (132 schemes), 134 schemes in the inventory. 130 version files are verified by Claude (ADR 0010). Of the other three, `SCH-ROI-TCD-REID` waits for an answer from Trinity (Q-011), `SCH-ROI-RTC` 2027 for Revenue's 2027 claim page, and `SCH-ROI-SAA` for a page only the owner can save (not worth it: the fund closed on 16 October and is for this year only). Nothing is published |
 | Data model | Implemented and tested (Days 9–10): 12 tables, two migrations that can be undone, and a loader that fills them from `research/` |
 | Eligibility engine | Implemented and tested (Day 11): rule models, operators, money bands and `evaluate`, checked against all 136 recorded rule trees, each with its own example students (Day 36) |
 | API | Implemented and tested: health check (Day 8), `POST /api/v1/eligibility/evaluate` (Day 12), `GET /api/v1/schemes` and `/schemes/{id}` (Day 13), `POST /api/v1/eligibility/questions` (Day 16), and `GET /api/v1/admin/review` (Days 31–32). Read-only, with no answer in any log or query |
@@ -164,10 +164,9 @@ The only copy is `research/questions.yaml` (ADR 0005). One is open: Q-011, how m
 
 ## Waiting for the owner
 
-- **One saved page:** UCD's "Student Accommodation Support Fund" page, or gov.ie's questions and answers on student accommodation assistance. Both refuse automatic visits, so `SCH-ROI-SAA` can't be verified without a fresh copy.
 - **AWS account and free student domain (Days 23 and 25):** about an hour, in one sitting. The steps are in `docs/deployment.md`, under "Setting it up".
-- **Privacy, before launch:** a contact address for the notice, and answers to the five legal questions in `docs/privacy.md`.
-- **GitHub settings:** turn on Dependabot alerts, secret scanning, push protection and private vulnerability reporting.
+- **Privacy, before launch:** a contact address for the notice, and answers to the five legal questions. `docs/privacy-brief.md` is ready to send.
+- **One GitHub setting:** stop administrators skipping the checks (Settings, Branches, "Do not allow bypassing the above settings"). It was still off on 31 Dec.
 - **Before launch (Week 4):** the go-ahead to publish the verified records (ADR 0010).
 - **Scope:** `SCH-NI-SUPPORTFUNDS` and `SCH-ROI-SUSI-PT` stay `discovered` and wait for v1.1, unless the owner says otherwise.
 
@@ -196,6 +195,14 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-31 (GitHub settings, and the privacy brief)
+- **Owner did:** turned on secret scanning, push protection and private vulnerability reporting (confirmed through the GitHub API), and says Dependabot alerts are on too, which Claude can't see. Stopping administrators from skipping the checks was still off
+- **Written:** `docs/privacy-brief.md`, two pages the owner can send to someone qualified. It has the official guidance on each of the five questions, our own view, and what to check. It isn't legal advice
+- **Decided:** GrantEd will have a data protection impact assessment whether or not it must, because the regulator calls it good practice when it isn't clear
+- **Found:** asking "Would you like to see funds for disabled students?" may avoid asking about anyone's health. It's in the brief, and nothing has changed on the site
+- **Dropped:** the saved page for `SCH-ROI-SAA`. The fund closed in October and is for this year only
+- **Learned:** why a lawyer can answer faster when each question already has a proposed answer to correct
 
 ### 2026-12-31 (Firefox and Safari)
 - **Built** (implemented, tested): the end-to-end tests now also run in Firefox and in WebKit, the engine Safari uses. They run when the website changes, and every week. It isn't a required check
