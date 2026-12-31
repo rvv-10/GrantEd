@@ -75,7 +75,7 @@ GrantEd rightly doesn't ask about ethnicity, religion or refugee status, althoug
 
 - **Law.** When data is collected, people must be told, in clear and plain language: who is responsible and how to reach them, each purpose and its lawful basis, the legitimate interest relied on, who receives the data, transfers abroad, how long it's kept, their rights, how to complain, and whether they have to answer [G12, G13].
 - **What GrantEd does.** One line under the questions, a "Prefer not to say" button, and a draft in `privacy.md`. The site has no privacy page.
-- **What the draft leaves out:** the owner's name and contact, the lawful bases, the legitimate interest, AWS as a recipient, transfers, the rights, IP addresses, and the notice about other people's data (finding 9).
+- **What the draft still lacks:** the owner's name and contact, and what the host records (both left blank), the lawful bases, the legitimate interest, AWS as a recipient, transfers, most of the rights, and the notice about other people's data (finding 9).
 - **To do.** Publish a privacy page, linked from the footer and from the question page. The controller is the owner in person, because they decide what is asked and why [G4(7)]. **Owner:** a name and a contact address.
 
 #### 3. No impact assessment
