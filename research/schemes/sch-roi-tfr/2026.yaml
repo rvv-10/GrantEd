@@ -354,7 +354,7 @@ rules:
                     id: no_full_time_course_in_claim
                     kind: check
                     plain_english: >-
-                      If you also paid for a full-time course this year, €2,350 comes off the
+                      If you also paid for a full-time course in 2026, €2,350 comes off the
                       claim instead of €1,175.
                     basis: official
                     source: SRC-REV-TFR-CALC
@@ -592,7 +592,7 @@ rules:
                     id: parent_claim_no_full_time_course_in_claim
                     kind: check
                     plain_english: >-
-                      If your parent also paid for a full-time course this year, €2,350 comes off the
+                      If your parent also paid for a full-time course in 2026, €2,350 comes off the
                       claim instead of €1,175.
                     basis: official
                     source: SRC-REV-TFR-CALC

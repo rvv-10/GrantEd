@@ -205,6 +205,14 @@ _None right now. The owner's 25 Dec decision to hand verification to Claude is A
 
 ## Session log
 
+### 2026-12-31 (two made-up students, start to finish)
+- **Done:** two made-up students went through the whole site in a real browser: an engineering undergraduate at TU Dublin on a phone, and a part-time postgraduate at Maynooth on a laptop. No errors, and nothing broken on the pages
+- **Found and fixed:** three questions said "this tax year". From 1 January that means 2027 to a student, but the tax records are for 2026, so an answer could be judged against the wrong year. They now say 2026, and so do two notes on tuition fee relief
+- **Built** (tested): a test that fails if new tax records are verified and the questions still name the old year
+- **Checked:** the list of schemes as it will look on four later dates. Closing dates pass as they should
+- **To do before autumn 2027:** funds without a closing date, such as the Student Assistance Fund, still show after their year has ended. New records for 2027/28 replace them
+- **Learned:** why words like "this year" age badly in a site whose data has a year of its own
+
 ### 2026-12-31 (answers last for the session only)
 - **Owner decided:** answers are held only in the browser session, and cleared when it ends (ADR 0013)
 - **Removed:** "Save for later" and its 30 days, built the same day. There was nothing to remove on the server: it never stored an answer

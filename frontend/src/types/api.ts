@@ -262,7 +262,7 @@ export interface components {
             age_at_start_of_first_course_tax_year?: number;
             /**
              * Student Has Income Tax Liability
-             * @description Will you pay any Income Tax in Ireland for this tax year?
+             * @description Did you, or will you, pay any Income Tax in Ireland for 2026?
              */
             student_has_income_tax_liability?: boolean;
             /**
@@ -331,9 +331,9 @@ export interface components {
              * @description Do you get the Back to Education Allowance (BTEA) or a VTOS payment?
              */
             receives_btea_or_vtos?: boolean;
-            /** @description How much do you pay yourself in tuition fees and student contribution this tax year? Leave out levies and anything a grant, scholarship or employer paid, and count at most €7,000 a course */
+            /** @description How much of your tuition fees and student contribution did you pay yourself in 2026? Leave out levies and anything a grant, scholarship or employer paid, and count at most €7,000 a course */
             student_tuition_fees_eur?: components["schemas"]["MoneyBand"];
-            /** @description How much does your parent pay in tuition fees and student contributions this tax year, for you and any other students? Leave out levies and anything a grant, scholarship or employer paid, and count at most €7,000 a course */
+            /** @description How much did your parent pay in tuition fees and student contributions in 2026, for you and any other students? Leave out levies and anything a grant, scholarship or employer paid, and count at most €7,000 a course */
             parent_tuition_fees_eur?: components["schemas"]["MoneyBand"];
             /**
              * Age At Course Start

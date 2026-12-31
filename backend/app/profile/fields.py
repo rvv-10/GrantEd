@@ -110,7 +110,7 @@ _ALL = (
     ),
     yes_or_no(
         "student_has_income_tax_liability",
-        "Will you pay any Income Tax in Ireland for this tax year?",
+        "Did you, or will you, pay any Income Tax in Ireland for 2026?",
     ),
     yes_or_no(
         "parent_has_income_tax_liability",
@@ -179,11 +179,11 @@ _ALL = (
     ),
     money(
         "student_tuition_fees_eur",
-        "How much do you pay yourself in tuition fees and student contribution this tax year? Leave out levies and anything a grant, scholarship or employer paid, and count at most €7,000 a course",
+        "How much of your tuition fees and student contribution did you pay yourself in 2026? Leave out levies and anything a grant, scholarship or employer paid, and count at most €7,000 a course",
     ),
     money(
         "parent_tuition_fees_eur",
-        "How much does your parent pay in tuition fees and student contributions this tax year, for you and any other students? Leave out levies and anything a grant, scholarship or employer paid, and count at most €7,000 a course",
+        "How much did your parent pay in tuition fees and student contributions in 2026, for you and any other students? Leave out levies and anything a grant, scholarship or employer paid, and count at most €7,000 a course",
     ),
     number(
         "age_at_course_start",
