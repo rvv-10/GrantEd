@@ -31,6 +31,9 @@ export const COLLEGES: Record<ListedScheme['may_fit']['college'][number], string
   other: 'Another college or university',
 }
 
+/** The ones to choose from while GrantEd is open only in the Republic (ADR 0011). */
+export const OPEN_COLLEGES = Object.entries(COLLEGES).filter(([code]) => code !== 'qub')
+
 export const LEVELS: Record<ListedScheme['may_fit']['study_level'][number], string> = {
   undergraduate: 'Undergraduate',
   postgraduate: 'Postgraduate',

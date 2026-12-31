@@ -1,4 +1,4 @@
-"""Queries for schemes. No decisions here.
+"""Queries for schemes. No decisions here. Only schemes where GrantEd is open (`core/coverage.py`).
 
 `include_verified` adds verified versions that nobody has published yet, for a preview. Every query
 that finds a version goes through `_visible`, so there's one place to get this right.
@@ -9,6 +9,7 @@ from collections.abc import Iterable, Sequence
 from sqlalchemy import ColumnElement, Row, select
 from sqlalchemy.orm import Session
 
+from app.core import coverage
 from app.core.vocabulary import PublicationStatus, VerificationStatus
 from app.schemes.models import (
     AmountSchedule,
@@ -25,11 +26,15 @@ BY_NAME = Scheme.name.collate("und-x-icu")
 
 
 def _visible(*, include_verified: bool) -> ColumnElement[bool]:
+    is_open = Scheme.jurisdiction.in_(coverage.OPEN_IN) & Scheme.id.not_in(
+        coverage.SCHEMES_FOR_LATER
+    )
     published = SchemeVersion.publication_status == PublicationStatus.PUBLISHED
     if not include_verified:
-        return published
-    return published | (
-        (SchemeVersion.publication_status == PublicationStatus.UNPUBLISHED)
+        return is_open & published
+    return is_open & (
+        published
+        | (SchemeVersion.publication_status == PublicationStatus.UNPUBLISHED)
         & (SchemeVersion.verification_status == VerificationStatus.VERIFIED)
     )
 

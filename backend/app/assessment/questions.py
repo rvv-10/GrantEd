@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session
 
 from app.assessment.schemas import Choice, NextQuestions, Question, StillPossible
 from app.assessment.service import Judged, is_ruled_out, judge, questions_to_ask
+from app.core import coverage
 from app.eligibility.bands import bands, edges
 from app.eligibility.evaluate import Profile, fields_used, open_fields
 from app.eligibility.operators import Money
@@ -92,7 +93,11 @@ def write_question(name: str, splits: set[int]) -> Question:
     question, hint = words(name)
     choices = []
     if field.kind == "enum":
-        choices = [Choice(value=value, label=LABELS[name][value]) for value in field.choices]
+        choices = [
+            Choice(value=value, label=LABELS[name][value])
+            for value in field.choices
+            if not (name == "college" and value in coverage.COLLEGES_FOR_LATER)
+        ]
     if field.kind == "boolean":
         choices = [Choice(value=True, label="Yes"), Choice(value=False, label="No")]
     if field.kind == "money":

@@ -6,7 +6,7 @@ export const ASKED = [
   },
   {
     what: 'Where you normally live',
-    why: 'It helps us tell whether to look at SUSI, Student Finance NI or both.',
+    why: 'Some schemes, like SUSI, have rules about it.',
   },
   {
     what: 'What your household earns',
@@ -80,8 +80,8 @@ export const QUESTIONS = [
     text: 'No. A match means it’s worth applying. Only the provider can decide, and some schemes also choose between the people who qualify.',
   },
   {
-    title: 'I live in the North and study in the Republic. Does this cover me?',
-    text: 'Yes, and the other way round too. Tell us where you live and where you study, and we’ll check the schemes on both sides of the border.',
+    title: 'Does this cover Northern Ireland?',
+    text: 'Not yet. For now, GrantEd covers support for students in the Republic. If you’re from the North, start with Student Finance NI.',
   },
   {
     title: 'What if everything I match has closed?',

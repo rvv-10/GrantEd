@@ -1,14 +1,14 @@
 import { useId, useState, type ReactNode } from 'react'
 import { Icon, KindIcon } from '../../components/Icon'
 import { KIND_CODES, kindOf, KINDS, type Kind } from '../../kinds'
-import { COLLEGES, JURISDICTIONS, LEVELS } from '../../labels'
+import { JURISDICTIONS, LEVELS, OPEN_COLLEGES } from '../../labels'
 import type { ListedScheme } from '../../services/api'
 import { countHidden, type Filters } from './filters'
 import styles from './SchemeFilters.module.css'
 import { useSaved } from './SavedProvider'
 
 type Props = {
-  schemes: Pick<ListedScheme, 'category'>[]
+  schemes: Pick<ListedScheme, 'category' | 'jurisdiction'>[]
   filters: Filters
   onChange: (filters: Filters) => void
   isShort?: boolean // for results: the answers already say which college and level
@@ -23,6 +23,7 @@ export function SchemeFilters({ schemes, filters, onChange, isShort }: Props) {
   const { kind } = filters
   const used = new Set(schemes.map(kindOf))
   const kinds = KIND_CODES.filter((code) => used.has(code))
+  const places = new Set(schemes.map(({ jurisdiction }) => jurisdiction))
   const hidden = countHidden(filters)
 
   return (
@@ -111,7 +112,7 @@ export function SchemeFilters({ schemes, filters, onChange, isShort }: Props) {
         <Choice
           label="Your college"
           value={filters.college}
-          options={[['', 'Any'], ...Object.entries(COLLEGES)]}
+          options={[['', 'Any'], ...OPEN_COLLEGES]}
           onChange={(college) => change({ college } as Partial<Filters>)}
         />
         <Choice
@@ -120,12 +121,14 @@ export function SchemeFilters({ schemes, filters, onChange, isShort }: Props) {
           options={[['', 'Any'], ...Object.entries(LEVELS)]}
           onChange={(level) => change({ level } as Partial<Filters>)}
         />
-        <Choice
-          label="Provider is in"
-          value={filters.jurisdiction}
-          options={[['', 'Anywhere'], ...Object.entries(JURISDICTIONS)]}
-          onChange={(jurisdiction) => change({ jurisdiction } as Partial<Filters>)}
-        />
+        {places.size > 1 && (
+          <Choice
+            label="Provider is in"
+            value={filters.jurisdiction}
+            options={[['', 'Anywhere'], ...Object.entries(JURISDICTIONS)]}
+            onChange={(jurisdiction) => change({ jurisdiction } as Partial<Filters>)}
+          />
+        )}
         <p className="muted">
           Your college and level hide a scheme only if its rules say no. What’s left may still have
           other conditions.

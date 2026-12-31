@@ -1,6 +1,6 @@
 # GrantEd: instructions for Claude Code
 
-GrantEd is a free student financial-support discovery platform for the Republic of Ireland and Northern Ireland. A student answers short questions and gets explained, source-backed results. It's a portfolio project with a 6-week MVP (started 16 Nov 2026; re-baselined on 22 Dec to end by Sun 14 Feb 2027 with full scope, about 12–15 hours a week; see `docs/progress.md`). The developer must be able to explain every part of it in a software engineering interview.
+GrantEd is a free student financial-support discovery platform for students in the Republic of Ireland. Northern Ireland is recorded and tested but not shown until later (ADR 0011, `backend/app/core/coverage.py`). A student answers short questions and gets explained, source-backed results. It's a portfolio project with a 6-week MVP (started 16 Nov 2026; re-baselined on 22 Dec to end by Sun 14 Feb 2027 with full scope, about 12–15 hours a week; see `docs/progress.md`). The developer must be able to explain every part of it in a software engineering interview.
 
 @README.md
 @docs/architecture.md

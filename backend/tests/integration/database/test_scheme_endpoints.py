@@ -4,10 +4,13 @@ from typing import get_args
 
 import pytest
 from fastapi.testclient import TestClient
+from sqlalchemy import Engine
 
+from app.core import coverage
+from app.core.vocabulary import Jurisdiction
 from app.profile.fields import FIELDS
 from app.schemes.schemas import MayFit
-from tests.integration.database.conftest import ARCHIVED, PUBLISHED
+from tests.integration.database.conftest import ARCHIVED, PUBLISHED, client_for
 
 URL = "/api/v1/schemes"
 
@@ -38,8 +41,6 @@ def test_only_published_schemes_are_listed_by_name(client: TestClient) -> None:
 
 def test_the_list_can_be_filtered(preview: TestClient) -> None:
     everything = listed(preview)
-    northern = listed(preview, jurisdiction="NI")
-    assert northern == [scheme for scheme in everything if scheme["jurisdiction"] == "NI"] != []
     both = listed(preview, jurisdiction="ROI", category="hardship")
     assert both == [
         scheme
@@ -47,21 +48,49 @@ def test_the_list_can_be_filtered(preview: TestClient) -> None:
         if scheme["jurisdiction"] == "ROI" and scheme["category"] == "hardship"
     ]
     assert "SCH-ROI-SAF" in {scheme["id"] for scheme in both}
-    assert listed(preview, jurisdiction="NI", category="tax_relief") == []
 
 
-COLLEGES = ["dcu", "maynooth", "qub", "tcd", "tudublin", "ucd"]
-REPUBLIC = [college for college in COLLEGES if college != "qub"]
+REPUBLIC = ["dcu", "maynooth", "tcd", "tudublin", "ucd"]
+
+
+def test_only_the_republics_schemes_and_colleges_are_shown_for_now(
+    preview: TestClient, published_database: Engine, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """ADR 0011. The other half: opening in Northern Ireland takes nothing but the settings."""
+
+    def look(client: TestClient) -> tuple[set[str], set[str], set[str]]:
+        schemes = client.get(URL).json()
+        questions = client.post("/api/v1/eligibility/questions", json={}).json()["questions"]
+        college = next(question for question in questions if question["name"] == "college")
+        return (
+            {scheme["id"] for scheme in schemes},
+            {question["name"] for question in questions},
+            {choice["value"] for choice in college["choices"]},
+        )
+
+    schemes, questions, colleges = look(preview)
+    northern = {"SCH-NI-TFL", "SCH-NI-QUB-BURSARY", "SCH-ROI-TCD-TITANIC", "SCH-ROI-TCD-EKENHEAD"}
+    assert not any(scheme.startswith("SCH-NI") for scheme in schemes) and not schemes & northern
+    assert colleges == {*REPUBLIC, "other"}
+    only_for_the_north = {"household_income_gbp", "uk_immigration_status"}
+    assert not questions & only_for_the_north
+    for scheme in northern:
+        assert preview.get(f"{URL}/{scheme}").status_code == 404
+
+    monkeypatch.setattr(coverage, "OPEN_IN", frozenset(Jurisdiction))
+    monkeypatch.setattr(coverage, "SCHEMES_FOR_LATER", frozenset())
+    monkeypatch.setattr(coverage, "COLLEGES_FOR_LATER", frozenset())
+    for everywhere in client_for(published_database, preview=True):
+        schemes, questions, colleges = look(everywhere)
+        assert northern < schemes and "qub" in colleges and only_for_the_north < questions
 
 
 def test_a_scheme_is_ruled_out_for_a_college_only_by_its_own_rules(preview: TestClient) -> None:
     schemes = {scheme["id"]: scheme["may_fit"] for scheme in listed(preview)}
     college = {scheme_id: may_fit["college"] for scheme_id, may_fit in schemes.items()}
     assert college["SCH-ROI-UCD-CNF"] == ["ucd"]
-    assert college["SCH-NI-QUB-BURSARY"] == ["qub"]
     assert college["SCH-ROI-SUSI-FEE"] == [*REPUBLIC, "other"]
-    assert college["SCH-ROI-SAF"] == [*REPUBLIC, "other"]  # Queen's isn't on HEA's list
-    assert college["SCH-ROI-FSD"] == [*COLLEGES, "other"]  # this fund reaches across the border
+    assert college["SCH-ROI-SAF"] == [*REPUBLIC, "other"]
     level = {scheme_id: may_fit["study_level"] for scheme_id, may_fit in schemes.items()}
     assert level["SCH-ROI-SUSI-FEE"] == ["undergraduate"]
     assert level["SCH-ROI-SAF"] == ["undergraduate", "postgraduate"]
@@ -78,7 +107,6 @@ def test_the_list_offers_every_college_and_level_the_questions_do() -> None:
 def test_the_list_says_if_applications_are_open(preview: TestClient) -> None:
     windows = {scheme["id"]: scheme["windows"] for scheme in listed(preview)}
     assert [window["status"] for window in windows["SCH-ROI-SUSI-FEE"]] == ["closed"]
-    assert {window["status"] for window in windows["SCH-NI-TFL"]} == {"open"}
 
 
 def test_the_list_says_what_each_scheme_is_worth(preview: TestClient) -> None:

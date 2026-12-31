@@ -4,7 +4,7 @@ Each answer says what was decided, why, and where to look. Say it in your own wo
 
 ## GrantEd in 30 seconds
 
-Students in Ireland can get grants, loans, tax credits and hardship funds, but the rules are spread over dozens of official sites. GrantEd asks a few questions, then shows which schemes may fit, why, and the official words behind each rule. It has 132 schemes on record in the Republic and Northern Ireland, and shows one only after every official page behind it has been read twice. Python, FastAPI, PostgreSQL and React, as one app.
+Students in Ireland can get grants, tax credits and hardship funds, but the rules are spread over dozens of official sites. GrantEd asks a few questions, then shows which schemes may fit, why, and the official words behind each rule. It has 132 schemes on record in the Republic and Northern Ireland, and shows one only after every official page behind it has been read twice. Python, FastAPI, PostgreSQL and React, as one app.
 
 ## The engine
 

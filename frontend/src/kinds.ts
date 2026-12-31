@@ -33,6 +33,8 @@ export function kindFrom(slug: string | null): Kind | null {
 }
 
 export const KIND_CODES = Object.keys(KINDS) as Kind[]
+/** Every loan is Northern Irish, and GrantEd is open only in the Republic for now (ADR 0011). */
+export const OPEN_KINDS = KIND_CODES.filter((kind) => kind !== 'loan')
 
 /** `Record` needs every category, so a new one in the API stops the build until it has a kind. */
 const KIND_OF: Record<ListedScheme['category'], Kind> = {
