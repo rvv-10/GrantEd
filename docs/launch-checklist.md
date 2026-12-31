@@ -1,5 +1,7 @@
 # Launch checklist: Republic of Ireland
 
+**For later.** GrantEd is a portfolio piece behind a password for now ([ADR 0014](decisions/0014-portfolio-piece-first.md)), so this list waits until the owner wants to open it to students. The locked version needs only rows 2, 4 and 5 from the first table, and the technical checks marked "on the real server".
+
 **As of 31 Dec 2026. GrantEd isn't ready to open.** Nothing is deployed and nothing is published. This is a list of gaps, written by an AI assistant (Claude). It isn't legal advice, and ticking every box wouldn't prove that GrantEd is compliant.
 
 **How to read it.** *Law* means that a text requires it, on our reading. *Regulator* is official guidance. *Good practice* is neither. Sources are in `compliance.md`, and the evidence for the technical rows is in `security-and-privacy.md`.

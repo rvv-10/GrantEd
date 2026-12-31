@@ -17,6 +17,8 @@ GrantEd isn't online yet, so every statement about it comes from the code and fr
 
 `launch-checklist.md` has everything that's left, in order.
 
+**Later the same day, the owner put off opening to students** (ADR 0014). Until then the online version is a locked demo, tried with made-up answers. This assessment is about the open version.
+
 ## How to read this
 
 | Label | Meaning |
@@ -86,7 +88,7 @@ GrantEd rightly doesn't ask about ethnicity, religion or refugee status, althoug
   - The GDPR and the DPC's list both ask for the controller's "identity **and** contact details" [G13], so an address alone covers half. EU regulators' guidance says that it should allow "easy identification of the controller" (read as a search result).
   - **Offering the name to anyone who asks** is better than silence. It's still not what the text says, so the risk would be the owner's to accept.
   - **Registering GrantEd as a business name** gives away more. The owner's name and "usual residence" go on a file that "any person may" inspect ([Registration of Business Names Act 1963](https://www.irishstatutebook.ie/eli/1963/act/30/enacted/en/print.html), ss. 4(1)(e) and 16(1)).
-  - **A company** would be the controller, and its name would be the one on the site. It has costs and yearly filings, and we didn't look into it further.
+  - **A company** would be the controller, and its name would be the one on the site. It has costs and yearly filings, and its directors' names are public, as far as we know. We didn't look into it further. Writing "© GrantEd" doesn't make one.
   - **The name in the privacy notice only,** and nowhere else, is the option that clearly meets the text.
 - **Now:** written and implemented at `/privacy`, and linked from the footer and from a privacy step before the first question. Gaps are marked, and a test stops anything from being published while they're there.
 
@@ -224,7 +226,7 @@ The two suggestions are ours. The law asks for a justified limit and gives no nu
 `launch-checklist.md` lists what's left, who does it, and what blocks the launch. The owner's three decisions from this review ended like this:
 
 1. **The disability question:** kept, with consent of its own.
-2. **Who's responsible:** half settled. There's a mailbox only for GrantEd. The owner doesn't want their name on the site, so what to say instead is open (finding 2).
+2. **Who's responsible:** half settled. There's a mailbox only for GrantEd. The owner doesn't want their name on the site. That's settled for the locked version, which doesn't need it (ADR 0014), and open for a launch to students (finding 2).
 3. **Northern Ireland:** later. The first launch is in the Republic only.
 
 ## What needs a qualified person

@@ -21,6 +21,14 @@ Start it before the call (`docker compose up --build`, then http://localhost:808
 
 It says "Preview", because no scheme is published yet. Say so: publishing is a decision a person makes.
 
+**To send someone the online version** (once it exists), give them the address, the user name and the password, with this:
+
+> This is a private demo of my project. Please use made-up answers, not your own details. It isn't open to students yet.
+
+The same password also opens the admin page, where nothing can be changed. Set a new one when you've finished applying somewhere.
+
+**Why is it locked?** The software is ready before the duties are. Real students' answers would make me responsible for personal data about income and disability. Before that, I'd finish the launch checklist. → `docs/decisions/0014-portfolio-piece-first.md`
+
 ## The engine
 
 **How does it decide?** Each scheme's rules are a tree of conditions, stored as data. A plain Python function walks the tree and gives TRUE, FALSE or UNKNOWN, with a reason for every condition. The same answers always give the same result. → `docs/eligibility-engine.md`
