@@ -126,7 +126,7 @@ Likelihood is remote, possible or probable. Harm is minimal, significant or seve
 | 8 | **A student under 18 doesn't understand** what happens | Possible | Minimal | Low | Plain words, no adverts, nudges or profiles kept. The consent line says 16 or older. **To do:** ask a tester who's new to college | Low |
 | 9 | **A parent or partner doesn't know** they're being described | Probable | Minimal | Low | Never a name. Ranges and counts. Forgotten at once. A public notice | Low |
 | 10 | **AWS or its parent company could be reached from outside the EEA,** or keeps records of visits | Possible | Minimal | Low | Server in Dublin. Contract terms with standard clauses. No traffic logs turned on. **To do:** read the real terms and settings | Low |
-| 11 | **Messages pile up in a mailbox,** or it's broken into | Possible | Significant | Medium | **To do:** a mailbox of its own, two-step sign-in, a deletion date, and a provider chosen with its contract in mind | Low |
+| 11 | **Messages pile up in a mailbox,** or it's broken into | Possible | Significant | Medium | A mailbox of its own, with two-step sign-in (31 Dec). **To do:** a deletion date, and a provider chosen with its contract in mind | Low |
 
 **The accuracy risks (4 and 5) can't be removed.** An AI assistant wrote and checked the records, so it could have misread a rule the same way twice. The site says so.
 
@@ -143,7 +143,7 @@ Likelihood is remote, possible or probable. Harm is minimal, significant or seve
 | Say in the notice how to find out who the controller is. The contact address is done | 6, 8, 9 | Owner | Before launch |
 | Decide how long messages are kept. The provider is Gmail | 11 | Owner | Before launch |
 | Stop administrators skipping GitHub's checks | 1 | Owner | Now |
-| Two-step sign-in on GitHub, AWS, the domain and the mailbox | 1, 11 | Owner | As each is opened |
+| Two-step sign-in on GitHub, AWS, the domain and the mailbox | 1, 11 | Owner | On for the mailbox (31 Dec). The others as each is opened |
 | "Report a mistake" on every scheme's page | 4, 5 | Claude | Done, 31 Dec |
 | Check the real server: logs, swap, HTTPS, limits | 1, 2, 10 | Claude | Day 28 |
 | Save AWS's data processing terms, and note its records of visits | 10 | Owner opens the account, Claude reads | Day 23 |
