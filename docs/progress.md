@@ -98,6 +98,7 @@ The deployment days wait for the owner, so these came forward.
 
 - [x] Day 36 (29 Dec): made-up students for every rule, and a test that every requirement is covered
 - [x] Day 39 (29 Dec): documentation: an architecture diagram, the API's addresses, and interview questions with short answers. Deployment steps are written as they're done
+- [x] Day 37, in part (31 Dec): the end-to-end tests also run in Firefox and in the engine Safari uses. A real phone and more screen readers are still to do
 
 ## Before launch: more colleges and schemes (owner's plan, 29 Dec)
 
@@ -194,6 +195,12 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-31 (Firefox and Safari)
+- **Built** (implemented, tested): the end-to-end tests now also run in Firefox and in WebKit, the engine Safari uses. They run when the website changes, and every week. It isn't a required check
+- **Found:** nothing that breaks in either. Five runs of a test ran out of time, because both are slower on GitHub's machines, so a whole test may take 90 seconds there. Each single check still gets 5
+- **Limits:** WebKit on Linux is close to Safari, but it isn't an iPhone. A real phone is still to do
+- **Learned:** why a test that's too slow and a page that's broken look the same until you read where it stopped
 
 ### 2026-12-31 (a database user that can only read)
 - **Built** (implemented, and tested on real containers, not on AWS): the API now signs in to PostgreSQL as a user that can read the tables and nothing else. Only the step that loads the research has the owner's password
