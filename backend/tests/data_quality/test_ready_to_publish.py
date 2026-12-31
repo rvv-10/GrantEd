@@ -1,4 +1,4 @@
-"""Nothing may reach students while the privacy notice doesn't say who is responsible for GrantEd."""
+"""Nothing may reach students while the privacy notice doesn't say who runs GrantEd."""
 
 from pathlib import Path
 

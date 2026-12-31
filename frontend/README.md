@@ -114,7 +114,7 @@ The owner approved it as a prototype on 30 Dec 2026, called "Panels in Ice, refi
 - **Search and filters work in the browser.** The whole list is small, so it's fetched once and nothing a student types is sent anywhere.
 - **Only the type is in the address,** as in `/schemes?type=loans`, so a list of one kind can be shared, refreshed and linked to. The rest isn't, because a search for "disability" would end up in the browser's history. `FiltersProvider` keeps it in the tab's memory, so it survives a visit to a scheme and back.
 - **Choosing a type doesn't fetch the list again.** The route's `shouldRevalidate` says that only a new page needs new data.
-- **Saved schemes last until the tab closes.** They're in memory like the answers (ADR 0001), and an empty list of them says so.
+- **Saved schemes last until the tab closes.** They're only in memory, and an empty list of them says so.
 - **What a student can act on comes first:** available now, then opening soon, then closed. `standing` in `words.ts` decides which, from the recorded dates only.
 - **"Your college" and "Your level" come from the rules.** The API judges every rule with only that one answer, and the filter hides a scheme only if the answer alone rules it out.
 - **Search looks at the start of words,** so "rent" doesn't find "parent". It ignores accents, apostrophes and plurals.
