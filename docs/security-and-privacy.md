@@ -18,7 +18,7 @@ GrantEd has no accounts, sessions, payments or uploads. Its one password opens t
 
 While a request is answered, the answers are in the server's memory. That's still using personal data, even for a few milliseconds.
 
-**Not proven yet (found 31 Dec):** the planned server has a swap file, so Linux could write part of that memory to its encrypted disk. The fix is the first task in `compliance.md`.
+**Found and fixed on 31 Dec:** the planned server has a swap file, so Linux could have written part of that memory to its disk. The two containers that see answers may no longer use it, and crash dumps are off. Tested on the containers in CI, and still to be checked on the real server.
 
 ## Attacks
 

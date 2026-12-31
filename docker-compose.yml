@@ -3,6 +3,12 @@
 
 name: granted
 
+# For the two containers that see a student's answers. Linux may move a busy program's memory to disk
+# (swap), or save a copy of it when it crashes (a core dump), so both are off. The same number twice
+# means no swap. The limits are at least twice what they use when busy (docs/deployment.md).
+x-memory-only: &memory-only
+  ulimits: {core: 0}
+
 x-backend: &backend
   image: granted-api
   pull_policy: never  # it's built here (see api), not downloaded
@@ -50,7 +56,9 @@ services:
         condition: service_healthy
 
   api:
-    <<: *backend
+    <<: [*backend, *memory-only]
+    mem_limit: 512m
+    memswap_limit: 512m
     build:
       context: .
       dockerfile: backend/Dockerfile
@@ -66,6 +74,9 @@ services:
     restart: unless-stopped
 
   web:
+    <<: *memory-only
+    mem_limit: 256m
+    memswap_limit: 256m
     image: granted-web
     build:
       context: .

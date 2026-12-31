@@ -333,7 +333,9 @@ test('a scheme’s page has its rules, amounts, dates and sources', async () => 
   within(screen.getByText('Possible exception: Refugees.')).getByText('Ask first.')
   screen.getByText('€1,818.44 a year')
   screen.getByText('Closed 5 November')
-  screen.getByText('An AI assistant (Claude) checked this against them on 25 December 2026')
+  screen.getByText(
+    'An AI assistant (Claude) wrote this from them, and checked it on 25 December 2026',
+  )
   screen.getByText('Last checked on 24 December 2026')
   const apply = screen.getByRole('link', { name: 'Go to example.org (opens in a new tab)' })
   expect(apply.getAttribute('href')).toBe('https://example.org/apply')

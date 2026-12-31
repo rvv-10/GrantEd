@@ -15,6 +15,13 @@ test('only GrantEd’s own files can run, and the server doesn’t name itself',
   }
 })
 
+test('the packages’ licences are published with the site', async ({ request }) => {
+  const licences = await (await request.get('/licences.md')).text()
+  for (const name of ['react', 'react-dom', 'react-router', '@fontsource-variable/geologica']) {
+    expect(licences).toContain(`## ${name} - `)
+  }
+})
+
 test('a request far bigger than any set of answers is refused', async ({ request }) => {
   const send = (size: number) =>
     request.post('/api/v1/eligibility/questions', {

@@ -200,8 +200,8 @@ function Matching() {
             <cite>{RENT_RULE.source}</cite>
           </blockquote>
           <p className="muted">
-            Fixed rules decide, not AI. An AI assistant checked each scheme against its official
-            page twice. It isn’t the provider.
+            Fixed rules decide, not AI. An AI assistant wrote each scheme’s page from the official
+            ones, and checked it against them twice. It isn’t the provider.
           </p>
         </div>
         <div className={`panel glacier ${styles.skipping}`}>
