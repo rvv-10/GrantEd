@@ -29,7 +29,7 @@ Browser (React) → Caddy (HTTPS) → FastAPI → eligibility engine
                                   PostgreSQL (all merged versions; public routes return published only)
 ```
 
-Answers stay in the browser and in the request. The API never stores them (ADR 0001). Its database transactions are read-only, so PostgreSQL itself refuses a write, and in the containers the API signs in as a user that can only read. No answer is ever part of a query.
+Answers stay in the browser and in the request. The API never stores them (ADR 0001). The tab keeps a copy so that a reload loses nothing, and the device keeps one for 30 days only if the student asks (ADR 0012). Its database transactions are read-only, so PostgreSQL itself refuses a write, and in the containers the API signs in as a user that can only read. No answer is ever part of a query.
 
 While developing, `GRANTED_PREVIEW_VERIFIED=true` also shows verified records that aren't published yet, marked `published: false`. In production, the app refuses to start with it on.
 
@@ -76,8 +76,10 @@ A running API describes itself at `/docs`, where each request can be tried. The 
 
 `POST /api/v1/eligibility/evaluate`, from answers to results:
 
+Before the first question, the website shows what happens to the answers, and waits for the student to press the button.
+
 1. **Middleware** starts a timer. It will log the method, the handler, the status and the time, and nothing the student sent.
-2. **Pydantic** checks the answers against the question list in `profile/fields.py`. A wrong type, an unknown question or a value that isn't allowed gets a 422, which never repeats the answer.
+2. **Pydantic** checks the answers against the question list in `profile/fields.py`. A wrong type, an unknown question or a value that isn't allowed gets a 422, which never repeats the answer. An answer about disability is refused unless the student's consent comes with it.
 3. **The route** opens a read-only database session, and asks for the settings and today's date in Ireland, then calls the assessment service.
 4. **The service** gets the visible rules, the college facts and the sources. They're kept in memory (`core/memory.py`) and read from the database only after a new load. No query contains an answer, and no answer is kept.
 5. **The engine** judges each rule tree: TRUE, FALSE or UNKNOWN, with a reason for every condition.

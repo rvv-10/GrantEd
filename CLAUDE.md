@@ -58,9 +58,11 @@ Other ways of working:
 - If Claude can't fetch a source, it looks for another official one, then logs a question. Never fill a gap from memory.
 - Tier-3 sources (news, forums, blogs) can help discover a scheme, never verify one.
 
-**Privacy (ADR 0001)**
+**Privacy (ADRs 0001 and 0012)**
 
 - v1.0 is guest-only and stateless. Never store assessment answers in the database, files, logs, error reports or analytics.
+- Only the student's own browser may keep a copy: the tab by itself, the device if they ask (`frontend/src/features/assessment/keeping.ts`). Never the answer about disability, which also needs the student's explicit consent before it's sent.
+- The privacy notice (`frontend/src/pages/PrivacyPage.tsx`) must stay true. If data handling changes, change the notice and `NOTICE_DATE` in the same PR.
 - Never collect PPS numbers, bank details, documents or diagnoses.
 - Never send real student data to any external AI service.
 - Never hardcode secrets. Configuration comes from environment variables. Never read or print `.env` files.

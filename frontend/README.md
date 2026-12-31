@@ -152,4 +152,4 @@ What the code relies on:
 | Playwright for the end-to-end tests          | One tool drives every browser, starts the site and waits for the page by itself. `playwright-core` is pinned too, or axe brings a second copy | Cypress: heavier, and slower at two screen sizes                |
 | TypeScript 5.9                               | The type generator doesn't support 6 or 7 yet                                                                                                 | The newest version                                              |
 
-Answers and results live only in the tab's memory (`AssessmentProvider`). Nothing goes in `localStorage`, the address bar or the page title (ADR 0001). The browser's history holds each question's position, never its answer.
+Answers and results are in the tab's memory (`AssessmentProvider`). `keeping.ts` has the only copy: in `sessionStorage` for this tab, or in `localStorage` for 30 days if the student asks (ADR 0012). It never holds the answer about disability, or any result. No answer goes in the address bar or the page title. The browser's history holds each question's position, never its answer.

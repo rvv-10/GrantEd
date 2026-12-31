@@ -12,13 +12,18 @@ export const SKIP_WORDS: Record<Skip, string> = {
   rather_not_say: 'Prefer not to say',
 }
 
-/** What to send: a skipped question is left out, never sent as a no. */
+/**
+ * What to send: a skipped question is left out, never sent as a no. The form takes an answer about
+ * health only once the student has agreed to its use, so having one means they did.
+ */
 export function toAnswers(steps: Step[]): Answers {
-  return Object.fromEntries(
-    steps.flatMap(({ question, answer }) =>
-      'value' in answer ? [[question.name, answer.value]] : [],
-    ),
+  const given = steps.flatMap(({ question, answer }) =>
+    'value' in answer ? [{ question, value: answer.value }] : [],
   )
+  return {
+    ...Object.fromEntries(given.map(({ question, value }) => [question.name, value])),
+    ...(given.some(({ question }) => question.needs_consent) && { agrees_to_health_use: true }),
+  }
 }
 
 /** Answer a question, in place if it was answered before. */

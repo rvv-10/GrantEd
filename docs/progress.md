@@ -204,6 +204,18 @@ _None right now. The owner's 25 Dec decision to hand verification to Claude is A
 
 ## Session log
 
+### 2026-12-31 (the privacy step, saved answers and the privacy notice)
+- **Owner asked for:** a privacy step before the questions, a full privacy notice, and a fix for answers that are never stored
+- **Found:** it wasn't a bug. ADR 0001 decided to store nothing. The real problem was that a reload lost everything
+- **Decided (ADR 0012):** the server still keeps nothing. The student's own tab keeps a copy, and their device keeps one for 30 days only if they ask. No accounts
+- **Built** (implemented, tested, and looked at in a real browser on two sizes):
+  - "Before you start", which every student sees once. The button says they've read it, and nothing calls it consent
+  - "Save for later", "Stop saving them" and "Delete my answers". A reload brings back the answers and works out the results again
+  - The disability question asks for its own consent. The API refuses the answer without it, and the browser never saves it
+  - The privacy notice at `/privacy`, linked from the footer and the privacy step
+- **Can't launch yet:** the notice has marked gaps, such as who runs GrantEd. A test fails if anything is published while they're there
+- **Learned:** why "store it on the server" is often the wrong fix for "it's gone when I reload"
+
 ### 2026-12-31 (the Republic of Ireland first)
 - **Owner decided:** GrantEd opens only in the Republic at first. Northern Ireland comes later (ADR 0011)
 - **Built** (implemented, tested): one file says where GrantEd is open. Seven Northern Irish schemes, two Trinity awards for students from the North, and Queen's are no longer shown anywhere but the admin page. 121 verified schemes are left. The questions about pounds and UK immigration status disappeared by themselves

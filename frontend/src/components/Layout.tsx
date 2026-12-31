@@ -51,6 +51,7 @@ export function Layout() {
                   <Link to="/assessment">Find my support</Link>
                   <Link to="/schemes">All schemes</Link>
                   <Link to="/how-it-works">How it works</Link>
+                  <Link to="/privacy">Privacy</Link>
                 </nav>
                 <p className="muted">
                   Guidance, not a decision. Check the official page before you apply.

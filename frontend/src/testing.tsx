@@ -4,11 +4,15 @@ import userEvent from '@testing-library/user-event'
 import { createMemoryRouter } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
 import { afterEach, beforeEach, vi } from 'vitest'
+import { writeKept } from './features/assessment/keeping'
+import { NOTICE_DATE } from './notice'
 import { routes } from './routes'
 
 export const network = vi.fn<typeof fetch>()
 
 beforeEach(() => {
+  localStorage.clear()
+  sessionStorage.clear()
   network.mockReset()
   vi.stubGlobal('fetch', network)
   vi.stubGlobal('scrollTo', () => {}) // jsdom has no scrolling
@@ -20,5 +24,8 @@ export function open(address: string) {
   render(<RouterProvider router={router} />)
   return { user: userEvent.setup(), router }
 }
+
+/** Someone who has been through the privacy step, and so starts at the first question. */
+export const seeNotice = () => writeKept({ steps: [], notice: NOTICE_DATE, until: null })
 
 export const heading = (name: string | RegExp) => screen.findByRole('heading', { level: 1, name })

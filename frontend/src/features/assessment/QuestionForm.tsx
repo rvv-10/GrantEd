@@ -1,10 +1,12 @@
-import { useRef, useState, type SubmitEvent } from 'react'
+import { useRef, useState, type Ref, type SubmitEvent } from 'react'
+import { Link } from 'react-router'
 import { Icon } from '../../components/Icon'
 import { PageHeading } from '../../components/PageHeading'
 import type { Question } from '../../services/api'
 import { hintFor } from './art'
 import styles from './Assessment.module.css'
 import { Glyph, isMap } from './Glyph'
+import { Keeping } from './Keeping'
 import { isSame, readNumber, SKIP_WORDS, type Answer, type Skip } from './steps'
 import { useSend, type Work } from './useSend'
 
@@ -24,6 +26,7 @@ export function QuestionForm({ question, answer, position, onAnswer, onResults }
   const [typed, setTyped] = useState(
     !isChoice && answer && 'value' in answer ? String(answer.value) : '',
   )
+  const [hasAgreed, setHasAgreed] = useState(answer !== undefined && 'value' in answer)
   const [mistake, setMistake] = useState<{ why: string; count: number } | null>(null)
   const { isSending, send, status } = useSend()
   const box = useRef<HTMLInputElement>(null)
@@ -31,8 +34,16 @@ export function QuestionForm({ question, answer, position, onAnswer, onResults }
   const hint = hintFor(question)
   const describedBy = [hint && 'hint', mistake && 'mistake'].filter(Boolean).join(' ')
 
+  function refuse(why: string) {
+    setMistake((last) => ({ why, count: (last?.count ?? 0) + 1 }))
+    box.current?.focus()
+  }
+
   function answerWith(next: Answer) {
     if (isSending) return
+    if (question.needs_consent && 'value' in next && !hasAgreed) {
+      return refuse('Tick the box to answer this one, or choose “Prefer not to say”.')
+    }
     setMistake(null)
     setGiven(next)
     void send((signal) => onAnswer(next, signal))
@@ -42,8 +53,7 @@ export function QuestionForm({ question, answer, position, onAnswer, onResults }
     event.preventDefault()
     const number = readNumber(typed, question.lowest ?? 0, question.highest ?? Infinity)
     if (typeof number === 'number') return answerWith({ value: number })
-    setMistake((last) => ({ why: number, count: (last?.count ?? 0) + 1 }))
-    box.current?.focus()
+    refuse(number)
   }
 
   const isGiven = (value: unknown) =>
@@ -84,6 +94,14 @@ export function QuestionForm({ question, answer, position, onAnswer, onResults }
               Continue <Icon sign="arrow" />
             </button>
           </form>
+        )}
+        {question.needs_consent && (
+          <Consent
+            box={box}
+            isGiven={hasAgreed}
+            hasMistake={mistake !== null}
+            onChange={setHasAgreed}
+          />
         )}
         {/* An alert is read out when it appears. The key makes it appear again for the same mistake. */}
         {mistake && (
@@ -135,14 +153,40 @@ export function QuestionForm({ question, answer, position, onAnswer, onResults }
         ) : (
           <p>After this one, you can see your results at any time.</p>
         )}
-        <Privacy />
+        <Keeping />
       </div>
     </>
   )
 }
 
-export function Privacy() {
-  return <p>Your answers are never stored. Closing or reloading this tab clears them.</p>
+type ConsentProps = {
+  box: Ref<HTMLInputElement>
+  isGiven: boolean
+  hasMistake: boolean
+  onChange: (isGiven: boolean) => void
+}
+
+/** Health information needs a separate, explicit yes (GDPR Article 9(2)(a)). A skip needs none. */
+function Consent({ box, isGiven, hasMistake, onChange }: ConsentProps) {
+  return (
+    <div className={styles.consent}>
+      <label>
+        <input
+          ref={box}
+          type="checkbox"
+          checked={isGiven}
+          aria-describedby={hasMistake ? 'consent mistake' : 'consent'}
+          onChange={(event) => onChange(event.target.checked)}
+        />
+        I’m 16 or older, and I agree to GrantEd using my answer to find disability support for me.
+      </label>
+      <p id="consent">
+        It’s health information, so it’s your choice, and you can skip it. We check it against the
+        rules, then forget it. It’s never saved, not even on this device. To take your OK back,
+        choose “Prefer not to say” here. <Link to="/privacy">Privacy notice</Link>
+      </p>
+    </div>
+  )
 }
 
 type TileProps = {

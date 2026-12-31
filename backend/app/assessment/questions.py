@@ -18,7 +18,7 @@ from app.eligibility.operators import Money
 from app.eligibility.rules import Node
 from app.institutions.service import college_facts
 from app.profile.fields import COLLEGE_FACTS, FIELDS
-from app.profile.questionnaire import LABELS, ORDER, SENSITIVE, TOPIC_OF, words
+from app.profile.questionnaire import LABELS, NEEDS_CONSENT, ORDER, SENSITIVE, TOPIC_OF, words
 from app.profile.schemas import MoneyBand
 
 
@@ -116,6 +116,7 @@ def write_question(name: str, splits: set[int]) -> Question:
         lowest=field.lowest if is_number else None,
         highest=field.highest if is_number else None,
         sensitive=name in SENSITIVE,
+        needs_consent=name in NEEDS_CONSENT,
     )
 
 

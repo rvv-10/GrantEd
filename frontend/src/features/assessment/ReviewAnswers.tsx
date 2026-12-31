@@ -1,7 +1,7 @@
 import { Icon } from '../../components/Icon'
 import { PageHeading } from '../../components/PageHeading'
 import styles from './Assessment.module.css'
-import { Privacy } from './QuestionForm'
+import { Keeping } from './Keeping'
 import { inWords, type Step } from './steps'
 import { useSend, type Work } from './useSend'
 
@@ -42,7 +42,7 @@ export function ReviewAnswers({ steps, onResults, onChange, onStartAgain }: Prop
           See my results <Icon sign="arrow" />
         </button>
         <button type="button" className={styles.textButton} onClick={onStartAgain}>
-          Clear my answers and start again
+          Delete my answers and start again
         </button>
       </div>
       {status}
@@ -72,7 +72,7 @@ export function ReviewAnswers({ steps, onResults, onChange, onStartAgain }: Prop
         </section>
       ))}
       <div className={styles.foot}>
-        <Privacy />
+        <Keeping />
       </div>
     </>
   )

@@ -169,6 +169,11 @@ export interface components {
         /** Answers */
         Answers: {
             /**
+             * Agrees To Health Use
+             * @description Needed with an answer about health: the student agreed to GrantEd using it
+             */
+            agrees_to_health_use?: true | null;
+            /**
              * Study Jurisdiction
              * @description Where is your college or university?
              * @enum {string}
@@ -734,6 +739,11 @@ export interface components {
              * @description Some students would rather not say
              */
             sensitive: boolean;
+            /**
+             * Needs Consent
+             * @description About health, so the student has to agree to it first
+             */
+            needs_consent: boolean;
         };
         /**
          * Reason

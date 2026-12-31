@@ -357,3 +357,7 @@
     grid-column: 2;
   }
 }
+
+.keeping {
+  margin: 0.4rem 0.3rem 0;
+}

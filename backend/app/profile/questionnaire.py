@@ -85,6 +85,10 @@ SENSITIVE = frozenset(
     }
 )
 
+# Health data. The law asks for explicit consent before any use of these (GDPR Article 9(2)(a)), so
+# the website asks for it beside the question, and the API refuses the answer without it.
+NEEDS_CONSENT = frozenset({"has_disability_affecting_study"})
+
 _PLACES = {
     "ROI": "Republic of Ireland",
     "NI": "Northern Ireland",

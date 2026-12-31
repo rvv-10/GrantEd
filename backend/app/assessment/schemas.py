@@ -101,6 +101,7 @@ class Question(BaseModel):
     lowest: int | None = Field(description="The smallest number allowed")
     highest: int | None = Field(description="The largest number allowed")
     sensitive: bool = Field(description="Some students would rather not say")
+    needs_consent: bool = Field(description="About health, so the student has to agree to it first")
 
 
 class StillPossible(BaseModel):

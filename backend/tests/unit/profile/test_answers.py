@@ -9,7 +9,7 @@ from pydantic import ValidationError
 from app.eligibility.operators import Money
 from app.institutions.service import COLLEGES, TAKES_PART
 from app.profile.fields import COLLEGE_FACTS, FIELDS
-from app.profile.questionnaire import LABELS, ORDER, SENSITIVE, words
+from app.profile.questionnaire import LABELS, NEEDS_CONSENT, ORDER, SENSITIVE, words
 from app.profile.schemas import Answers
 
 DOCUMENT = Path(__file__).resolve().parents[4] / "docs" / "fields.md"
@@ -98,12 +98,24 @@ def test_only_answered_questions_reach_the_engine() -> None:
         ({"is_frist_year": True}, "extra_forbidden"),
         ({"college_in_saf": True}, "extra_forbidden"),
         ({"pps_number": "1234567A"}, "extra_forbidden"),
+        ({"has_disability_affecting_study": True}, "value_error"),
+        ({"has_disability_affecting_study": False}, "value_error"),
+        ({"has_disability_affecting_study": True, "agrees_to_health_use": None}, "value_error"),
+        ({"agrees_to_health_use": False}, "literal_error"),
     ],
 )
 def test_a_wrong_answer_is_refused_and_never_becomes_unknown(answers: dict, problem: str) -> None:
     with pytest.raises(ValidationError) as caught:
         Answers.model_validate(answers)
     assert [error["type"] for error in caught.value.errors()] == [problem]
+
+
+def test_an_answer_about_health_needs_the_students_agreement() -> None:
+    """GDPR Article 9(2)(a). The agreement isn't an answer, so the engine never sees it."""
+    agreed = {"has_disability_affecting_study": True, "agrees_to_health_use": True}
+    assert Answers.model_validate(agreed).as_profile() == {"has_disability_affecting_study": True}
+    assert Answers.model_validate({"agrees_to_health_use": True}).as_profile() == {}
+    assert NEEDS_CONSENT <= SENSITIVE
 
 
 def test_a_question_names_the_year_that_the_newest_records_look_at() -> None:

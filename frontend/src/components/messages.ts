@@ -14,6 +14,10 @@ export const MESSAGES: Record<Problem, { title: string; advice: string }> = {
     title: "We can't find that",
     advice: 'The link may be old, or it may have been typed incorrectly.',
   },
+  refused: {
+    title: 'Something went wrong',
+    advice: 'This is a problem on our side. Reloading the page may help.',
+  },
   unexpected: {
     title: 'Something went wrong',
     advice: 'This is a problem on our side. Trying again may help.',

@@ -325,6 +325,19 @@
       },
       "Answers": {
         "properties": {
+          "agrees_to_health_use": {
+            "anyOf": [
+              {
+                "type": "boolean",
+                "const": true
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agrees To Health Use",
+            "description": "Needed with an answer about health: the student agreed to GrantEd using it"
+          },
           "study_jurisdiction": {
             "type": "string",
             "enum": [
@@ -1362,6 +1375,11 @@
             "type": "boolean",
             "title": "Sensitive",
             "description": "Some students would rather not say"
+          },
+          "needs_consent": {
+            "type": "boolean",
+            "title": "Needs Consent",
+            "description": "About health, so the student has to agree to it first"
           }
         },
         "type": "object",
@@ -1373,7 +1391,8 @@
           "choices",
           "lowest",
           "highest",
-          "sensitive"
+          "sensitive",
+          "needs_consent"
         ],
         "title": "Question",
         "description": "A question that could still change a result. With no `choices`, the answer is a number."

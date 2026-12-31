@@ -8,7 +8,7 @@ The API uses the same list in `backend/app/profile/fields.py`, and a test fails 
 
 - **Every question can be skipped or answered "Not sure".** Both leave the field out of the profile, and a missing field gives UNKNOWN, never TRUE or FALSE.
 - **Facts about the college aren't asked for.** GrantEd looks them up from the college the student picks, and refuses them in a request. If it doesn't hold one, the result lists it as something to check.
-- **Answers are never stored or logged** (ADR 0001). They exist only in the browser and in the request.
+- **Answers are never stored or logged** (ADR 0001). They exist only in the browser and in the request. The student's browser may keep a copy (ADR 0012).
 - **Ask only what a rule needs.** No date of birth, PPS or National Insurance number, bank details, income documents or diagnoses.
 
 ## Fields
@@ -82,7 +82,7 @@ RTC = Rent Tax Credit. SCL = SFNI Student Contribution Loan. SF = SUSI fee grant
 - **`landlord_relationship`** covers the parent's relatives too, because Revenue excludes a parent's claim if the landlord is related to either of them "in any way". If only the parent is related, the answer is `other_relative`.
 - **`money` is a band, not an exact figure** (ADR 0009). The form builds the bands from the limits in the recorded rules, after asking about children and other students, so no band straddles a limit. An exact figure is optional.
 - **`household_income_eur` is only as exact as the question.** SUSI counts *reckonable* income, which leaves out some payments, such as Child Benefit. The question's hint follows SUSI's [applicant classes](https://www.susi.ie/eligibility-criteria/income/), the income rules' notes say what isn't counted, and a result just over a limit says to ask (`near_limit`).
-- **`has_disability_affecting_study` is sensitive.** It's only a yes or no, never which condition, the student can skip it, and like every answer it's never stored (ADR 0001). Skipping it gives UNKNOWN, so the scheme still shows as one to check. The owner agreed to it on 22 Dec 2026.
+- **`has_disability_affecting_study` is sensitive.** It's only a yes or no, never which condition, the student can skip it, and like every answer it's never stored (ADR 0001). It's health data, so the API accepts it only with `agrees_to_health_use: true`, and the browser never saves it (ADR 0012). Skipping it gives UNKNOWN, so the scheme still shows as one to check. The owner agreed to it on 22 Dec 2026.
 - **`is_woman` is optional too.** Only UCD Think Again needs it, so ask it only when that scheme could still apply. Skipping it gives UNKNOWN. The owner agreed to it on 22 Dec 2026.
 
 - **`study_area` is broad on purpose.** Colleges name thousands of courses, and a list of them would soon be out of date. An award accepts every area its courses could sensibly come under, so only a clear mismatch gives a no, and the exact course is still a check. There's no "something else" choice: a course that's a mix, or that none fits, is answered with "Not sure", which gives UNKNOWN and hides nothing.

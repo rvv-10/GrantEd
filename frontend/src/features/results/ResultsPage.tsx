@@ -1,13 +1,16 @@
-import type { ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { Icon, KindIcon } from '../../components/Icon'
+import { MESSAGES } from '../../components/messages'
 import { Outside } from '../../components/Outside'
 import { PageHeading } from '../../components/PageHeading'
 import { Photo } from '../../components/Photo'
 import { kindOf } from '../../kinds'
-import type { Assessment } from '../../services/api'
+import { ApiError, type Assessment, type Problem } from '../../services/api'
 import { capital, count, date, headline, today } from '../../words'
-import { useProgress } from '../assessment/AssessmentProvider'
+import { useAnswers, useProgress } from '../assessment/AssessmentProvider'
+import { Keeping } from '../assessment/Keeping'
+import { restoreResults } from '../assessment/restore'
 import { remaining } from '../assessment/steps'
 import { FundingYear } from '../calendar/FundingYear'
 import { applyFilters, NO_FILTERS } from '../schemes/filters'
@@ -27,21 +30,72 @@ import {
 } from './found'
 import styles from './Results.module.css'
 
-/** What the API made of the answers. Like the answers, it's only in this tab's memory. */
+/** What the API made of the answers. Only the answers are kept, so a reload works it out again. */
 export function ResultsPage() {
-  const [{ steps, results }] = useProgress()
+  const [{ steps, questions, results }] = useProgress()
   if (results) return <Results assessment={results} />
+  if (steps.length > 0 && !questions) return <Restoring />
+  return (
+    <NoResults
+      title="No results to show yet"
+      button={steps.length > 0 ? 'Go back to your answers' : 'See what fits you'}
+      to="/assessment"
+    >
+      Your results are worked out from your answers.{' '}
+      {steps.length > 0 ? 'You changed one, so have another look.' : 'There are none here yet.'}
+    </NoResults>
+  )
+}
+
+/** After a reload, or on a later visit. */
+function Restoring() {
+  const [{ steps }, setProgress] = useProgress()
+  const { deleteAnswers } = useAnswers()
+  const [problem, setProblem] = useState<Problem | null>(null)
+
+  useEffect(() => {
+    const controller = new AbortController()
+    restoreResults(steps, controller.signal).then(
+      (restored) => {
+        if (controller.signal.aborted) return
+        if (!restored) return deleteAnswers() // the questions have changed since
+        const { next, results } = restored
+        setProgress({
+          steps, // the same list, so this doesn't count as a change to the answers
+          questions: next.questions,
+          possible: next.still_possible,
+          results,
+        })
+      },
+      (error) => {
+        if (controller.signal.aborted) return
+        setProblem(error instanceof ApiError ? error.problem : 'unexpected')
+      },
+    )
+    return () => controller.abort()
+  }, [steps, setProgress, deleteAnswers])
+
+  if (!problem) return <NoResults title="Working out your results…" />
+  return (
+    <NoResults title={MESSAGES[problem].title} button="Go back to your answers" to="/assessment">
+      {MESSAGES[problem].advice} Your answers are still here.
+    </NoResults>
+  )
+}
+
+type NoResultsProps = { title: string; button?: string; to?: string; children?: ReactNode }
+
+function NoResults({ title, button, to, children }: NoResultsProps) {
   return (
     <section className={`panel petrol ${styles.top} ${styles.alone}`}>
       <Photo name="mature-dark" className={styles.photo} first />
-      <PageHeading title="No results to show yet" />
-      <p className={styles.lead}>
-        Your results are worked out from your answers. GrantEd doesn’t store either, so reloading
-        the page or changing an answer clears them.
-      </p>
-      <Link to="/assessment" className="button lime">
-        {steps.length > 0 ? 'Go back to your answers' : 'See what fits you'}
-      </Link>
+      <PageHeading title={title} />
+      {children && <p className={styles.lead}>{children}</p>}
+      {to && (
+        <Link to={to} className="button lime">
+          {button}
+        </Link>
+      )}
     </section>
   )
 }
@@ -115,6 +169,9 @@ function Results({ assessment }: { assessment: Assessment }) {
         )}
         {assessment.notice} Worked out on {date(assessment.as_of)}.
       </p>
+      <div className={styles.keeping}>
+        <Keeping canDelete />
+      </div>
     </>
   )
 }

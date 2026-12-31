@@ -50,6 +50,8 @@ export async function answer(page: Page, answers: typeof FRESHER) {
   const words = (await title(page).textContent()) ?? ''
   const found = answers.find(([asked]) => asked.test(words))
   if (!found) throw new Error(`No answer is ready for: ${words}`)
+  const agree = page.getByRole('checkbox', { name: /I agree/ }) // beside the question on health
+  if (await agree.count()) await agree.check()
   const box = page.getByRole('textbox')
   if (await box.count()) {
     await box.fill(found[1])
@@ -66,6 +68,8 @@ export async function start(page: Page) {
     /^See what support fits you ?, and what to do next\.$/,
   )
   await page.getByRole('main').getByRole('link', { name: 'Find my support' }).first().click()
+  await expect(title(page)).toHaveText('Before you start')
+  await page.getByRole('button', { name: 'I understand, start' }).click()
   await expect(title(page)).toHaveText(/^Which college/)
 }
 
