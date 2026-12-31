@@ -45,8 +45,8 @@ export function StillPossible(props: {
         <Meter {...all} asDots={all.total <= 18} />
         <Icon sign="down" size={24} />
       </button>
-      {/* The open drawer scrolls on a short screen, and Safari lets no keyboard in without this.
-          oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
+      {/* The open drawer scrolls on a short screen, and Safari lets no keyboard in without this. */}
+      {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
       <ul role="list" aria-label="By kind" tabIndex={isOpen ? 0 : undefined}>
         {kinds.map(({ kind, possible, total }) => (
           <li key={kind} className={possible === 0 ? styles.none : undefined}>
