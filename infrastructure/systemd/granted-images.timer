@@ -1,5 +1,5 @@
 [Unit]
-Description=Look for a new PostgreSQL 16 every week, after the backup
+Description=Look for newer images every week, after the backup and GitHub's weekly build
 
 [Timer]
 OnCalendar=Sun *-*-* 03:40:00 UTC

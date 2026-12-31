@@ -93,6 +93,7 @@ The deployment days wait for the owner, so these came forward.
 - [x] Day 34 (29 Dec): the security and privacy checklist (`docs/security-and-privacy.md`), and a draft privacy notice (`docs/privacy.md`). What waits for the hosting or the owner is listed in both
 - [x] A second security review, with Cloudflare's security skill (31 Dec), and its five problems fixed
 - [x] The API's own database user, which can only read (31 Dec)
+- [x] Weekly security fixes for Python and Caddy as well as PostgreSQL (31 Dec)
 
 ## Week 6 (1 – 7 Feb, started early on 29 Dec): testing, documentation and release
 
@@ -202,6 +203,13 @@ _None right now. The owner's 25 Dec decision to hand verification to Claude is A
 - **Looked at:** the main pages in WebKit, at a laptop and a phone size. They look as they should, except for a black square at the top left of some. A plain page with a blurred shadow further down gives the same square, so it's WebKit on Linux and not GrantEd
 - **Limits:** WebKit on Linux is close to Safari, but it isn't an iPhone. A real one is still to do, and that corner is the first thing to look at. Firefox's pages were tested but not looked at
 - **Learned:** why a test that's too slow and a page that's broken look the same until you read where it stopped
+
+### 2026-12-31 (weekly security fixes)
+- **Built** (implemented, and tested on real containers, not on AWS): GitHub builds and tests `main` again every Saturday evening, on the newest Python and Caddy. The server downloads the result on Sunday, with the newest PostgreSQL 16
+- **Checked:** a test makes a good rebuild and a broken one. The good one replaces what's running, and the broken one is undone
+- **Decided:** the rebuilt images keep the same commit name, because nothing in GrantEd changed. So the server compares the images themselves, not only their names
+- **To know:** GitHub stops weekly and daily jobs in a public repository after 60 days without a change. That includes the daily check of the official pages
+- **Learned:** why software that nobody touches still gets less safe with time
 
 ### 2026-12-31 (a database user that can only read)
 - **Built** (implemented, and tested on real containers, not on AWS): the API now signs in to PostgreSQL as a user that can read the tables and nothing else. Only the step that loads the research has the owner's password

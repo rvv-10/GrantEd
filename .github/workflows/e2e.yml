@@ -1,12 +1,17 @@
 # The containers GrantEd is deployed as, started from nothing, with the real research, in a real
 # browser. Runs on every pull request and on main. On main, the images that passed are then stored,
 # and the server downloads those (infrastructure/scripts/deploy.sh).
+#
+# It also builds and tests `main` again every week, on the newest Python, Caddy and PostgreSQL 16, so
+# their security fixes reach the server when nothing in GrantEd changes (update_images.sh).
 name: e2e
 
 on:
   pull_request:
   push:
     branches: [main]
+  schedule:
+    - cron: "47 20 * * 6"  # Saturday evening, before the server looks on Sunday
 
 permissions:
   contents: read
@@ -117,10 +122,10 @@ jobs:
         if: failure()
         run: docker compose ps --all && docker compose logs
       - name: Keep the images that passed
-        if: github.event_name == 'push'
+        if: github.ref == 'refs/heads/main'
         run: docker save granted-api granted-web | gzip > "$RUNNER_TEMP/images.tar.gz"
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7.0.1
-        if: github.event_name == 'push'
+        if: github.ref == 'refs/heads/main'
         with:
           name: images
           path: ${{ runner.temp }}/images.tar.gz
@@ -129,7 +134,7 @@ jobs:
   # A job of its own, so nothing from npm or a pull request ever runs with permission to publish.
   publish:
     needs: e2e
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

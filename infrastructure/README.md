@@ -6,13 +6,13 @@ Deployment files for one EC2 instance running Docker Compose. How to use them is
 infrastructure/
 ├── compose.server.yml     # what's different on the server: stored images, ports 80 and 443, small logs
 ├── caddy/Caddyfile        # HTTPS, the website, /api, the password, size and request limits, security headers
-├── systemd/               # when the server updates itself (every 5 minutes) and its database (every week), and backs up (every night)
+├── systemd/               # when the server updates itself (every 5 minutes) and gets security fixes (every week), and backs up (every night)
 ├── tests/rollback.sh      # tests that a bad update is undone. CI runs it
 └── scripts/
     ├── create_aws.sh      # once, in AWS's own terminal: the server, firewall, role, bucket and alerts
     ├── setup.sh           # runs by itself on the new server: Docker, updates, passwords, timers
     ├── deploy.sh          # moves to the newest tested version, and undoes a bad one
-    ├── update_database.sh # moves to the newest PostgreSQL 16
+    ├── update_images.sh   # security fixes for PostgreSQL, Python and Caddy
     ├── set_password.sh    # the password for the preview and the admin page
     ├── backup.sh          # copies the database to S3
     ├── restore.sh         # tries a backup, or puts it in place
