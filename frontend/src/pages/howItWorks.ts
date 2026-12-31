@@ -89,7 +89,7 @@ export const QUESTIONS = [
   },
   {
     title: 'Will my answers still be here tomorrow?',
-    text: 'Only if you ask. Closing the tab clears them, unless you choose “Save for later” while you’re answering. Then this browser keeps them for 30 days. GrantEd never has a copy.',
+    text: 'No. They last until you close the tab, and then they’re gone. GrantEd never has a copy, so you’d answer again.',
   },
   {
     title: 'How do I know the information is right?',

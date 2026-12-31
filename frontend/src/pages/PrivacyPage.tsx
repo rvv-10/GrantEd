@@ -4,7 +4,6 @@ import { Outside } from '../components/Outside'
 import { PageHeading } from '../components/PageHeading'
 import { Sheet } from '../components/Sheet'
 import { Keeping } from '../features/assessment/Keeping'
-import { DAYS_KEPT } from '../features/assessment/keeping'
 import { CONTROLLER, NOTICE_DATE } from '../notice'
 import { date } from '../words'
 import styles from './PrivacyPage.module.css'
@@ -50,7 +49,7 @@ export function PrivacyPage() {
               what="Your answer about disability"
               why="Some funds are only for disabled students. We never ask what the disability is."
               basis="Your explicit consent, Articles 6(1)(a) and 9(2)(a). We ask for it beside the question. To take it back, choose “Prefer not to say” there, or delete your answers."
-              time="The same, and it’s never saved in your browser either."
+              time="The same, and the copy in your tab leaves it out."
             />
             <Use
               what="Your IP address"
@@ -76,17 +75,11 @@ export function PrivacyPage() {
           </p>
         </Part>
 
-        <Part title="What’s saved in your browser">
+        <Part title="What’s in your browser">
           <p>
             Your answers stay in the tab you’re using, so that reloading the page doesn’t lose them.
-            Closing the tab clears them. If you reopen a closed tab, your browser may bring them
-            back.
-          </p>
-          <p>
-            If you choose “Save for later”, this browser keeps them for {DAYS_KEPT} days after your
-            last change. That’s only if you ask. After that, they’re deleted the next time GrantEd
-            is opened here. Anyone who uses the same browser could see them, so don’t save them on a
-            shared computer.
+            No other tab can read them, and closing the tab clears them. If you reopen a closed tab,
+            your browser may bring them back, so on a shared computer, delete them above first.
           </p>
           <p>
             We also remember, in the same place, that you’ve seen the privacy step. That’s all. We

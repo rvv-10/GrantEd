@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Page, type Request } from '@playwright/test'
 import {
   answer,
   expectItFits,
@@ -17,6 +17,8 @@ const ucd = (page: Page) => page.getByRole('button', { name: /UCD/ })
 test('a student answers every question and gets explained results', async ({ page }) => {
   const addresses: string[] = []
   page.on('framenavigated', (frame) => addresses.push(frame.url()))
+  const requests: Request[] = []
+  page.on('request', (request) => requests.push(request))
   await start(page)
   await expectNoKnownProblems(page)
   while (!(await isFinished(page))) await answer(page, FRESHER)
@@ -43,7 +45,14 @@ test('a student answers every question and gets explained results', async ({ pag
   )
   await expectNoKnownProblems(page)
 
-  // ADR 0012: without asking, no answer outlives this tab, and one about health is never written.
+  // Answers go to GrantEd's own two addresses and nowhere else: no analytics, beacon or other site.
+  const { origin } = new URL(page.url())
+  for (const request of requests) expect(request.url()).toMatch(new RegExp(`^${origin}/[^?#]*$`))
+  const sentTo = requests.filter((request) => request.postData()).map((request) => request.url())
+  const eligibility = `${origin}/api/v1/eligibility`
+  expect(new Set(sentTo)).toEqual(new Set([`${eligibility}/questions`, `${eligibility}/evaluate`]))
+
+  // ADR 0013: no answer outlives this tab, and one about health is never written.
   for (const address of addresses) expect(address).toMatch(/^[^?#]+$/)
   const kept = await page.evaluate(() => [localStorage.length, document.cookie])
   expect(kept).toEqual([0, ''])
@@ -60,7 +69,7 @@ test('a student answers every question and gets explained results', async ({ pag
   expect(await page.evaluate(() => JSON.stringify({ ...sessionStorage }))).not.toMatch(/ucd/i)
 })
 
-test('answers saved for later are there in a new tab, until they’re deleted', async ({ page }) => {
+test('answers last as long as the tab, and a new one starts again', async ({ page }) => {
   await page.goto('/assessment')
   await expect(title(page)).toHaveText('Before you start')
   await expectItFits(page)
@@ -69,20 +78,23 @@ test('answers saved for later are there in a new tab, until they’re deleted', 
   await expectItFits(page)
   await start(page)
   await answer(page, FRESHER)
-  await page.getByRole('button', { name: 'Save for later' }).click()
-  await expectNoKnownProblems(page)
-  await page.getByRole('button', { name: 'Save my answers here' }).click()
-  await expect(page.getByText(/^Your answers are saved in this browser until/)).toBeVisible()
+  await page.reload()
+  await expect(title(page)).toHaveText('What level is your course?')
+  await page.goto('about:blank') // somewhere else, and back
+  await page.goto('/assessment')
+  await expect(title(page)).toHaveText('What level is your course?')
 
-  const later = await page.context().newPage()
+  const other = await page.context().newPage() // the same browser, a new session
+  await other.goto('/assessment')
+  await expect(title(other)).toHaveText('Before you start')
+  expect(await other.evaluate(() => [localStorage.length, sessionStorage.length])).toEqual([0, 0])
   await page.close()
-  await later.goto('/assessment')
-  await expect(title(later)).toHaveText('What level is your course?')
-  await later.goto('/privacy')
-  await later.getByRole('button', { name: 'Delete my answers' }).click()
-  expect(await later.evaluate(() => localStorage.length)).toBe(0)
-  await later.goto('/assessment')
-  await expect(title(later)).toHaveText(/^Which college/)
+  await start(other)
+  await answer(other, FRESHER)
+  await other.goto('/privacy')
+  await other.getByRole('button', { name: 'Delete my answers' }).click()
+  await other.goto('/assessment')
+  await expect(title(other)).toHaveText(/^Which college/)
 })
 
 test('the question on disability needs a yes of its own', async ({ page }) => {

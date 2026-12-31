@@ -16,7 +16,7 @@
 1. The student reads "Before you start" and presses the button.
 2. They pick an answer. It's in the page's memory, and a copy goes in that tab's storage.
 3. The answers so far go to GrantEd's API, over HTTPS once it's live. It works out the next question or the results, replies, and forgets them.
-4. Closing the tab clears the copy. If the student chose "Save for later", their browser keeps it for 30 days after the last change (ADR 0012).
+4. Reloading keeps the copy. Closing the tab clears it, and a new tab starts again (ADR 0013).
 
 **Disability is different.** It needs a separate tick, the API refuses it without one, and no browser storage ever holds it.
 

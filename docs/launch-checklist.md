@@ -15,7 +15,7 @@
 | --- | --- | --- | --- |
 | 1 | **The name to publish** as responsible for GrantEd. Don't publish a home address without advice first (finding 17 in `compliance.md`) | Law: GDPR Article 13(1)(a) | Yes |
 | 2 | **A contact address,** in a mailbox only for GrantEd, with two-step sign-in. Decide between free Gmail and a paid mailbox with a data processing agreement | Law: Articles 13(1)(a) and 28 | Yes |
-| 3 | **Read the privacy notice and the impact assessment,** and accept or change them. That includes keeping the disability question with consent, 30 days for saved answers, and 12 months for messages | Law: Articles 5(2) and 35 | Yes |
+| 3 | **Read the privacy notice and the impact assessment,** and accept or change them. That includes keeping the disability question with consent, and 12 months for messages | Law: Articles 5(2) and 35 | Yes |
 | 4 | **The AWS account and domain name,** about an hour (`deployment.md`, "Setting it up") | Nothing can be checked for real without it | Yes |
 | 5 | **One GitHub setting:** Settings, Branches, "Do not allow bypassing the above settings". It was still off today | Good practice, Article 32 | Should |
 | 6 | **Decide on qualified advice.** The six questions are at the end of `compliance.md` | We can't settle them | Owner's call |
@@ -31,7 +31,7 @@
 | 🟡 | A lawful basis for each use | Law: Article 6 | Chosen, with a balancing test | Owner accepts. **Blocks** |
 | ✅ | Consent for health data | Law: Article 9(2)(a), and 16 as the age in the Data Protection Act 2018, s.31 | A separate tick, enforced by the API. Tested | Advice on the wording is worth having |
 | 🟡 | Impact assessment | Law: Article 35, on the DPC's rule of thumb | Draft | Owner accepts. **Blocks** |
-| ✅ | Cookies and browser storage | Law: S.I. 336 of 2011, reg. 5 | No cookies or trackers. Saving on the device is a choice | |
+| ✅ | Cookies and browser storage | Law: S.I. 336 of 2011, reg. 5 | No cookies or trackers. Answers are in the tab only, until it closes | |
 | ✅ | Analytics | | None, so no consent is needed | Adding any needs a new look first |
 | 🟡 | Requests from people about their data | Law: Articles 12 and 15 to 22 | Procedure drafted | Needs the contact address. **Blocks** |
 | 🟡 | How long things are kept, and deletion | Law: Article 5(1)(e) | Answers done and tested | Owner confirms messages |

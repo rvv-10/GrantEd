@@ -94,7 +94,7 @@ The deployment days wait for the owner, so these came forward.
 - [x] A legal and privacy assessment from official sources (31 Dec): `docs/compliance.md`. It replaces the brief for a lawyer, which the owner decided not to send
 - [ ] The assessment's changes, for a launch in the Republic only (ADR 0011):
   - [x] Answers kept out of swap and crash dumps, "an AI wrote this" on the site, and the packages' licences (31 Dec)
-  - [x] A privacy step, consent for the disability question, answers that survive a reload, and the privacy notice (31 Dec, ADR 0012)
+  - [x] A privacy step, consent for the disability question, answers that survive a reload, and the privacy notice (31 Dec, ADRs 0012 and 0013)
   - [x] Drafts of the impact assessment, the procedures and the launch checklist (31 Dec). The owner hasn't accepted them yet
   - [ ] The gaps in the notice, a way to report a mistake, and a check on the live server
 - [x] A second security review, with Cloudflare's security skill (31 Dec), and its five problems fixed
@@ -173,8 +173,9 @@ The only copy is `research/questions.yaml` (ADR 0005). One is open: Q-011, how m
 - **AWS account and free student domain (Days 23 and 25):** about an hour, in one sitting. The steps are in `docs/deployment.md`, under "Setting it up".
 - **Privacy, before launch** (`docs/launch-checklist.md` has the full list, in order):
   - A name and a contact address for the privacy notice
-  - Read and accept the notice, the impact assessment and the procedures. They include keeping the disability question with consent, 30 days for saved answers and 12 months for messages
+  - Read and accept the notice, the impact assessment and the procedures. They include keeping the disability question with consent, and 12 months for messages
   - Decide whether to ask a lawyer or data protection adviser
+- **Where the matching happens** (ADR 0013): answers are sent to our API and never stored. The owner decides whether it should move into the browser, so that they're never sent.
 - **One GitHub setting:** stop administrators skipping the checks (Settings, Branches, "Do not allow bypassing the above settings"). It was still off on 31 Dec.
 - **Before launch (Week 4):** the go-ahead to publish the verified records (ADR 0010).
 - **Scope:** `SCH-NI-SUPPORTFUNDS` and `SCH-ROI-SUSI-PT` stay `discovered` and wait for v1.1, unless the owner says otherwise.
@@ -204,6 +205,13 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-31 (answers last for the session only)
+- **Owner decided:** answers are held only in the browser session, and cleared when it ends (ADR 0013)
+- **Removed:** "Save for later" and its 30 days, built the same day. There was nothing to remove on the server: it never stored an answer
+- **Checked** (tested in CI, and by hand on a local copy): the database is the same byte for byte before and after whole questionnaires. Marked answers weren't in the database's files, its log of every statement, or the API's log. During a questionnaire, the browser contacts only GrantEd
+- **Not true, and said so:** "never sent to the server". The API still judges the rules, and that needs the answers for a moment. The owner decides whether to change it
+- **Learned:** why "not stored" and "not sent" are two different promises
 
 ### 2026-12-31 (the documents for a launch in the Republic)
 - **Written, in draft:** the impact assessment, the privacy procedures, and a launch checklist with every gap found. The legal assessment now follows the Republic-only launch
