@@ -45,6 +45,15 @@ export async function isFinished(page: Page): Promise<boolean> {
   return (await title(page).textContent()) === 'Check your answers'
 }
 
+/**
+ * Waits for the next question. It takes a quarter of a second at least: tests run two at a time
+ * from one address, which may send 50 requests in 5 seconds (infrastructure/caddy/Caddyfile).
+ * Faster than that, and the site rightly refuses.
+ */
+export async function nextAfter(page: Page, words: string) {
+  await Promise.all([expect(title(page)).not.toHaveText(words), page.waitForTimeout(250)])
+}
+
 /** Answers the question on the page and waits for the next one. */
 export async function answer(page: Page, answers: typeof FRESHER) {
   const words = (await title(page).textContent()) ?? ''
@@ -59,7 +68,7 @@ export async function answer(page: Page, answers: typeof FRESHER) {
   } else {
     await page.getByRole('main').getByRole('button', { name: found[1] }).first().click()
   }
-  await expect(title(page)).not.toHaveText(words)
+  await nextAfter(page, words)
 }
 
 export async function start(page: Page) {

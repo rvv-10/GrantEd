@@ -5,6 +5,7 @@ import {
   expectNoKnownProblems,
   FRESHER,
   isFinished,
+  nextAfter,
   openAll,
   start,
   title,
@@ -101,7 +102,7 @@ test('a student who skips everything is told what’s missing, never yes or no',
   while (!(await isFinished(page))) {
     const before = (await title(page).textContent()) ?? ''
     await page.getByRole('button', { name: 'Not sure' }).click()
-    await expect(title(page)).not.toHaveText(before)
+    await nextAfter(page, before)
   }
   await page.getByRole('button', { name: 'See my results' }).click()
   await expect(title(page)).toHaveText(/could fit so far$/)
