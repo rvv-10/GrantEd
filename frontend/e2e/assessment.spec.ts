@@ -130,6 +130,8 @@ test('the count of schemes still possible is always in view, and goes down', asy
   await expect(aside.getByText('Grants')).toBeHidden()
   await handle.click()
   await expect(aside.getByText('Grants')).toBeVisible()
+  await aside.getByRole('list').focus() // it scrolls on a short screen, so a keyboard needs it
+  await expect(aside.getByRole('list')).toBeFocused()
   await expectNoKnownProblems(page)
   await handle.click()
   await expect(aside.getByText('Grants')).toBeHidden() // it has finished closing

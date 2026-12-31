@@ -51,6 +51,8 @@ Or test the containers, if `docker compose up --build` is running. CI does this,
 E2E_SITE=http://localhost:8080 npm run e2e
 ```
 
+They run in Chromium. `E2E_BROWSER=firefox` or `E2E_BROWSER=webkit` (close to Safari) picks another, once `npx playwright install` has it. GitHub runs both when the website changes, and every week.
+
 ## Where things are
 
 ```

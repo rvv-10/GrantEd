@@ -1,0 +1,50 @@
+# The end-to-end tests in Firefox, and in the engine that Safari uses. The `e2e` check runs them in
+# Chromium on every pull request. This one runs when the website changes, and every week. It isn't a
+# required check.
+name: browsers
+
+on:
+  pull_request:
+    paths:
+      - frontend/**
+      - .github/workflows/browsers.yml
+  schedule:
+    - cron: "17 21 * * 6"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browsers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false  # say what's wrong in both
+      matrix:
+        browser: [firefox, webkit]
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5.1.0
+        with:
+          persist-credentials: false  # no step needs to push
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444  # v5.0.0
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Build and start the containers
+        run: |
+          docker compose up --build --detach
+          curl --fail --silent --show-error --retry 20 --retry-all-errors --retry-delay 1 http://localhost:8080/api/v1/schemes > /dev/null
+      - run: npm ci
+        working-directory: frontend
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+        working-directory: frontend
+      - run: npm run e2e
+        working-directory: frontend
+        env:
+          E2E_SITE: http://localhost:8080
+          E2E_BROWSER: ${{ matrix.browser }}
+      - name: Show the containers' logs
+        if: failure()
+        run: docker compose logs --tail 200
