@@ -5,8 +5,11 @@ import { defineConfig } from '@playwright/test'
  *
  * With E2E_SITE set, it tests a site that's already running, such as the containers. Without it,
  * it builds and starts the site itself, and the API has to be running on port 8000.
+ *
+ * E2E_BROWSER is chromium (as in Chrome and Edge), firefox, or webkit (the engine in Safari).
  */
 const site = process.env.E2E_SITE
+const browserName = (process.env.E2E_BROWSER ?? 'chromium') as 'chromium' | 'firefox' | 'webkit'
 
 export default defineConfig({
   testDir: 'e2e',
@@ -14,6 +17,7 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   reporter: 'list',
   use: {
+    browserName,
     baseURL: site ?? 'http://localhost:4173',
     trace: process.env.CI ? 'retain-on-failure' : 'off',
   },
