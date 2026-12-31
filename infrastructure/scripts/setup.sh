@@ -45,8 +45,8 @@ CONF
   )
 fi
 
-# A new version every few minutes, if there is one, a backup every night, and a newer PostgreSQL 16
-# every week.
+# A new version every few minutes, if there is one, a backup every night, and security
+# fixes for the images every week.
 install --mode=644 "$here"/../systemd/granted-* /etc/systemd/system/
 systemctl daemon-reload
-systemctl enable --now docker granted-deploy.timer granted-backup.timer granted-database.timer
+systemctl enable --now docker granted-deploy.timer granted-backup.timer granted-images.timer

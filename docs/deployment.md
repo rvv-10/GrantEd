@@ -167,9 +167,10 @@ Add `--replace` to use it instead of the database that's running. The old one is
 | What | When |
 | --- | --- |
 | GrantEd | Every 5 minutes, if `main` has a new version that passed its tests |
-| PostgreSQL 16 | Every Sunday at 03:40 UTC, after the backup. The site is away for a few seconds if there's a new one |
+| PostgreSQL 16, Python and Caddy | Every Sunday at 03:40 UTC, after the backup. GitHub builds and tests GrantEd again on Saturday evening, on the newest of each. The site is away for a few seconds if there's something new, and goes back if it doesn't start |
 | Ubuntu | By itself, with a restart at 04:10 UTC if it needs one |
-| Python, Caddy and what's under them | Only when something merges into `main`, because that's when the images are built |
+
+**GitHub stops weekly and daily jobs in a public repository after 60 days without a change to it,** and emails first. That covers this build and the daily check of the official pages. One click in the repository's **Actions** tab turns them back on.
 
 ## What tells us something is wrong
 

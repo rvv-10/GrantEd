@@ -38,14 +38,13 @@ While a request is answered, the answers are in the server's memory. That's stil
 - Every Python and npm package has a fixed version and a fingerprint. A weekly check looks for known holes: none on 29 Dec.
 - GitHub Actions are pinned to exact commits, get read-only access by default, and don't leave the token on disk.
 - No password, key or `.env` file was ever committed (checked: the whole history, with patterns for common keys).
-- PostgreSQL on the server moves to the newest version 16 every week. Python and Caddy get their fixes when the images are built, which is at every merge into `main`.
+- PostgreSQL, Python and Caddy get their security fixes every week, even when nothing in GrantEd changes. A version that doesn't start is undone.
 - The containers run with a read-only disk and almost no privileges. The database has no open port.
 
 ## Still to do before launch
 
 | What | Who | When |
 | --- | --- | --- |
-| Build the images again every week, so Python and Caddy get security fixes when nothing merges | Claude | With the hosting |
 | See that the request limit counts each visitor separately on the real server | Claude | Day 27 |
 | See that the browser rule "always use HTTPS" (HSTS) is really sent. Caddy adds it over HTTPS, checked by hand on a local copy | Claude | With the domain name |
 | Check what the host itself logs, such as IP addresses, and put it in the privacy notice | Claude | With the hosting |

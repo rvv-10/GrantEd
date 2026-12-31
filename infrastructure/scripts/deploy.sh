@@ -37,7 +37,7 @@ set_database_aside() {
 main() {
   cd "$REPOSITORY"
   mkdir -p "$STATE"
-  exec 9> "$STATE/lock"  # not while update_database.sh is replacing the database's container
+  exec 9> "$STATE/lock"  # not while update_images.sh is replacing the containers
   flock 9
   local wanted running failed
   wanted=$(git ls-remote origin refs/heads/main | cut -f1)
