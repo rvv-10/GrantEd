@@ -3,6 +3,7 @@
 # minutes, so the server asks GitHub, and GitHub needs no way into the server.
 #
 # If the new version doesn't start, it goes back to the one before, and won't try that one again.
+# infrastructure/tests/rollback.sh tests that.
 set -euo pipefail
 
 REPOSITORY=${GRANTED_REPOSITORY:-/opt/granted}
@@ -17,10 +18,27 @@ start() {
     up --detach --no-build --remove-orphans
 }
 
+# The new version may have changed the tables, and the one before can't read those: it would refuse
+# to start. So it gets an empty database, and fills it. Nothing is lost, because the database is only
+# a copy of research/ (ADR 0002). If it ever holds more than that, this has to change.
+set_database_aside() {
+  local compose=$REPOSITORY/infrastructure/scripts/compose.sh
+  export GRANTED_VERSION=$1
+  "$compose" up --detach --no-build --wait db &&
+    "$compose" stop api &&
+    "$compose" exec -T db psql --username granted --dbname postgres --quiet \
+      --set ON_ERROR_STOP=1 \
+      --command 'DROP DATABASE IF EXISTS granted_newer' \
+      --command 'ALTER DATABASE granted RENAME TO granted_newer' \
+      --command 'CREATE DATABASE granted' < /dev/null
+}
+
 # A function, so bash has read all of it before `git checkout` replaces this file.
 main() {
   cd "$REPOSITORY"
   mkdir -p "$STATE"
+  exec 9> "$STATE/lock"  # not while update_database.sh is replacing the database's container
+  flock 9
   local wanted running failed
   wanted=$(git ls-remote origin refs/heads/main | cut -f1)
   running=$(cat "$STATE/running" 2>/dev/null || true)
@@ -44,6 +62,8 @@ main() {
     if [[ -n $running ]]; then
       echo "$wanted" > "$STATE/failed"
       git fetch --quiet --depth 1 origin "$running"
+      git checkout --quiet --detach "$running"
+      set_database_aside "$running" || echo "The database stays as it is."
       start "$running"
       echo "Back to $running."
     fi  # on a new server there's nothing to go back to, so it keeps trying

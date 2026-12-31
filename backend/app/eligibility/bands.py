@@ -14,16 +14,21 @@ from app.eligibility.rules import AllNode, AnyNode, Condition, ConditionNode, No
 
 def edges(profile: Profile, rule: Node, field: str, as_of: date) -> set[int]:
     """The amounts where a still-open condition on this money field turns from yes to no."""
+    conditions = [
+        condition
+        for condition in _conditions(rule)
+        if condition.field == field and condition.operator in COMPARING
+    ]
+    if not conditions:  # most rules don't ask about money, so they needn't be judged
+        return set()
     explained = evaluate(profile, rule, as_of).explanations
     still_open = {explanation.id for explanation in explained if explanation.could_matter}
     return {
         # "Up to 100" changes at 101, and so does "more than 100". The others change at 100.
         limit_for(condition, profile).amount
         + (condition.operator in ("less_than_or_equal", "greater_than"))
-        for condition in _conditions(rule)
-        if condition.field == field
-        and condition.operator in COMPARING
-        and condition.id in still_open
+        for condition in conditions
+        if condition.id in still_open
     }
 
 

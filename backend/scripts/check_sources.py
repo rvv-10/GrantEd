@@ -44,6 +44,7 @@ RESEARCH = Path(__file__).resolve().parents[2] / "research"
 USER_AGENT = "student-support-source-check/1.0"
 SECONDS_BETWEEN_PAGES = 2.0
 SECONDS_BEFORE_RETRY = 30.0
+LONGEST_VISIT = 15 * 60  # seconds of waiting for one site. The whole job gets 30 minutes
 LARGEST_PAGE = 20_000_000  # bytes
 GONE = {404, 410}
 BUSY = {408, 429}  # try again tomorrow
@@ -182,18 +183,28 @@ def fetch_page(url: str) -> Reply:
 def visit_site(
     sources: list[dict], fetch: Fetch, pause: Callable[[float], None]
 ) -> Iterator[tuple[dict, Reply | None]]:
-    """One page at a time, with a gap between them. None means robots.txt asks us not to."""
+    """One page at a time, with a gap between them.
+
+    None means robots.txt asks us not to, or asks for a gap too long to finish in one run.
+    """
     parts = urlsplit(sources[0]["url"])
     rules = RobotFileParser()
     robots = fetch(f"{parts.scheme}://{parts.netloc}/robots.txt")
     if robots.status == 200:
-        rules.parse(robots.body.decode("utf-8", "replace").splitlines())
+        try:
+            rules.parse(robots.body.decode("utf-8", "replace").splitlines())
+        except ValueError:  # such as a gap with thousands of digits. We can't tell what's allowed
+            yield from ((source, Reply(0)) for source in sources)
+            return
     elif 400 <= robots.status < 500:
         rules.parse([])  # no such file, so no rules (RFC 9309)
     else:  # we can't tell what's allowed, so leave the site alone today
         yield from ((source, Reply(0)) for source in sources)
         return
-    gap = max(SECONDS_BETWEEN_PAGES, float(rules.crawl_delay(USER_AGENT) or 0))
+    gap = max(SECONDS_BETWEEN_PAGES, rules.crawl_delay(USER_AGENT) or 0)
+    if gap * len(sources) > LONGEST_VISIT:  # one site mustn't stop the report on all the others
+        yield from ((source, None) for source in sources)
+        return
     for source in sources:
         if not rules.can_fetch(USER_AGENT, source["url"]):
             yield source, None

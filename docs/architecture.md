@@ -76,8 +76,8 @@ A running API describes itself at `/docs`, where each request can be tried. The 
 
 1. **Middleware** starts a timer. It will log the method, the handler, the status and the time, and nothing the student sent.
 2. **Pydantic** checks the answers against the question list in `profile/fields.py`. A wrong type, an unknown question or a value that isn't allowed gets a 422, which never repeats the answer.
-3. **The route** asks for a read-only database session, the settings and today's date in Ireland, then calls the assessment service.
-4. **The service** gets the visible rules, the college facts and the sources from the repositories. No query contains an answer.
+3. **The route** opens a read-only database session, and asks for the settings and today's date in Ireland, then calls the assessment service.
+4. **The service** gets the visible rules, the college facts and the sources. They're kept in memory (`core/memory.py`) and read from the database only after a new load. No query contains an answer, and no answer is kept.
 5. **The engine** judges each rule tree: TRUE, FALSE or UNKNOWN, with a reason for every condition.
 6. **The service** turns that into a group, a mark for each line of the rule, the questions still worth asking, and what's left to check with the provider.
 7. **The response** is sent and the answers are gone. Nothing was stored.

@@ -44,13 +44,14 @@ Students in Ireland can get grants, loans, tax credits and hardship funds, but t
 ## Good stories
 
 - **The slow request.** Asking for the next question took 130 ms, because every rule was judged again after each answer. Now only the rules that read that answer are judged: 40 ms. A test compares the fast way with the obvious way, and another counts the work, not the seconds.
+- **The site that locked itself up.** With many requests at once, every worker thread waited for a database connection, and the requests holding the connections waited for a thread. Nobody got an answer for 30 seconds. I expected slowness and only found this by testing the whole chain with a second visitor. Now each request gives its connection back before it needs another thread.
 - **The honest "no".** Four rules gave a firm no that the official pages didn't support. They now say "ask the provider".
 - **The clean check that wasn't.** An automated accessibility check found nothing. A real screen reader then found that a mistake on a form was never read out.
 - **The check that could be fooled.** The guard on published records searched for text, so writing `"published"` in quotes got past it. Now it reads the file properly.
 
 ## How would it scale?
 
-One small server is enough for a long time: 57 full assessments a second on a development machine. The API keeps nothing between requests, so the next step is more copies of it. After that, the rules could stay in memory, because they change only when a release does. The real limit is research: each new scheme needs reading and checking every year.
+One small server is enough for a long time. The rules stay in memory, because they change only when a release does, and the API keeps nothing about a student between requests. So the next step is more copies of it. The real limit is research: each new scheme needs reading and checking every year.
 
 ## What I'd do differently
 

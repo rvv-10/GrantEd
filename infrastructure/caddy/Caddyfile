@@ -46,11 +46,28 @@
 		-Server
 	}
 
-	# One address may send 300 requests in 10 seconds, which keeps about one of the server's two
-	# processors busy, so one visitor can't stop everyone else. It isn't lower because a whole
-	# lecture hall can share one address. It's counted in memory only.
-	# The second part is for people guessing the password, because checking one is slow on purpose.
+	# How much one address may ask for, so one visitor can't stop everyone else. A whole lecture
+	# hall can share one address, so these aren't lower. They're counted in memory only.
+	# - eligibility: judging the rules is the most work, about 0.04 seconds of processor time each.
+	#   The window is short, so a burst can't make everyone else wait for long
+	# - everything: AWS charges for what we send, and photos and scripts are the biggest part
+	# - password: for people guessing it, because checking one is slow on purpose
 	rate_limit {
+		zone eligibility {
+			match {
+				path /api/v1/eligibility/*
+			}
+			key {remote_host}
+			window 5s
+			events 50
+			ipv6_prefix 64
+		}
+		zone everything {
+			key {remote_host}
+			window 10s
+			events 600
+			ipv6_prefix 64
+		}
 		zone api {
 			match {
 				path /api/*

@@ -4,6 +4,7 @@ Grouping is here and not in the engine because it needs facts about the scheme, 
 funds, and about GrantEd, such as which questions it asks. The engine only knows the rule.
 """
 
+from collections import defaultdict
 from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import date
@@ -11,6 +12,7 @@ from datetime import date
 from sqlalchemy.orm import Session
 
 from app.assessment.schemas import Assessment, Group, Line, MoneyPage, Reason, Result
+from app.core.memory import recall
 from app.eligibility.evaluate import (
     Evaluation,
     Explanation,
@@ -32,19 +34,62 @@ from app.schemes.service import describe_amount, describe_note, describe_window,
 from app.sources import repository as sources
 from app.sources.models import Source
 
-# The scheme, its year, the claimant, the rule and how it came out.
+# The scheme, its year, the claimant and the rule.
+Rule = tuple[Scheme, SchemeVersion, str, Node]
+# The same, and how it came out.
 Judged = tuple[Scheme, SchemeVersion, str, Node, Evaluation]
 
 
 @dataclass(frozen=True)
 class Known:
-    """What the results need besides the rules. Read in one go, the same for every student."""
+    """What the results need besides the rules. The same for every student, so it's kept."""
 
     links: dict[str, Source]
     providers: dict[str, str]
-    windows: list[tuple[int, Window]]  # each with the id of its version
-    amounts: list[tuple[int, Amount]]
-    college: bool  # did the student say which college?
+    windows: dict[int, list[Window]]  # by the id of the version
+    amounts: dict[int, list[Amount]]
+
+
+def read_rules(session: Session, *, preview: bool) -> list[Rule]:
+    """Every visible rule, checked and ready to judge."""
+    return recall(
+        session,
+        ("rules", preview),
+        lambda: [
+            (scheme, version, rule.claimant, parse_rule(rule.rule_definition))
+            for scheme, version, rule in schemes.list_rules(session, include_verified=preview)
+        ],
+    )
+
+
+def read_known(session: Session, as_of: date, *, preview: bool) -> Known:
+    return recall(
+        session,
+        ("known", preview, as_of),
+        lambda: _find_known(session, as_of, read_rules(session, preview=preview)),
+    )
+
+
+def _find_known(session: Session, as_of: date, rules: list[Rule]) -> Known:
+    versions = {version.id for _, version, *_ in rules}
+    windows, amounts = defaultdict(list), defaultdict(list)
+    for window in schemes.list_windows(session, versions):
+        windows[window.scheme_version_id].append(describe_window(window, as_of))
+    for amount in schemes.list_amounts(session, versions):
+        amounts[amount.scheme_version_id].append(describe_amount(amount))
+    quoted = (
+        found
+        for *_, tree in rules
+        for reason in evaluate({}, tree, as_of).explanations
+        for found in (reason, reason.note_source)
+        if found
+    )
+    return Known(
+        links=sources.get_sources(session, {found.source for found in quoted}),
+        providers=institutions.get_organisation_names(session),
+        windows=dict(windows),
+        amounts=dict(amounts),
+    )
 
 
 def judge(
@@ -52,10 +97,10 @@ def judge(
 ) -> tuple[Profile, list[Judged]]:
     """Every visible rule, judged. Also the answers with what GrantEd knows about the college."""
     profile = {**answers, **college_facts(session, answers.get("college"))}
-    judged = []
-    for scheme, version, rule in schemes.list_rules(session, include_verified=preview):
-        tree = parse_rule(rule.rule_definition)
-        judged.append((scheme, version, rule.claimant, tree, evaluate(profile, tree, as_of)))
+    judged = [
+        (scheme, version, claimant, tree, evaluate(profile, tree, as_of))
+        for scheme, version, claimant, tree in read_rules(session, preview=preview)
+    ]
     return profile, judged
 
 
@@ -71,30 +116,7 @@ def assess(session: Session, answers: Profile, as_of: date, *, preview: bool) ->
         if found.result is not Truth.FALSE
         or evaluate(college, tree, as_of).result is not Truth.FALSE
     ]
-    # For every scheme, not only the ones left. Otherwise the queries would give away the college.
-    versions = {version.id for _, version, *_ in everything}
-    known = Known(
-        links=sources.get_sources(
-            session,
-            {
-                quoted.source
-                for *_, found in everything
-                for reason in found.explanations
-                for quoted in (reason, reason.note_source)
-                if quoted
-            },
-        ),
-        providers=institutions.get_organisation_names(session),
-        windows=[
-            (window.scheme_version_id, describe_window(window, as_of))
-            for window in schemes.list_windows(session, versions)
-        ],
-        amounts=[
-            (amount.scheme_version_id, describe_amount(amount))
-            for amount in schemes.list_amounts(session, versions)
-        ],
-        college="college" in answers,
-    )
+    known = read_known(session, as_of, preview=preview)
     results = [
         describe(
             scheme,
@@ -104,6 +126,7 @@ def assess(session: Session, answers: Profile, as_of: date, *, preview: bool) ->
             found,
             known,
             near_limit=is_just_over(profile, tree, found, as_of),
+            college_known="college" in answers,
         )
         for scheme, version, claimant, tree, found in judged
     ]
@@ -180,8 +203,9 @@ def describe(
     known: Known,
     *,
     near_limit: bool,
+    college_known: bool,
 ) -> Result:
-    questions = questions_to_ask(found.unanswered, college_known=known.college)
+    questions = questions_to_ask(found.unanswered, college_known=college_known)
     return Result(
         scheme_id=scheme.id,
         name=scheme.name,
@@ -203,17 +227,17 @@ def describe(
             (
                 reason
                 for reason in found.explanations
-                if is_for_the_student_to_check(reason, college_known=known.college)
+                if is_for_the_student_to_check(reason, college_known=college_known)
             ),
             known.links,
         ),
         met=write_reasons(found.met, known.links),
         unmet=write_reasons(found.unmet, known.links),
-        lines=write_lines(tree, found.outcome, college_known=known.college),
-        windows=[window for version_id, window in known.windows if version_id == version.id],
+        lines=write_lines(tree, found.outcome, college_known=college_known),
+        windows=known.windows.get(version.id, []),
         closes_rule=version.closes_rule,
         late_applications=version.late_applications,
-        amounts=[amount for version_id, amount in known.amounts if version_id == version.id],
+        amounts=known.amounts.get(version.id, []),
         amounts_note=version.amounts_note,
         application_method=version.application_method,
         required_documents=version.required_documents,

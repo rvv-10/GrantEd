@@ -110,7 +110,7 @@ fi
 read -r address allocation <<< "$found"
 aws ec2 associate-address --instance-id "$server" --allocation-id "$allocation" > /dev/null
 
-echo "7. Emails if the server stops answering"
+echo "7. Emails if the server stops answering, or sends far too much"
 topic=$(aws sns create-topic --name $name --query TopicArn --output text)
 aws sns subscribe --topic-arn "$topic" --protocol email --notification-endpoint "$email" > /dev/null
 alarm() {  # NAME METRIC STATISTIC COMPARISON THRESHOLD PERIOD ACTION...
@@ -122,6 +122,9 @@ alarm() {  # NAME METRIC STATISTIC COMPARISON THRESHOLD PERIOD ACTION...
 alarm machine StatusCheckFailed_System Minimum GreaterThanThreshold 0 60 \
   "arn:aws:automate:$AWS_DEFAULT_REGION:ec2:recover" "$topic"
 alarm server StatusCheckFailed_Instance Minimum GreaterThanThreshold 0 300 "$topic"
+# AWS charges for what the server sends, after 100 GB a month. 2 GB is about 5,000 first visits, so
+# this much in 15 minutes, twice, means something is wrong.
+alarm traffic NetworkOut Sum GreaterThanThreshold 2000000000 900 "$topic"
 alarm busy CPUCreditBalance Average LessThanThreshold 20 300 "$topic"
 
 cat << END

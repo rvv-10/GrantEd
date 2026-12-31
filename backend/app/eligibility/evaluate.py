@@ -83,10 +83,13 @@ def evaluate(profile: Profile, rule: Node, as_of: date) -> Evaluation:
     explanations = tuple(_explain(judged))
     still_open = [explanation for explanation in explanations if explanation.could_matter]
     unanswered = [name for explanation in still_open for name in explanation.missing]
-    no_exceptions = _judge(rule, profile, exceptions=Truth.FALSE)
-    needs_exception = judged.result is Truth.UNKNOWN and no_exceptions.result is Truth.FALSE
-    behind = _conditions_behind(judged)
-    behind_no = _conditions_behind(no_exceptions) if needs_exception else behind
+    behind = behind_no = _conditions_behind(judged)
+    needs_exception = False
+    if judged.result is Truth.UNKNOWN:  # a settled answer can't wait for an exception
+        no_exceptions = _judge(rule, profile, exceptions=Truth.FALSE)
+        needs_exception = no_exceptions.result is Truth.FALSE
+        if needs_exception:
+            behind_no = _conditions_behind(no_exceptions)
     return Evaluation(
         result=judged.result,
         outcome=_outline(judged),

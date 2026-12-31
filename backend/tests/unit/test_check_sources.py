@@ -128,6 +128,21 @@ def test_it_waits_between_pages_for_as_long_as_the_site_asks(research: Path) -> 
     assert waits == [7]
 
 
+def test_one_site_that_asks_for_too_long_a_gap_cannot_stop_the_others(research: Path) -> None:
+    other = source("SRC-B") | {"url": "https://other.example/SRC-B"}
+    save(research, source(), other)
+    for wanted in ("86400", "9" * 400, "9" * 5000):
+        waits: list[float] = []
+        robots = {
+            f"{SITE}/robots.txt": Reply(200, f"User-agent: *\nCrawl-delay: {wanted}".encode()),
+            "https://other.example/robots.txt": Reply(404),
+        }
+        found = check(research, lambda url, r=robots: r.get(url, Reply(200, PAGE)), waits.append)
+        assert max(waits) == check_sources.SECONDS_BETWEEN_PAGES
+        assert "SRC-A" in [*found.refused, *found.only_in_log]  # it's never left out in silence
+        assert (found.unchanged, "SRC-B" in found.refused) == (1, False)
+
+
 def test_a_copy_the_owner_saved_is_not_compared_with_the_live_page() -> None:
     assert last_hash(source()) == fingerprint(WORDS)
     assert last_hash(source(via="owner_copy")) == "sha256:old"
