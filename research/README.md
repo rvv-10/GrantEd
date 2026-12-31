@@ -72,7 +72,7 @@ Until step 3, students see the published file, and the draft isn't on the admin 
 `backend/scripts/check_sources.py` reads the pages again every day and keeps one GitHub issue, labelled `source-changed`, with the ones that need a look. It never changes a record. For each page on the list:
 
 1. Read the page, and compare it with every fact that cites it. A missing quote comes first.
-2. Add a check to that source in `sources.yaml`, with the new hash and `change`: `none_to_facts`, `facts_changed`, or `under_review` if it needs more work.
+2. Add a check to that source in `sources.yaml`, with the new hash and `change`: `none_to_facts`, `facts_changed`, or `under_review` if it needs more work. If only a menu changed, use the hash without menus (`fingerprints` in the script gives both), and the menu won't bring the page back.
 3. If a fact changed, correct the record. A published version is never edited: see "Correcting a published record".
 
 After the merge, the next run takes the page off the list, and closes the issue when nothing is left. A notice that will go away by itself, such as holiday opening hours, can be left alone.
