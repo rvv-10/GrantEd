@@ -1,37 +1,17 @@
 .keeping {
-  color: var(--muted);
-  font-size: 0.9375rem;
-}
-
-.keeping > p {
   display: flex;
   flex-wrap: wrap;
   gap: 0 1rem;
   align-items: center;
+  color: var(--muted);
+  font-size: 0.9375rem;
 }
 
-.keeping button:not(:global(.button)) {
+.keeping button {
   min-height: 2.75rem;
   color: var(--text);
   font-weight: 475;
   text-decoration: underline;
   text-decoration-color: #0e4f6066;
   text-underline-offset: 0.3em;
-}
-
-.ask {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.8rem 1.4rem;
-  align-items: center;
-  margin-top: 0.4rem;
-  padding: 1rem 1.15rem;
-  border-radius: 17px;
-  background: var(--well);
-  color: var(--text);
-}
-
-.ask p {
-  flex-basis: 100%;
-  max-width: 62ch;
 }

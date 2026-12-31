@@ -32,7 +32,7 @@ GrantEd isn't online yet, so every statement about it comes from the code and fr
 
 | Data | Where it goes | How long | Evidence |
 | --- | --- | --- | --- |
-| Answers: income band, citizenship, age, welfare, housing, course, college, disability, gender | Browser tab → Caddy → API → reply. Sent after every question, and again with the results | While each request is answered. On the student's own device: in the tab until it's closed, or for 30 days if they ask (ADR 0012). Never disability | `frontend/src/features/assessment/`, `keeping.test.tsx`, `test_evaluate_endpoint.py`, `test_questions_endpoint.py` |
+| Answers: income band, citizenship, age, welfare, housing, course, college, disability, gender | Browser tab → Caddy → API → reply. Sent after every question, and again with the results | While each request is answered. On the student's own device: in the tab until it's closed (ADR 0013). Never disability | `frontend/src/features/assessment/`, `keeping.test.tsx`, `test_evaluate_endpoint.py`, `test_questions_endpoint.py` |
 | Answers about other people: household income and welfare, parents' tax and fees, number of dependants, whether the landlord is a relative | Same | Same | `backend/app/profile/fields.py` |
 | IP address | Caddy, to reply and to count requests | In memory, for windows of 5 or 10 seconds. No access log, and it's removed from error logs | `infrastructure/caddy/Caddyfile` |
 | Emails to a contact address | None yet. The owner's mail provider, once an address is published | Not decided | None |
@@ -184,9 +184,8 @@ With nothing stored, the realistic breach isn't a stolen database. It's **someon
 
 ## Checked, and no action found
 
-- **Cookies and trackers.** Storing or reading things on a device needs consent unless it's strictly necessary for a service the user asked for [IE9 reg. 5(3) to 5(5)]. The DPC applies that to browser storage too, whether or not it's personal data. GrantEd sets no cookies, and stores two things:
+- **Cookies and trackers.** Storing or reading things on a device needs consent unless it's strictly necessary for a service the user asked for [IE9 reg. 5(3) to 5(5)]. The DPC applies that to browser storage too, whether or not it's personal data. GrantEd sets no cookies, and stores one thing:
   - **In the tab:** the answers so far, and that the privacy step was seen. We read this as strictly necessary: it starts after the student presses the button, and it ends with the tab. The DPC describes the exemption in narrow words, so this is our reading and not a certainty.
-  - **On the device, for 30 days:** only after the student chooses it, with its purpose and length beside the button. That's consent, so no exemption is needed.
 
   **No banner is needed, and adding one would mislead.** Any analytics, embedded video or outside font would reopen this.
 - **Automated decisions.** People have rights over decisions made only by a machine that have a legal or similarly significant effect [G22, UK22A–22D]. In the SCHUFA case, a score counted as a decision because a lender drew strongly on it [C3]. Nobody receives GrantEd's result except the student, and the provider decides afresh. So the rule doesn't appear to apply. **It would if a college ever used GrantEd's results.** Matching may still be "profiling" [G4(4)], so the notice explains it.
@@ -207,7 +206,7 @@ With nothing stored, the realistic breach isn't a stolen database. It's **someon
 
 | Data | Limit |
 | --- | --- |
-| Answers | Not kept by us. On the student's own device: with the tab, or 30 days if they ask |
+| Answers | Not kept by us. On the student's own device, until the tab closes |
 | IP addresses | Seconds, in memory. Plus whatever AWS keeps (finding 19) |
 | Messages from students | **To decide.** Suggested: delete 12 months after the last reply, and at once if someone sends documents or medical details |
 | Breach and complaint records | **To decide.** Suggested: 3 years, without names where possible |

@@ -13,12 +13,14 @@ GrantEd has no accounts, sessions, payments or uploads. Its one password opens t
 | A refused request never repeats the answer | Tested. The reply can repeat the *name* of an unknown question, because that's what was wrong |
 | No answer stays in the server's memory | Tested (`test_memory_and_crowds.py`): what's kept is the same whoever asked |
 | No cookies, and no answer in the address | Tested (`assessment.test.tsx`, and end to end) |
-| The browser keeps answers only for this tab, unless the student asks for 30 days (ADR 0012) | Tested (`keeping.test.tsx`, and end to end): asking, stopping, deleting, running out, another tab, blocked storage and damaged data |
+| The browser keeps answers only until the tab closes (ADR 0013) | Tested (`keeping.test.tsx`, and end to end): a reload, a new tab, deleting, blocked storage and damaged data |
+| A whole questionnaire leaves the database exactly as it was | Tested in CI: a copy of the database before and after every end-to-end test is the same, byte for byte |
+| The browser sends answers only to GrantEd's own two addresses, and nothing to any other site | Tested end to end: every request during a whole questionnaire is checked |
 | The answer about disability needs explicit consent, and is never saved in the browser | Tested: the API refuses it without consent, and the browser's storage is searched for it |
 | No IP address in a log | Tested on the running containers, after every end-to-end test. The API logs the handler, status and time only |
 | Skipping is always possible, and sensitive questions offer "Prefer not to say" | Tested end to end |
 
-While a request is answered, the answers are in the server's memory. That's still using personal data, even for a few milliseconds.
+While a request is answered, the answers are in the server's memory. That's still using personal data, even for a few milliseconds. **So answers are sent to the server, and never stored there.**
 
 **Found and fixed on 31 Dec:** the planned server has a swap file, so Linux could have written part of that memory to its disk. The two containers that see answers may no longer use it, and crash dumps are off. Tested on the containers in CI, and still to be checked on the real server.
 

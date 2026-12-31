@@ -8,7 +8,7 @@ The API uses the same list in `backend/app/profile/fields.py`, and a test fails 
 
 - **Every question can be skipped or answered "Not sure".** Both leave the field out of the profile, and a missing field gives UNKNOWN, never TRUE or FALSE.
 - **Facts about the college aren't asked for.** GrantEd looks them up from the college the student picks, and refuses them in a request. If it doesn't hold one, the result lists it as something to check.
-- **Answers are never stored or logged** (ADR 0001). They exist only in the browser and in the request. The student's browser may keep a copy (ADR 0012).
+- **Answers are never stored or logged** (ADR 0001). They exist only in the browser and in the request. The student's tab keeps a copy until it closes (ADR 0013).
 - **Ask only what a rule needs.** No date of birth, PPS or National Insurance number, bank details, income documents or diagnoses.
 
 ## Fields

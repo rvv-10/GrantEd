@@ -16,8 +16,9 @@ An ADR records one significant decision: the context, what was decided, the alte
 | [0010](0010-claude-verifies-research.md) | Claude verifies research; the owner approves the launch | Accepted | 2026-12-25 |
 | [0011](0011-republic-of-ireland-first.md) | Open in the Republic of Ireland first | Accepted | 2026-12-31 |
 | [0012](0012-answers-wait-in-the-students-browser.md) | Answers wait in the student's own browser | Accepted | 2026-12-31 |
+| [0013](0013-answers-last-for-the-session.md) | Answers last for the session only | Accepted | 2026-12-31 |
 
-ADR 0002 is partly superseded: by 0004 (merging is not verification), by 0005 (spreadsheet frozen; who does the re-check) and by 0007 (no stored change events or review tasks). ADRs 0004 and 0005 are partly superseded by 0006: the owner still decides `verified` and `published`, but Claude may record that decision. ADR 0010 then hands `verified` to Claude, so ADR 0006 now covers only `published`. ADR 0001 is partly superseded by 0012: the student's own browser may keep a copy of the answers. The server still never does.
+ADR 0002 is partly superseded: by 0004 (merging is not verification), by 0005 (spreadsheet frozen; who does the re-check) and by 0007 (no stored change events or review tasks). ADRs 0004 and 0005 are partly superseded by 0006: the owner still decides `verified` and `published`, but Claude may record that decision. ADR 0010 then hands `verified` to Claude, so ADR 0006 now covers only `published`. ADR 0001 is partly superseded by 0012: the student's own browser may keep a copy of the answers. The server still never does. ADR 0013 then limits that copy to the tab's session.
 
 ## Template
 

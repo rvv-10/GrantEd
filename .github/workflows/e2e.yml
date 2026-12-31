@@ -49,10 +49,17 @@ jobs:
         working-directory: frontend
       - run: npx playwright install --with-deps --only-shell chromium
         working-directory: frontend
+      - name: What the database holds before any student has answered
+        run: docker compose exec -T db pg_dump --username granted --restrict-key ci granted > "$RUNNER_TEMP/before"
       - run: npm run e2e
         working-directory: frontend
         env:
           E2E_SITE: http://localhost:8080
+      - name: Whole questionnaires leave the database exactly as it was (ADR 0013)
+        run: |
+          docker compose exec -T db pg_dump --username granted --restrict-key ci granted > "$RUNNER_TEMP/after"
+          grep --quiet 'COPY public.schemes ' "$RUNNER_TEMP/after"  # so this looks at the right thing
+          cmp "$RUNNER_TEMP/before" "$RUNNER_TEMP/after"
       - name: The API's database password can't change anything, or open the owner's account
         run: |
           docker compose exec -T api env > "$RUNNER_TEMP/env"

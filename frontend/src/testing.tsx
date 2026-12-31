@@ -26,6 +26,6 @@ export function open(address: string) {
 }
 
 /** Someone who has been through the privacy step, and so starts at the first question. */
-export const seeNotice = () => writeKept({ steps: [], notice: NOTICE_DATE, until: null })
+export const seeNotice = () => writeKept({ steps: [], notice: NOTICE_DATE })
 
 export const heading = (name: string | RegExp) => screen.findByRole('heading', { level: 1, name })

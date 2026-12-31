@@ -29,7 +29,7 @@ Browser (React) → Caddy (HTTPS) → FastAPI → eligibility engine
                                   PostgreSQL (all merged versions; public routes return published only)
 ```
 
-Answers stay in the browser and in the request. The API never stores them (ADR 0001). The tab keeps a copy so that a reload loses nothing, and the device keeps one for 30 days only if the student asks (ADR 0012). Its database transactions are read-only, so PostgreSQL itself refuses a write, and in the containers the API signs in as a user that can only read. No answer is ever part of a query.
+Answers stay in the browser and in the request. The API never stores them (ADR 0001). The tab keeps a copy, so that a reload loses nothing, until it closes (ADR 0013). Its database transactions are read-only, so PostgreSQL itself refuses a write, and in the containers the API signs in as a user that can only read. No answer is ever part of a query.
 
 While developing, `GRANTED_PREVIEW_VERIFIED=true` also shows verified records that aren't published yet, marked `published: false`. In production, the app refuses to start with it on.
 

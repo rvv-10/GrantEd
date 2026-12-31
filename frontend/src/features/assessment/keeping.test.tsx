@@ -1,9 +1,8 @@
-/** The privacy step, the health question, and what this browser keeps (ADR 0012). */
+/** The privacy step, the health question, and what this tab keeps (ADR 0013). */
 import { cleanup, screen, waitFor } from '@testing-library/react'
 import { beforeEach, expect, test, vi } from 'vitest'
 import type { Answers, Assessment, NextQuestions, Question } from '../../services/api'
 import { heading, network, open, seeNotice } from '../../testing'
-import { readKept } from './keeping'
 
 const question = (name: string, words: string, more: Partial<Question> = {}): Question => ({
   name,
@@ -157,8 +156,6 @@ test('an answer about health is never written to the browser, even when the rest
   await user.click(screen.getByRole('checkbox'))
   await user.click(click('Yes'))
   await heading('Are you repeating?')
-  await user.click(click('Save for later'))
-  await user.click(click('Save my answers here'))
   expect(inBrowser()).toContain('is_first_year')
   expect(inBrowser()).not.toMatch(/disability|health/)
   reload()
@@ -196,70 +193,41 @@ test('if the results can’t be worked out after a reload, the answers are still
   expect(inBrowser()).toContain('is_first_year')
 })
 
-test('answers stay on the device only if asked, and for 30 days after the last change', async () => {
+test('a new session starts with no answers, and the questions can be done again', async () => {
   const { user } = await atHealth()
-  await user.click(click('Save for later'))
-  screen.getByText(/don’t do this on a shared computer/i)
-  expect(localStorage).toHaveLength(0) // asking isn't agreeing
-  await user.click(click('Save my answers here'))
-  expect(localStorage).toHaveLength(1)
-  expect(sessionStorage).toHaveLength(0) // one copy
-  screen.getByText(/saved in this browser until \d+ \w+ \d{4}/)
-  expect(document.activeElement).toBe(click('Stop saving them'))
-
-  sessionStorage.clear() // the tab was closed
-  const days = (count: number) => Date.now() + count * 24 * 60 * 60 * 1000
-  expect(readKept(days(29)).steps).toHaveLength(1)
-  reload()
-  await heading('Do you have a disability?')
-  expect(readKept(days(31)).steps).toHaveLength(0)
-  expect(localStorage).toHaveLength(0) // deleted, and not only ignored
-})
-
-test('they can stop keeping them without losing them', async () => {
-  const { user } = await atHealth()
-  await user.click(click('Save for later'))
-  await user.click(click('Save my answers here'))
-  await user.click(click('Stop saving them'))
-  expect(localStorage).toHaveLength(0)
-  screen.getByText(/only in this tab/)
-  reload()
-  await heading('Do you have a disability?')
-})
-
-test('deleting them in one tab stops another tab from putting them back', async () => {
-  const { user } = await atHealth()
-  await user.click(click('Save for later'))
-  await user.click(click('Save my answers here'))
-  localStorage.clear() // what the other tab does
-  window.dispatchEvent(new StorageEvent('storage', { key: 'granted.answers', newValue: null }))
-  await screen.findByRole('button', { name: 'Save for later' })
   await user.click(click('Not sure'))
   await heading('Are you repeating?')
   expect(localStorage).toHaveLength(0)
+  expect(document.cookie).toBe('')
+
+  sessionStorage.clear() // what the browser does when the tab closes
+  const again = reload()
+  await heading('Before you start')
+  await again.user.click(click('I understand, start'))
+  await heading('Are you in first year?')
+  await again.user.click(click('No'))
+  await heading('Do you have a disability?')
+  expect(sent().at(-1)).toEqual({ is_first_year: false }) // nothing from the session before
 })
 
-test('a browser that won’t store anything still works, and says so', async () => {
+test('a browser that won’t store anything still works', async () => {
   const { user } = await atHealth()
   const refuses = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
     throw new DOMException('full', 'QuotaExceededError')
   })
-  await user.click(click('Save for later'))
-  await user.click(click('Save my answers here'))
-  screen.getByText(/wouldn’t save them.*still in this tab/i)
   await user.click(click('Not sure'))
   await heading('Are you repeating?')
+  expect(inBrowser()).toBe('[{},{}]') // not an older set of answers
   refuses.mockRestore()
 })
 
 test.each([
-  ['cut short', '{"version":1,"steps":[{"quest'],
-  ['an older shape', '{"version":0,"steps":[],"notice":null,"until":null}'],
-  ['not ours', '{"version":1,"steps":[{"question":{},"answer":{}}]}'],
+  ['cut short', '{"version":2,"steps":[{"quest'],
+  ['an older shape', '{"version":1,"steps":[],"notice":null,"until":null}'],
+  ['not ours', '{"version":2,"steps":[{"question":{},"answer":{}}]}'],
   ['nothing', 'null'],
 ])('something in the browser that’s %s is deleted, and does no harm', async (_, text) => {
   sessionStorage.setItem('granted.answers', text)
-  localStorage.setItem('granted.answers', text)
   open('/assessment')
   await heading('Before you start')
   expect(inBrowser()).toBe('[{},{}]')

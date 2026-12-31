@@ -16,7 +16,7 @@ GDPR Article 30 asks for this. Update it when something changes.
 | **Who receives it** | AWS, as our processor | Same | Same | *The mail provider* |
 | **Outside the EEA** | Not planned. AWS's terms cover any access from elsewhere | Same | Same | *Depends on the mail provider* |
 | **Deleted by us** | When the request is answered | Same | After 5 or 10 seconds. *AWS's own records: to check* | *Suggested: 12 months after the last reply* |
-| **On the student's device** | With the tab, or 30 days if they ask | Never saved | Nothing | Nothing |
+| **On the student's device** | Until the tab closes | Never saved | Nothing | Nothing |
 | **Protection** | HTTPS, nothing stored or logged, read-only containers, no use of the disk | Same, and refused without consent | Never logged by us | *A mailbox with two-step sign-in* |
 
 **Showing that consent was given** (Article 7(1)): we keep no record of who agreed, because that would mean storing health data about them. Instead, the API accepts the answer only together with the agreement, the wording is in Git with its history, and tests check both.
@@ -27,7 +27,6 @@ GDPR Article 30 asks for this. Update it when something changes.
 | --- | --- | --- |
 | Answers on the server | Not kept | Implemented and tested |
 | Answers in the tab | Until it closes | Implemented and tested |
-| Answers saved on the device | 30 days after the last change | Implemented and tested. The number is ours, and can change |
 | Request counts by IP address | 10 seconds at most | Implemented and tested |
 | Server logs: what was called, when, and whether it worked. No visitor data | The newest 30 MB for each container | Implemented, not on a real server yet |
 | Backups | They hold research only, never student data | Implemented |
@@ -70,7 +69,7 @@ We store none, so the likely case is that someone changed the site or got into t
 | There may be a risk | Tell the DPC within 72 hours, through its [website](https://www.dataprotection.ie/en/organisations/know-your-obligations/breach-notification). Don't wait for all the facts: more can follow |
 | The risk is high, for example income or disability with an IP address | Tell the people as well (Article 34). We have no addresses, so put a clear notice on the first page, with the dates, what could be read and what to do |
 
-5. **If the page's own code was changed,** answers saved in browsers could have been read too. Say so in the notice, and how to delete them.
+5. **If the page's own code was changed,** answers in any tab that was open could have been read too. Say so in the notice.
 6. **Fix the cause** before the site returns, and change every password and key.
 7. **Record every breach,** even one that nobody had to be told about (Article 33(5)).
 
