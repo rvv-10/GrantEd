@@ -17,7 +17,7 @@ research/
 ├── schemes/
 │   └── sch-roi-rtc/      # one folder per scheme, named by scheme id (from Day 3)
 │       ├── scheme.yaml   # permanent identity: name, organisation, category, benefit type
-│       └── 2026.yaml     # one file per tax year or academic year (e.g. 2026-27.yaml)
+│       └── 2026.yaml     # one file per tax year or academic year (e.g. 2026-27.yaml). 2026.2.yaml corrects it
 └── notes/                # free-form working notes; never loaded into the app
 ```
 
@@ -54,8 +54,18 @@ The shape of every file and its fixed lists (category, benefit type, amount type
    `published` still needs the owner's own words, with `published_by: owner` (ADR 0006). If no official source settles a point, the record stays `awaiting_verification` with an open question.
 
    `python backend/scripts/validate_research.py` enforces these rules, and CI runs it on every PR.
-5. A published version file is never edited, except to change `publication_status` to `archived`. A correction is a new version file. CI refuses anything else (`backend/scripts/check_published.py`).
+5. A published version file is never edited, except to change `publication_status` to `archived`. A correction is a new version file. CI refuses anything else (`backend/scripts/check_published.py`). How to do it is under "Correcting a published record".
 6. Tier-3 sources (news, forums) can help you discover a scheme, but never verify one.
+
+## Correcting a published record
+
+`2026-27.2.yaml` corrects `2026-27.yaml`, and `2026-27.3.yaml` corrects that one.
+
+1. Copy the published file to the next number, with `publication_status: unpublished`, no `publication` block, and a `change_summary` that says what changed and why.
+2. Correct the copy and verify it, like any record.
+3. When the owner says it can be published, set it to `published`, and the old file to `archived`, in the same PR.
+
+Until step 3, students see the published file, and the draft isn't on the admin page. If the mistake could cost someone money, archive the old file at once: the scheme then disappears until the correction is published. An unpublished file is simply edited. CI checks all of this.
 
 ## When an official page changes
 
@@ -63,12 +73,13 @@ The shape of every file and its fixed lists (category, benefit type, amount type
 
 1. Read the page, and compare it with every fact that cites it. A missing quote comes first.
 2. Add a check to that source in `sources.yaml`, with the new hash and `change`: `none_to_facts`, `facts_changed`, or `under_review` if it needs more work.
-3. If a fact changed, correct the record. A published version is never edited, so that means a new version file (rule 5).
+3. If a fact changed, correct the record. A published version is never edited: see "Correcting a published record".
 
 After the merge, the next run takes the page off the list, and closes the issue when nothing is left. A notice that will go away by itself, such as holiday opening hours, can be left alone.
 
 It can't see everything:
 
+- An archived file is history, so its quotes aren't looked for.
 - 27 pages are on sites that refuse automatic visits, or were read from a copy the owner saved. Those need a new copy, by hand.
 - A page that nothing quotes is only mentioned in the log of the run.
 - New schemes, and new pages, still have to be looked for.

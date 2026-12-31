@@ -97,6 +97,7 @@ The deployment days wait for the owner, so these came forward.
   - [x] A privacy step, consent for the disability question, answers that survive a reload, and the privacy notice (31 Dec, ADRs 0012 and 0013)
   - [x] Drafts of the impact assessment, the procedures and the launch checklist (31 Dec). The owner hasn't accepted them yet
   - [ ] The gaps in the notice, a way to report a mistake, and a check on the live server
+- [x] Day 35 (31 Dec): the integration review: one record followed from a changed page to what a student sees, five made-up students, and every link. Two problems found and fixed
 - [x] A second security review, with Cloudflare's security skill (31 Dec), and its five problems fixed
 - [x] The API's own database user, which can only read (31 Dec)
 - [x] Weekly security fixes for Python and Caddy as well as PostgreSQL (31 Dec)
@@ -205,6 +206,17 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-31 (Day 35, the integration review)
+- **Tested:** a made-up change to an official page, all the way through: the daily check, the admin page, a correction, publishing it, archiving the old file, and a new year. It's now a test that runs on every PR. Nothing real was published
+- **Found and fixed, before it could matter:**
+  - **A published record couldn't be corrected until the next year.** The rules say that a correction is a new file, but every file had to be named after its year, and there could be only one. Now `2026-27.2.yaml` corrects `2026-27.yaml`, and students see the old one until the new one is published. How to do it is in `research/README.md`
+  - **A changed page behind a published record would have failed CI.** Marking it "under review" was refused, and a published file can't be edited to fix that. Now the admin page shows it instead
+- **Also tested:** five made-up students, one at each college but Queen's, from the first question to the results. Nothing broke
+- **Links:** every address a student can click is an official page. The daily check read most of them today, and none was gone. The sites that refuse automatic visits, mostly UCD's, can't be checked this way
+- **Fixed in the daily check:** two Maynooth pages kept coming up because a menu changes its order. The rest of the page now decides ([PR 106](https://github.com/rvv-10/GrantEd/pull/106))
+- **Decided:** the database didn't change. It still holds one record for each scheme and year, and Git keeps the others
+- **Learned:** why a rule in a document needs a test that follows it from start to finish
 
 ### 2026-12-31 (the logo)
 - **Owner decided:** "The fit", one of four concepts on [a private canvas](https://claude.ai/artifact/UbjeiQzadWXxvbFysRF3Fb). It's the cut-away corner of the site's panels, drawn as a G, with one lime piece that fits it

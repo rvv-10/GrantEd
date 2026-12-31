@@ -7,6 +7,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy import Engine, text
 
 from scripts.load_research import load, read_research
+from scripts.validate_research import split_name
 from tests.integration.database.conftest import (
     ARCHIVED,
     BACKEND,
@@ -43,7 +44,7 @@ def test_every_record_is_there_whatever_its_status(client: TestClient) -> None:
     records = review(client)["records"]
     versions = list((BACKEND.parent / "research/schemes").glob("*/2*.yaml"))
     assert {(r["scheme_id"].lower(), r["year"]) for r in records} == {
-        (path.parent.name, path.stem) for path in versions
+        (path.parent.name, split_name(path)[0]) for path in versions
     }
     status = {(r["scheme_id"], r["publication_status"]) for r in records}
     assert {scheme for scheme, published in status if published == "published"} == PUBLISHED

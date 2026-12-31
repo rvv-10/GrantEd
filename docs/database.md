@@ -135,6 +135,8 @@ Running it twice changes nothing, because the YAML decides the final state. A ve
 
 **Fact keys.** `evidence.fact_key` names what the quote supports: `description`, `valid`, `application.method`, `window.<applies to>`, `amount.<component>.<start date>`, `rule.<id>` or `relationship.<scheme>`. A quote for one part of a fact adds that part, such as `rule.<id>.increase`. A fact is `official` unless its record says `basis: interpretation`.
 
+**Corrections.** A year can have more than one file (`research/README.md`, "Correcting a published record"), but only one row. The loader takes the published file, or the newest if none is published. The others stay in Git.
+
 **Relationships.** A relationship may point to a scheme that has no record yet, so its foreign key would fail. The loader skips that link and says so, and does the same when a college takes part in a scheme with no record. The validator refuses to **publish** a version while a relationship points to an unrecorded scheme, so a student never sees one scheme without the warning about the other.
 
 ## The review queue and history, without extra tables

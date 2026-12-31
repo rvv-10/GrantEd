@@ -358,3 +358,60 @@ def test_a_mislabelled_fact_is_caught(copy: Path, old: str, new: str, message: s
     replace_once(copy / CNF, old, new)
     assert validator.main() == 1
     assert any(message in error for error in validator.errors), validator.errors
+
+
+OWNERS_WORDS = """publication_status: {status}
+publication:
+  published_by: owner
+  published_on: 2027-01-20
+  recorded_by: claude
+  owner_confirmation: Made up for this test.
+"""
+
+
+def add_correction(root: Path, first: str, second: str, summary: str, name: str = "2") -> None:
+    """Give one record a second file for the same year. Both statuses can be chosen."""
+    path = root / EXCEL
+    text = path.read_text(encoding="utf-8")
+
+    def with_status(status: str) -> str:
+        words = OWNERS_WORDS.format(status=status)
+        new = "publication_status: unpublished\n" if status == "unpublished" else words
+        return text.replace("publication_status: unpublished\n", new)
+
+    path.write_text(with_status(first), encoding="utf-8")
+    correction = path.with_name(f"2026-27.{name}.yaml")
+    correction.write_text(with_status(second) + summary, encoding="utf-8")
+
+
+SUMMARY = "change_summary: DCU raised the discount.\n"
+
+
+@pytest.mark.parametrize(
+    ("first", "second"),
+    [("published", "unpublished"), ("archived", "unpublished"), ("archived", "published")],
+)
+def test_a_published_record_can_be_corrected_in_the_same_year(
+    copy: Path, first: str, second: str
+) -> None:
+    add_correction(copy, first, second, SUMMARY)
+    assert validator.main() == 0, validator.errors
+
+
+@pytest.mark.parametrize(
+    ("first", "second", "summary", "name", "message"),
+    [
+        ("unpublished", "unpublished", SUMMARY, "2", "isn't published, so correct that file"),
+        ("published", "published", SUMMARY, "2", "archive the old file"),
+        ("archived", "published", "", "2", "needs a change_summary"),
+        ("archived", "published", SUMMARY, "3", "the files of one year are"),
+        ("archived", "published", SUMMARY, "02", "the files of one year are"),
+        ("archived", "published", SUMMARY, "new", "the files of one year are"),
+    ],
+)
+def test_a_muddled_correction_is_caught(
+    copy: Path, first: str, second: str, summary: str, name: str, message: str
+) -> None:
+    add_correction(copy, first, second, summary, name)
+    assert validator.main() == 1
+    assert any(message in error for error in validator.errors), validator.errors
