@@ -179,7 +179,7 @@ The only copy is `research/questions.yaml` (ADR 0005). One is open: Q-011, how m
   - A name and a contact address for the privacy notice
   - Read and accept the notice, the impact assessment and the procedures. They include keeping the disability question with consent, and 12 months for messages
   - Decide whether to ask a lawyer or data protection adviser
-- **One GitHub setting:** stop administrators skipping the checks (Settings, Branches, "Do not allow bypassing the above settings"). It was still off on 31 Dec.
+- **One GitHub setting:** stop administrators skipping the checks (Settings, Branches, "Do not allow bypassing the above settings"). It was still off on 31 Dec. That day Claude merged PR 106 while it was behind `main`, because administrators may. The combination passed every check afterwards, and the merge script now refuses, but only the setting makes it impossible.
 - **Before launch (Week 4):** the go-ahead to publish the verified records (ADR 0010).
 - **Scope:** `SCH-NI-SUPPORTFUNDS` and `SCH-ROI-SUSI-PT` stay `discovered` and wait for v1.1, unless the owner says otherwise.
 
