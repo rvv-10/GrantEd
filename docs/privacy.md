@@ -48,12 +48,6 @@ Every one can be skipped, with "Not sure" or "Prefer not to say". Skipping never
 | A wrong result makes them miss money, or waste time | Possible | "Unknown" is never a yes or a no, every rule links to its official page, and providers decide |
 | They feel pushed to reveal a disability | Possible | One question, no details, easy to skip, and the reason is given |
 
-## Questions for someone qualified
+## The legal side
 
-The owner needs answers to these before launch. `privacy-brief.md` explains each one, with the official guidance and our own view, ready to send. A university law clinic or a college's data protection office may help. The Data Protection Commission also takes [questions from organisations](https://www.dataprotection.ie/en/contact/how-contact-us).
-
-1. What's the lawful basis for using the answers? Does the disability question need separate, explicit consent before it's sent?
-2. Is a full Data Protection Impact Assessment required, or is the table above enough?
-3. GrantEd is run from the Republic and also serves Northern Ireland. Does it need a representative in the UK?
-4. Some students are 16 or 17. Does the UK's Children's Code apply, and what would change?
-5. Who is the data controller: the owner in person?
+`compliance.md` compares GrantEd with the law in Ireland, the EU and Northern Ireland, with a source for each point. It lists what has to change before launch, what this draft notice still leaves out, and what only a qualified person can settle.

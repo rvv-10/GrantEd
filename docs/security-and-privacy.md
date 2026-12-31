@@ -18,6 +18,8 @@ GrantEd has no accounts, sessions, payments or uploads. Its one password opens t
 
 While a request is answered, the answers are in the server's memory. That's still using personal data, even for a few milliseconds.
 
+**Not proven yet (found 31 Dec):** the planned server has a swap file, so Linux could write part of that memory to its encrypted disk. The fix is the first task in `compliance.md`.
+
 ## Attacks
 
 | Risk | What stops it | How we know |
@@ -52,4 +54,4 @@ While a request is answered, the answers are in the server's memory. That's stil
 | Try the checks above again on the live site | Claude | Day 28 |
 | Publish the privacy notice (draft in `privacy.md`) | Owner: a contact address and approval | Before launch |
 | Stop administrators skipping the required checks | Owner, in GitHub's settings | Now |
-| The legal questions in `privacy.md` | Owner, with someone qualified (`privacy-brief.md` is ready to send) | Before launch |
+| The findings in `compliance.md`, the legal and privacy assessment | Claude, after three decisions from the owner | Before launch |

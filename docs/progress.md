@@ -91,6 +91,8 @@ The deployment days wait for the owner, so these came forward.
 - [x] Day 33 (29 Dec): the source checker
 - [x] Days 31–32 (29 Dec): the read-only admin page: which records need attention, every record's status, and the official pages that changed
 - [x] Day 34 (29 Dec): the security and privacy checklist (`docs/security-and-privacy.md`), and a draft privacy notice (`docs/privacy.md`). What waits for the hosting or the owner is listed in both
+- [x] A legal and privacy assessment from official sources (31 Dec): `docs/compliance.md`. It replaces the brief for a lawyer, which the owner decided not to send
+- [ ] The assessment's changes: 21 findings, seven tasks in order. None is done yet
 - [x] A second security review, with Cloudflare's security skill (31 Dec), and its five problems fixed
 - [x] The API's own database user, which can only read (31 Dec)
 - [x] Weekly security fixes for Python and Caddy as well as PostgreSQL (31 Dec)
@@ -165,7 +167,10 @@ The only copy is `research/questions.yaml` (ADR 0005). One is open: Q-011, how m
 ## Waiting for the owner
 
 - **AWS account and free student domain (Days 23 and 25):** about an hour, in one sitting. The steps are in `docs/deployment.md`, under "Setting it up".
-- **Privacy, before launch:** a contact address for the notice, and answers to the five legal questions. `docs/privacy-brief.md` is ready to send.
+- **Privacy, before launch**, from `docs/compliance.md`:
+  - Stop asking about disability (recommended), or keep the question with a consent step
+  - A name and a contact address for the privacy notice
+  - For Northern Ireland: someone living in the UK who could be GrantEd's representative, and the £52 yearly fee
 - **One GitHub setting:** stop administrators skipping the checks (Settings, Branches, "Do not allow bypassing the above settings"). It was still off on 31 Dec.
 - **Before launch (Week 4):** the go-ahead to publish the verified records (ADR 0010).
 - **Scope:** `SCH-NI-SUPPORTFUNDS` and `SCH-ROI-SUSI-PT` stay `discovered` and wait for v1.1, unless the owner says otherwise.
@@ -196,9 +201,19 @@ _None right now. The owner's 25 Dec decision to hand verification to Claude is A
 
 ## Session log
 
+### 2026-12-31 (legal and privacy assessment)
+- **Owner decided:** no email to a lawyer or adviser. Instead, a full review from legislation and regulators' guidance, without contacting anyone
+- **Written:** `docs/compliance.md`: 21 findings by risk, each with the exact article and what the code does today. It isn't legal advice, and it doesn't call GrantEd compliant
+- **Found:** GrantEd shouldn't open yet. The disability question asks for health data with nothing that makes it lawful, there's no privacy notice, and Northern Ireland probably brings a UK representative, a fee and a complaints process
+- **Found in our own code:** the planned server's swap file could put an answer on disk, so "never stored" isn't proven. Also, the built site leaves out its packages' licences
+- **No action needed on:** cookies, automated decisions, a data protection officer, the Digital Services Act and the European Accessibility Act
+- **Limits:** the ICO's site was read only as search results, and no live server exists to check. Five questions need someone qualified
+- **Learned:** why "we don't keep it" doesn't mean "the law doesn't apply", and why the safest answer to a hard legal question can be to stop asking for the data
+- **Next task:** keep answers out of swap, and test it
+
 ### 2026-12-31 (GitHub settings, and the privacy brief)
 - **Owner did:** turned on secret scanning, push protection and private vulnerability reporting (confirmed through the GitHub API), and says Dependabot alerts are on too, which Claude can't see. Stopping administrators from skipping the checks was still off
-- **Written:** `docs/privacy-brief.md`, two pages the owner can send to someone qualified. It has the official guidance on each of the five questions, our own view, and what to check. It isn't legal advice
+- **Written:** `docs/privacy-brief.md`, two pages for someone qualified (replaced by `docs/compliance.md` later the same day). It has the official guidance on each of the five questions, our own view, and what to check. It isn't legal advice
 - **Decided:** GrantEd will have a data protection impact assessment whether or not it must, because the regulator calls it good practice when it isn't clear
 - **Found:** asking "Would you like to see funds for disabled students?" may avoid asking about anyone's health. It's in the brief, and nothing has changed on the site
 - **Dropped:** the saved page for `SCH-ROI-SAA`. The fund closed in October and is for this year only
