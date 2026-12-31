@@ -6,15 +6,16 @@ GrantEd isn't online yet, so every statement about it comes from the code and fr
 
 ## The answer, briefly
 
-**GrantEd shouldn't open to students yet.** Its design avoids most of the usual problems: no accounts, no cookies, no tracking, and no stored answers. But using an answer for a moment still counts as processing personal data, so these are open:
+**GrantEd isn't ready to open yet, but most of the reasons are now fixed.** On 31 Dec the owner decided to open **only in the Republic of Ireland** (ADR 0011), so the law that counts is the GDPR and Irish law. The UK points (findings 4 to 6) are kept below for a later launch in Northern Ireland.
 
-1. **The disability question asks for health data, and nothing on the site makes that lawful.** The simplest fix is to stop asking it (finding 1).
-2. **The site has no privacy notice,** and nobody is named as responsible (finding 2).
-3. **No data protection impact assessment has been written** (finding 3).
-4. **Serving Northern Ireland brings UK duties:** probably a representative in the UK, a yearly fee, and a complaints process (findings 4 to 6).
-5. **"Your answers are never stored" isn't fully proven for the planned server,** which could write its memory to disk (finding 7). Fixed in the files on the same day, and still to be checked on a real server.
+| Problem found | Now |
+| --- | --- |
+| The disability question had no lawful condition (finding 1) | It asks for explicit consent, and the API refuses the answer without it. Tested |
+| No privacy notice, and nobody named (finding 2) | The notice is written and on the site. **The owner's name and contact address are missing** |
+| No impact assessment (finding 3) | Written, in draft. **The owner has to read and accept it** |
+| "Never stored" wasn't proven for the planned server (finding 7) | Fixed in the server's files. **Still to be checked on a real server** |
 
-Three things need the owner, listed under [Decisions for the owner](#decisions-for-the-owner). Claude can do the rest.
+`launch-checklist.md` has everything that's left, in order.
 
 ## How to read this
 
@@ -31,7 +32,7 @@ Three things need the owner, listed under [Decisions for the owner](#decisions-f
 
 | Data | Where it goes | How long | Evidence |
 | --- | --- | --- | --- |
-| Answers: income band, citizenship, UK immigration status, age, welfare, housing, course, college, disability, gender | Browser tab → Caddy → API → reply. Sent after every question, and again with the results | While each request is answered. In the tab until it's closed or reloaded | `frontend/src/features/assessment/`, `test_evaluate_endpoint.py`, `test_questions_endpoint.py` |
+| Answers: income band, citizenship, age, welfare, housing, course, college, disability, gender | Browser tab → Caddy → API → reply. Sent after every question, and again with the results | While each request is answered. On the student's own device: in the tab until it's closed, or for 30 days if they ask (ADR 0012). Never disability | `frontend/src/features/assessment/`, `keeping.test.tsx`, `test_evaluate_endpoint.py`, `test_questions_endpoint.py` |
 | Answers about other people: household income and welfare, parents' tax and fees, number of dependants, whether the landlord is a relative | Same | Same | `backend/app/profile/fields.py` |
 | IP address | Caddy, to reply and to count requests | In memory, for windows of 5 or 10 seconds. No access log, and it's removed from error logs | `infrastructure/caddy/Caddyfile` |
 | Emails to a contact address | None yet. The owner's mail provider, once an address is published | Not decided | None |
@@ -43,11 +44,11 @@ No name, email, PPS number, bank detail or document is asked for. No answer goes
 **Which laws apply?**
 
 - **GDPR and Ireland's Data Protection Act 2018:** yes. GrantEd is run from the Republic [G3(1)]. The exception for "purely personal or household activity" [G2(2)(c)] is hard to claim for a public site that processes strangers' answers (our reading).
-- **UK GDPR and the UK's Data Protection Act 2018:** yes, in our reading. A site that merely can be opened from the UK isn't enough. One that shows it means to serve people there is [UK3(2)(a), G recital 23]. GrantEd names Northern Ireland, asks for income in pounds and lists Student Finance NI. Being free makes no difference.
+- **UK GDPR and the UK's Data Protection Act 2018:** not aimed at any more. This was written when GrantEd still covered Northern Ireland, and it's why findings 4 to 6 exist. **When it covered both, the answer was yes, in our reading.** A site that merely can be opened from the UK isn't enough. One that shows it means to serve people there is [UK3(2)(a), G recital 23]. GrantEd names Northern Ireland, asks for income in pounds and lists Student Finance NI. Being free makes no difference. **Since 31 Dec,** none of that is on the site: no Northern Irish scheme or college, no pounds, and How it works says that Northern Ireland isn't covered. Someone there can still open the site, so a qualified person should confirm that this is enough.
 
 ## Findings, most serious first
 
-The findings describe GrantEd as it was on 31 Dec. "Fixed" says what has changed since.
+The findings describe GrantEd as it was on the morning of 31 Dec. "Now" and "Fixed" say what has changed since.
 
 ### High: settle before any real student uses it
 
@@ -64,6 +65,8 @@ The findings describe GrantEd as it was on 31 Dec. "Fixed" says what has changed
 | B. Ask for explicit consent | A short statement with Yes and No beside the question, before anything is sent. The EDPB gives almost exactly this as an example [E1, example 17]. Consent must be informed, provable, and as easy to withdraw as to give [G7] | More to build and explain. GrantEd would have to show that consent was given while keeping no records. A child under 16 can't give it alone in Ireland (finding 8) |
 | C. Ask "Would you like to see funds for disabled students?" | Softer | It may still reveal health, given how widely the court reads it. It isn't a safe way out |
 
+**Now: option B,** because the owner asked to keep the questionnaire and to ask for separate consent where it's needed. A box that starts empty says "I'm 16 or older, and I agree to GrantEd using my answer to find disability support for me". The answer can't be sent without it, skipping needs none, and "Prefer not to say" takes it back. We keep no list of who agreed, because that would be a record of health data. Instead, the design shows it: the API refuses an answer that comes without the agreement, and the wording's history is in Git. Whether that's enough to "demonstrate" consent [G7(1)] is for a qualified person. Option A is still the safer one.
+
 **The other delicate questions.** None of these is on the special-category list by itself, so they need care, not explicit consent:
 
 - **"Do you identify as female?"** (17 of 133 yearly records). Gender isn't on the list. For some people the answer could reveal more, which is a small risk that remains. Keep it optional and say why it's asked.
@@ -79,15 +82,16 @@ GrantEd rightly doesn't ask about ethnicity, religion or refugee status, althoug
 - **What GrantEd does.** One line under the questions, a "Prefer not to say" button, and a draft in `privacy.md`. The site has no privacy page.
 - **What the draft still lacks:** the owner's name and contact, and what the host records (both left blank), the lawful bases, the legitimate interest, AWS as a recipient, transfers, most of the rights, and the notice about other people's data (finding 9).
 - **To do.** Publish a privacy page, linked from the footer and from the question page. The controller is the owner in person, because they decide what is asked and why [G4(7)]. **Owner:** a name and a contact address.
+- **Now:** written and implemented at `/privacy`, and linked from the footer and from a privacy step before the first question. Gaps are marked, and a test stops anything from being published while they're there.
 
 #### 3. No impact assessment
 
-- **Law, if** a high risk is likely [G35(1)]. The Irish regulator (DPC) lists cases where one is mandatory once a first screening shows that. One is using "profiling or algorithmic means or special category data as an element to determine access to services" [D1]. GrantEd guides and doesn't decide access, so it may fall outside that. But it combines algorithmic matching, private data and possibly people under 18.
-- **Regulator.** The DPC calls it good practice whenever it isn't clear.
+- **Law, if** a high risk is likely [G35(1)]. The Irish regulator (DPC) lists cases where one is mandatory once a first screening shows that. One is using "profiling or algorithmic means or special category data as an element to determine access to services" [D1]. GrantEd guides and doesn't decide access, so it may fall outside that. But the DPC also says, as a rule of thumb, that processing which meets two of its factors "will require a DPIA" [D1]. GrantEd appears to meet three: evaluating people's economic situation, financial and health data, and users who may be vulnerable. **So we treat it as required.**
 - **To do.** Write one before launch with the DPC's template [D2]. It must cover the processing, its necessity, the risks and the measures [G35(7)], and one uncomfortable question: **could the rules run in the browser, so that no answer is ever sent?** They could. We chose the server so that there's one tested engine and no second copy of the rules. The assessment has to defend that choice or change it.
-- If a high risk remains that can't be reduced, the regulator must be consulted before starting [G36(1)]. We don't expect that, above all without the disability question.
+- If a high risk remains that can't be reduced, the regulator must be consulted before starting [G36(1)]. We don't expect that.
+- **Now:** written, in `impact-assessment.md`. It's a draft until the owner accepts it.
 
-#### 4. A representative in the UK is probably required
+#### 4. A representative in the UK is probably required (only for a launch in Northern Ireland)
 
 - **Law, if** the exception doesn't apply. A controller outside the UK that serves people there must appoint a representative in the UK, in writing [UK27(1)]. The exception needs all three: occasional processing, no special category data on a large scale, and a risk being unlikely [UK27(2)(a)].
 - **Our reading.** GrantEd fails the first. The EDPB says processing is occasional only if it isn't regular and falls outside the normal activity [E2], and the ICO refers to the same test [I1]. Matching students is GrantEd's whole activity. Dropping the disability question helps with the other two parts and not with this one.
@@ -95,7 +99,7 @@ GrantEd rightly doesn't ask about ethnicity, religion or refugee status, althoug
 
 ### Medium: before launch
 
-#### 5. The UK data protection fee
+#### 5. The UK data protection fee (only for a launch in Northern Ireland)
 
 - **Law, if** UK GDPR applies. Controllers pay a yearly charge, unless everything they do is exempt [U1 reg. 2]. The smallest tier is £52 [U1 reg. 3]. None of the listed exemptions clearly fits a public eligibility tool. The non-profit one covers only members and people in regular contact.
 - **Regulator.** The ICO says that controllers abroad must pay if UK GDPR covers them, and that it decides case by case whether to pursue one [I2].
@@ -105,7 +109,8 @@ GrantEd rightly doesn't ask about ethnicity, religion or refugee status, althoug
 
 - **Law, if** UK GDPR applies. Since 19 June 2026, a controller must make it easy to complain to it directly, for example with a form that can be completed online, acknowledge a complaint within 30 days, and reply without undue delay [U2 s.164A].
 - **Law.** Requests about someone's data must be answered within a month [G12(3)]. GrantEd can't find anyone's answers, because none exist. The law allows for that: it need not collect more just to identify someone, but it should say so [G11].
-- **To do.** Give one contact route on the privacy page, say plainly that there's nothing to look up, and write a half-page procedure with the two time limits.
+- **To do.** Give one contact route on the privacy page, say plainly that there's nothing to look up, and write a half-page procedure.
+- **Now:** the procedure is in `privacy-procedures.md`, and the notice says it. The contact route waits for the owner's address. The UK's 30 days don't apply to a launch in the Republic.
 
 #### 7. "Your answers are never stored" could be untrue on the server
 
@@ -119,23 +124,23 @@ GrantEd rightly doesn't ask about ethnicity, religion or refugee status, althoug
 - **Law, if** UK GDPR applies: services that children are likely to use must take into account how best to protect and support them [UK25(1A)].
 - **Regulator.** The DPC's Fundamentals apply where a significant number of children really use a service, even if it wasn't made for them. They ask for a high level of protection for everyone unless ages are checked [D3]. The ICO's Children's Code has 15 standards. An older ICO page says it doesn't cover a service established only in the EEA [I3], and we couldn't confirm that this still holds.
 - **What GrantEd does.** Much of what they ask: no accounts, tracking, adverts, nudges or profiles, and plain words. Don't add an age gate, because it would mean collecting more.
-- **To do.** Write the notice so that a 15-year-old can follow it, and add a children's section to the impact assessment.
+- **Now:** the notice has a part for under-18s, the consent line says 16 or older, and the impact assessment covers children.
 - **No issue now:** the Irish offence of profiling children (s.30) has never been commenced, and it covers only companies [IE s.30].
 
 #### 9. Questions about other people
 
 - **Law.** Parents, partners and housemates have rights too, and must normally be told [G14]. An exception covers disproportionate effort, if the information is made public instead [G14(5)(b)].
 - **What GrantEd does.** At least seven questions concern other people, as a band, an amount, a count or a short choice. None asks for a name.
-- **To do.** Add to the notice: "Some questions are about your household. We never ask who they are, and we don't keep those answers either." This is why the notice has to be public.
+- **Now:** the notice has a part about other people in the household. It's public, so they can read it too.
 
 #### 10. The paperwork behind the promises
 
 | What | Status | GrantEd today | To do |
 | --- | --- | --- | --- |
-| Reason for a lawful basis | **Law** [G5(2), G6(1)(f)] | Not written | Record legitimate interests for the ordinary answers and for IP addresses, with the balancing test the DPC describes [D4]. A contract basis fits badly: there are no terms, and nobody signs up |
-| Record of processing | **Law** [G30] | Not written | The exception for small organisations is lost when processing isn't occasional [G30(5)]. One page is enough |
+| Reason for a lawful basis | **Law** [G5(2), G6(1)(f)] | Drafted in `impact-assessment.md` | The owner accepts it. A contract basis fits badly: there are no terms, and nobody signs up |
+| Record of processing | **Law** [G30] | Drafted in `privacy-procedures.md` | The exception for small organisations is lost when processing isn't occasional [G30(5)]. One page is enough |
 | Contract with AWS | **Law** [G28(3)] | No account yet | AWS says its data processing terms, with UK terms, apply automatically through its Service Terms [A1]. Save a copy when the account opens |
-| Breach plan | **Law** [G33, UK33] | Not written | Tell the DPC, and the ICO for UK students, within 72 hours unless a risk is unlikely. Tell students if the risk is high [G34]. Record every breach, reported or not [G33(5)] |
+| Breach plan | **Law** [G33] | Drafted in `privacy-procedures.md` | Tell the DPC within 72 hours unless a risk is unlikely. Tell students if the risk is high [G34]. Record every breach, reported or not [G33(5)] |
 
 With nothing stored, the realistic breach isn't a stolen database. It's **someone changing the website's code or getting into the server and reading answers as they arrive**. The plan should start there: take the site down, find out how long it lasted, and tell people through the site, because we can't email anyone.
 
@@ -179,8 +184,12 @@ With nothing stored, the realistic breach isn't a stolen database. It's **someon
 
 ## Checked, and no action found
 
-- **Cookies and trackers.** Storing or reading things on a device needs consent unless strictly necessary [IE9 reg. 5, U5 reg. 6]. GrantEd sets no cookies and uses no browser storage (tested in `assessment.test.tsx` and end to end). **No banner is needed, and adding one would mislead.** Any analytics, embedded video or outside font would reopen this.
-- **Automated decisions.** People have rights over decisions made only by a machine that have a legal or similarly significant effect [G22, UK22A–22D]. In the SCHUFA case, a score counted as a decision because a lender drew strongly on it [C3]. Nobody receives GrantEd's result except the student, and the provider decides afresh. So the rule doesn't appear to apply. **It would if a college ever used GrantEd's results.** Matching may still be "profiling" [G4(4)], so the notice should explain it.
+- **Cookies and trackers.** Storing or reading things on a device needs consent unless it's strictly necessary for a service the user asked for [IE9 reg. 5(3) to 5(5)]. The DPC applies that to browser storage too, whether or not it's personal data. GrantEd sets no cookies, and stores two things:
+  - **In the tab:** the answers so far, and that the privacy step was seen. We read this as strictly necessary: it starts after the student presses the button, and it ends with the tab. The DPC describes the exemption in narrow words, so this is our reading and not a certainty.
+  - **On the device, for 30 days:** only after the student chooses it, with its purpose and length beside the button. That's consent, so no exemption is needed.
+
+  **No banner is needed, and adding one would mislead.** Any analytics, embedded video or outside font would reopen this.
+- **Automated decisions.** People have rights over decisions made only by a machine that have a legal or similarly significant effect [G22, UK22A–22D]. In the SCHUFA case, a score counted as a decision because a lender drew strongly on it [C3]. Nobody receives GrantEd's result except the student, and the provider decides afresh. So the rule doesn't appear to apply. **It would if a college ever used GrantEd's results.** Matching may still be "profiling" [G4(4)], so the notice explains it.
 - **The engine isn't an AI system.** The AI Act leaves out rules "defined solely by natural persons" [AI recital 12]. Claude helped to write the rules, so this isn't beyond argument, but the engine itself infers nothing: the same answers always give the same result.
 - **Data protection officer.** Not required: not a public body, and no large-scale monitoring or special category data [G37(1)]. "Large scale" has no fixed number, so check again if GrantEd grows.
 - **Digital Services Act.** It covers services that carry or host other people's content [DSA3(g)]. GrantEd has none.
@@ -192,46 +201,37 @@ With nothing stored, the realistic breach isn't a stolen database. It's **someon
 - **AWS** is planned in Dublin. AWS says it keeps content in the region the customer chooses [A1]. Its parent is American, so a remote chance of access from the US remains. That's covered by standard contract clauses in AWS's terms, and by the EU–US Data Privacy Framework [DPF] if AWS is certified, which we didn't confirm. An appeal against the framework (C‑703/25 P) was still open in October 2026, according to commentary.
 - **Northern Ireland and back.** The Commission has extended its decision that UK law protects data well enough until December 2031 [EC1].
 - **GitHub** holds code, research and images. No student's answer goes there.
-- **The owner's email provider** will receive whatever students write. Name it in the notice.
+- **The owner's email provider** will receive whatever students write. Name it in the notice. **A free Gmail account needs thought:** Google [says](https://support.google.com/policies/answer/9130371) that it doesn't offer a data processing agreement for free Gmail, and isn't a data processor for it (read as a search result). So Google would handle those messages under its own terms, and not only on our instructions. We didn't find a rule that forbids it, but it makes [G28] harder to show. Google Workspace, which costs money, comes with such an agreement. Asking people not to send personal details lowers the risk either way.
 
 ## How long things are kept
 
 | Data | Limit |
 | --- | --- |
-| Answers | Not kept, once finding 7 is fixed |
+| Answers | Not kept by us. On the student's own device: with the tab, or 30 days if they ask |
 | IP addresses | Seconds, in memory. Plus whatever AWS keeps (finding 19) |
 | Messages from students | **To decide.** Suggested: delete 12 months after the last reply, and at once if someone sends documents or medical details |
 | Breach and complaint records | **To decide.** Suggested: 3 years, without names where possible |
 
 The two suggestions are ours. The law asks for a justified limit and gives no number [G5(1)(e)].
 
-## Decisions for the owner
+## What happens next
 
-1. **The disability question:** stop asking it (recommended), or keep it with a consent step.
-2. **Who's responsible:** the name and contact address to publish. A new mailbox only for GrantEd is best. No home address for now (finding 17).
-3. **Northern Ireland:** is there a trusted adult living in the UK who would be the representative, and is the £52 fee acceptable? If neither is settled, the careful choice is to open to the Republic first. That changes v1.0's scope, so it's the owner's decision.
+`launch-checklist.md` lists what's left, who does it, and what blocks the launch. The owner's three decisions from this review ended like this:
 
-## What Claude does next, in order
-
-| | Task | Findings | Needs the owner |
-| --- | --- | --- | --- |
-| Done | Stop swap and crash dumps for the containers that see answers, and test it | 7 | No |
-| Done | Say that an AI wrote and checked the summaries | 11 | No |
-| Done | Publish the packages' licences with the site | 15 | No |
-| 1 | Write the impact assessment, balancing test, record of processing, breach plan and complaints procedure | 3, 6, 8, 10 | To read and accept, as the person responsible |
-| 2 | Remove the disability question, or add the consent step | 1 | Decision 1 |
-| 3 | Build the privacy page, with the household line, the mistake and accessibility contact, and "what GrantEd isn't" | 2, 6, 9, 12, 13, 21 | Decision 2 |
-| 4 | Check the live server: logs, swap, HTTPS, AWS's terms | 7, 10, 19 | The AWS account |
+1. **The disability question:** kept, with consent of its own.
+2. **Who's responsible:** still open. A name, and a mailbox only for GrantEd. No home address for now (finding 17).
+3. **Northern Ireland:** later. The first launch is in the Republic only.
 
 ## What needs a qualified person
 
 The public texts don't settle these. A solicitor or data protection adviser would need to:
 
-1. Say whether the UK representative duty applies, and whether an unpaid individual can hold the role (finding 4).
+1. Confirm that UK law doesn't reach a site that no longer aims at Northern Ireland, though it can be opened there.
 2. Confirm legitimate interests as the basis for private but ordinary answers, when the rules could run in the browser (findings 3 and 10).
-3. Approve the consent wording, if the disability question stays (finding 1).
+3. Approve the consent wording, and say whether consent can be shown without keeping a record of it (finding 1).
 4. Say whether the owner is a "trader" or a "service provider", personally liable for wrong guidance, and which address must be published (findings 13 and 17).
-5. Say whether the AI Act and Children's Code duties reach a one-person project (findings 8 and 11).
+5. Say whether the AI Act's duties reach a one-person project (finding 11).
+6. Before a launch in Northern Ireland: the representative, the fee and the ICO's Children's Code (findings 4, 5 and 8).
 
 **Data protection officer:** not required in our reading. An independent read of the finished impact assessment would still be worth more than this document, because Claude wrote much of what it's assessing.
 
