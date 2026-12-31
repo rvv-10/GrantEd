@@ -16,8 +16,8 @@ GrantEd/
 │   ├── database.md                # tables, keys, constraints (Day 5)
 │   ├── fields.md                  # profile field registry, human-readable (Day 5)
 │   ├── eligibility-engine.md      # logic, rule format, results (Day 6)
-│   ├── privacy.md                 # draft notice, risks and open legal questions
-│   ├── privacy-brief.md           # the legal questions, ready to send to someone qualified
+│   ├── compliance.md              # legal and privacy assessment, with sources
+│   ├── privacy.md                 # draft notice and risks
 │   ├── security-and-privacy.md    # the Day 34 checklist, with the evidence
 │   ├── interview.md               # the questions to be ready for, with short answers (Day 39)
 │   └── deployment.md              # the AWS plan, then the runbook (Week 4)
