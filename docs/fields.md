@@ -32,7 +32,7 @@ The API uses the same list in `backend/app/profile/fields.py`, and a test fails 
 | `receives_state_housing_support` | boolean | `true`, `false` | Is your rent supported by HAP, Rent Supplement or the Rental Accommodation Scheme? | RTC student, RTC parent, SAA |
 | `course_on_revenue_approved_list` | boolean | `true`, `false` | Is your course on Revenue's approved list for tuition fee relief? | RTC student, RTC parent, TFR student, TFR parent |
 | `age_at_start_of_first_course_tax_year` | integer | 0 to 120 | How old were you on 1 January of the year you first started an approved course? | RTC parent |
-| `student_has_income_tax_liability` | boolean | `true`, `false` | Will you pay any Income Tax in Ireland for this tax year? | RTC student, TFR student |
+| `student_has_income_tax_liability` | boolean | `true`, `false` | Did you, or will you, pay any Income Tax in Ireland for 2026? | RTC student, TFR student |
 | `parent_has_income_tax_liability` | boolean | `true`, `false` | Does the parent who pays your rent or fees pay Income Tax in Ireland? | RTC parent, TFR parent |
 | `dependent_children` | integer | 0 to 20 | How many dependent children are in your household? | SF, SM, 1916, TA, SPF, SPM |
 | `other_household_students` | integer | 0 to 20 | How many other people in your household are in full-time college or further education (or an approved part-time course) this year? | SF, SM, 1916, TA, SPF, SPM |
@@ -46,8 +46,8 @@ The API uses the same list in `backend/app/profile/fields.py`, and a test fails 
 | `highest_qualification` | enum | `none_from_college`, `below_degree`, `ordinary_degree`, `honours_degree`, `postgraduate` | What's the highest college or university qualification you already have? | SCL, TFR student, TFR parent, TFL, TFLF, NM, TA, UV |
 | `course_length_years` | integer | 0 to 10 | How many years does your course last? Round down, so 18 months is 1 | SM, TFR student, TFR parent, SAF, 1916, FSD, SPF, SPM, SAA, MU |
 | `receives_btea_or_vtos` | boolean | `true`, `false` | Do you get the Back to Education Allowance (BTEA) or a VTOS payment? | SM, SPM |
-| `student_tuition_fees_eur` | money | `EUR` | How much do you pay yourself in tuition fees and student contribution this tax year? Leave out levies and anything a grant, scholarship or employer paid, and count at most €7,000 a course | TFR student |
-| `parent_tuition_fees_eur` | money | `EUR` | How much does your parent pay in tuition fees and student contributions this tax year, for you and any other students? Leave out levies and anything a grant, scholarship or employer paid, and count at most €7,000 a course | TFR parent |
+| `student_tuition_fees_eur` | money | `EUR` | How much of your tuition fees and student contribution did you pay yourself in 2026? Leave out levies and anything a grant, scholarship or employer paid, and count at most €7,000 a course | TFR student |
+| `parent_tuition_fees_eur` | money | `EUR` | How much did your parent pay in tuition fees and student contributions in 2026, for you and any other students? Leave out levies and anything a grant, scholarship or employer paid, and count at most €7,000 a course | TFR parent |
 | `age_at_course_start` | integer | 0 to 120 | How old were you on the first day of your course's first academic year? | NM |
 | `household_income_gbp` | money | `GBP` | What was your household's total income before tax in the 2024-25 tax year? Count your parents' income too, unless Student Finance NI classes you as an independent student. Then count your partner's. Schemes for 2026/27 look at 2024-25 | NM, QB |
 | `has_disability_affecting_study` | boolean | `true`, `false` | Do you have a disability, long-term health condition, mental-health condition or learning difficulty that affects your studies? You can skip this | DSA, FSD, MU, TCD, NUI |

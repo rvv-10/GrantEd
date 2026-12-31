@@ -32,9 +32,9 @@ export const FRESHER: [question: RegExp, answer: string][] = [
   [/Back to Education/, 'No'],
   [/UK funding body/, 'No'],
   [/^Who pays your rent/, 'Nobody'],
-  [/^Will you pay any Income Tax/, 'No'],
+  [/pay any Income Tax in Ireland for/, 'No'],
   [/^Does the parent who pays/, 'Yes'],
-  [/^How much does your parent pay/, 'Less than'],
+  [/^How much did your parent pay/, 'Less than'],
 ]
 
 /** Each page's main heading, which on the assessment is the question. */

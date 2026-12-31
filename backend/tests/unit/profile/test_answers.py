@@ -134,3 +134,17 @@ def test_a_question_names_the_year_that_the_newest_records_look_at() -> None:
     tax_year = f"{start - 2}-{start - 2001}"
     assert f" in the {tax_year} tax year? " in FIELDS["household_income_gbp"].question
     assert FIELDS["household_income_gbp"].question.endswith(f"{this_year} {tax_year}")
+
+
+def test_a_question_about_tax_names_the_year_that_the_records_are_for() -> None:
+    """From 1 January, "this tax year" means another year, but the records are the same."""
+    versions = (DOCUMENT.parents[1] / "research" / "schemes").glob("*/2???.yaml")
+    year = max(
+        path.stem
+        for path in versions
+        if "verification_status: verified" in path.read_text(encoding="utf-8")
+    )
+    names = ("student_has_income_tax_liability", "student_tuition_fees_eur")
+    for name in (*names, "parent_tuition_fees_eur"):
+        assert year in FIELDS[name].question.partition("?")[0], name
+    assert not [name for name, field in FIELDS.items() if "this tax year" in (field.question or "")]
