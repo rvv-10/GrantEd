@@ -1,14 +1,7 @@
 import { Link, NavLink } from 'react-router'
 import { useProgress } from '../features/assessment/AssessmentProvider'
 import styles from './Layout.module.css'
-
-export function Logo() {
-  return (
-    <Link to="/" className={styles.logo} aria-label="GrantEd">
-      Grant<span>Ed</span>
-    </Link>
-  )
-}
+import { Logo } from './Logo'
 
 /** On the home page it sits on the photo: Layout.module.css looks for `data-hero`. */
 export function Header() {
