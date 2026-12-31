@@ -30,7 +30,7 @@ Unattended-Upgrade::Automatic-Reboot "true";
 Unattended-Upgrade::Automatic-Reboot-Time "04:10";
 CONF
 
-# The database password is made here and never leaves the server. Only root can read this file.
+# The database passwords are made here and never leave the server. Only root can read this file.
 if [[ ! -f /etc/granted.conf ]]; then
   (
     umask 077
@@ -40,6 +40,7 @@ GRANTED_PREVIEW_VERIFIED=true
 GRANTED_SITE_ADDRESS=$domain
 GRANTED_BACKUP_BUCKET=$bucket
 GRANTED_DB_PASSWORD=$(openssl rand -hex 24)
+GRANTED_DB_READER_PASSWORD=$(openssl rand -hex 24)
 CONF
   )
 fi

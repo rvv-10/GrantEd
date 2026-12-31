@@ -92,6 +92,7 @@ The deployment days wait for the owner, so these came forward.
 - [x] Days 31–32 (29 Dec): the read-only admin page: which records need attention, every record's status, and the official pages that changed
 - [x] Day 34 (29 Dec): the security and privacy checklist (`docs/security-and-privacy.md`), and a draft privacy notice (`docs/privacy.md`). What waits for the hosting or the owner is listed in both
 - [x] A second security review, with Cloudflare's security skill (31 Dec), and its five problems fixed
+- [x] The API's own database user, which can only read (31 Dec)
 
 ## Week 6 (1 – 7 Feb, started early on 29 Dec): testing, documentation and release
 
@@ -193,6 +194,13 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-31 (a database user that can only read)
+- **Built** (implemented, and tested on real containers, not on AWS): the API now signs in to PostgreSQL as a user that can read the tables and nothing else. Only the step that loads the research has the owner's password
+- **Why it matters:** the owner that the PostgreSQL image makes can do anything, even run programs. Read-only transactions stopped our own mistakes, but not someone who had broken into the API
+- **Checked:** nine kinds of change are refused, every request still works, and a backup, a restore and an undone update all keep the new user working. CI tries a delete from inside the API's container
+- **Decided:** no new service or package. The password is scrambled before it's sent, so PostgreSQL can't write it in a log
+- **Learned:** why two locks that fail in different ways are better than one strong one
 
 ### 2026-12-31 (security review, and its five fixes)
 - **Owner said:** use the security skill for a read-only review, then fix all five problems it found

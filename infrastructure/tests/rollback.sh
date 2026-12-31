@@ -22,6 +22,7 @@ GRANTED_ENVIRONMENT=staging
 GRANTED_PREVIEW_VERIFIED=true
 GRANTED_SITE_ADDRESS=localhost
 GRANTED_DB_PASSWORD=made-up-for-this-test
+GRANTED_DB_READER_PASSWORD=also-made-up
 CONF
 git config --global user.name test
 git config --global user.email test@example.com

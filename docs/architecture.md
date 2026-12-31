@@ -29,7 +29,7 @@ Browser (React) → Caddy (HTTPS) → FastAPI → eligibility engine
                                   PostgreSQL (all merged versions; public routes return published only)
 ```
 
-Answers stay in the browser and in the request. The API never stores them (ADR 0001). Its database transactions are read-only, so PostgreSQL itself refuses a write, and no answer is ever part of a query.
+Answers stay in the browser and in the request. The API never stores them (ADR 0001). Its database transactions are read-only, so PostgreSQL itself refuses a write, and in the containers the API signs in as a user that can only read. No answer is ever part of a query.
 
 While developing, `GRANTED_PREVIEW_VERIFIED=true` also shows verified records that aren't published yet, marked `published: false`. In production, the app refuses to start with it on.
 
@@ -112,6 +112,7 @@ Caddy asks for a password for the page and its data. It stays locked until someo
 | `web` | Caddy: the built website, and `/api` passed to the API. The only one a browser can reach |
 
 - **Caddy limits what can go wrong at the edge.** It refuses a request over 64 KB, lets the browser load only GrantEd's own files (a Content Security Policy), and keeps no access log. If a request fails, it logs the failure without the request, because that holds an IP address.
+- **The API never has the owner's database password.** Only `load` does. It makes a second user that can read the tables and nothing else (`scripts/make_reader.py`), so a stranger who got into the API couldn't change or delete a record.
 - **A stranger who got into the API or Caddy container couldn't change its files.** Both are read-only, with almost no system privileges, and the API doesn't run as root.
 - **No Redis container,** although the blueprint lists one (ADR 0003).
 
