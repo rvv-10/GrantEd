@@ -13,8 +13,8 @@
 
 | # | What | Why | Blocks |
 | --- | --- | --- | --- |
-| 1 | **The name to publish** as responsible for GrantEd. Don't publish a home address without advice first (finding 17 in `compliance.md`) | Law: GDPR Article 13(1)(a) | Yes |
-| 2 | **A contact address,** in a mailbox only for GrantEd, with two-step sign-in. Decide between free Gmail and a paid mailbox with a data processing agreement | Law: Articles 13(1)(a) and 28 | Yes |
+| 1 | **How a student finds out who's responsible.** The owner doesn't want their name on the site. The options are under finding 2 in `compliance.md`. No home address without advice (finding 17) | Law: GDPR Article 13(1)(a) | Yes |
+| 2 | **The mailbox:** done, on free Gmail. Still to do: turn on two-step sign-in, and set the sender's name to "GrantEd", because replies show the name on the account | Good practice, Article 32 | Should |
 | 3 | **Read the privacy notice and the impact assessment,** and accept or change them. That includes keeping the disability question with consent, and 12 months for messages | Law: Articles 5(2) and 35 | Yes |
 | 4 | **The AWS account and domain name,** about an hour (`deployment.md`, "Setting it up") | Nothing can be checked for real without it | Yes |
 | 5 | **One GitHub setting:** Settings, Branches, "Do not allow bypassing the above settings". It was still off today | Good practice, Article 32 | Should |
@@ -33,12 +33,12 @@
 | 🟡 | Impact assessment | Law: Article 35, on the DPC's rule of thumb | Draft | Owner accepts. **Blocks** |
 | ✅ | Cookies and browser storage | Law: S.I. 336 of 2011, reg. 5 | No cookies or trackers. Answers are in the tab only, until it closes | |
 | ✅ | Analytics | | None, so no consent is needed | Adding any needs a new look first |
-| 🟡 | Requests from people about their data | Law: Articles 12 and 15 to 22 | Procedure drafted | Needs the contact address. **Blocks** |
+| 🟡 | Requests from people about their data | Law: Articles 12 and 15 to 22 | Procedure drafted, and the address is on the site | Owner accepts the procedure. **Blocks** |
 | 🟡 | How long things are kept, and deletion | Law: Article 5(1)(e) | Answers done and tested | Owner confirms messages |
 | 🟡 | Breach plan | Law: Articles 33 and 34 | Drafted | Owner reads it |
-| 🟡 | Record of processing | Law: Article 30 | Drafted | Name and mail provider |
+| 🟡 | Record of processing | Law: Article 30 | Drafted | The owner keeps a copy with their own name on it, outside this public repository |
 | 🔴 | Contract with AWS | Law: Article 28 | No account yet | Save its terms on the first day. **Blocks** |
-| 🔴 | Contract with the mail provider | Law: Article 28, if it acts for us | Not chosen | Row 2 |
+| 🔴 | Contract with the mail provider | Law: Article 28, if it acts for us | Gmail. Google says that it doesn't act for us on a free account, so there's no contract to sign. The notice says that it uses its own policy | Advice is worth having |
 | ✅ | Privacy by design | Law: Article 25 | Nothing stored on the server, income as a range, questions asked only if they matter | |
 | 🟡 | Users under 18 | Regulator: DPC Fundamentals | Same protection for all, and a part of the notice for them | Ask a tester who's new to college |
 | ✅ | Data protection officer | Law: Article 37 | Not required, in our reading | Look again if GrantEd grows |
@@ -70,8 +70,8 @@
 | ✅ | Accuracy | 121 schemes for the Republic, each read twice against official pages by an AI assistant | No person has checked them. A sample by the owner would help |
 | ✅ | Sources and "last checked" dates | On every scheme | |
 | ✅ | Noticing when an official page changes | Every day, with a GitHub issue. 28 of the first 122 pages refused automatic visits | Fresh copies of four pages in launch week |
-| 🔴 | Reporting a mistake | No address yet | A link on every scheme's page, as soon as there is one. **Blocks** |
-| 🟡 | Accessibility | Automated checks on every page, keyboard, one screen reader | A real phone and NVDA. A line on how to ask for help |
+| ✅ | Reporting a mistake | An address on every scheme's page and in How it works. Tested | Someone has to read the mailbox |
+| 🟡 | Accessibility | Automated checks on every page, keyboard, one screen reader | A real phone and NVDA |
 | ✅ | Errors and lost connections | Clear messages. Nothing typed is lost. Tested | |
 | 🟡 | Three browser engines | Tested on every change to the website | iPhone |
 | 🔴 | Deployment | Scripts tested on containers. Nothing on AWS | Row 4, then Days 23 to 28. **Blocks** |

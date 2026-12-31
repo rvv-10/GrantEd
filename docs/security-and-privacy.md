@@ -56,6 +56,6 @@ While a request is answered, the answers are in the server's memory. That's stil
 | See that the browser rule "always use HTTPS" (HSTS) is really sent. Caddy adds it over HTTPS, checked by hand on a local copy | Claude | With the domain name |
 | Check what the host itself logs, such as IP addresses, and put it in the privacy notice | Claude | With the hosting |
 | Try the checks above again on the live site | Claude | Day 28 |
-| Fill the gaps in the privacy notice | Owner: a name, a contact address and approval | Before launch |
+| Fill the gaps in the privacy notice | Owner: how to find out who's responsible, how long messages are kept, and approval | Before launch |
 | Stop administrators skipping the required checks | Owner, in GitHub's settings | Now |
 | Everything else, legal and practical | See `launch-checklist.md` | Before launch |

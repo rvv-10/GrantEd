@@ -140,11 +140,11 @@ Likelihood is remote, possible or probable. Harm is minimal, significant or seve
 
 | Action | For risk | Who | When |
 | --- | --- | --- | --- |
-| Name the controller and a contact address in the notice | 6, 8, 9 | Owner | Before launch |
-| Choose the mail provider and how long messages are kept | 11 | Owner | Before launch |
+| Say in the notice how to find out who the controller is. The contact address is done | 6, 8, 9 | Owner | Before launch |
+| Decide how long messages are kept. The provider is Gmail | 11 | Owner | Before launch |
 | Stop administrators skipping GitHub's checks | 1 | Owner | Now |
 | Two-step sign-in on GitHub, AWS, the domain and the mailbox | 1, 11 | Owner | As each is opened |
-| "Report a mistake" on every scheme's page | 4, 5 | Claude, once there's an address | Before launch |
+| "Report a mistake" on every scheme's page | 4, 5 | Claude | Done, 31 Dec |
 | Check the real server: logs, swap, HTTPS, limits | 1, 2, 10 | Claude | Day 28 |
 | Save AWS's data processing terms, and note its records of visits | 10 | Owner opens the account, Claude reads | Day 23 |
 | Test with five students, and add what they say to part 3 | 4, 5, 8 | Owner | Before launch |

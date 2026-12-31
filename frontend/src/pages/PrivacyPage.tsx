@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
+import { Contact } from '../components/Contact'
 import { Outside } from '../components/Outside'
 import { PageHeading } from '../components/PageHeading'
 import { Sheet } from '../components/Sheet'
 import { Keeping } from '../features/assessment/Keeping'
-import { CONTROLLER, NOTICE_DATE } from '../notice'
+import { NOTICE_DATE } from '../notice'
 import { date } from '../words'
 import styles from './PrivacyPage.module.css'
 
@@ -30,9 +31,12 @@ export function PrivacyPage() {
 
         <Part title="Who’s responsible">
           <p>
-            GrantEd is a student project, run by one person in the Republic of Ireland:{' '}
-            {CONTROLLER.name ?? <Missing>name to be added before launch</Missing>}. In data
-            protection law, they’re the controller. You can reach them at <Contact />.
+            GrantEd is a student project, run by one person in the Republic of Ireland. In data
+            protection law, they’re the controller. They’ve chosen not to put their name on this
+            site. <Missing>how you can find out who they are, to be settled before launch</Missing>
+          </p>
+          <p>
+            You can reach them at <Contact />.
           </p>
           <p>GrantEd isn’t part of any college, SUSI, Revenue or the Government.</p>
         </Part>
@@ -107,8 +111,9 @@ export function PrivacyPage() {
             Commission’s standard clauses. <Missing>to be checked once the server exists</Missing>
           </p>
           <p>
-            <strong>Our email provider</strong> holds the messages you send us.{' '}
-            <Missing>provider to be added before launch</Missing>
+            <strong>Google</strong> holds the messages you send us, because our mailbox is on Gmail.
+            It handles them under its own privacy policy too, and that can be outside the European
+            Economic Area. We never put your answers in an email.
           </p>
           <p>
             Nobody else gets anything from us. Links to other sites take you away from GrantEd, and
@@ -202,9 +207,4 @@ function Use({ what, why, basis, time }: UseProps) {
 /** Something only the owner or the live server can settle. A test keeps the site unpublished. */
 function Missing({ children }: { children: ReactNode }) {
   return <mark className={styles.missing}>[{children}]</mark>
-}
-
-function Contact() {
-  if (!CONTROLLER.email) return <Missing>email address to be added before launch</Missing>
-  return <a href={`mailto:${CONTROLLER.email}`}>{CONTROLLER.email}</a>
 }

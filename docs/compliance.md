@@ -11,7 +11,7 @@ GrantEd isn't online yet, so every statement about it comes from the code and fr
 | Problem found | Now |
 | --- | --- |
 | The disability question had no lawful condition (finding 1) | It asks for explicit consent, and the API refuses the answer without it. Tested |
-| No privacy notice, and nobody named (finding 2) | The notice is written and on the site. **The owner's name and contact address are missing** |
+| No privacy notice, and nobody named (finding 2) | The notice is written and on the site. The contact address is there. **How a student finds out who's responsible is still open** (finding 2) |
 | No impact assessment (finding 3) | Written, in draft. **The owner has to read and accept it** |
 | "Never stored" wasn't proven for the planned server (finding 7) | Fixed in the server's files. **Still to be checked on a real server** |
 
@@ -35,7 +35,7 @@ GrantEd isn't online yet, so every statement about it comes from the code and fr
 | Answers: income band, citizenship, age, welfare, housing, course, college, disability, gender | Browser tab → Caddy → API → reply. Sent after every question, and again with the results | While each request is answered. On the student's own device: in the tab until it's closed (ADR 0013). Never disability | `frontend/src/features/assessment/`, `keeping.test.tsx`, `test_evaluate_endpoint.py`, `test_questions_endpoint.py` |
 | Answers about other people: household income and welfare, parents' tax and fees, number of dependants, whether the landlord is a relative | Same | Same | `backend/app/profile/fields.py` |
 | IP address | Caddy, to reply and to count requests | In memory, for windows of 5 or 10 seconds. No access log, and it's removed from error logs | `infrastructure/caddy/Caddyfile` |
-| Emails to a contact address | None yet. The owner's mail provider, once an address is published | Not decided | None |
+| Emails to the contact address | Google, because the mailbox is on Gmail | Not decided | `frontend/src/notice.ts` |
 
 No name, email, PPS number, bank detail or document is asked for. No answer goes to an AI model, an analytics service or any other company, except the company that runs the server.
 
@@ -82,6 +82,12 @@ GrantEd rightly doesn't ask about ethnicity, religion or refugee status, althoug
 - **What GrantEd does.** One line under the questions, a "Prefer not to say" button, and a draft in `privacy.md`. The site has no privacy page.
 - **What the draft still lacks:** the owner's name and contact, and what the host records (both left blank), the lawful bases, the legitimate interest, AWS as a recipient, transfers, most of the rights, and the notice about other people's data (finding 9).
 - **To do.** Publish a privacy page, linked from the footer and from the question page. The controller is the owner in person, because they decide what is asked and why [G4(7)]. **Owner:** a name and a contact address.
+- **The owner's name (31 Dec).** The owner doesn't want it on the site. We found no rule that accepts only a project name and an email address, and none that names the exact words a person must use:
+  - The GDPR and the DPC's list both ask for the controller's "identity **and** contact details" [G13], so an address alone covers half. EU regulators' guidance says that it should allow "easy identification of the controller" (read as a search result).
+  - **Offering the name to anyone who asks** is better than silence. It's still not what the text says, so the risk would be the owner's to accept.
+  - **Registering GrantEd as a business name** gives away more. The owner's name and "usual residence" go on a file that "any person may" inspect ([Registration of Business Names Act 1963](https://www.irishstatutebook.ie/eli/1963/act/30/enacted/en/print.html), ss. 4(1)(e) and 16(1)).
+  - **A company** would be the controller, and its name would be the one on the site. It has costs and yearly filings, and we didn't look into it further.
+  - **The name in the privacy notice only,** and nowhere else, is the option that clearly meets the text.
 - **Now:** written and implemented at `/privacy`, and linked from the footer and from a privacy step before the first question. Gaps are marked, and a test stops anything from being published while they're there.
 
 #### 3. No impact assessment
@@ -200,7 +206,7 @@ With nothing stored, the realistic breach isn't a stolen database. It's **someon
 - **AWS** is planned in Dublin. AWS says it keeps content in the region the customer chooses [A1]. Its parent is American, so a remote chance of access from the US remains. That's covered by standard contract clauses in AWS's terms, and by the EU–US Data Privacy Framework [DPF] if AWS is certified, which we didn't confirm. An appeal against the framework (C‑703/25 P) was still open in October 2026, according to commentary.
 - **Northern Ireland and back.** The Commission has extended its decision that UK law protects data well enough until December 2031 [EC1].
 - **GitHub** holds code, research and images. No student's answer goes there.
-- **The owner's email provider** will receive whatever students write. Name it in the notice. **A free Gmail account needs thought:** Google [says](https://support.google.com/policies/answer/9130371) that it doesn't offer a data processing agreement for free Gmail, and isn't a data processor for it (read as a search result). So Google would handle those messages under its own terms, and not only on our instructions. We didn't find a rule that forbids it, but it makes [G28] harder to show. Google Workspace, which costs money, comes with such an agreement. Asking people not to send personal details lowers the risk either way.
+- **Gmail** will receive whatever students write. The owner chose it on 31 December, and the notice says so. **A free account has a cost:** Google [says](https://support.google.com/policies/answer/9130371) that it doesn't offer a data processing agreement for free Gmail, and isn't a data processor for it (read as a search result). So Google would handle those messages under its own terms, and not only on our instructions. We didn't find a rule that forbids it, but it makes [G28] harder to show. Google Workspace, which costs money, comes with such an agreement. Asking people not to send personal details lowers the risk either way.
 
 ## How long things are kept
 
@@ -218,7 +224,7 @@ The two suggestions are ours. The law asks for a justified limit and gives no nu
 `launch-checklist.md` lists what's left, who does it, and what blocks the launch. The owner's three decisions from this review ended like this:
 
 1. **The disability question:** kept, with consent of its own.
-2. **Who's responsible:** still open. A name, and a mailbox only for GrantEd. No home address for now (finding 17).
+2. **Who's responsible:** half settled. There's a mailbox only for GrantEd. The owner doesn't want their name on the site, so what to say instead is open (finding 2).
 3. **Northern Ireland:** later. The first launch is in the Republic only.
 
 ## What needs a qualified person

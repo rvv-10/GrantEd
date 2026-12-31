@@ -8,13 +8,13 @@ GDPR Article 30 asks for this. Update it when something changes.
 
 | | Answers | Disability | Visits | Messages |
 | --- | --- | --- | --- | --- |
-| **Controller** | *Owner's name and contact address* | Same | Same | Same |
+| **Controller** | The person who runs GrantEd, at contact.grantedsupport@gmail.com. *They keep a copy with their name, because this file is public* | Same | Same | Same |
 | **Purpose** | Choose the next question, and show schemes that may fit | Find support for disabled students | Send the site and stop abuse | Reply, fix mistakes, handle rights |
 | **Whose data** | Students and their households | Students | Visitors | People who write to us |
 | **What data** | Course, home, age, citizenship, family, income range, welfare, housing, tax, fees, gender | Yes or no | IP address | Email address and what they write |
 | **Lawful basis** | Article 6(1)(f) | Articles 6(1)(a) and 9(2)(a) | Article 6(1)(f) | Article 6(1)(f), or 6(1)(c) for rights |
-| **Who receives it** | AWS, as our processor | Same | Same | *The mail provider* |
-| **Outside the EEA** | Not planned. AWS's terms cover any access from elsewhere | Same | Same | *Depends on the mail provider* |
+| **Who receives it** | AWS, as our processor | Same | Same | Google, for Gmail |
+| **Outside the EEA** | Not planned. AWS's terms cover any access from elsewhere | Same | Same | Possible, under Google's own terms |
 | **Deleted by us** | When the request is answered | Same | After 5 or 10 seconds. *AWS's own records: to check* | *Suggested: 12 months after the last reply* |
 | **On the student's device** | Until the tab closes | Never saved | Nothing | Nothing |
 | **Protection** | HTTPS, nothing stored or logged, read-only containers, no use of the disk | Same, and refused without consent | Never logged by us | *A mailbox with two-step sign-in* |
