@@ -6,6 +6,21 @@ Each answer says what was decided, why, and where to look. Say it in your own wo
 
 Students in Ireland can get grants, tax credits and hardship funds, but the rules are spread over dozens of official sites. GrantEd asks a few questions, then shows which schemes may fit, why, and the official words behind each rule. It has 132 schemes on record in the Republic and Northern Ireland, and shows one only after every official page behind it has been read twice. Python, FastAPI, PostgreSQL and React, as one app.
 
+## A 5-minute demo
+
+Start it before the call (`docker compose up --build`, then http://localhost:8080) and do one full run, so nothing is slow. If it won't start, use the pictures in the README.
+
+| Minute | Show | Say |
+| --- | --- | --- |
+| 0 | The home page | The problem: the money is there, but the rules are on dozens of sites |
+| 1 | "Find my support". Trinity, undergraduate, full-time, law | "Still possible" falls with each answer. The engine picks each question, so nobody writes "if they rent, ask about the landlord" |
+| 2 | Choose "Not sure" once, then "See results so far" | Not sure is UNKNOWN, never a yes. That's three-valued logic |
+| 3 | Open the Law Students' fund, then one requirement | Every line has its official quote and source. No AI decides anything |
+| 4 | `research/schemes/sch-roi-rtc/2026.yaml`, then a test in `test_example_students.py` | A rule is data, and made-up students prove it |
+| 5 | Reload the page: the answers are back. Then close the tab | They live in the tab only. The server never stores them |
+
+It says "Preview", because no scheme is published yet. Say so: publishing is a decision a person makes.
+
 ## The engine
 
 **How does it decide?** Each scheme's rules are a tree of conditions, stored as data. A plain Python function walks the tree and gives TRUE, FALSE or UNKNOWN, with a reason for every condition. The same answers always give the same result. → `docs/eligibility-engine.md`
@@ -47,6 +62,7 @@ Students in Ireland can get grants, tax credits and hardship funds, but the rule
 - **The site that locked itself up.** With many requests at once, every worker thread waited for a database connection, and the requests holding the connections waited for a thread. Nobody got an answer for 30 seconds. I expected slowness and only found this by testing the whole chain with a second visitor. Now each request gives its connection back before it needs another thread.
 - **The honest "no".** Four rules gave a firm no that the official pages didn't support. They now say "ask the provider".
 - **The clean check that wasn't.** An automated accessibility check found nothing. A real screen reader then found that a mistake on a form was never read out.
+- **The rule nobody could follow.** We'd written that a mistake in a published record is corrected in a new file, and a check made sure of it. Following one record from start to finish showed that the new file wasn't allowed either. Each half was tested, and the whole wasn't.
 - **The check that could be fooled.** The guard on published records searched for text, so writing `"published"` in quotes got past it. Now it reads the file properly.
 
 ## How would it scale?

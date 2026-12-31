@@ -108,6 +108,8 @@ The deployment days wait for the owner, so these came forward.
 - [x] Day 39 (29 Dec): documentation: an architecture diagram, the API's addresses, and interview questions with short answers. Deployment steps are written as they're done
 - [x] Day 37, in part (31 Dec): the end-to-end tests also run in Firefox and in the engine Safari uses. A real phone and more screen readers are still to do
 
+- [x] Day 41, in part (31 Dec): screenshots in the README, a 5-minute demo and the sheet for testing with five students (`docs/student-test.md`). The demo on the live site waits for the hosting
+
 ## Before launch: more colleges and schemes (owner's plan, 29 Dec)
 
 The owner asked for DCU, TU Dublin and Maynooth funding in v1.0, then approved a plan that starts with this research. Trinity joined it later the same day. Design and security come after it. Claude read the go-ahead as covering three more national schemes that the plan offered: SUSI's postgraduate grant, the accommodation fund for Traveller, Roma and care-experienced students, and Uversity.
@@ -206,6 +208,12 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-31 (Day 41, showing the project)
+- **Written:** `docs/student-test.md`, everything needed to test with five students: what to say, five made-up students, what each should find, and what to watch for. Nobody has been tested with yet
+- **Checked:** each card was played in a real browser, using only what's on it. Every expected scheme was there
+- **Added:** three pictures in the README, and a 5-minute demo in `docs/interview.md`
+- **Learned:** why testers should play a made-up student: it protects them, and we know what they should have found
 
 ### 2026-12-31 (Day 35, the integration review)
 - **Tested:** a made-up change to an official page, all the way through: the daily check, the admin page, a correction, publishing it, archiving the old file, and a new year. It's now a test that runs on every PR. Nothing real was published

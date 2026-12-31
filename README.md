@@ -4,6 +4,12 @@ More than grants. Student financial support discovery and eligibility guidance f
 
 Students in the Republic of Ireland can get grants, tax credits, hardship funds and scholarships, but the rules are spread across dozens of official sites. GrantEd asks a few short questions, then shows which schemes may fit, **why**, and the official source behind each rule. It's free, needs no account, and never makes an official decision. Northern Ireland is researched and built too, but it opens later ([ADR 0011](docs/decisions/0011-republic-of-ireland-first.md)).
 
+![The home page: "See what support fits you, and what to do next."](docs/images/home.jpg)
+
+| One question at a time, chosen by the rules | Every requirement opens to the official words behind it |
+| --- | --- |
+| ![A question about what the student studies, beside a count of the schemes that are still possible](docs/images/question.jpg) | ![A scheme's page, with a requirement opened to show its quote and source](docs/images/scheme.jpg) |
+
 ## Status
 
 In development. Planned end of v1.0: 14 February 2027.
@@ -132,6 +138,7 @@ export GRANTED_TEST_DATABASE_URL=$GRANTED_DATABASE_URL
 - [Architecture](docs/architecture.md) and [decisions](docs/decisions/README.md)
 - [Eligibility engine](docs/eligibility-engine.md), [database](docs/database.md) and [question fields](docs/fields.md)
 - [Security and privacy](docs/security-and-privacy.md), with the evidence for each claim, a [legal and privacy assessment](docs/compliance.md), and a [launch checklist](docs/launch-checklist.md)
-- [Interview questions](docs/interview.md), with short answers
+- [Interview questions](docs/interview.md), with short answers and a 5-minute demo
+- [How to test with students](docs/student-test.md)
 - [Research data and its rules](research/README.md)
 - [Repository structure](docs/repository-structure.md)

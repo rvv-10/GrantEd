@@ -19,7 +19,7 @@
 | 4 | **The AWS account and domain name,** about an hour (`deployment.md`, "Setting it up") | Nothing can be checked for real without it | Yes |
 | 5 | **One GitHub setting:** Settings, Branches, "Do not allow bypassing the above settings". It was still off today | Good practice, Article 32 | Should |
 | 6 | **Decide on qualified advice.** The six questions are at the end of `compliance.md` | We can't settle them | Owner's call |
-| 7 | **Five students try it,** with made-up answers. Also a real phone, and NVDA on Windows | Regulator, and it finds real problems | Should |
+| 7 | **Five students try it,** with made-up answers. Also a real phone, and NVDA on Windows. Everything to say and look for is in `student-test.md` | Regulator, and it finds real problems | Should |
 | 8 | **The go-ahead to publish and open** | Only the owner can give it (ADR 0006) | Yes |
 
 ## Privacy and legal
