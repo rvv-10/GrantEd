@@ -142,3 +142,13 @@ export GRANTED_TEST_DATABASE_URL=$GRANTED_DATABASE_URL
 - [How to test with students](docs/student-test.md)
 - [Research data and its rules](research/README.md)
 - [Repository structure](docs/repository-structure.md)
+
+## Licence
+
+GrantEd's code, documents and research records are under the [MIT licence](LICENSE): use, change and share them, as long as the licence text stays with them. They come with no warranty. The rules, amounts and dates change every year, so check a copy against the official pages before anyone relies on it.
+
+The licence covers only what was made for GrantEd. It doesn't cover:
+
+- **Quotes from official pages** in `research/`, which belong to the bodies that published them
+- **GrantEd's name and logo.** Please give your version its own
+- **Other people's work,** which keeps its own licence: the [photos](frontend/src/assets/photos/README.md) (CC0), the Geologica font (SIL Open Font License) and the packages

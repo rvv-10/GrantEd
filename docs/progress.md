@@ -208,6 +208,18 @@ _None right now. The owner's 25 Dec decision to hand verification to Claude is A
 
 ## Session log
 
+### 2026-12-31 (a licence)
+- **Owner asked for:** the right licence for GrantEd, chosen by Claude
+- **Decided:** MIT. It's short, widely known, and lets anyone read, run and reuse the code. None of our packages' licences stands in the way
+- **Not chosen:**
+  - No licence: the code is public, but nobody would be allowed to reuse it
+  - AGPL: anyone who ran a changed copy online would have to share their code. That's a good fit for protecting a service, but it puts people off a portfolio project
+  - Apache 2.0: it adds terms on patents, which GrantEd doesn't need
+- **Left out of it:** quotes from official pages, GrantEd's name and logo, and other people's photos, font and packages. The README says so
+- **Decided:** the copyright line says "The GrantEd authors", because the owner doesn't want their name on the website. Claude kept it out of this file too
+- **To know:** a later version can have another licence, but copies already made under MIT keep it
+- **Learned:** why public code isn't the same as open source
+
 ### 2026-12-31 (a portfolio piece first)
 - **Owner decided:** "keep it as a portfolio piece behind a password for now" (ADR 0014). Opening to students comes after v1.0, if they choose to
 - **Changed:** documents only. The server's setup already locks the whole site and shows the verified schemes as a preview (tested on containers, not on AWS)
