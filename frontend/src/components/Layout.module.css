@@ -29,21 +29,19 @@
 
 .logo {
   display: inline-flex;
-  gap: 0.08em;
   align-items: center;
   justify-self: start;
-  padding: 0.5rem 0;
-  font-size: 1.4rem;
-  font-weight: 650;
-  letter-spacing: -0.045em;
-  text-decoration: none;
+  min-height: 3.25rem; /* more than the logo itself, so it's easy to tap */
+  color: #0b3d4b;
 }
 
-.logo span {
-  padding: 0.03em 0.24em 0.07em 0.22em;
-  border-radius: 0.4em 0.4em 0.4em 0.1em;
-  background: linear-gradient(180deg, #d3f765, #beea40);
-  color: var(--lime-text);
+.logo svg {
+  height: 1.55rem;
+  fill: currentcolor;
+}
+
+.logo .piece {
+  fill: var(--lime);
 }
 
 .nav {
@@ -244,6 +242,18 @@
   }
 }
 
+/* A small phone has no room for the name once "Results" is in the menu. */
+@media (max-width: 26rem) {
+  .header:has(.nav a:nth-child(3)) .logo {
+    min-width: 3rem;
+  }
+
+  .header:has(.nav a:nth-child(3)) .logo svg {
+    width: 1.55rem;
+    height: 1.55rem;
+  }
+}
+
 @media (max-width: 23rem) {
   .nav {
     padding: 3px;
@@ -255,7 +265,11 @@
   }
 
   .logo {
-    font-size: 1.25rem;
+    min-height: 3rem;
+  }
+
+  .logo svg {
+    height: 1.4rem;
   }
 }
 

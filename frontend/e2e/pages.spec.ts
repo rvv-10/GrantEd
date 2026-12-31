@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { expectItFits, title } from './steps.ts'
+import { answer, expectItFits, FRESHER, start, title, withoutMotion } from './steps.ts'
 
 const PAGES = [
   '/',
@@ -43,4 +43,37 @@ test('the funding year works with a mouse, a finger and a keyboard', async ({ pa
     .first()
     .click()
   await expect(title(page)).toHaveText(/1916/)
+})
+
+test('on a small phone, the logo and the menu share one line', async ({ page }) => {
+  await withoutMotion(page)
+  await start(page)
+  await answer(page, FRESHER)
+  await page.getByRole('button', { name: 'See results so far' }).click()
+  await expect(page).toHaveTitle('Your results so far | GrantEd') // the menu is at its longest now
+  const logo = page.getByRole('banner').getByRole('link', { name: 'GrantEd' })
+  const menu = page.getByRole('banner').getByRole('navigation')
+  const expectOneLine = async () => {
+    for (const width of [320, 360, 375, 390, 416, 417, 768]) {
+      await page.setViewportSize({ width, height: 740 })
+      const [left, right] = [(await logo.boundingBox())!, (await menu.boundingBox())!]
+      expect(left.x + left.width, `${width} wide`).toBeLessThan(right.x)
+      expect(right.y, `${width} wide`).toBeLessThan(left.y + left.height)
+    }
+  }
+  await expectOneLine()
+  await logo.click()
+  await expect(title(page)).toHaveText(/^See what support/)
+  await expectOneLine()
+})
+
+test('the icons for tabs and home screens are really there', async ({ page }) => {
+  await page.goto('/')
+  const icons = page.locator('link[rel="icon"], link[rel="apple-touch-icon"]')
+  await expect(icons).toHaveCount(2)
+  for (const icon of await icons.all()) {
+    // A missing file is answered with the home page, so "200" alone would prove nothing.
+    const reply = await page.request.get((await icon.getAttribute('href'))!)
+    expect(reply.headers()['content-type']).toMatch(/^image\//)
+  }
 })

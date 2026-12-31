@@ -151,6 +151,7 @@ A read-only audit looked at the site as a real student would. The owner answered
   - [x] The questions (30 Dec)
   - [x] The list of schemes, and a scheme's page (30 Dec)
   - [x] The results, and a scheme's page after the questions (30 Dec)
+- [x] A new logo, "The fit", chosen by the owner from four concepts (31 Dec): in the header, the footer, the browser tab and a phone's home screen
 
 ## Status by component
 
@@ -204,6 +205,13 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-31 (the logo)
+- **Owner decided:** "The fit", one of four concepts on [a private canvas](https://claude.ai/artifact/UbjeiQzadWXxvbFysRF3Fb). It's the cut-away corner of the site's panels, drawn as a G, with one lime piece that fits it
+- **Built** (implemented, tested, and compared with the old site at seven widths): the logo in the header and footer, the tab icon, and an icon for a phone's home screen, which didn't exist before. Nothing else on the pages moved
+- **Found on the way:** the new logo is wider, so on a small phone it pushed the menu onto a second line once "Results" was in it. There, the header now shows the symbol alone. A test measures it
+- **Not done:** nobody has searched for a similar trademark. That's worth doing before launch
+- **Learned:** why a logo needs a version without the name
 
 ### 2026-12-31 (two made-up students, start to finish)
 - **Done:** two made-up students went through the whole site in a real browser: an engineering undergraduate at TU Dublin on a phone, and a part-time postgraduate at Maynooth on a laptop. No errors, and nothing broken on the pages

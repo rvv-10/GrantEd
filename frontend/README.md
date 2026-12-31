@@ -79,6 +79,7 @@ The owner approved it as a prototype on 30 Dec 2026, called "Panels in Ice, refi
 
 - **Everything is a panel.** `panels.css` has four surfaces: `frost` (white), `pane` (see-through), `glacier` (pale blue) and `petrol` (dark). A surface sets the colours for whatever is on it, so a button or a link never has to ask where it is.
 - **Cut corners** are drawn by `Notched`. It measures what sits in the corner and clips the panel around it with one path from `notch.ts`. CSS can't cut a rounded corner out of a photo in every browser yet.
+- **The logo is "The fit",** chosen by the owner on 31 Dec 2026: a frame shaped like a G, and the one piece that fits it. `Logo.tsx` draws it, and takes its colour from where it sits. `public/` holds the tab icon and the one for a phone's home screen. On a small phone, the header drops the name once "Results" is in the menu. The letters are outlines of Geologica, whose licence allows that.
 - **Nothing on the home page is typed in by hand.** Amounts, dates and "open now" come from the API, so they can't disagree with a scheme's page. The only fixed parts are the six situations, a few short names for the calendar, and one quote, which a test looks for in the research.
 - **The calendar never claims more than the record.** With no published opening day, a bar fades in, never lights up and isn't counted as open. It leaves out awards that only one college gives: those are in All schemes.
 - **The calendar's line, label and slider** are placed from the same two numbers, so they can't drift apart.

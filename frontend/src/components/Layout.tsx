@@ -11,8 +11,9 @@ import { AssessmentProvider } from '../features/assessment/AssessmentProvider'
 import { FiltersProvider } from '../features/schemes/FiltersProvider'
 import { SavedProvider } from '../features/schemes/SavedProvider'
 import { Edges } from './Edges'
-import { Header, Logo } from './Header'
+import { Header } from './Header'
 import styles from './Layout.module.css'
+import { Logo } from './Logo'
 
 /** The header, footer and loading message around every page. */
 export function Layout() {
