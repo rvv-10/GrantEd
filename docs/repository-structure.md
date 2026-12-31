@@ -23,6 +23,8 @@ GrantEd/
 │   ├── privacy-procedures.md      # record of processing, requests, retention, breaches (draft)
 │   ├── security-and-privacy.md    # the Day 34 checklist, with the evidence
 │   ├── interview.md               # the questions to be ready for, with short answers (Day 39)
+│   ├── student-test.md            # how to test with five students, and what they should find
+│   ├── images/                    # the pictures in the README
 │   └── deployment.md              # the AWS plan, then the runbook (Week 4)
 ├── research/
 │   ├── README.md                  # rules for research data (now)
