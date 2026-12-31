@@ -117,6 +117,10 @@
   transition: transform 700ms var(--ease-out);
 }
 
+.address {
+  overflow-wrap: anywhere; /* it's long for a small phone */
+}
+
 .muted {
   color: var(--muted);
 }

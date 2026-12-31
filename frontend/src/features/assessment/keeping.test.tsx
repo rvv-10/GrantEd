@@ -1,6 +1,7 @@
 /** The privacy step, the health question, and what this tab keeps (ADR 0013). */
 import { cleanup, screen, waitFor } from '@testing-library/react'
 import { beforeEach, expect, test, vi } from 'vitest'
+import { EMAIL } from '../../notice'
 import type { Answers, Assessment, NextQuestions, Question } from '../../services/api'
 import { heading, network, open, seeNotice } from '../../testing'
 
@@ -258,4 +259,5 @@ test('the privacy notice is on every page, and answers can be deleted there', as
   await user.click(click('Delete my answers'))
   expect(inBrowser()).not.toContain('is_first_year')
   screen.getByRole('link', { name: /^Data Protection Commission/ })
+  expect(screen.getAllByRole('link', { name: EMAIL }).length).toBeGreaterThan(0)
 })

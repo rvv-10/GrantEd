@@ -3,6 +3,7 @@ import { screen, within } from '@testing-library/react'
 import { expect, test, vi } from 'vitest'
 import type { ListedScheme, Requirement, SchemeDetail, Version } from '../../services/api'
 import { heading, network, open } from '../../testing'
+import { EMAIL } from '../../notice'
 import type { Kind } from '../../kinds'
 import { NO_FILTERS, applyFilters, matchesSearch, place, type Filters } from './filters'
 
@@ -341,6 +342,10 @@ test('a scheme’s page has its rules, amounts, dates and sources', async () => 
   expect(apply.getAttribute('href')).toBe('https://example.org/apply')
   const related = screen.getByRole('link', { name: "Queen's Bursary" })
   expect(related.getAttribute('href')).toBe('/schemes/SCH-B')
+  const report = screen.getByRole('link', { name: EMAIL })
+  expect(report.getAttribute('href')).toBe(
+    `mailto:${EMAIL}?subject=Mistake%3A%20Cothrom%20na%20F%C3%A9inne%20Grant`,
+  )
 })
 
 test('rates that depend on the distance to college are one table', async () => {

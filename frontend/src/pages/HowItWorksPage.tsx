@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import { Contact } from '../components/Contact'
 import { Coverage } from '../components/Coverage'
 import { Icon, KindIcon } from '../components/Icon'
 import { Mark, type Outcome } from '../components/Mark'
@@ -95,6 +96,13 @@ export function HowItWorksPage() {
               <p>{text}</p>
             </Question>
           ))}
+          <Question title="Who do I tell if something’s wrong?">
+            <p>
+              Write to <Contact />. That could be a mistake about a scheme, or something on the site
+              that you can’t read, reach or use. We’re not a helpline, so for your own application,
+              ask your college or the provider.
+            </p>
+          </Question>
           <Question title="What’s in GrantEd so far?">
             <Coverage />
           </Question>

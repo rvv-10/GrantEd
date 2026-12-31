@@ -1,5 +1,6 @@
 import { Fragment, useId } from 'react'
 import { Link, useLoaderData, useLocation } from 'react-router'
+import { Contact } from '../../components/Contact'
 import { Icon, KindIcon } from '../../components/Icon'
 import { Island } from '../../components/Island'
 import { Notched } from '../../components/Notched'
@@ -77,6 +78,11 @@ export function SchemePage() {
           </div>
         </section>
       ))}
+      <p className={`muted ${styles.report}`}>
+        Something here wrong or out of date? Tell us at{' '}
+        <Contact about={`Mistake: ${scheme.name}`} />, and we’ll check it. Please leave out anything
+        private.
+      </p>
     </article>
   )
 }

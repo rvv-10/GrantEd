@@ -96,7 +96,8 @@ The deployment days wait for the owner, so these came forward.
   - [x] Answers kept out of swap and crash dumps, "an AI wrote this" on the site, and the packages' licences (31 Dec)
   - [x] A privacy step, consent for the disability question, answers that survive a reload, and the privacy notice (31 Dec, ADRs 0012 and 0013)
   - [x] Drafts of the impact assessment, the procedures and the launch checklist (31 Dec). The owner hasn't accepted them yet
-  - [ ] The gaps in the notice, a way to report a mistake, and a check on the live server
+  - [x] A contact address in the notice, on every scheme's page and in How it works (31 Dec)
+  - [ ] The last gaps in the notice, and a check on the live server
 - [x] Day 35 (31 Dec): the integration review: one record followed from a changed page to what a student sees, five made-up students, and every link. Two problems found and fixed
 - [x] A second security review, with Cloudflare's security skill (31 Dec), and its five problems fixed
 - [x] The API's own database user, which can only read (31 Dec)
@@ -176,7 +177,8 @@ The only copy is `research/questions.yaml` (ADR 0005). One is open: Q-011, how m
 
 - **AWS account and free student domain (Days 23 and 25):** about an hour, in one sitting. The steps are in `docs/deployment.md`, under "Setting it up".
 - **Privacy, before launch** (`docs/launch-checklist.md` has the full list, in order):
-  - A name and a contact address for the privacy notice
+  - How a student can find out who's responsible. The owner doesn't want their name on the site, and the options are under finding 2 in `docs/compliance.md`
+  - Two-step sign-in on the GrantEd mailbox, and "GrantEd" as its sender's name
   - Read and accept the notice, the impact assessment and the procedures. They include keeping the disability question with consent, and 12 months for messages
   - Decide whether to ask a lawyer or data protection adviser
 - **One GitHub setting:** stop administrators skipping the checks (Settings, Branches, "Do not allow bypassing the above settings"). It was still off on 31 Dec. That day Claude merged PR 106 while it was behind `main`, because administrators may. The combination passed every check afterwards, and the merge script now refuses, but only the setting makes it impossible.
@@ -208,6 +210,13 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-31 (a way to reach us)
+- **Owner decided:** the address is contact.grantedsupport@gmail.com, and their own name shouldn't be on the site at all
+- **Built** (implemented, tested): the address is in the privacy notice, on every scheme's page for reporting a mistake, and in How it works. The notice says that Gmail holds the messages
+- **Still open:** the law asks for the controller's identity as well as an address. The notice says that the name was left out on purpose, and a marked gap still stops anything from being published
+- **Found:** registering a business name would make the owner's home address open to anyone, so it's the wrong fix
+- **Learned:** why "how to reach us" and "who we are" are two different duties
 
 ### 2026-12-31 (Day 41, showing the project)
 - **Written:** `docs/student-test.md`, everything needed to test with five students: what to say, five made-up students, what each should find, and what to watch for. Nobody has been tested with yet
