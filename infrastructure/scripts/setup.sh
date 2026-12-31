@@ -8,7 +8,8 @@ domain=$1 bucket=$2
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 export DEBIAN_FRONTEND=noninteractive
 
-# Spare memory on disk, for the moments when an update runs beside the site.
+# Spare memory on disk, for the moments when an update runs beside the site. The containers that see
+# students' answers may not use it (docker-compose.yml).
 if [[ ! -f /swapfile ]]; then
   fallocate --length 1G /swapfile
   chmod 600 /swapfile
@@ -16,6 +17,13 @@ if [[ ! -f /swapfile ]]; then
   echo '/swapfile none swap sw 0 0' >> /etc/fstab
   swapon /swapfile
 fi
+
+# Never save a copy of a crashed program's memory: it could hold an answer. Ubuntu's crash reporter
+# changes this setting when it starts and stops, so it's stopped first, for good.
+systemctl stop apport.service || true  # it may not be there
+systemctl mask apport.service
+echo 'kernel.core_pattern=|/bin/false' > /etc/sysctl.d/60-granted.conf
+sysctl --load=/etc/sysctl.d/60-granted.conf
 
 # A new server may still be installing its own updates, so wait for that instead of failing.
 until apt-get update; do sleep 10; done

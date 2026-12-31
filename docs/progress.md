@@ -92,7 +92,10 @@ The deployment days wait for the owner, so these came forward.
 - [x] Days 31–32 (29 Dec): the read-only admin page: which records need attention, every record's status, and the official pages that changed
 - [x] Day 34 (29 Dec): the security and privacy checklist (`docs/security-and-privacy.md`), and a draft privacy notice (`docs/privacy.md`). What waits for the hosting or the owner is listed in both
 - [x] A legal and privacy assessment from official sources (31 Dec): `docs/compliance.md`. It replaces the brief for a lawyer, which the owner decided not to send
-- [ ] The assessment's changes: 21 findings, seven tasks in order. None is done yet
+- [ ] The assessment's changes: 21 findings, seven tasks in order
+  - [x] Answers kept out of swap and crash dumps, "an AI wrote this" on the site, and the packages' licences (31 Dec)
+  - [ ] The impact assessment, balancing test, record of processing, breach plan and complaints procedure
+  - [ ] The disability question (the owner's decision), the privacy page (a name and address), and a check on the live server
 - [x] A second security review, with Cloudflare's security skill (31 Dec), and its five problems fixed
 - [x] The API's own database user, which can only read (31 Dec)
 - [x] Weekly security fixes for Python and Caddy as well as PostgreSQL (31 Dec)
@@ -200,6 +203,15 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-31 (three fixes from the assessment)
+- **Built** (implemented, tested on containers in CI, not on AWS):
+  - The two containers that see answers can't use swap, and the server saves no crash dumps. Each also has a memory limit, twice what it uses when busy
+  - Every scheme's page and How it works say that an AI assistant wrote the page, as well as checked it
+  - The site publishes its packages' licences at `/licences.md`, made by Vite on every build. No new package
+- **Limit:** crash dumps are turned off by the setup script, which was tried in an Ubuntu container and not on a real server
+- **Learned:** why "we don't write it to disk" has to include what the operating system does by itself
+- **Next task:** the impact assessment and the other documents
 
 ### 2026-12-31 (legal and privacy assessment)
 - **Owner decided:** no email to a lawyer or adviser. Instead, a full review from legislation and regulators' guidance, without contacting anyone

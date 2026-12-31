@@ -60,6 +60,12 @@ jobs:
           ! grep --quiet "$GRANTED_DB_PASSWORD" "$RUNNER_TEMP/env"
           ! docker compose exec -T api python -c 'import os, psycopg; psycopg.connect(os.environ["GRANTED_DATABASE_URL"].replace("+psycopg", "")).execute("DELETE FROM evidence")' 2> "$RUNNER_TEMP/refused"
           grep 'permission denied for table evidence' "$RUNNER_TEMP/refused"
+      - name: The containers that see answers can't write their memory to disk (ADR 0001)
+        run: |
+          for container in api web; do
+            test "$(docker compose exec -T "$container" cat /sys/fs/cgroup/memory.swap.max)" = 0
+            test "$(docker compose exec -T "$container" sh -c 'ulimit -c')" = 0
+          done
       - name: No log holds a visitor's address or an answer (ADR 0001)
         run: |
           curl --fail --silent --show-error --output /dev/null --json \
@@ -79,6 +85,10 @@ jobs:
           limited 'http://localhost:8080/api/v1/health?[1-450]'
           limited 'http://localhost:8080/?[1-900]'
           limited --parallel --json '{}' 'http://localhost:8080/api/v1/eligibility/questions?[1-150]'
+          docker stats --no-stream  # after all that, neither may have run out of its memory
+          for container in api web; do
+            test "$(docker inspect --format '{{.State.OOMKilled}} {{.RestartCount}}' "$(docker compose ps --quiet "$container")")" = 'false 0'
+          done
           docker compose logs --no-color web > "$RUNNER_TEMP/logs"
           grep --quiet 'rate limit exceeded' "$RUNNER_TEMP/logs"
           ! grep --extended-regexp '\b(172|10)\.[0-9]+\.[0-9]+\.[0-9]+|\b192\.168\.' "$RUNNER_TEMP/logs"

@@ -12,7 +12,7 @@ GrantEd isn't online yet, so every statement about it comes from the code and fr
 2. **The site has no privacy notice,** and nobody is named as responsible (finding 2).
 3. **No data protection impact assessment has been written** (finding 3).
 4. **Serving Northern Ireland brings UK duties:** probably a representative in the UK, a yearly fee, and a complaints process (findings 4 to 6).
-5. **"Your answers are never stored" isn't fully proven for the planned server,** which could write its memory to disk (finding 7).
+5. **"Your answers are never stored" isn't fully proven for the planned server,** which could write its memory to disk (finding 7). Fixed in the files on the same day, and still to be checked on a real server.
 
 Three things need the owner, listed under [Decisions for the owner](#decisions-for-the-owner). Claude can do the rest.
 
@@ -46,6 +46,8 @@ No name, email, PPS number, bank detail or document is asked for. No answer goes
 - **UK GDPR and the UK's Data Protection Act 2018:** yes, in our reading. A site that merely can be opened from the UK isn't enough. One that shows it means to serve people there is [UK3(2)(a), G recital 23]. GrantEd names Northern Ireland, asks for income in pounds and lists Student Finance NI. Being free makes no difference.
 
 ## Findings, most serious first
+
+The findings describe GrantEd as it was on 31 Dec. "Fixed" says what has changed since.
 
 ### High: settle before any real student uses it
 
@@ -109,7 +111,7 @@ GrantEd rightly doesn't ask about ethnicity, religion or refugee status, althoug
 
 - **Law.** What people are told must be accurate [G5(1)(a)], and security must fit the risk [G32].
 - **What we found.** `infrastructure/scripts/setup.sh` gives the server a 1 GB swap file. When memory runs short, Linux may write part of the API's or Caddy's memory to it, and an answer could be in there. A crash report could do the same. This was read in the code, not observed. The planned disk is encrypted, so the risk is small, but the promise is absolute.
-- **To do.** Stop the `api` and `web` containers from using swap, turn off crash dumps, and test both. Until then, "We don't keep your answers" is more accurate than "never stored".
+- **Fixed the same day** in the server's files: the two containers that see answers may not use swap, and crash dumps are off. CI checks both on running containers. **Still to do:** check it on the real server.
 
 #### 8. Students under 18
 
@@ -141,8 +143,8 @@ With nothing stored, the realistic breach isn't a stolen database. It's **someon
 
 - **Law, if** the duty covers GrantEd. Since 2 August 2026, anyone who publishes AI-generated text to inform the public on matters of public interest must say so. The exception needs human review and a person with editorial responsibility [AI Art. 50(4)]. The July 2026 changes to the AI Act left this part alone [AO].
 - **Our reading.** Guidance on public student funding could well be "public interest". The Act leaves out people using AI for purely personal, non-professional activity [AI Art. 2(10)], and it isn't clear that a public site qualifies. GrantEd can't count on the human-review exception, because Claude writes and verifies the records (ADR 0010).
-- **What GrantEd does.** It says that an AI assistant **checked** each scheme. It doesn't say that one **wrote** it.
-- **To do.** Say both, on every scheme's page and on How it works. It's one sentence, it's true, and it settles the question.
+- **What GrantEd does.** It said that an AI assistant **checked** each scheme, and not that one **wrote** it.
+- **Fixed the same day:** both are said now, on every scheme's page and on How it works.
 
 #### 12. Accessibility
 
@@ -167,7 +169,7 @@ With nothing stored, the realistic breach isn't a stolen database. It's **someon
 
 | # | Finding | Status | To do |
 | --- | --- | --- | --- |
-| 15 | The built website contains React and other MIT packages, and the Geologica font (SIL Open Font License), without their licence texts. The built files have none | **Law** (licence terms) | Publish a licences page or file with the build |
+| 15 | The built website contains React and other MIT packages, and the Geologica font (SIL Open Font License), without their licence texts. The built files have none | **Law** (licence terms) | Fixed the same day: every build publishes `/licences.md` |
 | 16 | The site reproduces about 1,870 short quotes. Irish law allows quotations with acknowledgement if they don't harm the owner [IE6 s.52(4)]. Repeatedly taking small parts of a database can add up to a substantial part [IE6 s.324(3)] | **Law, if** | Keep quotes short, always beside the page's title and link, as now. Never copy a whole page. UK law wasn't checked |
 | 17 | Ireland's electronic commerce rules make online service providers show a name, email and **geographic address** [IE7 reg. 7]. They cover services "normally provided for remuneration" | **Law, if** | A free, advert-free site has a good argument that they don't apply. The privacy law's name and contact are needed anyway. Ask before publishing a home address |
 | 18 | Some listed schemes are loans. A credit intermediary acts for payment, and "merely introducing" doesn't count [IE8 reg. 5] | No duty found while GrantEd earns nothing | Never take a commission or a referral fee without advice. UK credit broking rules weren't checked |
@@ -213,13 +215,13 @@ The two suggestions are ours. The law asks for a justified limit and gives no nu
 
 | | Task | Findings | Needs the owner |
 | --- | --- | --- | --- |
-| 1 | Stop swap and crash dumps for the containers that see answers, and test it | 7 | No |
-| 2 | Say that an AI wrote and checked the summaries | 11 | No |
-| 3 | Publish the packages' licences with the site | 15 | No |
-| 4 | Write the impact assessment, balancing test, record of processing, breach plan and complaints procedure | 3, 6, 8, 10 | To read and accept, as the person responsible |
-| 5 | Remove the disability question, or add the consent step | 1 | Decision 1 |
-| 6 | Build the privacy page, with the household line, the mistake and accessibility contact, and "what GrantEd isn't" | 2, 6, 9, 12, 13, 21 | Decision 2 |
-| 7 | Check the live server: logs, swap, HTTPS, AWS's terms | 7, 10, 19 | The AWS account |
+| Done | Stop swap and crash dumps for the containers that see answers, and test it | 7 | No |
+| Done | Say that an AI wrote and checked the summaries | 11 | No |
+| Done | Publish the packages' licences with the site | 15 | No |
+| 1 | Write the impact assessment, balancing test, record of processing, breach plan and complaints procedure | 3, 6, 8, 10 | To read and accept, as the person responsible |
+| 2 | Remove the disability question, or add the consent step | 1 | Decision 1 |
+| 3 | Build the privacy page, with the household line, the mistake and accessibility contact, and "what GrantEd isn't" | 2, 6, 9, 12, 13, 21 | Decision 2 |
+| 4 | Check the live server: logs, swap, HTTPS, AWS's terms | 7, 10, 19 | The AWS account |
 
 ## What needs a qualified person
 

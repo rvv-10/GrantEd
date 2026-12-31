@@ -164,7 +164,8 @@ function Sources({ scheme: { sources, official_url }, version }: YearProps) {
         <span>
           {sources.length} official {sources.length === 1 ? 'page' : 'pages'}
           <small>
-            An AI assistant (Claude) checked this against them on {date(version.verified_on)}
+            An AI assistant (Claude) wrote this from them, and checked it on{' '}
+            {date(version.verified_on)}
           </small>
         </span>
         <Icon sign="down" size={22} />

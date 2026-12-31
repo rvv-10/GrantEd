@@ -3,6 +3,8 @@ import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
   plugins: [react()],
+  // The packages we ship ask that their licences go with them.
+  build: { license: { fileName: 'licences.md' } },
   server: {
     // The site and the API share one address, here and in production (Caddy). So the browser never
     // makes a cross-site request, and the API needs no CORS settings.
