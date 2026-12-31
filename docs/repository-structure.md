@@ -53,7 +53,9 @@ GrantEd/
 ├── frontend/                      # the website (Day 15); layout in its README
 ├── infrastructure/
 │   ├── caddy/
-│   └── scripts/
+│   ├── scripts/                   # AWS, the server, updates, backup and restore
+│   ├── systemd/                   # what the server runs by itself, and when
+│   └── tests/                     # a bad update, made on purpose (CI)
 ├── docker-compose.yml             # the whole app in containers (Day 22)
 ├── .dockerignore                  # what may go into an image (Day 22)
 ├── .editorconfig

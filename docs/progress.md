@@ -111,6 +111,7 @@ The deployment days wait for the owner, so these came forward.
 - [x] Day 39 (29 Dec): documentation: an architecture diagram, the API's addresses, and interview questions with short answers. Deployment steps are written as they're done
 - [x] Day 37, in part (31 Dec): the end-to-end tests also run in Firefox and in the engine Safari uses. A real phone and more screen readers are still to do
 
+- [x] Day 40, in part (31 Dec): the release check, on a fresh copy of the repository. Nothing broken was found. The live site's own logs, backup and settings wait for the hosting
 - [x] Day 41, in part (31 Dec): screenshots in the README, a 5-minute demo and the sheet for testing with five students (`docs/student-test.md`). The demo on the live site waits for the hosting
 
 ## Before launch: more colleges and schemes (owner's plan, 29 Dec)
@@ -202,11 +203,27 @@ _None yet._
 
 - Rent Tax Credit 2027 can't be verified yet: its application method is `not_researched`, because Revenue's claim page covers 2026 only. Re-check in January. The amounts are law, but Revenue's amount page hadn't been updated on 23 Dec.
 
+- One run in Safari's engine failed on 31 Dec, because ticking the consent box on the disability question didn't take. The next three runs passed. It wasn't reproduced: in Chromium on a slowed-down phone, 14 quick taps all worked. The likeliest cause is that the page was still sliding in. Worth trying on a real iPhone.
+
 ## Decisions needing an ADR
 
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2026-12-31 (Day 40, the release check)
+- **Checked,** on a fresh copy from GitHub, set up from the README:
+  - It installs, and all 1,107 backend tests pass. The research is valid
+  - All 132 addresses on the site, in a real browser: no errors, dead links inside the site, missing pictures or code names in the text. Every outside link uses `https`
+  - A whole questionnaire on a phone size, with double taps, Back and Forward, and reloads. Nothing was lost or asked twice
+  - The API down, a slow reply, wrong addresses, a search with no matches, and no JavaScript. Each says something useful
+  - Every link between the documents
+- **Already checked by GitHub on every pull request:** the containers from nothing, a backup and a restore, a bad update that's undone, the request limits, the locked site, and logs without personal data
+- **Found and fixed:** the guide to the folders left out two of them
+- **Found, and left alone:** with one scheme to act on, the top panel of the results is mostly empty on a phone. That's the approved design, so it's the owner's choice
+- **Can't be checked yet:** anything on the real server, a real phone, and NVDA
+- **For the owner:** GitHub's page still has an old description and no topics. Claude can't change repository settings from here
+- **Learned:** why a release check starts from a fresh copy, and not from the folder that already works
 
 ### 2026-12-31 (a licence)
 - **Owner asked for:** the right licence for GrantEd, chosen by Claude
