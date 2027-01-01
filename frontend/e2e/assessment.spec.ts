@@ -12,6 +12,14 @@ import {
   withoutMotion,
 } from './steps.ts'
 
+// The college is INST-ROI-UCD, or "University College Dublin (UCD)". Not just "ucd": React Router
+// names each page visit with 8 random letters and digits, and those once had "ucd" in them.
+const ANSWERS = /[-(]ucd|irish|income/i
+
+// One after the other, so at most two questionnaires run at once, one for each screen size. More from
+// one address, and the site rightly refuses (nextAfter in steps.ts).
+test.describe.configure({ mode: 'default' })
+
 const ucd = (page: Page) => page.getByRole('button', { name: /UCD/ })
 
 test('a student answers every question and gets explained results', async ({ page }) => {
@@ -56,17 +64,20 @@ test('a student answers every question and gets explained results', async ({ pag
   for (const address of addresses) expect(address).toMatch(/^[^?#]+$/)
   const kept = await page.evaluate(() => [localStorage.length, document.cookie])
   expect(kept).toEqual([0, ''])
-  expect(await page.evaluate(() => JSON.stringify(history.state))).not.toMatch(/ucd|irish|income/i)
+  expect(await page.evaluate(() => JSON.stringify(history.state))).not.toMatch(ANSWERS)
   await page.getByRole('link', { name: 'My results' }).first().click()
   await expect(page).toHaveTitle('Your results | GrantEd')
   const inTab = await page.evaluate(() => JSON.stringify({ ...sessionStorage }))
   expect(inTab).toContain('study_level')
+  expect(inTab).toMatch(ANSWERS) // so finding none below means something
   expect(inTab).not.toMatch(/disability|health/)
   await page.reload() // the results are worked out again, without that answer
   await expect(page).toHaveTitle('Your results so far | GrantEd')
   await page.getByRole('button', { name: 'Delete my answers' }).click()
   await expect(title(page)).toHaveText('No results to show yet')
-  expect(await page.evaluate(() => JSON.stringify({ ...sessionStorage }))).not.toMatch(/ucd/i)
+  const left = await page.evaluate(() => ({ ...sessionStorage }))
+  expect(JSON.parse(left['granted.answers']).steps).toEqual([])
+  expect(JSON.stringify(left)).not.toMatch(ANSWERS)
 })
 
 test('answers last as long as the tab, and a new one starts again', async ({ page }) => {
