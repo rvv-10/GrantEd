@@ -12,6 +12,11 @@ from typing import Any, Literal
 
 from app.eligibility.rules import ORDER
 
+# The tax year that the questions ask about, and so the one that the results use. It's the last
+# whole year: a student knows what they paid in it, and it's claimed back in the year after. Move
+# it on when this year's fees have been paid, in the autumn.
+TAX_YEAR = "2026"
+
 
 @dataclass(frozen=True)
 class ProfileField:
@@ -110,7 +115,7 @@ _ALL = (
     ),
     yes_or_no(
         "student_has_income_tax_liability",
-        "Did you, or will you, pay any Income Tax in Ireland for 2026?",
+        f"Did you, or will you, pay any Income Tax in Ireland for {TAX_YEAR}?",
     ),
     yes_or_no(
         "parent_has_income_tax_liability",
@@ -179,11 +184,11 @@ _ALL = (
     ),
     money(
         "student_tuition_fees_eur",
-        "How much of your tuition fees and student contribution did you pay yourself in 2026? Leave out levies and anything a grant, scholarship or employer paid, and count at most €7,000 a course",
+        f"How much of your tuition fees and student contribution did you pay yourself in {TAX_YEAR}? Leave out levies and anything a grant, scholarship or employer paid, and count at most €7,000 a course",
     ),
     money(
         "parent_tuition_fees_eur",
-        "How much did your parent pay in tuition fees and student contributions in 2026, for you and any other students? Leave out levies and anything a grant, scholarship or employer paid, and count at most €7,000 a course",
+        f"How much did your parent pay in tuition fees and student contributions in {TAX_YEAR}, for you and any other students? Leave out levies and anything a grant, scholarship or employer paid, and count at most €7,000 a course",
     ),
     number(
         "age_at_course_start",

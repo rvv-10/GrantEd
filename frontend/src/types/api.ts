@@ -571,7 +571,7 @@ export interface components {
             repayable: boolean | null;
             /**
              * Years
-             * @description Newest first
+             * @description The year the questions ask about comes first
              */
             years: string[];
             /**
@@ -1036,7 +1036,7 @@ export interface components {
             repayable: boolean | null;
             /**
              * Years
-             * @description Newest first
+             * @description The year the questions ask about comes first
              */
             years: string[];
             /**
@@ -1051,7 +1051,7 @@ export interface components {
             relationships: components["schemas"]["Relationship"][];
             /**
              * Versions
-             * @description Newest first
+             * @description The year the questions ask about comes first
              */
             versions: components["schemas"]["Version"][];
             /** Sources */

@@ -8,7 +8,13 @@ from sqlalchemy.orm import Session
 
 from app.core import coverage
 from app.core.memory import recall
-from app.core.vocabulary import Category, Jurisdiction, MissingReason, PublicationStatus
+from app.core.vocabulary import (
+    Category,
+    Jurisdiction,
+    MissingReason,
+    PublicationStatus,
+    YearBasis,
+)
 from app.eligibility.evaluate import Explanation, Profile, evaluate
 from app.eligibility.rules import (
     AllNode,
@@ -23,7 +29,7 @@ from app.eligibility.rules import Requirement as RuleRequirement
 from app.eligibility.truth import Truth
 from app.institutions import repository as institutions
 from app.institutions.service import college_facts
-from app.profile.fields import FIELDS
+from app.profile.fields import FIELDS, TAX_YEAR
 from app.schemes import repository
 from app.schemes.models import (
     AmountSchedule,
@@ -49,6 +55,15 @@ from app.schemes.schemas import (
 from app.sources import repository as sources
 from app.sources.models import Evidence, Source
 from app.sources.schemas import CheckedSource, Fact, SourceLink
+
+
+def is_asked_about(scheme: Scheme, version: SchemeVersion) -> bool:
+    """False for another tax year's record: answers about one year don't fit another's rules."""
+    return scheme.year_basis != YearBasis.TAX_YEAR or version.year == TAX_YEAR
+
+
+def _asked_about_first(scheme: Scheme, versions: Iterable[SchemeVersion]) -> list[SchemeVersion]:
+    return sorted(versions, key=lambda version: not is_asked_about(scheme, version))
 
 
 def list_schemes(
@@ -93,7 +108,7 @@ def _find_schemes(session: Session, today: date, *, preview: bool) -> list[Liste
     }
     listed = []
     for scheme, group in groupby(rows, key=lambda row: row[0]):
-        versions = [version for _, version in group]
+        versions = _asked_about_first(scheme, (version for _, version in group))
         own = {version.id for version in versions}
         trees = [tree for version_id, tree in rules if version_id in own]
         listed.append(
@@ -147,7 +162,7 @@ def get_scheme(
 def _find_scheme(session: Session, scheme_id: str, today: date, *, preview: bool) -> SchemeDetail:
     rows = repository.list_versions(session, include_verified=preview, scheme_id=scheme_id)
     scheme = rows[0][0]
-    versions = [version for _, version in rows]
+    versions = _asked_about_first(scheme, (version for _, version in rows))
     ids = [version.id for version in versions]
 
     evidence = sources.list_evidence(session, scheme_id, ids)

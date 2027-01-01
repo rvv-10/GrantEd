@@ -9,7 +9,7 @@ import styles from './Scheme.module.css'
 type Props = { scheme: SchemeDetail; version: Version }
 
 /** Everything that isn't needed at first: all the dates, then the official words for each fact. */
-export function Details({ scheme: { relationships }, version }: Props) {
+export function Details({ scheme: { relationships, versions }, version }: Props) {
   const { windows, facts } = version
   const notes = [version.closes_rule, version.apply_early_note]
   // The words behind each requirement are with that requirement.
@@ -32,6 +32,10 @@ export function Details({ scheme: { relationships }, version }: Props) {
             ))}
             {notes.map((note) => note && <p key={note}>{note}</p>)}
           </Item>
+          {/* The main year's is under "Next steps". Another year can have its own way to apply. */}
+          {version.year !== versions[0].year && version.application_method && (
+            <Item title="How to apply">{version.application_method}</Item>
+          )}
           {version.late_applications && (
             <Item title="Applying late">{version.late_applications}</Item>
           )}
