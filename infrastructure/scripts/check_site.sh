@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Looks at the site from outside, as a visitor without the password. It prints what's wrong, in
-# Markdown, and nothing if all is well. GitHub runs it every half hour (.github/workflows/uptime.yml).
+# Markdown, and nothing if all is well. GitHub runs it (.github/workflows/uptime.yml).
 #
 #   check_site.sh https://the-site.example
 set -euo pipefail

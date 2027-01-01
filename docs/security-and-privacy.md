@@ -53,7 +53,6 @@ While a request is answered, the answers are in the server's memory. That's stil
 | What | Who | When |
 | --- | --- | --- |
 | See that the request limit counts each visitor separately on the real server | Claude | Day 27 |
-| See that the browser rule "always use HTTPS" (HSTS) is really sent. Caddy adds it over HTTPS, checked by hand on a local copy | Claude | With the domain name |
 | Check what the host itself logs, such as IP addresses, and put it in the privacy notice | Claude | With the hosting |
 | Try the checks above again on the live site | Claude | Day 28 |
 | Fill the gaps in the privacy notice | Owner: how to find out who's responsible, how long messages are kept, and approval | Before launch |

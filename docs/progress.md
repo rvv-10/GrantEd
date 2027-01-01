@@ -113,6 +113,7 @@ The deployment days wait for the owner, so these came forward.
 
 - [x] Day 40, in part (31 Dec): the release check, on a fresh copy of the repository. Nothing broken was found. The live site's own logs, backup and settings wait for the hosting
 - [x] Day 41, in part (31 Dec): screenshots in the README, a 5-minute demo and the sheet for testing with five students (`docs/student-test.md`). The demo on the live site waits for the hosting
+- [x] Day 42, in part (1 Jan): weak spots, next steps and lessons (`docs/next-version.md`). The release waits for Days 26 to 28
 
 ## Before launch: more colleges and schemes (owner's plan, 29 Dec)
 
@@ -198,7 +199,8 @@ _None yet._
 ## Technical debt
 
 - With 130 records verified, the reply with the results is about 240 KB for a Trinity student, or 29 KB compressed (30 Dec). With no answers at all it's 486 KB, or 69 KB. Asking what a student studies barely changed it, because a scheme that doesn't match is sent too, with the reason.
-- CI's end-to-end tests take about 9 minutes and stop at 15. Most of that is opening every scheme's page, so it grows with each new record (30 Dec).
+- CI's end-to-end job takes about 7 minutes and stops at 15 (1 Jan). Much of that is opening every scheme's page, so it grows with each new record.
+- GitHub starts timed jobs about 8 hours late, so the uptime check can't promise to notice an outage quickly (1 Jan).
 - The website has been tested with one screen reader, Orca on Linux. NVDA, VoiceOver, TalkBack and a real phone are still to do before launch (Week 6).
 
 - Rent Tax Credit 2027 can't be verified yet: its application method is `not_researched`, because Revenue's claim page covers 2026 only. Re-check in January. The amounts are law, but Revenue's amount page hadn't been updated on 23 Dec.
@@ -210,6 +212,14 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2027-01-01 (GitHub's late timetable, and the end-of-plan notes)
+- **Found:** GitHub starts our timed jobs late. The daily page check is asked for at 04:41 UTC, and started between 12:16 and 13:12 on its first three days. The uptime check hadn't started by itself once in its first 90 minutes. It works when started by hand: a dead address opened [an issue](https://github.com/rvv-10/GrantEd/issues/121), and the real one closed it
+- **Fixed before it mattered:** the weekly security build was asked for on Saturday evening, and the server collects it on Sunday at 03:40. Eight hours late, it would have missed by a week. It's now asked for on Saturday morning
+- **Corrected:** the documents said that GitHub looks at the site every half hour. They now say what happens. A check on AWS would run on time, and is on the list for before opening. Behind a password, a late one is good enough
+- **Faster tests:** the browser tests take 198 seconds on GitHub, down from 261, with four at a time (PR 120)
+- **Written:** `docs/next-version.md` (Day 42): weak spots, what could come next, and lessons. The order is a suggestion. The release itself waits for Days 26 to 28
+- **Learned:** why to look at when a job ran, and not at when it was asked to
 
 ### 2027-01-01 (Day 27, knowing when the site is down)
 - **Built** (implemented, and tried on the live site, a dead address and an unlocked one): GitHub asks the site every half hour whether it's up, still locked, and has a certificate that isn't about to end. If not, it opens an issue

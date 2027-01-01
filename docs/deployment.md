@@ -196,7 +196,7 @@ Add `--replace` to use it instead of the database that's running. The old one is
 | What | When |
 | --- | --- |
 | GrantEd | Every 5 minutes, if `main` has a new version that passed its tests |
-| PostgreSQL 16, Python and Caddy | Every Sunday at 03:40 UTC, after the backup. GitHub builds and tests GrantEd again on Saturday evening, on the newest of each. The site is away for a few seconds if there's something new, and goes back if it doesn't start |
+| PostgreSQL 16, Python and Caddy | Every Sunday at 03:40 UTC, after the backup. GitHub builds and tests GrantEd again on Saturday, on the newest of each. The site is away for a few seconds if there's something new, and goes back if it doesn't start |
 | Ubuntu | By itself, with a restart at 04:10 UTC if it needs one |
 
 **GitHub stops weekly and daily jobs in a public repository after 60 days without a change to it,** and emails first. That covers this build, the daily check of the official pages and the uptime check. One click in the repository's **Actions** tab turns them back on.
@@ -210,7 +210,7 @@ Add `--replace` to use it instead of the database that's running. The old one is
 | It's too busy | An email when it has used up its spare processor time. It gets slower, and the processor doesn't cost more |
 | It sends far too much | An email after half an hour at more than 2 GB every 15 minutes. **This can cost money:** the first 100 GB a month are free, then it's $0.09 a GB. If it isn't real visitors, stop the server in EC2 |
 | A new version is broken | The server goes back by itself, with a new copy of the database, because the broken version may have changed the tables. That one is kept as `granted_newer`. `journalctl --unit granted-deploy` says why |
-| The website is down while the server runs, isn't locked any more, or its certificate is about to end | GitHub looks every half hour (`uptime.yml`) and opens an issue, which it emails. It closes the issue when all is well. To see why: `sudo /opt/granted/infrastructure/scripts/check_server.sh` and `… compose.sh logs` on the server |
+| The website is down while the server runs, isn't locked any more, or its certificate is about to end | GitHub looks (`uptime.yml`) and opens an issue, which it emails. It closes the issue when all is well. Tried on 1 January with a dead address. **It's asked for every half hour, but GitHub starts timed jobs hours late, so an outage may take that long to show.** To see why: `sudo /opt/granted/infrastructure/scripts/check_server.sh` and `… compose.sh logs` on the server |
 
 ## Taking it all down
 

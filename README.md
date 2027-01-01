@@ -140,6 +140,7 @@ export GRANTED_TEST_DATABASE_URL=$GRANTED_DATABASE_URL
 - [Security and privacy](docs/security-and-privacy.md), with the evidence for each claim, a [legal and privacy assessment](docs/compliance.md), and a [launch checklist](docs/launch-checklist.md)
 - [Interview questions](docs/interview.md), with short answers and a 5-minute demo
 - [How to test with students](docs/student-test.md)
+- [After v1.0](docs/next-version.md): weak spots, what could come next, and lessons
 - [Research data and its rules](research/README.md)
 - [Repository structure](docs/repository-structure.md)
 
