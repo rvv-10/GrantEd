@@ -39,7 +39,7 @@
 | 🟡 | How long things are kept, and deletion | Law: Article 5(1)(e) | Answers done and tested | Owner confirms messages |
 | 🟡 | Breach plan | Law: Articles 33 and 34 | Drafted | Owner reads it |
 | 🟡 | Record of processing | Law: Article 30 | Drafted | The owner keeps a copy with their own name on it, outside this public repository |
-| 🔴 | Contract with AWS | Law: Article 28 | No account yet | Save its terms on the first day. **Blocks** |
+| 🔴 | Contract with AWS | Law: Article 28 | The account exists (1 Jan). Its terms haven't been saved | Save a copy of them. **Blocks** |
 | 🔴 | Contract with the mail provider | Law: Article 28, if it acts for us | Gmail. Google says that it doesn't act for us on a free account, so there's no contract to sign. The notice says that it uses its own policy | Advice is worth having |
 | ✅ | Privacy by design | Law: Article 25 | Nothing stored on the server, income as a range, questions asked only if they matter | |
 | 🟡 | Users under 18 | Regulator: DPC Fundamentals | Same protection for all, and a part of the notice for them | Ask a tester who's new to college |
@@ -60,7 +60,7 @@
 | ✅ | API: input checks, size limit, request limits | Tested | See that limits count each visitor on the real server |
 | ✅ | Secrets | None in Git. Production refuses the example password | |
 | ✅ | Logs without personal data | Tested on containers, with marked answers | Repeat on the real server. **Blocks** |
-| ✅ | Knowing when the site is down | GitHub looks every half hour, and opens an issue | |
+| 🟡 | Knowing when the site is down | GitHub looks, and opens an issue. Tried with a dead address (1 Jan). GitHub can be hours late | A check that runs on time, such as a small one on AWS outside the server |
 | ✅ | Package checks and updates | Weekly, with fixed versions | |
 | ✅ | Common web attacks: injection, scripts, framing | Tested. Two reviews on record | A last look at the live site, Day 28 |
 | 🟡 | Two-step sign-in on GitHub, AWS, the domain and the mailbox | On for the mailbox, the owner says. Claude can't see any of them | Owner, for the other three |
@@ -76,7 +76,7 @@
 | 🟡 | Accessibility | Automated checks on every page, keyboard, one screen reader | A real phone and NVDA |
 | ✅ | Errors and lost connections | Clear messages. Nothing typed is lost. Tested | |
 | 🟡 | Three browser engines | Tested on every change to the website | iPhone |
-| 🔴 | Deployment | Scripts tested on containers. Nothing on AWS | Row 4, then Days 23 to 28. **Blocks** |
+| 🟡 | Deployment | Online on AWS, behind a password (1 Jan) | Days 26 to 28: `check_server.sh` and the tests against the live site. **Blocks** |
 | 🟡 | Someone to look after it | Owner and Claude | Agree how often to read the issues and the mailbox |
 
 ## The last day before opening

@@ -21,7 +21,7 @@ Start it before the call (`docker compose up --build`, then http://localhost:808
 
 It says "Preview", because no scheme is published yet. Say so: publishing is a decision a person makes.
 
-**To send someone the online version** (once it exists), give them the address, the user name and the password, with this:
+**To send someone the online version,** give them the address, the user name and the password, with this:
 
 > This is a private demo of my project. Please use made-up answers, not your own details. It isn't open to students yet.
 
@@ -72,6 +72,7 @@ The same password also opens the admin page, where nothing can be changed. Set a
 - **The clean check that wasn't.** An automated accessibility check found nothing. A real screen reader then found that a mistake on a form was never read out.
 - **The rule nobody could follow.** We'd written that a mistake in a published record is corrected in a new file, and a check made sure of it. Following one record from start to finish showed that the new file wasn't allowed either. Each half was tested, and the whole wasn't.
 - **The check that could be fooled.** The guard on published records searched for text, so writing `"published"` in quotes got past it. Now it reads the file properly.
+- **The timetable that wasn't.** GitHub was asked to check our sources at 04:41 and did it after noon, every day. With the same delay, the weekly security build would have missed the server's visit and arrived a week late. Looking at when jobs really ran, and not at their settings, showed it.
 
 ## How would it scale?
 
@@ -83,4 +84,5 @@ Starting points. Use your own.
 
 - Write the example students before the rules, not after.
 - Try the real questionnaire earlier: tidy test data hid mistakes that real answers showed.
+- Put it in front of a real student in week 2, not at the end.
 - Settle the hosting and its cost in week 1, because it holds up the last steps.
