@@ -17,6 +17,7 @@ infrastructure/
     ├── backup.sh          # copies the database to S3
     ├── restore.sh         # tries a backup, or puts it in place
     ├── check_server.sh    # looks at the real server from the inside, and tries a backup
+    ├── check_site.sh      # looks at the site from outside. GitHub runs it every half hour
     └── compose.sh         # docker compose with the server's settings
 ```
 

@@ -60,7 +60,7 @@
 | ✅ | API: input checks, size limit, request limits | Tested | See that limits count each visitor on the real server |
 | ✅ | Secrets | None in Git. Production refuses the example password | |
 | ✅ | Logs without personal data | Tested on containers, with marked answers | Repeat on the real server. **Blocks** |
-| 🔴 | Knowing when the site is down | Nothing yet | Uptime check, Day 27 |
+| ✅ | Knowing when the site is down | GitHub looks every half hour, and opens an issue | |
 | ✅ | Package checks and updates | Weekly, with fixed versions | |
 | ✅ | Common web attacks: injection, scripts, framing | Tested. Two reviews on record | A last look at the live site, Day 28 |
 | 🟡 | Two-step sign-in on GitHub, AWS, the domain and the mailbox | On for the mailbox, the owner says. Claude can't see any of them | Owner, for the other three |

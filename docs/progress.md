@@ -211,6 +211,11 @@ _None right now. The owner's 25 Dec decision to hand verification to Claude is A
 
 ## Session log
 
+### 2027-01-01 (Day 27, knowing when the site is down)
+- **Built** (implemented, and tried on the live site, a dead address and an unlocked one): GitHub asks the site every half hour whether it's up, still locked, and has a certificate that isn't about to end. If not, it opens an issue
+- **Decided:** it runs on GitHub and not on our server, because a server that's down can't say so. An uptime service would look more often, but needs another account
+- **Learned:** why "still locked" belongs in an uptime check: a site that answers everybody looks healthy
+
 ### 2027-01-01 (a test that failed by chance)
 - **Found:** the checks on `main` failed once after PR 117, so the server didn't get that version. The browser test looks for "ucd" in what the tab keeps, to prove that the answers are gone. React Router names each page visit with 8 random letters and digits, and one was `a03e1ucd`. The saved answers were empty, so nothing had leaked
 - **Fixed:** the test now looks at the saved answers themselves, and checks that its pattern does find them before they're deleted. Whole tests get 60 seconds, because the longest took 27 of its 30

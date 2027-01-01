@@ -1,0 +1,52 @@
+# Asks the live site every half hour whether it's up, still locked, and has a certificate that isn't
+# about to end. If not, it opens an issue, and GitHub emails whoever watches the repository.
+# GitHub may start it late when it's busy, and stops it after 60 days without a commit.
+name: uptime
+
+on:
+  schedule:
+    - cron: "11,41 * * * *"
+  workflow_dispatch:
+    inputs:
+      site:
+        description: Another address, to see that a problem is noticed
+        default: https://grantedireland.app
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency: uptime  # two runs at once could open two issues
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5.1.0
+        with:
+          persist-credentials: false  # no step needs to push
+      - env:
+          SITE: ${{ inputs.site || 'https://grantedireland.app' }}
+        run: |  # without a pipe, so a mistake in the script stops here and can't look like "all well"
+          infrastructure/scripts/check_site.sh "$SITE" > "$RUNNER_TEMP/report.md"
+          cat "$RUNNER_TEMP/report.md"
+      - name: Open or close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          report="$RUNNER_TEMP/report.md"
+          gh label create site-problem --color D93F0B --force \
+            --description "The live site is down, or not as it should be"
+          issue=$(gh issue list --label site-problem --state open --limit 1 \
+            --json number --jq '.[].number')
+          if [ ! -s "$report" ]; then
+            if [ -n "$issue" ]; then
+              gh issue close "$issue" --comment "The site is fine again."
+            fi
+          elif [ -z "$issue" ]; then
+            printf '\nWhat to do is in `docs/deployment.md`, under "What tells us something is wrong".\n' >> "$report"
+            gh issue create --title "The live site has a problem" --label site-problem \
+              --body-file "$report"
+          fi  # one is open already, and another email every half hour wouldn't help
