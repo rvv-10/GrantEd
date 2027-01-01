@@ -211,6 +211,13 @@ _None right now. The owner's 25 Dec decision to hand verification to Claude is A
 
 ## Session log
 
+### 2027-01-01 (the AWS account)
+- **Owner did:** created the AWS account, on the free plan
+- **Found:** AWS's new sign-up has no root login and makes no separate users, so part 2 of the steps didn't fit. It's rewritten in `docs/deployment.md`
+- **Checked,** in AWS's documentation, read as search results: EC2, S3, IAM, CloudShell, Session Manager, email alerts and budgets are in the free plan. The project is in Ireland
+- **Not done:** the server isn't created. It waits for the domain name. `create_aws.sh` hasn't run on this kind of account yet
+- **Learned:** why instructions for somebody else's website go out of date without anyone touching them
+
 ### 2027-01-01 (the AWS steps, checked again)
 - **Owner asked for:** a guide through the AWS setup
 - **Found and fixed in `docs/deployment.md`, before anyone followed it:**

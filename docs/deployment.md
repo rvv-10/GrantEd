@@ -41,7 +41,7 @@ AWS prices for Ireland, read from AWS's own price list on 25 Dec 2026. In US dol
 
 ## Security
 
-- **The root login is used once,** to turn on two-step sign-in and make an everyday admin user. It never gets access keys.
+- **One login, with two-step sign-in,** opens the AWS account. There's no root login, and no access keys are ever made.
 - **The containers can't use the server's role.** AWS's address for asking about it is one step too far away for them.
 - **One visitor** can send 600 requests of any kind in 10 seconds. Of those, 300 can be to the API, and 100 can have a password. For questions and results it's 50 in 5 seconds. Caddy counts them in memory, and never logs who.
 - **Only ports 80 and 443 are open.** There's no SSH port: the server is reached through AWS Session Manager, which needs no open port and no key file.
@@ -102,14 +102,20 @@ You need an email address, a phone, and a bank card. AWS asks for a card even th
 
 ### 2. The AWS account (15 minutes)
 
-1. Sign up at [aws.amazon.com](https://aws.amazon.com/free). When it asks which plan, choose the **free** one. **If the screen doesn't say the free plan is free, or says you can be charged, stop and tell Claude what it says.**
-2. Sign in, open your name at the top right, then **Security credentials**, and turn on MFA (a code from an app on your phone).
-3. Open your name again, then **Account**. Find **IAM user and role access to Billing information**, press **Edit**, tick **Activate IAM Access**, and save. Only this login can do that. Without it, part 3 stops at its first step, because the everyday user can't make the spending alerts.
-4. Search for **IAM**, open **Users**, and create a user for yourself with access to the console and the `AdministratorAccess` policy. Keep the sign-in link it gives you.
-5. Sign out, sign in with that link, and turn on MFA for this user too. Use it from now on, and never make access keys for the first login.
-6. At the top right, change the region to **Europe (Ireland)**.
+AWS has a new sign-up since 2026, and the owner has an account made with it. Its home page has the buttons **Manage billing**, **Manage team** and **Manage projects**. It has no root login and needs no second user: you sign in with one login of your own, which has admin access to your project.
 
-**Don't turn on IAM Identity Center or AWS Organizations, even where AWS recommends them.** Both can make an organization, and AWS says that moves a free account to the paid plan at once and ends its credits. Control Tower does the same.
+1. Sign up at [aws.amazon.com](https://aws.amazon.com/free) and choose the **free** plan. **If the screen doesn't say the free plan is free, or says you can be charged, stop and tell Claude what it says.**
+2. Open [AWS Settings](https://settings.aws.com), choose **Manage security and sign-in**, and register a device for MFA (a code from an app on your phone). Save a copy of the setup key in your password manager.
+3. Check that the address of the AWS home page says `eu-west-1`, which is Ireland. AWS chooses it from your country.
+4. Open **CloudShell** and run this. It only reads, and `1` means that the network the server needs is there:
+
+```bash
+aws ec2 describe-vpcs --region eu-west-1 --filters Name=is-default,Values=true --query 'length(Vpcs)'
+```
+
+**Don't upgrade, and don't activate advanced features.** Advanced features need the paid plan, remove any spending limit, and can't be undone. Don't invite anyone to the team either: every member gets admin access.
+
+An account made the older way has a **root user** instead. It needs MFA on that login, **Activate IAM Access** under **Account** so that another user may make the spending alerts, and an everyday IAM user with `AdministratorAccess`. On that kind, never turn on IAM Identity Center or AWS Organizations: that moves a free account to the paid plan and ends its credits.
 
 ### 3. Create the server (5 minutes)
 
@@ -203,4 +209,4 @@ In EC2, terminate the instance and release the Elastic IP address, or the addres
 
 ## Sources
 
-Read on 25 and 29 Dec 2026, some only as search results, because AWS's site refuses automatic visits: the AWS price list for `eu-west-1` (EC2, VPC, S3 and Lightsail, and data transfer on 31 Dec), [free plan credits](https://aws.amazon.com/about-aws/whats-new/2025/07/aws-free-tier-credits-month-free-plan/), on 1 Jan 2027 [what ends the free plan](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html) and [who may see billing](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/control-access-billing.html), [Lightsail plans](https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-bundles.html), [T3 processor credits](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances-unlimited-mode-concepts.html), [recovery](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-recover.html), [Session Manager](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html) and [`.ie` prices](https://www.ovhcloud.com/en-ie/domains/tld/ie/). Check the prices again before creating anything.
+Read on 25 and 29 Dec 2026, some only as search results, because AWS's site refuses automatic visits: the AWS price list for `eu-west-1` (EC2, VPC, S3 and Lightsail, and data transfer on 31 Dec), [free plan credits](https://aws.amazon.com/about-aws/whats-new/2025/07/aws-free-tier-credits-month-free-plan/), on 1 Jan 2027 [the new sign-up](https://docs.aws.amazon.com/accounts/latest/reference/sign-in-new.html), [what its free plan allows](https://docs.aws.amazon.com/accounts/latest/reference/supported-services-sign-up-new.html), [its advanced features](https://docs.aws.amazon.com/accounts/latest/reference/activate-advanced-features.html), [its MFA](https://docs.aws.amazon.com/accounts/latest/reference/register-mfa-devices.html), [what ends the free plan](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html) and [who may see billing](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/control-access-billing.html), [Lightsail plans](https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-bundles.html), [T3 processor credits](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances-unlimited-mode-concepts.html), [recovery](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-recover.html), [Session Manager](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html) and [`.ie` prices](https://www.ovhcloud.com/en-ie/domains/tld/ie/). Check the prices again before creating anything.
