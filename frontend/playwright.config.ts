@@ -16,8 +16,9 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   reporter: 'list',
-  // For a whole test. The other two are slower on GitHub's machines. A single check still gets 5.
-  timeout: browserName === 'chromium' ? 30_000 : 90_000,
+  // For a whole test: the whole questionnaire takes about 27 seconds on GitHub's machines, and the
+  // other two browsers are slower. A single check still gets 5.
+  timeout: browserName === 'chromium' ? 60_000 : 90_000,
   use: {
     browserName,
     baseURL: site ?? 'http://localhost:4173',
