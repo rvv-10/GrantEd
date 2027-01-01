@@ -1,8 +1,6 @@
 # Rent Tax Credit, tax year 2027. Drafted by Claude on 2026-12-22 (ADR 0005).
-# Rules copied from 2026: Revenue's condition pages cover tax years 2022 to 2028.
-# Amounts are law: section 4 of the Finance (No. 2) Act 2026 (Q-008). Revenue's amount page still gave €1,000 / €2,000
-# "For 2024 to 2028" on 2026-12-23, the figures before the Act. This version stays `researching` until
-# Revenue's claim page covers 2027.
+# The amounts are law: section 4 of the Finance (No. 2) Act 2026 (Q-008). On 1 January 2027 Revenue's pages gave them
+# too, and how to claim for 2027. Until then this record waited.
 # Shape: docs/database.md. Rule nodes follow the planned engine format: each node
 # is exactly one of `all`, `any`, `not`, `condition` or `manual`.
 # Field names and values are defined in docs/fields.md.
@@ -13,7 +11,28 @@ tax_year: 2027
 academic_year: not_applicable
 valid_from: 2027-01-01
 valid_to: 2027-12-31
-verification_status: researching
+verification_status: awaiting_verification
+# verification:
+#   verified_by: claude
+#   judgements:
+#     - about: [second_home_for_course]
+#       decision: >-
+#         Having another home is read from the answer that the rental isn't the only home. GrantEd asks
+#         only about an approved course. A second home rented for work is an exception to ask Revenue
+#         about. The rule used to say no.
+#     - about: [no_state_housing_support_child]
+#       decision: >-
+#         Revenue says "you", the person claiming, but here the tenant is the child. Support for the
+#         child's tenancy is an exception to ask Revenue about, not a no.
+#     - about: [landlord_other_relative_child, landlord_distant_relative]
+#       decision: >-
+#         The law's list has no cousins or more distant relatives, and since 1 January 2027 Revenue's
+#         examples are the same relatives. It says "such as", so the list may not be complete. A more
+#         distant relative is something to ask Revenue about, and not a firm no or yes.
+#     - about: [landlord_not_ahb, landlord_not_ahb_child]
+#       decision: >-
+#         The record used to say "another State body". The law names only four kinds of landlord, and
+#         Revenue says student accommodation provided by universities can qualify. It now names the four.
 publication_status: unpublished
 questions: []        # Q-008 resolved: the increase starts on 1 January 2027
 
@@ -26,15 +45,19 @@ sources:
   - SRC-REV-RTC-AMOUNT
   - SRC-REV-RTC-CLAIM
   - SRC-ISB-RTC-2022
-  - SRC-OIR-FINANCE2-2026
-  - SRC-ISB-ACTS-2026
 
 application:
   windows:
     - applies_to: Everyone
       opens: not_stated
       closes: not_stated
-  method: not_researched     # Revenue's claim page describes 2026 only; re-check in January 2027
+  method: >-
+    PAYE taxpayers can claim during 2027 through myAccount, or later on their 2027 Income Tax
+    Return in 2028. Self-assessed people with PAYE income can use "Manage Your Tax 2027" in ROS.
+  method_source:
+    source: SRC-REV-RTC-CLAIM
+    locator: "How to claim for 2027"
+    quote: "If you are a PAYE taxpayer, you are able to claim the credit in-year through myAccount, for rent paid in 2027."
   url: https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/land-and-property/rent-credit/how-to-claim.aspx
   required_documents: >-
     Give the RTB number for the tenancy where one applies, and keep all rental records in case
@@ -55,19 +78,16 @@ amounts:
     effective_from: 2027-01-01
     effective_to: 2027-12-31
     calculation_note: >-
-      FLAGGED: on 23 Dec 2026 Revenue's page still gave €1,000 "For 2024 to 2028", the figure before
-      the Act. In digs, only the part paid for the room counts, not the part for food and board.
+      The credit is the lowest of: 20% of the rent paid; €1,150; and the claimant's Income Tax
+      liability. It gives no relief against USC or PRSI. In digs, only the part paid for the room
+      counts, not the part for food and board.
     calculation_note_source:
       source: SRC-REV-RTC-ALL
       locator: "Tenancy: example of student digs"
       quote: "John will have to apportion his monthly rental payment between: … the amount attributed to the food and board provided to him"
-    conflicting_source:
-      source: SRC-REV-RTC-AMOUNT
-      locator: "How much can you claim?"
-      quote: "For 2024 to 2028, the maximum amount you can claim is:"
-    source: SRC-OIR-FINANCE2-2026
-    locator: Section 4
-    quote: "by the substitution of “€1,150” for “€1,000”, and (ii) by the substitution of “€2,300” for “€2,000”. (2) Subsection (1) shall apply for the years of assessment 2027 and 2028."
+    source: SRC-REV-RTC-AMOUNT
+    locator: "How much can you claim?"
+    quote: "For 2027 and 2028, the maximum amount you can claim is: €2,300 for a jointly assessed couple or €1,150 for all other cases."
   - component: maximum credit, jointly assessed couple
     amount: 2300
     amount_type: up_to
@@ -78,19 +98,15 @@ amounts:
     effective_from: 2027-01-01
     effective_to: 2027-12-31
     calculation_note: >-
-      FLAGGED: on 23 Dec 2026 Revenue's page still gave €2,000 "For 2024 to 2028", the figure before
-      the Act. In digs, only the part paid for the room counts, not the part for food and board.
+      The lowest of 20% of the rent paid, €2,300 and the couple's Income Tax liability. In digs, only
+      the part paid for the room counts, not the part for food and board.
     calculation_note_source:
       source: SRC-REV-RTC-ALL
       locator: "Tenancy: example of student digs"
       quote: "John will have to apportion his monthly rental payment between: … the amount attributed to the food and board provided to him"
-    conflicting_source:
-      source: SRC-REV-RTC-AMOUNT
-      locator: "How much can you claim?"
-      quote: "For 2024 to 2028, the maximum amount you can claim is:"
-    source: SRC-OIR-FINANCE2-2026
-    locator: Section 4
-    quote: "by the substitution of “€1,150” for “€1,000”, and (ii) by the substitution of “€2,300” for “€2,000”. (2) Subsection (1) shall apply for the years of assessment 2027 and 2028."
+    source: SRC-REV-RTC-AMOUNT
+    locator: "How much can you claim?"
+    quote: "For 2027 and 2028, the maximum amount you can claim is: €2,300 for a jointly assessed couple or €1,150 for all other cases."
 
 rules:
   # ---------------------------------------------------------------- the student pays their own rent
@@ -142,7 +158,7 @@ rules:
             basis: official
             source: SRC-REV-RTC-ALL
             locator: Landlord
-            quote: "You cannot claim the Rent Tax Credit if your landlord is a Housing Association or Approved Housing Body."
+            quote: "You cannot claim the Rent Tax Credit if your landlord is a ‘specified landlord’. A ‘specified landlord’ includes a Housing Association or Approved Housing Body."
             note: >-
               The law also rules out councils (housing authorities), Ministers and the Commissioners of
               Public Works. It doesn't rule out other public bodies, so a university or college can be the
@@ -152,22 +168,26 @@ rules:
               locator: "Section 473B(1), definition of specified landlord"
               quote: "(c) a housing authority within the meaning of the Housing (Miscellaneous Provisions) Act 1992"
         - manual:
-            id: tenancy_with_landlord_consent
+            id: rent_paid_under_tenancy
             kind: check
-            plain_english: >-
-              The rent is paid under a tenancy, and the landlord agreed to it.
+            plain_english: The rent is paid under a tenancy.
             basis: official
             source: SRC-REV-RTC-ALL
             locator: Tenancy
-            quote: "The payment must have been made under a tenancy. A tenancy must have been entered into with the consent of the landlord."
+            quote: "The payment must have been made under a tenancy."
+            note: Digs and renting a room in someone's home count too, if the landlord agreed to it.
+            note_source:
+              source: SRC-ISB-RTC-2022
+              locator: "Section 473B(1), definition of tenancy"
+              quote: "(ii) the licence has been commenced with the consent of the landlord"
         - manual:
             id: rent_due_and_paid_in_year
             kind: check
-            plain_english: The rent was both due and paid in the tax year of the claim.
+            plain_english: The rent was due in the tax year of the claim, and it's been paid.
             basis: official
             source: SRC-REV-RTC-ALL
             locator: Formal claim
-            quote: "Your claim must relate to rental payments which were due, and were paid, during the relevant tax year."
+            quote: "Your claim must relate to rental payments which were due during the relevant tax year, and were paid."
         - manual:
             id: tenancy_registered
             kind: check
@@ -316,14 +336,14 @@ rules:
         - any:
             - condition:
                 id: landlord_unrelated_to_family
-                plain_english: Neither you nor your parent is related to the landlord in any way.
+                plain_english: Neither you nor your parent is a relative of the landlord.
                 field: landlord_relationship
                 operator: equals
                 value: none
                 basis: official
                 source: SRC-REV-RTC-CHILD
                 locator: Relationship with the landlord
-                quote: "The Rent Tax Credit is not available if you, or your child, and the landlord are related in any way."
+                quote: "The Rent Tax Credit is not available if you, or your child, are a relative of the landlord."
             - all:
                 - condition:
                     id: landlord_other_relative_child
@@ -334,10 +354,10 @@ rules:
                     basis: official
                     source: SRC-REV-RTC-CHILD
                     locator: Relationship with the landlord
-                    quote: "This means that you cannot claim the Rent Tax Credit if there is any family relationship between the parties."
+                    quote: "This means that you cannot claim the Rent Tax Credit if there is a family relationship between the parties, such as: parent and child grandparent and grandchild sibling or aunt or uncle and niece or nephew."
                     note: >-
-                      Revenue says any family relationship rules out the claim. The law's list is
-                      shorter, so a relative outside it is one for Revenue to decide.
+                      Revenue's examples are the relatives on the law's list. A relative who isn't on it is
+                      one for Revenue to decide.
                 - manual:
                     id: landlord_distant_relative
                     kind: exception
@@ -392,7 +412,7 @@ rules:
             basis: official
             source: SRC-REV-RTC-ALL
             locator: Landlord
-            quote: "You cannot claim the Rent Tax Credit if your landlord is a Housing Association or Approved Housing Body."
+            quote: "You cannot claim the Rent Tax Credit if your landlord is a ‘specified landlord’. A ‘specified landlord’ includes a Housing Association or Approved Housing Body."
             note: >-
               The law also rules out councils (housing authorities), Ministers and the Commissioners of
               Public Works. It doesn't rule out other public bodies, so a university or college can be the
@@ -402,22 +422,26 @@ rules:
               locator: "Section 473B(1), definition of specified landlord"
               quote: "(c) a housing authority within the meaning of the Housing (Miscellaneous Provisions) Act 1992"
         - manual:
-            id: tenancy_with_landlord_consent_child
+            id: rent_paid_under_tenancy_child
             kind: check
-            plain_english: >-
-              The rent is paid under a tenancy, and the landlord agreed to it.
+            plain_english: The rent is paid under a tenancy.
             basis: official
             source: SRC-REV-RTC-ALL
             locator: Tenancy
-            quote: "The payment must have been made under a tenancy. A tenancy must have been entered into with the consent of the landlord."
+            quote: "The payment must have been made under a tenancy."
+            note: Digs and renting a room in someone's home count too, if the landlord agreed to it.
+            note_source:
+              source: SRC-ISB-RTC-2022
+              locator: "Section 473B(1), definition of tenancy"
+              quote: "(ii) the licence has been commenced with the consent of the landlord"
         - manual:
             id: rent_due_and_paid_in_year_child
             kind: check
-            plain_english: The rent was both due and paid in the tax year of the claim.
+            plain_english: The rent was due in the tax year of the claim, and it's been paid.
             basis: official
             source: SRC-REV-RTC-ALL
             locator: Formal claim
-            quote: "Your claim must relate to rental payments which were due, and were paid, during the relevant tax year."
+            quote: "Your claim must relate to rental payments which were due during the relevant tax year, and were paid."
         - manual:
             id: tenancy_registered_child
             kind: check

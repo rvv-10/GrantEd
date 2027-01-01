@@ -10,7 +10,8 @@ from app.core import coverage
 from app.core.vocabulary import Jurisdiction
 from app.profile.fields import FIELDS
 from app.schemes.schemas import MayFit
-from tests.integration.database.conftest import ARCHIVED, PUBLISHED, client_for
+from scripts.load_research import read_research
+from tests.integration.database.conftest import ARCHIVED, BACKEND, PUBLISHED, client_for
 
 URL = "/api/v1/schemes"
 
@@ -143,7 +144,12 @@ def test_a_malformed_id_is_not_found(client: TestClient, bad: str) -> None:
 def test_a_preview_never_shows_research_that_is_not_verified(preview: TestClient) -> None:
     assert read(preview, "SCH-ROI-1916")["published"] is False
     everything = {scheme["id"] for scheme in listed(preview)}
-    assert "SCH-ROI-RTC" not in everything or read(preview, "SCH-ROI-RTC")["years"] == ["2026"]
+    versions = read_research(BACKEND.parent / "research").rows["scheme_versions"]
+    waiting = [v for v in versions if v["verification_status"] != "verified"]
+    assert waiting
+    for version in waiting:
+        scheme = version["scheme_id"]
+        assert scheme not in everything or version["year"] not in read(preview, scheme)["years"]
     assert ARCHIVED not in everything
 
 

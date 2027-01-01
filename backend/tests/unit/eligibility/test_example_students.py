@@ -157,7 +157,7 @@ RENT_PARENT = (
 
 
 def fee_relief(who: str) -> tuple[Profile, list]:
-    """The fees must be more than €2,350 full-time, or €1,175 part-time, in 2026."""
+    """The fees must be more than €2,350 full-time, or €1,175 part-time, in the tax year."""
     fees, tax = f"{who}_tuition_fees_eur", f"{who}_has_income_tax_liability"
     student = AT_UCD | {"course_on_revenue_approved_list": False, fees: euro(2_351), tax: True}
     return student, [
@@ -191,6 +191,8 @@ EXAMPLES: Examples = {
     "sch-roi-rtc 2027 parent": RENT_PARENT,
     "sch-roi-tfr 2026 student": fee_relief("student"),
     "sch-roi-tfr 2026 parent": fee_relief("parent"),
+    "sch-roi-tfr 2027 student": fee_relief("student"),
+    "sch-roi-tfr 2027 parent": fee_relief("parent"),
     "sch-roi-susi-fee 2026-27 student": (
         AT_UCD,
         [

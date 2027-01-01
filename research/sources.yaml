@@ -449,7 +449,7 @@ sources:
     jurisdiction: ROI
     url: https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/education/tuition-fees-paid-for-third-level-education/index.aspx
     source_type: webpage
-    publication_date: 2026-11-19
+    publication_date: 2027-01-01
     checks:
       - date: 2026-12-22
         by: claude
@@ -457,6 +457,10 @@ sources:
       - date: 2026-12-23
         by: claude
         content_hash: sha256:19dd13d0f73716f9e56ffb38e19135e58e3bf9a9465fd6bd120f465957b021df
+      - date: 2027-01-01
+        by: claude
+        content_hash: sha256:3e0d46e91f44dd901b3c97ce755402c74acdc1ceced29139ff27bd46d51ed39b
+        change: none_to_facts     # the 2026 disregard is law now, and the note says so
     notes: "Page shows 'Published: 19 November 2026'. Its Budget 2027 note reduces the tax year 2026 disregard to €2,350 FT / €1,175 PT, but the body still gives the earlier €3,000 / €1,500 (explained in Q-004)."
 
   - id: SRC-REV-TFR-CALC
@@ -466,7 +470,7 @@ sources:
     jurisdiction: ROI
     url: https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/education/tuition-fees-paid-for-third-level-education/how-do-you-calculate-the-relief.aspx
     source_type: webpage
-    publication_date: 2026-11-19
+    publication_date: 2027-01-01
     checks:
       - date: 2026-12-22
         by: claude
@@ -474,6 +478,10 @@ sources:
       - date: 2026-12-25
         by: claude
         content_hash: sha256:7a9adbcda313e0d7509232ac09a7c51612e341525249e97ad07901a9e0b2850f
+      - date: 2027-01-01
+        by: claude
+        content_hash: sha256:6869ae73f7c958d58e2fdfe2c853eb81812d63922eb4e1387c139e933f1b9502
+        change: facts_changed     # every example now uses the 2026 disregard
     notes: "Added on Day 7 (Q-004). States the lower 2026 disregard and that it depends on the Finance Act 2026."
 
   - id: SRC-REV-RTC
@@ -483,7 +491,7 @@ sources:
     jurisdiction: ROI
     url: https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/land-and-property/rent-credit/index.aspx
     source_type: webpage
-    publication_date: 2026-01-01
+    publication_date: 2027-01-01
     checks:
       - date: 2026-12-22
         by: claude
@@ -491,6 +499,10 @@ sources:
       - date: 2026-12-23
         by: claude
         content_hash: sha256:43f45c27652ea14c940186a8b5ec28418bd9f11c1fa6752e219b7e1be8f7632b
+      - date: 2027-01-01
+        by: claude
+        content_hash: sha256:8d54ea355cca59cf253e57901aa0d1067c24b5c72d237401e1583e1c8c18cbaa
+        change: facts_changed     # the amounts for 2027 and 2028
     notes: "Page shows 'Published: 01 January 2026'. Credit available for tax years 2022 to 2028; covers rent for a property used by your child to attend an approved course (lead for Q-001, Day 3)."
 
   - id: SRC-REV-RTC-ALL
@@ -500,7 +512,7 @@ sources:
     jurisdiction: ROI
     url: https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/land-and-property/rent-credit/qualifying-conditions.aspx
     source_type: webpage
-    publication_date: 2026-01-01
+    publication_date: 2027-01-01
     checks:
       - date: 2026-12-22
         by: claude
@@ -508,6 +520,10 @@ sources:
       - date: 2026-12-23
         by: claude
         content_hash: sha256:f4803f5bd3203453c3894f60a56b12a8137389a6f2b68e8c0efca66d02e3e47f
+      - date: 2027-01-01
+        by: claude
+        content_hash: sha256:ee5fd3ac48f4c06d047dce5a3786414860e6ecaa49e4f946da4f28342aae9f1f
+        change: facts_changed     # the landlord's consent is gone, and when rent counts is reworded
     notes: "Added 22 Dec (Day 3). Page shows Published: 01 January 2026. Tenancy (RTB registration where required, incl. student-specific accommodation), property in the State, no State housing support (HAP, Rent Supplement, RAS), landlord not a Housing Association or Approved Housing Body."
 
   - id: SRC-REV-RTC-PPR
@@ -517,7 +533,7 @@ sources:
     jurisdiction: ROI
     url: https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/land-and-property/rent-credit/principal-residence.aspx
     source_type: webpage
-    publication_date: 2026-01-01
+    publication_date: 2027-01-01
     checks:
       - date: 2026-12-22
         by: claude
@@ -525,6 +541,10 @@ sources:
       - date: 2026-12-23
         by: claude
         content_hash: sha256:74c277e354a8d6535756cc9b28c1a2810bbc0c00a9ebea8537d990a574e65b2c
+      - date: 2027-01-01
+        by: claude
+        content_hash: sha256:f83980179c9cbe2f1d467f1d523be5aabec41f3e598b2f276404a0c1603400d3
+        change: none_to_facts     # a typing mistake
     notes: "Added 22 Dec (Day 3). Page shows Published: 01 January 2026. Not available where claimant and landlord are parent and child; other relatives only where the tenancy is RTB-registered."
 
   - id: SRC-REV-RTC-SECOND
@@ -534,7 +554,7 @@ sources:
     jurisdiction: ROI
     url: https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/land-and-property/rent-credit/second-home.aspx
     source_type: webpage
-    publication_date: 2026-01-01
+    publication_date: 2027-01-01
     checks:
       - date: 2026-12-22
         by: claude
@@ -542,6 +562,10 @@ sources:
       - date: 2026-12-23
         by: claude
         content_hash: sha256:c471e6b8822dd5d6ce95c23013abf7e1ad017a03bc8f7051ad27d5f7bf5c2640
+      - date: 2027-01-01
+        by: claude
+        content_hash: sha256:b1f1534ced516cdbaeaabfbbd7e258c4fe969bf4013f2ff84693c86c5e3158b3
+        change: none_to_facts     # the year in an example
     notes: "Added 22 Dec (Day 3). Page shows Published: 01 January 2026. Second home must facilitate employment, office, trade, profession or an approved course."
 
   - id: SRC-REV-RTC-CHILD
@@ -551,7 +575,7 @@ sources:
     jurisdiction: ROI
     url: https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/land-and-property/rent-credit/used-by-child.aspx
     source_type: webpage
-    publication_date: 2026-01-01
+    publication_date: 2027-01-01
     checks:
       - date: 2026-12-22
         by: claude
@@ -559,6 +583,10 @@ sources:
       - date: 2026-12-23
         by: claude
         content_hash: sha256:919344c5d31f1cbb53e7dbcf49480945095e03162055467de82010345d3f8ae4
+      - date: 2027-01-01
+        by: claude
+        content_hash: sha256:d979f96d1a86253a703b0f279ac34db9a1463021bc48b0e788fe752b7fecc6c1
+        change: facts_changed     # which relatives rule a claim out
     notes: "Added 22 Dec (Day 3). Page shows Published: 01 January 2026. The parent-claim path (Q-001): approved course (same meaning as tuition fee relief), child's term-time principal residence, no family relationship with the landlord, child under 23 at the start of the tax year they first started an approved course."
 
   - id: SRC-REV-RTC-AMOUNT
@@ -568,7 +596,7 @@ sources:
     jurisdiction: ROI
     url: https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/land-and-property/rent-credit/how-much-claim.aspx
     source_type: webpage
-    publication_date: 2026-01-01
+    publication_date: 2027-01-01
     checks:
       - date: 2026-12-22
         by: claude
@@ -576,6 +604,10 @@ sources:
       - date: 2026-12-23
         by: claude
         content_hash: sha256:edef66ff7885b88dc4bd450b6dbf29b5f2e0e3159b47d0aece313a96753e682d
+      - date: 2027-01-01
+        by: claude
+        content_hash: sha256:5e7470c3058153585035d53f183432b8ddb4d3d99c0a15094ac45ff02fa9f5b3
+        change: facts_changed     # the amounts for 2027 and 2028
     notes: "Added 22 Dec (Day 3). Page shows Published: 01 January 2026. Relief at 20%; maximum €1,000 (€2,000 jointly assessed couple) for 2024 to 2028; limited to the claimant's Income Tax liability; no relief against USC or PRSI."
 
   - id: SRC-REV-RTC-CLAIM
@@ -585,7 +617,7 @@ sources:
     jurisdiction: ROI
     url: https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/land-and-property/rent-credit/how-to-claim.aspx
     source_type: webpage
-    publication_date: 2026-01-01
+    publication_date: 2027-01-01
     checks:
       - date: 2026-12-22
         by: claude
@@ -593,6 +625,10 @@ sources:
       - date: 2026-12-23
         by: claude
         content_hash: sha256:c4192d4713ae124eff5e07242bab323f95fc9a7a8b7b51181c88ec0368e8e3de
+      - date: 2027-01-01
+        by: claude
+        content_hash: sha256:93ec2429b0336aa5bf37e4a9ad9ebabc8f84089a875625ebf80f13e78f6410a2
+        change: facts_changed     # how to claim for 2027, and for 2026 now that it has ended
     notes: "Added 22 Dec (Day 3). Page shows Published: 01 January 2026. 2026: PAYE claims in-year through myAccount, or on the 2026 Income Tax Return in 2027. Earlier years via the Income Tax Return."
 
   - id: SRC-REV-TFR-RESTRICTIONS
@@ -610,6 +646,9 @@ sources:
       - date: 2026-12-25
         by: claude
         content_hash: sha256:943ab7db2eb5ff92c6aabdbbd2ec2d865fd86b9ece62da359d91a70024ecd6d2
+      - date: 2027-01-01
+        by: claude
+        content_hash: sha256:943ab7db2eb5ff92c6aabdbbd2ec2d865fd86b9ece62da359d91a70024ecd6d2
 
   - id: SRC-REV-TFR-COURSES
     title: "Revenue: Tuition fees, approved colleges and courses"
@@ -618,7 +657,7 @@ sources:
     jurisdiction: ROI
     url: https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/education/tuition-fees-paid-for-third-level-education/approved-colleges-and-courses.aspx
     source_type: webpage
-    publication_date: 2026-08-06
+    publication_date: 2027-01-01
     checks:
       - date: 2026-12-22
         by: claude
@@ -626,6 +665,10 @@ sources:
       - date: 2026-12-25
         by: claude
         content_hash: sha256:1862f49dcf18948ecb1829a386a55a54b43de4d2d63af30d5033fad1584b13ae
+      - date: 2027-01-01
+        by: claude
+        content_hash: sha256:442ae841c0891f209dc50afaaaabf1ffcc231dea273837c9510dc89631655b96
+        change: none_to_facts     # the code of standards for private colleges is no longer mentioned
 
   - id: SRC-REV-TFR-INSTALMENTS
     title: "Revenue: Tuition fees, paying in instalments"
@@ -634,7 +677,7 @@ sources:
     jurisdiction: ROI
     url: https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/education/tuition-fees-paid-for-third-level-education/paying-tuition-fees-in-instalments.aspx
     source_type: webpage
-    publication_date: 2026-08-06
+    publication_date: 2027-01-01
     checks:
       - date: 2026-12-22
         by: claude
@@ -642,6 +685,10 @@ sources:
       - date: 2026-12-25
         by: claude
         content_hash: sha256:b62749db4f387ffb2106e2f65887cf3aaaafbc51e665b395c8189a096d2cc266
+      - date: 2027-01-01
+        by: claude
+        content_hash: sha256:0ce35bf40eb0ac3634b736a9693cd8401b5a3131d051a3e34857531c5ad2ba69
+        change: none_to_facts     # newer years in the examples
 
   - id: SRC-REV-TFR-CLAIM
     title: "Revenue: Tuition fees, how to claim"
@@ -650,7 +697,7 @@ sources:
     jurisdiction: ROI
     url: https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/education/tuition-fees-paid-for-third-level-education/how-to-claim-relief-on-tuition-fees.aspx
     source_type: webpage
-    publication_date: 2026-11-19
+    publication_date: 2027-01-01
     checks:
       - date: 2026-12-22
         by: claude
@@ -658,6 +705,10 @@ sources:
       - date: 2026-12-25
         by: claude
         content_hash: sha256:48f6f0f6003654993285651d7d612dd9309eb219e6f560a069d2e75487ee0ab1
+      - date: 2027-01-01
+        by: claude
+        content_hash: sha256:19d1654b2a709d893073538fd41ee40eb7dd37b99a103018942c7ed782296d70
+        change: facts_changed     # self-assessed people with a PAYE job can claim during the year
 
   - id: SRC-GOV-BUDGET27-GUIDE
     title: "gov.ie: Your guide to Budget 2027"
@@ -790,6 +841,10 @@ sources:
       - date: 2026-12-23
         by: claude
         content_hash: sha256:00fd28ddb03bd0a74492f3ac5bd5d6238e68cb0c9b59c4451559b288478ba5aa
+      - date: 2027-01-01
+        by: claude
+        content_hash: sha256:0089575b862067aea0716b1aff1e30682b91326575d1588b58d69d01ec46b9b9
+        change: none_to_facts     # only the copyright year
     notes: "Added 22 Dec (Day 4). The scheme's official site, linked from HEA's 1916 Bursary page. Lists UCD and links to UCD's own 1916 Bursary page (www.ucd.ie, which Claude can't fetch). Date from the publisher's own page metadata (article:modified_time), not visible text."
 
   - id: SRC-1916-HOME
@@ -807,6 +862,10 @@ sources:
       - date: 2026-12-25
         by: claude
         content_hash: sha256:a66b4f64833df3869501888faaffbf8165f581a600f35bdea108c9f9e9b72e90
+      - date: 2027-01-01
+        by: claude
+        content_hash: sha256:a7b6d9e90d9f7f97bde624d46b42066e56b9a171ff4d8d09ac1f98fd3438074f
+        change: none_to_facts     # only the copyright year
 
   - id: SRC-1916-GUIDELINES
     title: "1916 Bursary: applicant guidelines"
@@ -823,6 +882,10 @@ sources:
       - date: 2026-12-25
         by: claude
         content_hash: sha256:e25eb25fd40ef935b7bae37487054d199b29312a705edd9813cbc18825fc39d3
+      - date: 2027-01-01
+        by: claude
+        content_hash: sha256:4b43acd081e450f01fdd808e3c1b586f269e85bf22df95b47c87c4f499672b3e
+        change: none_to_facts     # only the copyright year
 
   - id: SRC-1916-FAQ
     title: "1916 Bursary: frequently asked questions"
@@ -839,6 +902,10 @@ sources:
       - date: 2026-12-25
         by: claude
         content_hash: sha256:b3c6a0494fc70c25f84334fc3f7d02d3af2d083e1b7f6960822563d43a705044
+      - date: 2027-01-01
+        by: claude
+        content_hash: sha256:d4cf6f431060791fcc55f69c9921a6633cbbb18cb0fe5845ef86a2ec984c06c8
+        change: none_to_facts     # only the copyright year
 
   - id: SRC-1916-WORTH
     title: "1916 Bursary: how much is it worth?"
@@ -855,6 +922,10 @@ sources:
       - date: 2026-12-25
         by: claude
         content_hash: sha256:04ef7554194ebe4e7cb457beaa8df14a39a579a56462cd53e6fbbe0b83d5d4de
+      - date: 2027-01-01
+        by: claude
+        content_hash: sha256:716c01fad73548e419a94ffcb1f010e6f42e4e7e19efecc9188d3199e80ebd6b
+        change: none_to_facts     # only the copyright year
 
   - id: SRC-1916-HOWAPPLY
     title: "1916 Bursary: how do I apply?"
@@ -871,6 +942,10 @@ sources:
       - date: 2026-12-25
         by: claude
         content_hash: sha256:b2971779fcd42a7faf746c944a5487fb2607904903f71c75b00d4a85cf8a04ae
+      - date: 2027-01-01
+        by: claude
+        content_hash: sha256:8ffa6bedeb72e846de1881edc211690fe4af4c97db0c58e1fb401e1f10817df5
+        change: none_to_facts     # only the copyright year
 
   - id: SRC-NID-UNIS
     title: "nidirect: Universities and colleges in Northern Ireland"
@@ -2036,6 +2111,10 @@ sources:
       - date: 2026-12-26
         by: claude
         content_hash: sha256:697f415f81b4614599ee1db02620cecd3569e40e84a1b8ebfba892261ff467ac
+      - date: 2027-01-01
+        by: claude
+        content_hash: sha256:92e58f88eeab447921a40238835910090149c75df288df54a92b79564dcf1eb3
+        change: none_to_facts     # only the label on Acts with no HTML version yet
     notes: "Added 25 Dec (Q-004). Lists the Finance (No. 2) Act 2026 as Act 46 of 2026, so the Bill is law. A list that grows, so its hash will change."
 
   - id: SRC-ISB-RTC-2022
