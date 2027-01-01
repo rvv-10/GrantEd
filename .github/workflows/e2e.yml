@@ -11,7 +11,8 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "47 20 * * 6"  # Saturday evening, before the server looks on Sunday
+    # Saturday morning. The server looks on Sunday at 03:40, and GitHub can start this 8 hours late.
+    - cron: "47 5 * * 6"
 
 permissions:
   contents: read

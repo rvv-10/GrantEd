@@ -1,6 +1,7 @@
-# Asks the live site every half hour whether it's up, still locked, and has a certificate that isn't
+# Asks the live site whether it's up, still locked, and has a certificate that isn't
 # about to end. If not, it opens an issue, and GitHub emails whoever watches the repository.
-# GitHub may start it late when it's busy, and stops it after 60 days without a commit.
+# It's asked for every half hour, but GitHub may start it hours late or leave a run out, and stops it
+# after 60 days without a commit.
 name: uptime
 
 on:
@@ -49,4 +50,4 @@ jobs:
             printf '\nWhat to do is in `docs/deployment.md`, under "What tells us something is wrong".\n' >> "$report"
             gh issue create --title "The live site has a problem" --label site-problem \
               --body-file "$report"
-          fi  # one is open already, and another email every half hour wouldn't help
+          fi  # one is open already, and another email every time wouldn't help
