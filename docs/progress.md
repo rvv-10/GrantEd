@@ -211,6 +211,16 @@ _None right now. The owner's 25 Dec decision to hand verification to Claude is A
 
 ## Session log
 
+### 2027-01-01 (the AWS steps, checked again)
+- **Owner asked for:** a guide through the AWS setup
+- **Found and fixed in `docs/deployment.md`, before anyone followed it:**
+  - It offered IAM Identity Center for the everyday user. That can create an AWS organization, and AWS says that moves a free account to the paid plan and ends its credits
+  - The everyday user couldn't have made the spending alerts, because only the first login can allow that
+  - It didn't say that the student pack and AWS's own checks can each take days
+- **Checked:** the newest images can be downloaded without signing in, as the server will
+- **Limit:** AWS's pages were read as search results only. Nothing has been created on AWS
+- **Learned:** why steps that somebody else will follow need checking again just before they do
+
 ### 2026-12-31 (Day 40, the release check)
 - **Checked,** on a fresh copy from GitHub, set up from the README:
   - It installs, and all 1,107 backend tests pass. The research is valid

@@ -89,7 +89,7 @@ The server asks, so GitHub holds no key to it and no port is open for it. The co
 
 ## Setting it up
 
-About an hour, once. **Do parts 1 to 4 in one sitting:** the 6 free months and the domain's free year start as soon as you sign up.
+About an hour, once. Finish part 1 before you start part 2, because the student pack can take a few days to say yes. **The 6 free months start as soon as you sign up with AWS,** so do parts 2 to 4 close together.
 
 You need an email address, a phone, and a bank card. AWS asks for a card even though the free plan can't charge it.
 
@@ -97,15 +97,19 @@ You need an email address, a phone, and a bank card. AWS asks for a card even th
 
 1. Open the [GitHub Student Developer Pack](https://education.github.com/pack), find name.com, and follow its link.
 2. Pick a name. Check what it costs **after** the free year, and only pick one you'd be happy to pay for or let go.
-3. Turn off automatic renewal.
+3. Before you finish, check that domain privacy (WHOIS privacy) is on and free. Without it, the owner's name and address could be public.
+4. Turn off automatic renewal.
 
 ### 2. The AWS account (15 minutes)
 
 1. Sign up at [aws.amazon.com](https://aws.amazon.com/free). When it asks which plan, choose the **free** one. **If the screen doesn't say the free plan is free, or says you can be charged, stop and tell Claude what it says.**
 2. Sign in, open your name at the top right, then **Security credentials**, and turn on MFA (a code from an app on your phone).
-3. At the top right, change the region to **Europe (Ireland)**.
+3. Open your name again, then **Account**. Find **IAM user and role access to Billing information**, press **Edit**, tick **Activate IAM Access**, and save. Only this login can do that. Without it, part 3 stops at its first step, because the everyday user can't make the spending alerts.
+4. Search for **IAM**, open **Users**, and create a user for yourself with access to the console and the `AdministratorAccess` policy. Keep the sign-in link it gives you.
+5. Sign out, sign in with that link, and turn on MFA for this user too. Use it from now on, and never make access keys for the first login.
+6. At the top right, change the region to **Europe (Ireland)**.
 
-This account's own login can do anything, so never make access keys for it. For everyday use, make a second user in **IAM Identity Center** or **IAM** with `AdministratorAccess` and its own MFA, and use that from then on.
+**Don't turn on IAM Identity Center or AWS Organizations, even where AWS recommends them.** Both can make an organization, and AWS says that moves a free account to the paid plan at once and ends its credits. Control Tower does the same.
 
 ### 3. Create the server (5 minutes)
 
@@ -122,6 +126,8 @@ GrantEd/infrastructure/scripts/create_aws.sh your-domain.example you@example.com
 ```
 
 It makes everything in the table at the top, and says what each step is for. It ends with an address like `203.0.113.5`. If it stops with a message, fix what it says and run the same line again: it keeps what's already there. If the message isn't clear, send it to Claude.
+
+CloudShell may say that AWS is still verifying the account. On a new one that can take up to two days. Nothing is wrong, so try again later.
 
 ### 4. Point the domain at the server (5 minutes)
 
@@ -197,4 +203,4 @@ In EC2, terminate the instance and release the Elastic IP address, or the addres
 
 ## Sources
 
-Read on 25 and 29 Dec 2026, some only as search results, because AWS's site refuses automatic visits: the AWS price list for `eu-west-1` (EC2, VPC, S3 and Lightsail, and data transfer on 31 Dec), [free plan credits](https://aws.amazon.com/about-aws/whats-new/2025/07/aws-free-tier-credits-month-free-plan/), [Lightsail plans](https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-bundles.html), [T3 processor credits](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances-unlimited-mode-concepts.html), [recovery](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-recover.html), [Session Manager](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html) and [`.ie` prices](https://www.ovhcloud.com/en-ie/domains/tld/ie/). Check the prices again before creating anything.
+Read on 25 and 29 Dec 2026, some only as search results, because AWS's site refuses automatic visits: the AWS price list for `eu-west-1` (EC2, VPC, S3 and Lightsail, and data transfer on 31 Dec), [free plan credits](https://aws.amazon.com/about-aws/whats-new/2025/07/aws-free-tier-credits-month-free-plan/), on 1 Jan 2027 [what ends the free plan](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html) and [who may see billing](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/control-access-billing.html), [Lightsail plans](https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-bundles.html), [T3 processor credits](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances-unlimited-mode-concepts.html), [recovery](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-recover.html), [Session Manager](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html) and [`.ie` prices](https://www.ovhcloud.com/en-ie/domains/tld/ie/). Check the prices again before creating anything.
