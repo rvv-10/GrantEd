@@ -199,7 +199,7 @@ Add `--replace` to use it instead of the database that's running. The old one is
 | PostgreSQL 16, Python and Caddy | Every Sunday at 03:40 UTC, after the backup. GitHub builds and tests GrantEd again on Saturday evening, on the newest of each. The site is away for a few seconds if there's something new, and goes back if it doesn't start |
 | Ubuntu | By itself, with a restart at 04:10 UTC if it needs one |
 
-**GitHub stops weekly and daily jobs in a public repository after 60 days without a change to it,** and emails first. That covers this build and the daily check of the official pages. One click in the repository's **Actions** tab turns them back on.
+**GitHub stops weekly and daily jobs in a public repository after 60 days without a change to it,** and emails first. That covers this build, the daily check of the official pages and the uptime check. One click in the repository's **Actions** tab turns them back on.
 
 ## What tells us something is wrong
 
@@ -210,7 +210,7 @@ Add `--replace` to use it instead of the database that's running. The old one is
 | It's too busy | An email when it has used up its spare processor time. It gets slower, and the processor doesn't cost more |
 | It sends far too much | An email after half an hour at more than 2 GB every 15 minutes. **This can cost money:** the first 100 GB a month are free, then it's $0.09 a GB. If it isn't real visitors, stop the server in EC2 |
 | A new version is broken | The server goes back by itself, with a new copy of the database, because the broken version may have changed the tables. That one is kept as `granted_newer`. `journalctl --unit granted-deploy` says why |
-| The website itself is down while the server runs | **Nothing yet.** An uptime check comes with Day 27 |
+| The website is down while the server runs, isn't locked any more, or its certificate is about to end | GitHub looks every half hour (`uptime.yml`) and opens an issue, which it emails. It closes the issue when all is well. To see why: `sudo /opt/granted/infrastructure/scripts/check_server.sh` and `… compose.sh logs` on the server |
 
 ## Taking it all down
 
@@ -221,7 +221,7 @@ In EC2, terminate the instance and release the Elastic IP address, or the addres
 - [x] Before the account (29 Dec): a locked preview, the tested images, updates that undo themselves, backup and restore, a request limit, and the script that creates everything. Implemented, and tested on containers and a pretend AWS (`moto`)
 - [x] Days 23–25 (1 Jan): the owner did "Setting it up", parts 1 to 5. The site is online, behind its password
 - [ ] Day 26: the first real backup, and a restore of it on the server (`check_server.sh`)
-- [ ] Day 27: an uptime check; see that updates, alarms and the request limit work on the real server; a look at the bill
+- [ ] Day 27: an uptime check (built, 1 Jan); see that updates, alarms and the request limit work on the real server; a look at the bill
 - [ ] Day 28: the end-to-end tests against the live site
 
 ## Sources
