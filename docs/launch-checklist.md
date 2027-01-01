@@ -2,7 +2,7 @@
 
 **For later.** GrantEd is a portfolio piece behind a password for now ([ADR 0014](decisions/0014-portfolio-piece-first.md)), so this list waits until the owner wants to open it to students. The locked version needs only rows 4 and 5 from the first table, and the technical checks marked "on the real server".
 
-**As of 31 Dec 2026. GrantEd isn't ready to open.** Nothing is deployed and nothing is published. This is a list of gaps, written by an AI assistant (Claude). It isn't legal advice, and ticking every box wouldn't prove that GrantEd is compliant.
+**As of 1 Jan 2027. GrantEd isn't ready to open.** The locked version is online, and nothing is published. This is a list of gaps, written by an AI assistant (Claude). It isn't legal advice, and ticking every box wouldn't prove that GrantEd is compliant.
 
 **How to read it.** *Law* means that a text requires it, on our reading. *Regulator* is official guidance. *Good practice* is neither. Sources are in `compliance.md`, and the evidence for the technical rows is in `security-and-privacy.md`.
 
@@ -18,7 +18,7 @@
 | 1 | **How a student finds out who's responsible.** The owner doesn't want their name on the site. The options are under finding 2 in `compliance.md`. No home address without advice (finding 17) | Law: GDPR Article 13(1)(a) | Yes |
 | 2 | **The mailbox:** done, on free Gmail. The owner turned on two-step sign-in and set the sender's name to "GrantEd Support" (31 Dec) | Good practice, Article 32 | Should |
 | 3 | **Read the privacy notice and the impact assessment,** and accept or change them. That includes keeping the disability question with consent, and 12 months for messages | Law: Articles 5(2) and 35 | Yes |
-| 4 | **The AWS account and domain name,** about an hour (`deployment.md`, "Setting it up") | Nothing can be checked for real without it | Yes |
+| 4 | **The AWS account and domain name:** done (1 Jan) | Nothing can be checked for real without it | Yes |
 | 5 | **One GitHub setting:** Settings, Branches, "Do not allow bypassing the above settings". It was still off today | Good practice, Article 32 | Should |
 | 6 | **Decide on qualified advice.** The six questions are at the end of `compliance.md` | We can't settle them | Owner's call |
 | 7 | **Five students try it,** with made-up answers. Also a real phone, and NVDA on Windows. Everything to say and look for is in `student-test.md` | Regulator, and it finds real problems | Should |
@@ -53,9 +53,9 @@
 | | What | Where it stands | Left to do |
 | --- | --- | --- | --- |
 | ✅ | Accounts and sessions | None exist. Answers are tied to the student's own browser, with no id to guess | |
-| 🟡 | The admin page | Locked until a password is set. Tested on containers | Owner sets a long password |
+| ✅ | The admin page | Locked, with the owner's password. A stranger is refused on the real server (1 Jan) | |
 | 🟡 | Database | Holds no student data. The API can only read. No open port. Nightly backup and a tested restore | Try both on the real server |
-| 🟡 | HTTPS | Automatic, checked on a local copy | Check with the real domain. **Blocks** |
+| 🟡 | HTTPS | Works on the real domain, with a Let's Encrypt certificate (1 Jan) | See that `http://` is sent to `https://` there (`check_server.sh`). **Blocks** |
 | 🟡 | Encryption of the disk and backups | In the AWS script | Check on the real account |
 | ✅ | API: input checks, size limit, request limits | Tested | See that limits count each visitor on the real server |
 | ✅ | Secrets | None in Git. Production refuses the example password | |

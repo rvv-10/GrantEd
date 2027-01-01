@@ -16,6 +16,7 @@ infrastructure/
     ├── set_password.sh    # the password for the preview and the admin page
     ├── backup.sh          # copies the database to S3
     ├── restore.sh         # tries a backup, or puts it in place
+    ├── check_server.sh    # looks at the real server from the inside, and tries a backup
     └── compose.sh         # docker compose with the server's settings
 ```
 

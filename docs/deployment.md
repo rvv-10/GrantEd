@@ -37,7 +37,7 @@ AWS prices for Ireland, read from AWS's own price list on 25 Dec 2026. In US dol
 - **Then the free plan ends,** and the account closes unless it's upgraded. Credits that are left carry over to a paid account, probably until month 12. Up to $100 more can be earned by trying five services.
 - **Before month 6, choose:** upgrade, or move the same containers to Lightsail (below), or stop.
 - **Cheaper:** Lightsail, AWS's simpler server, is $7 a month for the same memory with the address and disk included. It leaves out much of what this week is meant to teach: roles, security groups and networks.
-- **A domain name:** name.com gives students a free one for a year with the GitHub Student Developer Pack. Check the renewal price first, and turn off automatic renewal. A `.ie` instead costs roughly €15 for the first year and €23 a year after that, plus VAT, and needs proof of a connection to Ireland.
+- **A domain name:** name.com gives students a free one for a year with the GitHub Student Developer Pack. Check the renewal price first, and turn off automatic renewal. The owner took a `.app`, which was listed at $26.99 a year after the free one. A `.ie` can be about €3 plus VAT for the first year and €20 or more a year after that, and needs proof of a connection to Ireland.
 
 ## Security
 
@@ -99,6 +99,7 @@ You need an email address, a phone, and a bank card. AWS asks for a card even th
 2. Pick a name. Check what it costs **after** the free year, and only pick one you'd be happy to pay for or let go.
 3. Before you finish, check that domain privacy (WHOIS privacy) is on and free. Without it, the owner's name and address could be public.
 4. Turn off automatic renewal.
+5. Don't buy an SSL certificate, even if the site suggests it. Our server gets one for free.
 
 ### 2. The AWS account (15 minutes)
 
@@ -144,7 +145,13 @@ The server installs everything by itself, and gets its HTTPS certificate once th
 
 ### 5. Set the password (5 minutes)
 
-In the AWS search box open **EC2**, then **Instances**, tick `granted`, press **Connect**, and choose **Session Manager**. That opens a terminal on the server. Then:
+Open **CloudShell** again. This opens a terminal on the server:
+
+```bash
+aws ssm start-session --region eu-west-1 --target "$(aws ec2 describe-instances --region eu-west-1 --filters Name=tag:Name,Values=granted Name=instance-state-name,Values=running --query 'Reservations[0].Instances[0].InstanceId' --output text)"
+```
+
+Wait for a line that ends with `$`, and then:
 
 ```bash
 sudo /opt/granted/infrastructure/scripts/set_password.sh
@@ -161,6 +168,16 @@ sudo tail -n 30 /var/log/cloud-init-output.log
 ```bash
 sudo journalctl --unit granted-deploy --lines 30 --no-pager
 ```
+
+### 6. Check the server (2 minutes)
+
+In the same terminal on the server. It makes a backup, tries it, and looks for anything that isn't as it should be. It shows no password, address or answer, so what it says is safe to copy:
+
+```bash
+sudo /opt/granted/infrastructure/scripts/check_server.sh
+```
+
+Type `exit` to leave the server.
 
 ## Backups
 
@@ -201,9 +218,9 @@ In EC2, terminate the instance and release the Elastic IP address, or the addres
 
 ## Steps
 
-- [x] Before the account (29 Dec): a locked preview, the tested images, updates that undo themselves, backup and restore, a request limit, and the script that creates everything. Implemented, and tested on containers and a pretend AWS (`moto`), never yet on the real one
-- [ ] Days 23–25: the owner does "Setting it up". The site is online, behind its password
-- [ ] Day 26: the first real backup, and a restore of it on the server
+- [x] Before the account (29 Dec): a locked preview, the tested images, updates that undo themselves, backup and restore, a request limit, and the script that creates everything. Implemented, and tested on containers and a pretend AWS (`moto`)
+- [x] Days 23–25 (1 Jan): the owner did "Setting it up", parts 1 to 5. The site is online, behind its password
+- [ ] Day 26: the first real backup, and a restore of it on the server (`check_server.sh`)
 - [ ] Day 27: an uptime check; see that updates, alarms and the request limit work on the real server; a look at the bill
 - [ ] Day 28: the end-to-end tests against the live site
 
