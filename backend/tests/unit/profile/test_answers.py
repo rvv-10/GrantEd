@@ -8,7 +8,7 @@ from pydantic import ValidationError
 
 from app.eligibility.operators import Money
 from app.institutions.service import COLLEGES, TAKES_PART
-from app.profile.fields import COLLEGE_FACTS, FIELDS
+from app.profile.fields import COLLEGE_FACTS, FIELDS, TAX_YEAR
 from app.profile.questionnaire import LABELS, NEEDS_CONSENT, ORDER, SENSITIVE, words
 from app.profile.schemas import Answers
 
@@ -137,14 +137,18 @@ def test_a_question_names_the_year_that_the_newest_records_look_at() -> None:
 
 
 def test_a_question_about_tax_names_the_year_that_the_records_are_for() -> None:
-    """From 1 January, "this tax year" means another year, but the records are the same."""
-    versions = (DOCUMENT.parents[1] / "research" / "schemes").glob("*/2???.yaml")
-    year = max(
-        path.stem
-        for path in versions
+    """From 1 January, "this tax year" means another year, and next year's records arrive too."""
+    schemes = {
+        path.parent
+        for path in (DOCUMENT.parents[1] / "research" / "schemes").glob("*/2???.yaml")
         if "verification_status: verified" in path.read_text(encoding="utf-8")
-    )
+    }
+    assert schemes
+    for scheme in schemes:
+        # Otherwise its rules would never be used.
+        record = (scheme / f"{TAX_YEAR}.yaml").read_text(encoding="utf-8")
+        assert "verification_status: verified" in record, scheme.name
     names = ("student_has_income_tax_liability", "student_tuition_fees_eur")
     for name in (*names, "parent_tuition_fees_eur"):
-        assert year in FIELDS[name].question.partition("?")[0], name
+        assert TAX_YEAR in FIELDS[name].question.partition("?")[0], name
     assert not [name for name, field in FIELDS.items() if "this tax year" in (field.question or "")]

@@ -211,6 +211,14 @@ _None right now. The owner's 25 Dec decision to hand verification to Claude is A
 
 ## Session log
 
+### 2027-01-01 (two tax years at once)
+- **Found:** Revenue put its 2027 rent and tuition pages up today, and the daily check caught it ([issue 61](https://github.com/rvv-10/GrantEd/issues/61)). Our Rent Tax Credit record for 2027 was waiting for them
+- **Built** (implemented, tested): with two years' records, the results use only the year that the questions ask about, which is 2026. The other year is below it on the scheme's page, with its own way to claim
+- **Decided:** the questions stay on 2026 for now. Students know what they paid last year, and that's what they can claim back in full. Almost nobody has paid 2027 fees yet. It moves on in the autumn, in one line of code
+- **Without this:** once the 2027 records are verified, a student would have seen each tax scheme twice, with one year's answers judged against the other year's rules
+- **Next:** correct the records from the new pages. They need a second read at least 24 hours after today's, so they can't be verified before 2 January
+- **Learned:** why data with a year of its own needs the code to say which year it means
+
 ### 2027-01-01 (the AWS account)
 - **Owner did:** created the AWS account, on the free plan
 - **Found:** AWS's new sign-up has no root login and makes no separate users, so part 2 of the steps didn't fit. It's rewritten in `docs/deployment.md`

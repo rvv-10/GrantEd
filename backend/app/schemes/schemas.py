@@ -35,7 +35,7 @@ class SchemeSummary(BaseModel):
     benefit_type: BenefitType
     discretionary: bool = Field(description="Places or funds are limited, so the provider decides")
     repayable: bool | None
-    years: list[str] = Field(description="Newest first")
+    years: list[str] = Field(description="The year the questions ask about comes first")
     published: bool = Field(description="False only in a preview")
 
 
@@ -145,5 +145,5 @@ class SchemeDetail(SchemeSummary):
     year_basis: YearBasis
     official_url: str
     relationships: list[Relationship]
-    versions: list[Version] = Field(description="Newest first")
+    versions: list[Version] = Field(description="The year the questions ask about comes first")
     sources: list[CheckedSource]

@@ -23,11 +23,11 @@ import styles from './Scheme.module.css'
 export function SchemePage() {
   const scheme = useLoaderData<SchemeDetail>()
   const { state } = useLocation()
-  const [newest, ...earlier] = scheme.versions
+  const [main, ...others] = scheme.versions
   const [{ results }] = useProgress()
   const from: string = state?.from ?? '/results'
   const back = from.startsWith('/results') && !results ? '/schemes' : from // reloading clears them
-  const valued = { ...scheme, amounts: newest.amounts }
+  const valued = { ...scheme, amounts: main.amounts }
 
   return (
     <article>
@@ -67,10 +67,10 @@ export function SchemePage() {
             </span>
           </span>
         </Notched>
-        <NextSteps scheme={scheme} version={newest} />
-        <Year scheme={scheme} version={newest} />
+        <NextSteps scheme={scheme} version={main} />
+        <Year scheme={scheme} version={main} />
       </div>
-      {earlier.map((version) => (
+      {others.map((version) => (
         <section key={version.year} aria-label={yearName(scheme, version)}>
           <h2 className={styles.other}>{yearName(scheme, version)}</h2>
           <div className={styles.grid}>

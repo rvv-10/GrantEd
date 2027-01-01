@@ -370,8 +370,9 @@ test('rates that depend on the distance to college are one table', async () => {
   screen.getByText('Near.')
 })
 
-test('an earlier year is on the same page, under its own heading', async () => {
-  answerWith({ ...DETAIL, versions: [YEAR, { ...YEAR, year: '2025-26' }] })
+test('another year is on the same page, under its own heading', async () => {
+  const other = { ...YEAR, year: '2025-26', application_method: 'Another way.' }
+  answerWith({ ...DETAIL, versions: [YEAR, other] })
   open('/schemes/SCH-A')
   await heading('Cothrom na Féinne Grant')
   expect(headings()).toEqual([
@@ -382,6 +383,8 @@ test('an earlier year is on the same page, under its own heading', async () => {
     'Who can get it',
     'What it pays',
   ])
+  screen.getByText('Apply online.')
+  screen.getByText('Another way.')
 })
 
 test('every recorded quote can be shown, even one of a kind the page doesn’t know', async () => {

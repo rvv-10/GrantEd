@@ -1019,7 +1019,7 @@
             },
             "type": "array",
             "title": "Years",
-            "description": "Newest first"
+            "description": "The year the questions ask about comes first"
           },
           "published": {
             "type": "boolean",
@@ -2077,7 +2077,7 @@
             },
             "type": "array",
             "title": "Years",
-            "description": "Newest first"
+            "description": "The year the questions ask about comes first"
           },
           "published": {
             "type": "boolean",
@@ -2104,7 +2104,7 @@
             },
             "type": "array",
             "title": "Versions",
-            "description": "Newest first"
+            "description": "The year the questions ask about comes first"
           },
           "sources": {
             "items": {

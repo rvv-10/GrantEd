@@ -79,6 +79,8 @@ One spelling each, used in both the YAML and the database.
 | `no_dates` | Neither date applies, for example because nobody has to apply |
 | `check` | The official pages don't give enough to say. GrantEd never guesses "open" |
 
+**Two tax years at once.** In January, a tax scheme has last year's record, to claim back now, and this year's. The questions ask about one year (`TAX_YEAR` in `app/profile/fields.py`), so the results use that year's rules only. The other year is on the scheme's page, below it.
+
 **Why one `year` column.** `2026` or `2026-27`, with `schemes.year_basis` saying which kind. One plain unique constraint replaces two partial indexes on two nullable columns.
 
 **Why text ids for some tables and generated ids for others.** Registers have a stable public id, so that's the key. A version's natural key is scheme plus year. It has a generated `id` only so that child tables need one column to point at it. The loader always matches on the natural key, and the generated id never leaves the database.

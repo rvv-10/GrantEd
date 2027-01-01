@@ -30,7 +30,13 @@ from app.profile.fields import COLLEGE_FACTS
 from app.schemes import repository as schemes
 from app.schemes.models import Scheme, SchemeVersion
 from app.schemes.schemas import Amount, Window, WindowStatus
-from app.schemes.service import describe_amount, describe_note, describe_window, link_to
+from app.schemes.service import (
+    describe_amount,
+    describe_note,
+    describe_window,
+    is_asked_about,
+    link_to,
+)
 from app.sources import repository as sources
 from app.sources.models import Source
 
@@ -51,13 +57,14 @@ class Known:
 
 
 def read_rules(session: Session, *, preview: bool) -> list[Rule]:
-    """Every visible rule, checked and ready to judge."""
+    """Every visible rule that the questions are about, checked and ready to judge."""
     return recall(
         session,
         ("rules", preview),
         lambda: [
             (scheme, version, rule.claimant, parse_rule(rule.rule_definition))
             for scheme, version, rule in schemes.list_rules(session, include_verified=preview)
+            if is_asked_about(scheme, version)
         ],
     )
 
