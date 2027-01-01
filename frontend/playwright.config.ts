@@ -14,6 +14,8 @@ const browserName = (process.env.E2E_BROWSER ?? 'chromium') as 'chromium' | 'fir
 export default defineConfig({
   testDir: 'e2e',
   fullyParallel: true,
+  // GitHub's machines have 4 processors, and Playwright would use 2. The other browsers need more each.
+  workers: process.env.CI && browserName === 'chromium' ? 4 : undefined,
   forbidOnly: !!process.env.CI,
   reporter: 'list',
   // For a whole test: the whole questionnaire takes about 27 seconds on GitHub's machines, and the
