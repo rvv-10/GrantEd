@@ -54,12 +54,12 @@ no_answer_in_database() {
     [[ $dump != *"$marker"* ]]
 }
 
-# Any address but the computer's own. Let's Encrypt's are left out: it visits to check the
-# certificate, and Caddy logs that by itself.
+# Any address but our own: this computer's, and the API container's when Caddy couldn't reach it.
+# Let's Encrypt's are left out too: it visits to check the certificate, and Caddy logs that by itself.
 addresses() {
   logs | grep --invert-match 'served key authentication' |
     grep --extended-regexp '\b([0-9]{1,3}\.){3}[0-9]{1,3}\b|\b([0-9a-f]{1,4}:){4,}' |
-    sed --regexp-extended 's/\b(127\.[0-9]+\.[0-9]+\.[0-9]+|0\.0\.0\.0)\b//g' |
+    sed --regexp-extended 's/dial tcp [0-9.]+:8000//g; s/\b(127\.[0-9]+\.[0-9]+\.[0-9]+|0\.0\.0\.0)\b//g' |
     grep --extended-regexp '\b([0-9]{1,3}\.){3}[0-9]{1,3}\b|\b([0-9a-f]{1,4}:){4,}'
 }
 no_addresses() { [[ -z $(addresses) ]]; }
