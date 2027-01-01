@@ -72,13 +72,13 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
 ## Week 4 (18 – 24 Jan, started early on 25 Dec): Docker, AWS and deployment
 
 - [x] Day 22 (25 Dec): the whole app in containers, started with one command
-- [ ] Day 23, in two parts:
+- [x] Day 23, in two parts:
   - [x] The plan, costs and permissions (25 Dec): `docs/deployment.md`
   - [x] The server's files (29 Dec): a locked preview, the tested images stored for the server, and updates that undo themselves
   - [x] The rest of the preparation (29 Dec): one script that creates everything on AWS, one that sets up the server, backup and restore, a request limit, and the owner's steps
-  - [ ] The AWS account, budget alerts, role, bucket and server. The owner chose this plan on 29 Dec, and the steps are ready in `docs/deployment.md`
-- [ ] Day 24: the API online
-- [ ] Day 25: the website online
+  - [x] The AWS account, budget alerts, role, bucket and server (1 Jan), made by the owner with `create_aws.sh`
+- [x] Day 24: the API online (1 Jan)
+- [x] Day 25: the website online (1 Jan), with its own domain and HTTPS
 - [ ] Day 26: backups, and a tested restore
 - [ ] Day 27: production settings, monitoring and HTTPS
 - [ ] Day 28: end-to-end tests against the live site
@@ -170,7 +170,7 @@ A read-only audit looked at the site as a real student would. The owner answered
 | API | Implemented and tested: health check (Day 8), `POST /api/v1/eligibility/evaluate` (Day 12), `GET /api/v1/schemes` and `/schemes/{id}` (Day 13), `POST /api/v1/eligibility/questions` (Day 16), and `GET /api/v1/admin/review` (Days 31–32). Read-only, with no answer in any log or query |
 | Frontend | Home page and error pages (Day 15), the questionnaire (Day 16), the results, with reasons, deadlines, amounts and sources (Days 17–18), and the schemes, with search, filters and a page each (Day 19). Reviewed for phones, keyboard and screen readers (Day 20). Implemented and tested, also end to end in a real browser (Day 21). The new design is on every page (30 Dec) |
 | Source checker | Implemented and tested, and run once by hand against the 94 pages it can read (29 Dec). The first run on GitHub opened [issue 61](https://github.com/rvv-10/GrantEd/issues/61), with the same three pages |
-| Deployment | Containers implemented and tested, and run by CI (Day 22). The server's scripts are implemented and tested on containers and a pretend AWS. Nothing is on the real one |
+| Deployment | Containers implemented and tested, and run by CI (Day 22). Deployed on a real AWS server, behind a password (1 Jan). Checked from outside. The first backup, the restore, updates and logs aren't checked there yet |
 
 ## Open research questions
 
@@ -178,7 +178,7 @@ The only copy is `research/questions.yaml` (ADR 0005). One is open: Q-011, how m
 
 ## Waiting for the owner
 
-- **AWS account and free student domain (Days 23 and 25):** about an hour, in one sitting. The steps are in `docs/deployment.md`, under "Setting it up".
+- **One line on the server (Days 26 and 27):** `check_server.sh`, because only the owner can sign in there. It's in `docs/deployment.md`, under "Check the server".
 - **One GitHub setting:** stop administrators skipping the checks (Settings, Branches, "Do not allow bypassing the above settings"). It was still off on 31 Dec. That day Claude merged PR 106 while it was behind `main`, because administrators may. The combination passed every check afterwards, and the merge script now refuses, but only the setting makes it impossible.
 - **Only if GrantEd opens to students (ADR 0014):** the rest of `docs/launch-checklist.md`, such as who's responsible, the impact assessment, qualified advice, and the go-ahead to publish (ADR 0010). Nothing waits for these now
 - **Scope:** `SCH-NI-SUPPORTFUNDS` and `SCH-ROI-SUSI-PT` stay `discovered` and wait for v1.1, unless the owner says otherwise.
@@ -210,6 +210,15 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2027-01-01 (GrantEd is online)
+- **Owner did:** chose the free student domain, ran `create_aws.sh`, pointed the domain at the server and set the password. The script worked the first time it met the real AWS
+- **Checked from outside, without the password:** 15 addresses, some written in odd ways, all refuse a stranger. Only the health check answers. The certificate is real and made by Let's Encrypt, and the security headers are there
+- **Built** (implemented, tested on containers, not yet run on the real server): `check_server.sh`, one line that looks at the server from the inside. It covers memory kept off the disk, logs, backup, restore and updates. Four planted problems were each noticed
+- **Bug found while writing it:** `grep --quiet` stops at the first match, which breaks the pipe. The script would have read "found" as "not found", and missed an answer in a log
+- **Changed in the steps:** reaching the server through CloudShell, because the Connect button opens a new tab that the browser may block
+- **Not done:** the checks inside the server, an uptime check, and the end-to-end tests against the live site
+- **Learned:** why a check has to be seen failing before it can be trusted
 
 ### 2027-01-01 (two tax years at once)
 - **Found:** Revenue put its 2027 rent and tuition pages up today, and the daily check caught it ([issue 61](https://github.com/rvv-10/GrantEd/issues/61)). Our Rent Tax Credit record for 2027 was waiting for them

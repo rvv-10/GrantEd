@@ -131,6 +131,8 @@ jobs:
           infrastructure/scripts/restore.sh "$GRANTED_STATE/last.dump" --replace
           curl --insecure --fail --silent --show-error --output /dev/null --retry 20 --retry-all-errors --retry-delay 1 \
             --user "admin:$E2E_ADMIN_PASSWORD" https://localhost/api/v1/schemes/SCH-ROI-RTC
+          echo ci > "$GRANTED_STATE/running"  # check_server.sh is run without GRANTED_VERSION on the server
+          env --unset=GRANTED_VERSION infrastructure/scripts/check_server.sh --containers
       - name: A bad update is undone, even one that changed the database
         run: |
           GRANTED_VERSION=ci GRANTED_CONF=$RUNNER_TEMP/granted.conf infrastructure/scripts/compose.sh down --volumes

@@ -12,7 +12,7 @@ Students in the Republic of Ireland can get grants, tax credits, hardship funds 
 
 ## Status
 
-In development. Planned end of v1.0: 14 February 2027. It will be online as a demo behind a password, and isn't open to students yet ([ADR 0014](docs/decisions/0014-portfolio-piece-first.md)). The pictures above show it, and anyone can [run it themselves](#run-everything-with-docker).
+In development. Planned end of v1.0: 14 February 2027. It's online as a demo behind a password, and isn't open to students yet ([ADR 0014](docs/decisions/0014-portfolio-piece-first.md)). The pictures above show it, and anyone can [run it themselves](#run-everything-with-docker).
 
 | Part | Status |
 | --- | --- |
@@ -22,7 +22,7 @@ In development. Planned end of v1.0: 14 February 2027. It will be online as a de
 | API | Implemented and tested: browse the schemes, get the next question, or send answers and get explained results |
 | Website | Implemented and tested: a home page, the questionnaire, explained results, and a searchable list with a page for each scheme. Checked by keyboard and with one screen reader, and tested end to end in a real browser |
 | Source checker | Implemented and tested. Reads the official pages again every day, and lists what changed in a GitHub issue |
-| Deployment | Containers implemented and tested. Not deployed yet |
+| Deployment | Deployed on one AWS server, behind a password (1 January 2027). The checks on the real server aren't finished |
 
 Designed ≠ implemented ≠ tested ≠ verified ≠ deployed. Day-to-day detail is in [docs/progress.md](docs/progress.md).
 
