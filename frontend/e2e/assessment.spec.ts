@@ -16,6 +16,10 @@ import {
 // names each page visit with 8 random letters and digits, and those once had "ucd" in them.
 const ANSWERS = /[-(]ucd|irish|income/i
 
+// One after the other, so at most two questionnaires run at once, one for each screen size. More from
+// one address, and the site rightly refuses (nextAfter in steps.ts).
+test.describe.configure({ mode: 'default' })
+
 const ucd = (page: Page) => page.getByRole('button', { name: /UCD/ })
 
 test('a student answers every question and gets explained results', async ({ page }) => {

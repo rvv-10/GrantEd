@@ -46,7 +46,7 @@ export async function isFinished(page: Page): Promise<boolean> {
 }
 
 /**
- * Waits for the next question. It takes a quarter of a second at least: tests run two at a time
+ * Waits for the next question. It takes a quarter of a second at least: two run at a time
  * from one address, which may send 50 requests in 5 seconds (infrastructure/caddy/Caddyfile).
  * Faster than that, and the site rightly refuses.
  */

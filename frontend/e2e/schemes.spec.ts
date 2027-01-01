@@ -26,24 +26,27 @@ test('a student finds a scheme, reads its sources and can go and apply', async (
   await expect(page.getByLabel('Search schemes')).toHaveValue('susi fee')
 })
 
-test('every scheme has a page that works', async ({ page, request }) => {
-  const schemes: { id: string; name: string }[] = await (
-    await request.get('/api/v1/schemes')
-  ).json()
-  expect(schemes.length).toBeGreaterThan(10)
-  test.setTimeout(10_000 + schemes.length * 4_000) // the list keeps growing
-  const errors: string[] = []
-  page.on('pageerror', (error) => errors.push(error.message))
-  page.on('console', (message) => message.type() === 'error' && errors.push(message.text()))
-  for (const { id, name } of schemes) {
-    await page.goto(`/schemes/${id}`)
-    await expect(title(page)).toHaveText(name)
-    // The official words are part of the page, so they're checked too.
-    await openAll(page)
-    await expectNoKnownProblems(page)
-  }
-  expect(errors).toEqual([])
-})
+// By far the longest test, so it's in two halves that run side by side.
+for (const half of [0, 1]) {
+  test(`every scheme has a page that works, half ${half + 1}`, async ({ page, request }) => {
+    const schemes: { id: string; name: string }[] = await (
+      await request.get('/api/v1/schemes')
+    ).json()
+    expect(schemes.length).toBeGreaterThan(10)
+    test.setTimeout(10_000 + schemes.length * 4_000) // the list keeps growing
+    const errors: string[] = []
+    page.on('pageerror', (error) => errors.push(error.message))
+    page.on('console', (message) => message.type() === 'error' && errors.push(message.text()))
+    for (const { id, name } of schemes.filter((_, place) => place % 2 === half)) {
+      await page.goto(`/schemes/${id}`)
+      await expect(title(page)).toHaveText(name)
+      // The official words are part of the page, so they're checked too.
+      await openAll(page)
+      await expectNoKnownProblems(page)
+    }
+    expect(errors).toEqual([])
+  })
+}
 
 test('on a phone, each group of schemes has the whole width', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
