@@ -39,6 +39,8 @@ main() {
   mkdir -p "$STATE"
   exec 9> "$STATE/lock"  # not while update_images.sh is replacing the containers
   flock 9
+  # Not only after an update: the version before this one may not have known about a file.
+  "$REPOSITORY/infrastructure/scripts/install_services.sh" || echo "systemd's files stay as they are."
   local wanted running failed
   wanted=$(git ls-remote origin refs/heads/main | cut -f1)
   running=$(cat "$STATE/running" 2>/dev/null || true)

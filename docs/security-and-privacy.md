@@ -22,7 +22,7 @@ GrantEd has no accounts, sessions, payments or uploads. Its one password opens t
 
 While a request is answered, the answers are in the server's memory. That's still using personal data, even for a few milliseconds. **So answers are sent to the server, and never stored there.**
 
-**Found and fixed on 31 Dec:** the planned server has a swap file, so Linux could have written part of that memory to its disk. The two containers that see answers may no longer use it, and crash dumps are off. Tested on the containers in CI, and still to be checked on the real server.
+**Found and fixed on 31 Dec:** the planned server has a swap file, so Linux could have written part of that memory to its disk. The two containers that see answers may no longer use it, and crash dumps are off. **It wasn't enough on the real server** (2 Jan): `check_server.sh` found both containers allowed to use swap again. Docker's limit is lost when Ubuntu reloads systemd, which it does after an update. Now systemd itself forbids it, and CI reloads systemd before it looks. Still to be seen on the real server.
 
 ## Attacks
 
