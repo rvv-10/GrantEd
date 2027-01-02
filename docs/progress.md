@@ -79,7 +79,7 @@ Full scope is kept. Only the timeline moved. "Scope" means v1.0 as defined by th
   - [x] The AWS account, budget alerts, role, bucket and server (1 Jan), made by the owner with `create_aws.sh`
 - [x] Day 24: the API online (1 Jan)
 - [x] Day 25: the website online (1 Jan), with its own domain and HTTPS
-- [ ] Day 26: backups, and a tested restore
+- [x] Day 26 (2 Jan): backups, and a tested restore, on the real server
 - [ ] Day 27: production settings, monitoring and HTTPS
 - [ ] Day 28: end-to-end tests against the live site
 
@@ -171,7 +171,7 @@ A read-only audit looked at the site as a real student would. The owner answered
 | API | Implemented and tested: health check (Day 8), `POST /api/v1/eligibility/evaluate` (Day 12), `GET /api/v1/schemes` and `/schemes/{id}` (Day 13), `POST /api/v1/eligibility/questions` (Day 16), and `GET /api/v1/admin/review` (Days 31–32). Read-only, with no answer in any log or query |
 | Frontend | Home page and error pages (Day 15), the questionnaire (Day 16), the results, with reasons, deadlines, amounts and sources (Days 17–18), and the schemes, with search, filters and a page each (Day 19). Reviewed for phones, keyboard and screen readers (Day 20). Implemented and tested, also end to end in a real browser (Day 21). The new design is on every page (30 Dec) |
 | Source checker | Implemented and tested, and run once by hand against the 94 pages it can read (29 Dec). The first run on GitHub opened [issue 61](https://github.com/rvv-10/GrantEd/issues/61), with the same three pages |
-| Deployment | Containers implemented and tested, and run by CI (Day 22). Deployed on a real AWS server, behind a password (1 Jan). Checked from outside. The first backup, the restore, updates and logs aren't checked there yet |
+| Deployment | Containers implemented and tested, and run by CI (Day 22). Deployed on a real AWS server, behind a password (1 Jan). Checked from outside (1 Jan) and from inside (2 Jan): backup, restore, updates, logs and HTTPS work. Memory kept off the disk didn't, and is fixed but not seen there yet |
 
 ## Open research questions
 
@@ -179,7 +179,7 @@ The only copy is `research/questions.yaml` (ADR 0005). One is open: Q-011, how m
 
 ## Waiting for the owner
 
-- **One line on the server (Days 26 and 27):** `check_server.sh`, because only the owner can sign in there. It's in `docs/deployment.md`, under "Check the server".
+- **One line on the server (Day 27):** `check_server.sh` once more, to see that the fix of 2 January works there, because only the owner can sign in. It's in `docs/deployment.md`, under "Check the server".
 - **One GitHub setting:** stop administrators skipping the checks (Settings, Branches, "Do not allow bypassing the above settings"). It was still off on 31 Dec. That day Claude merged PR 106 while it was behind `main`, because administrators may. The combination passed every check afterwards, and the merge script now refuses, but only the setting makes it impossible.
 - **Only if GrantEd opens to students (ADR 0014):** the rest of `docs/launch-checklist.md`, such as who's responsible, the impact assessment, qualified advice, and the go-ahead to publish (ADR 0010). Nothing waits for these now
 - **Scope:** `SCH-NI-SUPPORTFUNDS` and `SCH-ROI-SUSI-PT` stay `discovered` and wait for v1.1, unless the owner says otherwise.
@@ -212,6 +212,14 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2027-01-02 (Day 26, and memory that could reach the disk)
+- **Owner did:** ran `check_server.sh` on the server. 20 of 22 checks passed: a backup copied to S3 and restored, no answer or visitor's address in any log, no answer in the database, HTTPS, the lock and the timers
+- **Found by the other two:** the API's and Caddy's containers were allowed to have their memory moved to disk. An answer could have been in it. Only made-up ones have been sent so far, and the disk is encrypted
+- **Why:** Docker sets that limit, but its `runc` part doesn't tell systemd when the limit is zero. So it's lost when Ubuntu reloads systemd, for example after a security update. The newest version of that code fixes it, and Ubuntu's doesn't have it. Read in the source, and seen on GitHub's machines
+- **Fixed** (implemented, tested in CI, not yet seen on the real server): systemd itself now says that no container may use swap. CI reloads systemd before it looks. The test failed without the fix
+- **Also fixed:** a change to our systemd files never reached a server that was already set up. Now the update script copies them
+- **Learned:** why a setting needs checking later, and not only just after it's made
 
 ### 2027-01-01 (GitHub's late timetable, and the end-of-plan notes)
 - **Found:** GitHub starts our timed jobs late. The daily page check is asked for at 04:41 UTC, and started between 12:16 and 13:12 on its first three days. The uptime check hadn't started by itself once in its first 90 minutes. It works when started by hand: a dead address opened [an issue](https://github.com/rvv-10/GrantEd/issues/121), and the real one closed it

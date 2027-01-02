@@ -54,12 +54,13 @@
 | --- | --- | --- | --- |
 | ✅ | Accounts and sessions | None exist. Answers are tied to the student's own browser, with no id to guess | |
 | ✅ | The admin page | Locked, with the owner's password. A stranger is refused on the real server (1 Jan) | |
-| 🟡 | Database | Holds no student data. The API can only read. No open port. Nightly backup and a tested restore | Try both on the real server |
-| 🟡 | HTTPS | Works on the real domain, with a Let's Encrypt certificate (1 Jan) | See that `http://` is sent to `https://` there (`check_server.sh`). **Blocks** |
+| 🟡 | Database | Holds no student data. The API can only read. No open port. Nightly backup and a tested restore, both tried on the real server (2 Jan) | See that the nightly ones arrive in S3 |
+| ✅ | HTTPS | Works on the real domain, with a Let's Encrypt certificate, and `http://` is sent to it (2 Jan) | |
 | 🟡 | Encryption of the disk and backups | In the AWS script | Check on the real account |
 | ✅ | API: input checks, size limit, request limits | Tested | See that limits count each visitor on the real server |
 | ✅ | Secrets | None in Git. Production refuses the example password | |
-| ✅ | Logs without personal data | Tested on containers, with marked answers | Repeat on the real server. **Blocks** |
+| ✅ | Logs without personal data | Tested on containers and on the real server, with marked answers (2 Jan) | |
+| 🟡 | Answers never written to disk | The limit didn't hold on the real server (2 Jan). Fixed, and tested on containers | See it there (`check_server.sh`). **Blocks** |
 | 🟡 | Knowing when the site is down | GitHub looks, and opens an issue. Tried with a dead address (1 Jan). GitHub can be hours late | A check that runs on time, such as a small one on AWS outside the server |
 | ✅ | Package checks and updates | Weekly, with fixed versions | |
 | ✅ | Common web attacks: injection, scripts, framing | Tested. Two reviews on record | A last look at the live site, Day 28 |
@@ -76,7 +77,7 @@
 | 🟡 | Accessibility | Automated checks on every page, keyboard, one screen reader | A real phone and NVDA |
 | ✅ | Errors and lost connections | Clear messages. Nothing typed is lost. Tested | |
 | 🟡 | Three browser engines | Tested on every change to the website | iPhone |
-| 🟡 | Deployment | Online on AWS, behind a password (1 Jan) | Days 26 to 28: `check_server.sh` and the tests against the live site. **Blocks** |
+| 🟡 | Deployment | Online on AWS, behind a password (1 Jan) | Days 27 and 28: the limits, a look at the bill, and the tests against the live site. **Blocks** |
 | 🟡 | Someone to look after it | Owner and Claude | Agree how often to read the issues and the mailbox |
 
 ## The last day before opening

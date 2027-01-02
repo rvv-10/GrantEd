@@ -124,7 +124,7 @@ GrantEd rightly doesn't ask about ethnicity, religion or refugee status, althoug
 
 - **Law.** What people are told must be accurate [G5(1)(a)], and security must fit the risk [G32].
 - **What we found.** `infrastructure/scripts/setup.sh` gives the server a 1 GB swap file. When memory runs short, Linux may write part of the API's or Caddy's memory to it, and an answer could be in there. A crash report could do the same. This was read in the code, not observed. The planned disk is encrypted, so the risk is small, but the promise is absolute.
-- **Fixed the same day** in the server's files: the two containers that see answers may not use swap, and crash dumps are off. CI checks both on running containers. **Still to do:** check it on the real server.
+- **Fixed the same day** in the server's files: the two containers that see answers may not use swap, and crash dumps are off. CI checks both on running containers. On the real server, crash dumps are off, but the swap limit had been lost (2 Jan). It's now set in systemd too. **Still to do:** see that on the real server.
 
 #### 8. Students under 18
 

@@ -72,6 +72,7 @@ The same password also opens the admin page, where nothing can be changed. Set a
 - **The clean check that wasn't.** An automated accessibility check found nothing. A real screen reader then found that a mistake on a form was never read out.
 - **The rule nobody could follow.** We'd written that a mistake in a published record is corrected in a new file, and a check made sure of it. Following one record from start to finish showed that the new file wasn't allowed either. Each half was tested, and the whole wasn't.
 - **The check that could be fooled.** The guard on published records searched for text, so writing `"published"` in quotes got past it. Now it reads the file properly.
+- **The limit that wore off.** The containers that see answers may not write their memory to disk, and a test proved it. On the real server the limit was gone: Docker hadn't told systemd about it, so it vanished when Ubuntu reloaded after an update. I found it only because a script checks the promise on the real machine. Now the test reloads systemd first.
 - **The timetable that wasn't.** GitHub was asked to check our sources at 04:41 and did it after noon, every day. With the same delay, the weekly security build would have missed the server's visit and arrived a week late. Looking at when jobs really ran, and not at their settings, showed it.
 
 ## How would it scale?

@@ -220,8 +220,8 @@ In EC2, terminate the instance and release the Elastic IP address, or the addres
 
 - [x] Before the account (29 Dec): a locked preview, the tested images, updates that undo themselves, backup and restore, a request limit, and the script that creates everything. Implemented, and tested on containers and a pretend AWS (`moto`)
 - [x] Days 23–25 (1 Jan): the owner did "Setting it up", parts 1 to 5. The site is online, behind its password
-- [ ] Day 26: the first real backup, and a restore of it on the server (`check_server.sh`)
-- [ ] Day 27: an uptime check (built, 1 Jan); see that updates, alarms and the request limit work on the real server; a look at the bill
+- [x] Day 26 (2 Jan): a backup made on the server and copied to S3, and a restore of it tried there (`check_server.sh`)
+- [ ] Day 27: an uptime check (built, 1 Jan); updates and one alarm seen working (1 Jan); HTTPS and logs checked on the server (2 Jan). Left: memory kept off the disk, seen on the server; the request limit there; a look at the bill
 - [ ] Day 28: the end-to-end tests against the live site
 
 ## Sources
