@@ -70,6 +70,7 @@ jobs:
           grep 'permission denied for table evidence' "$RUNNER_TEMP/refused"
       - name: The containers that see answers can't write their memory to disk (ADR 0001)
         run: |
+          sudo systemctl daemon-reload  # Ubuntu does this after an update, and it undid Docker's limit
           for container in api web; do
             test "$(docker compose exec -T "$container" cat /sys/fs/cgroup/memory.swap.max)" = 0
             test "$(docker compose exec -T "$container" sh -c 'ulimit -c')" = 0
