@@ -7,32 +7,33 @@ tax_year: 2027
 academic_year: not_applicable
 valid_from: 2027-01-01
 valid_to: 2027-12-31
-verification_status: awaiting_verification
-# verification:
-#   verified_by: claude
-#   judgements:
-#     - about: [publicly_funded_college, parent_claim_publicly_funded_college]
-#       decision: >-
-#         Revenue approves "all approved courses" at publicly funded colleges. For full-time
-#         undergraduates it lists whole colleges, not single courses, so they get a firm yes on this
-#         point. Part-time and postgraduate courses have lists of their own, so those students are told
-#         to check. A college that isn't publicly funded is never a firm no.
-#     - about: [fees_over_full_time_disregard, fees_over_part_time_disregard, parent_claim_fees_over_full_time_disregard, parent_claim_fees_over_part_time_disregard]
-#       decision: >-
-#         No page prints "you must pay more than the disregard". The law ignores the first €2,350 or
-#         €1,175 of fees, and Revenue's Example 1 gives no relief when the fees equal the disregard. So
-#         fees at or below it are a no.
-#     - about: [student_pays_income_tax, parent_pays_income_tax]
-#       decision: >-
-#         Revenue doesn't say this for tuition fees. The law does: the relief reduces Income Tax and
-#         stops at nil, so someone who pays none gets nothing. The 2001 text is used only for this, not
-#         for limits or approved courses, which later Acts changed.
-#     - about: [amounts]
-#       decision: >-
-#         Revenue's examples print €930 and €1,165 for 2026. The law takes off the same amounts for every
-#         later year, so 2027 is the same. It doesn't print €1,400, the most for a further
-#         course or year: that's 20% of €7,000, because the disregard comes off only once. All are shown
-#         as "up to", because the relief can't be more than the Income Tax due.
+verification_status: verified
+verification:
+  verified_by: claude
+  verified_on: 2027-01-02
+  judgements:
+    - about: [publicly_funded_college, parent_claim_publicly_funded_college]
+      decision: >-
+        Revenue approves "all approved courses" at publicly funded colleges. For full-time
+        undergraduates it lists whole colleges, not single courses, so they get a firm yes on this
+        point. Part-time and postgraduate courses have lists of their own, so those students are told
+        to check. A college that isn't publicly funded is never a firm no.
+    - about: [fees_over_full_time_disregard, fees_over_part_time_disregard, parent_claim_fees_over_full_time_disregard, parent_claim_fees_over_part_time_disregard]
+      decision: >-
+        No page prints "you must pay more than the disregard". The law ignores the first €2,350 or
+        €1,175 of fees, and Revenue's Example 1 gives no relief when the fees equal the disregard. So
+        fees at or below it are a no.
+    - about: [student_pays_income_tax, parent_pays_income_tax]
+      decision: >-
+        Revenue doesn't say this for tuition fees. The law does: the relief reduces Income Tax and
+        stops at nil, so someone who pays none gets nothing. The 2001 text is used only for this, not
+        for limits or approved courses, which later Acts changed.
+    - about: [amounts]
+      decision: >-
+        Revenue's examples print €930 and €1,165 for 2026. The law takes off the same amounts for every
+        later year, so 2027 is the same. It doesn't print €1,400, the most for a further
+        course or year: that's 20% of €7,000, because the disregard comes off only once. All are shown
+        as "up to", because the relief can't be more than the Income Tax due.
 publication_status: unpublished
 questions: [Q-004]
 
@@ -607,7 +608,7 @@ rules:
             locator: Opening sentence
             quote: "You will receive relief at the standard rate of tax, which is 20%."
             note: >-
-              The relief can bring your Income Tax bill down to nothing, but no further.
+              The relief can bring your parent's Income Tax bill down to nothing, but no further.
             note_source:
               source: SRC-ISB-TFR-2001
               locator: "Section 473A(2)"

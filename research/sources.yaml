@@ -461,6 +461,9 @@ sources:
         by: claude
         content_hash: sha256:3e0d46e91f44dd901b3c97ce755402c74acdc1ceced29139ff27bd46d51ed39b
         change: none_to_facts     # the 2026 disregard is law now, and the note says so
+      - date: 2027-01-02
+        by: claude
+        content_hash: sha256:3e0d46e91f44dd901b3c97ce755402c74acdc1ceced29139ff27bd46d51ed39b
     notes: "Page shows 'Published: 19 November 2026'. Its Budget 2027 note reduces the tax year 2026 disregard to €2,350 FT / €1,175 PT, but the body still gives the earlier €3,000 / €1,500 (explained in Q-004)."
 
   - id: SRC-REV-TFR-CALC
@@ -482,6 +485,9 @@ sources:
         by: claude
         content_hash: sha256:6869ae73f7c958d58e2fdfe2c853eb81812d63922eb4e1387c139e933f1b9502
         change: facts_changed     # every example now uses the 2026 disregard
+      - date: 2027-01-02
+        by: claude
+        content_hash: sha256:6869ae73f7c958d58e2fdfe2c853eb81812d63922eb4e1387c139e933f1b9502
     notes: "Added on Day 7 (Q-004). States the lower 2026 disregard and that it depends on the Finance Act 2026."
 
   - id: SRC-REV-RTC
@@ -503,6 +509,9 @@ sources:
         by: claude
         content_hash: sha256:8d54ea355cca59cf253e57901aa0d1067c24b5c72d237401e1583e1c8c18cbaa
         change: facts_changed     # the amounts for 2027 and 2028
+      - date: 2027-01-02
+        by: claude
+        content_hash: sha256:8d54ea355cca59cf253e57901aa0d1067c24b5c72d237401e1583e1c8c18cbaa
     notes: "Page shows 'Published: 01 January 2026'. Credit available for tax years 2022 to 2028; covers rent for a property used by your child to attend an approved course (lead for Q-001, Day 3)."
 
   - id: SRC-REV-RTC-ALL
@@ -524,6 +533,9 @@ sources:
         by: claude
         content_hash: sha256:ee5fd3ac48f4c06d047dce5a3786414860e6ecaa49e4f946da4f28342aae9f1f
         change: facts_changed     # the landlord's consent is gone, and when rent counts is reworded
+      - date: 2027-01-02
+        by: claude
+        content_hash: sha256:ee5fd3ac48f4c06d047dce5a3786414860e6ecaa49e4f946da4f28342aae9f1f
     notes: "Added 22 Dec (Day 3). Page shows Published: 01 January 2026. Tenancy (RTB registration where required, incl. student-specific accommodation), property in the State, no State housing support (HAP, Rent Supplement, RAS), landlord not a Housing Association or Approved Housing Body."
 
   - id: SRC-REV-RTC-PPR
@@ -545,6 +557,9 @@ sources:
         by: claude
         content_hash: sha256:f83980179c9cbe2f1d467f1d523be5aabec41f3e598b2f276404a0c1603400d3
         change: none_to_facts     # a typing mistake
+      - date: 2027-01-02
+        by: claude
+        content_hash: sha256:f83980179c9cbe2f1d467f1d523be5aabec41f3e598b2f276404a0c1603400d3
     notes: "Added 22 Dec (Day 3). Page shows Published: 01 January 2026. Not available where claimant and landlord are parent and child; other relatives only where the tenancy is RTB-registered."
 
   - id: SRC-REV-RTC-SECOND
@@ -566,6 +581,9 @@ sources:
         by: claude
         content_hash: sha256:b1f1534ced516cdbaeaabfbbd7e258c4fe969bf4013f2ff84693c86c5e3158b3
         change: none_to_facts     # the year in an example
+      - date: 2027-01-02
+        by: claude
+        content_hash: sha256:b1f1534ced516cdbaeaabfbbd7e258c4fe969bf4013f2ff84693c86c5e3158b3
     notes: "Added 22 Dec (Day 3). Page shows Published: 01 January 2026. Second home must facilitate employment, office, trade, profession or an approved course."
 
   - id: SRC-REV-RTC-CHILD
@@ -587,6 +605,9 @@ sources:
         by: claude
         content_hash: sha256:d979f96d1a86253a703b0f279ac34db9a1463021bc48b0e788fe752b7fecc6c1
         change: facts_changed     # which relatives rule a claim out
+      - date: 2027-01-02
+        by: claude
+        content_hash: sha256:d979f96d1a86253a703b0f279ac34db9a1463021bc48b0e788fe752b7fecc6c1
     notes: "Added 22 Dec (Day 3). Page shows Published: 01 January 2026. The parent-claim path (Q-001): approved course (same meaning as tuition fee relief), child's term-time principal residence, no family relationship with the landlord, child under 23 at the start of the tax year they first started an approved course."
 
   - id: SRC-REV-RTC-AMOUNT
@@ -608,6 +629,9 @@ sources:
         by: claude
         content_hash: sha256:5e7470c3058153585035d53f183432b8ddb4d3d99c0a15094ac45ff02fa9f5b3
         change: facts_changed     # the amounts for 2027 and 2028
+      - date: 2027-01-02
+        by: claude
+        content_hash: sha256:5e7470c3058153585035d53f183432b8ddb4d3d99c0a15094ac45ff02fa9f5b3
     notes: "Added 22 Dec (Day 3). Page shows Published: 01 January 2026. Relief at 20%; maximum €1,000 (€2,000 jointly assessed couple) for 2024 to 2028; limited to the claimant's Income Tax liability; no relief against USC or PRSI."
 
   - id: SRC-REV-RTC-CLAIM
@@ -629,6 +653,9 @@ sources:
         by: claude
         content_hash: sha256:93ec2429b0336aa5bf37e4a9ad9ebabc8f84089a875625ebf80f13e78f6410a2
         change: facts_changed     # how to claim for 2027, and for 2026 now that it has ended
+      - date: 2027-01-02
+        by: claude
+        content_hash: sha256:93ec2429b0336aa5bf37e4a9ad9ebabc8f84089a875625ebf80f13e78f6410a2
     notes: "Added 22 Dec (Day 3). Page shows Published: 01 January 2026. 2026: PAYE claims in-year through myAccount, or on the 2026 Income Tax Return in 2027. Earlier years via the Income Tax Return."
 
   - id: SRC-REV-TFR-RESTRICTIONS
@@ -647,6 +674,9 @@ sources:
         by: claude
         content_hash: sha256:943ab7db2eb5ff92c6aabdbbd2ec2d865fd86b9ece62da359d91a70024ecd6d2
       - date: 2027-01-01
+        by: claude
+        content_hash: sha256:943ab7db2eb5ff92c6aabdbbd2ec2d865fd86b9ece62da359d91a70024ecd6d2
+      - date: 2027-01-02
         by: claude
         content_hash: sha256:943ab7db2eb5ff92c6aabdbbd2ec2d865fd86b9ece62da359d91a70024ecd6d2
 
@@ -669,6 +699,9 @@ sources:
         by: claude
         content_hash: sha256:442ae841c0891f209dc50afaaaabf1ffcc231dea273837c9510dc89631655b96
         change: none_to_facts     # the code of standards for private colleges is no longer mentioned
+      - date: 2027-01-02
+        by: claude
+        content_hash: sha256:442ae841c0891f209dc50afaaaabf1ffcc231dea273837c9510dc89631655b96
 
   - id: SRC-REV-TFR-INSTALMENTS
     title: "Revenue: Tuition fees, paying in instalments"
@@ -689,6 +722,9 @@ sources:
         by: claude
         content_hash: sha256:0ce35bf40eb0ac3634b736a9693cd8401b5a3131d051a3e34857531c5ad2ba69
         change: none_to_facts     # newer years in the examples
+      - date: 2027-01-02
+        by: claude
+        content_hash: sha256:0ce35bf40eb0ac3634b736a9693cd8401b5a3131d051a3e34857531c5ad2ba69
 
   - id: SRC-REV-TFR-CLAIM
     title: "Revenue: Tuition fees, how to claim"
@@ -709,6 +745,9 @@ sources:
         by: claude
         content_hash: sha256:19d1654b2a709d893073538fd41ee40eb7dd37b99a103018942c7ed782296d70
         change: facts_changed     # self-assessed people with a PAYE job can claim during the year
+      - date: 2027-01-02
+        by: claude
+        content_hash: sha256:19d1654b2a709d893073538fd41ee40eb7dd37b99a103018942c7ed782296d70
 
   - id: SRC-GOV-BUDGET27-GUIDE
     title: "gov.ie: Your guide to Budget 2027"
@@ -2098,6 +2137,12 @@ sources:
       - date: 2026-12-26
         by: claude
         content_hash: sha256:18c79577dd064b2864fe80f28f14173cbc9f244129e624be20fe103106373111
+      - date: 2027-01-01
+        by: claude
+        content_hash: sha256:18c79577dd064b2864fe80f28f14173cbc9f244129e624be20fe103106373111
+      - date: 2027-01-02
+        by: claude
+        content_hash: sha256:18c79577dd064b2864fe80f28f14173cbc9f244129e624be20fe103106373111
     notes: "Added 25 Dec (Q-004). Section 4 is the Rent Tax Credit, section 6 the tuition fee relief. This is the text the President signed; swap to the Act on the Irish Statute Book once it's published there."
 
   - id: SRC-ISB-ACTS-2026
@@ -2119,6 +2164,9 @@ sources:
         by: claude
         content_hash: sha256:92e58f88eeab447921a40238835910090149c75df288df54a92b79564dcf1eb3
         change: none_to_facts     # only the label on Acts with no HTML version yet
+      - date: 2027-01-02
+        by: claude
+        content_hash: sha256:92e58f88eeab447921a40238835910090149c75df288df54a92b79564dcf1eb3
     notes: "Added 25 Dec (Q-004). Lists the Finance (No. 2) Act 2026 as Act 46 of 2026, so the Bill is law. A list that grows, so its hash will change."
 
   - id: SRC-ISB-RTC-2022
@@ -2136,6 +2184,12 @@ sources:
       - date: 2026-12-26
         by: claude
         content_hash: sha256:4aac677f8f5fe98579fa86feabcb07ac7ccadf9ca435cfed2b665045307f730c
+      - date: 2027-01-01
+        by: claude
+        content_hash: sha256:4aac677f8f5fe98579fa86feabcb07ac7ccadf9ca435cfed2b665045307f730c
+      - date: 2027-01-02
+        by: claude
+        content_hash: sha256:4aac677f8f5fe98579fa86feabcb07ac7ccadf9ca435cfed2b665045307f730c
     notes: "Added 25 Dec during verification. The text as enacted. Claude also read the later changes to section 473B (Finance (No.2) Act 2023 s.11, Finance Act 2024 s.5, Finance Act 2025 s.3, Finance (No. 2) Act 2026 s.4): none changes who counts as a supported tenant or a specified landlord."
 
   - id: SRC-ISB-TFR-2001
@@ -2151,6 +2205,12 @@ sources:
         by: claude
         content_hash: sha256:0e6b3e3d76661dae58a394cc9e231ed48bd6ca316ab6822380babe5f9e736ef2
       - date: 2026-12-27
+        by: claude
+        content_hash: sha256:0e6b3e3d76661dae58a394cc9e231ed48bd6ca316ab6822380babe5f9e736ef2
+      - date: 2027-01-01
+        by: claude
+        content_hash: sha256:0e6b3e3d76661dae58a394cc9e231ed48bd6ca316ab6822380babe5f9e736ef2
+      - date: 2027-01-02
         by: claude
         content_hash: sha256:0e6b3e3d76661dae58a394cc9e231ed48bd6ca316ab6822380babe5f9e736ef2
     notes: "Added 26 Dec during verification, for how the relief works: it reduces Income Tax and stops at nil. The text as enacted. Later Acts changed the limits and may have changed what counts as an approved course, so that part isn't relied on."

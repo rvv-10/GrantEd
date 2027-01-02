@@ -9,28 +9,29 @@ tax_year: 2026
 academic_year: not_applicable
 valid_from: 2026-01-01
 valid_to: 2026-12-31
-verification_status: awaiting_verification
-# verification:
-#   verified_by: claude
-#   judgements:
-#     - about: [second_home_for_course]
-#       decision: >-
-#         Having another home is read from the answer that the rental isn't the only home. GrantEd asks
-#         only about an approved course. A second home rented for work is an exception to ask Revenue
-#         about. The rule used to say no.
-#     - about: [no_state_housing_support_child]
-#       decision: >-
-#         Revenue says "you", the person claiming, but here the tenant is the child. Support for the
-#         child's tenancy is an exception to ask Revenue about, not a no.
-#     - about: [landlord_other_relative_child, landlord_distant_relative]
-#       decision: >-
-#         The law's list has no cousins or more distant relatives, and since 1 January 2027 Revenue's
-#         examples are the same relatives. It says "such as", so the list may not be complete. A more
-#         distant relative is something to ask Revenue about, and not a firm no or yes.
-#     - about: [landlord_not_ahb, landlord_not_ahb_child]
-#       decision: >-
-#         The record used to say "another State body". The law names only four kinds of landlord, and
-#         Revenue says student accommodation provided by universities can qualify. It now names the four.
+verification_status: verified
+verification:
+  verified_by: claude
+  verified_on: 2027-01-02
+  judgements:
+    - about: [second_home_for_course]
+      decision: >-
+        Having another home is read from the answer that the rental isn't the only home. GrantEd asks
+        only about an approved course. A second home rented for work is an exception to ask Revenue
+        about. The rule used to say no.
+    - about: [no_state_housing_support_child]
+      decision: >-
+        Revenue says "you", the person claiming, but here the tenant is the child. Support for the
+        child's tenancy is an exception to ask Revenue about, not a no.
+    - about: [landlord_other_relative_child, landlord_distant_relative]
+      decision: >-
+        The law's list has no cousins or more distant relatives, and since 1 January 2027 Revenue's
+        examples are the same relatives. It says "such as", so the list may not be complete. A more
+        distant relative is something to ask Revenue about, and not a firm no or yes.
+    - about: [landlord_not_ahb, landlord_not_ahb_child]
+      decision: >-
+        The record used to say "another State body". The law names only four kinds of landlord, and
+        Revenue says student accommodation provided by universities can qualify. It now names the four.
 publication_status: unpublished
 questions: []        # Q-008 resolved: the Budget 2027 increase starts in tax year 2027, so 2026 keeps these amounts
 

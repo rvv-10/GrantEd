@@ -71,7 +71,7 @@ The findings describe GrantEd as it was on the morning of 31 Dec. "Now" and "Fix
 
 **The other delicate questions.** None of these is on the special-category list by itself, so they need care, not explicit consent:
 
-- **"Do you identify as female?"** (17 of 133 yearly records). Gender isn't on the list. For some people the answer could reveal more, which is a small risk that remains. Keep it optional and say why it's asked.
+- **"Do you identify as female?"** (17 of 134 yearly records). Gender isn't on the list. For some people the answer could reveal more, which is a small risk that remains. Keep it optional and say why it's asked.
 - **Citizenship and immigration status.** Nationality isn't listed, and "racial or ethnic origin" is. We read these as ordinary but sensitive.
 - **Long-term welfare payment.** It covers the whole household and names no payment, so it says little about anyone's health.
 - **Income.** Ordinary personal data in law, and private to most people. Asking for a band is the right design.
