@@ -9,7 +9,7 @@ set -euo pipefail
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 work=$(mktemp -d)
 export GRANTED_REPOSITORY=$work/server GRANTED_STATE=$work/state GRANTED_CONF=$work/granted.conf
-export GRANTED_BIND=127.0.0.1: GIT_CONFIG_GLOBAL=$work/gitconfig
+export GRANTED_BIND=127.0.0.1: GIT_CONFIG_GLOBAL=$work/gitconfig GRANTED_SYSTEMD=$work/systemd
 export real_docker; real_docker=$(command -v docker)
 
 finish() {
@@ -40,7 +40,8 @@ if [[ " $* " == *" pull "*" db api web " ]]; then
 fi
 exec "$real_docker" "$@"
 STUB
-chmod +x "$work/bin/docker"
+printf '#!/usr/bin/env bash\necho "$*" >> "%s"\n' "$work/reloads" > "$work/bin/systemctl"
+chmod +x "$work/bin/docker" "$work/bin/systemctl"
 export PATH=$work/bin:$PATH
 
 version() {  # makes a new commit on the made-up GitHub, and prints its id
@@ -80,8 +81,11 @@ RUN printf '%s\n' 'from alembic import op' 'revision = "9999"' 'down_revision = 
 USER nobody
 BUILD
 images "$bad" granted-api-bad
+echo changed >> "$GRANTED_SYSTEMD/granted-deploy.timer"  # so it has to be put right
 if "$GRANTED_REPOSITORY/infrastructure/scripts/deploy.sh"; then echo 'A bad update passed.'; exit 1; fi
 
+expect 'Times systemd was told' "$(cat "$work/reloads")" $'daemon-reload\ndaemon-reload'
+expect 'Files systemd has' "$(diff --recursive "$here/../systemd" "$GRANTED_SYSTEMD")" ''
 expect 'Running' "$(cat "$GRANTED_STATE/running")" "$good"
 expect 'Refused' "$(cat "$GRANTED_STATE/failed")" "$bad"
 expect 'Set aside' "$(sql granted_newer 'SELECT version_num FROM alembic_version')" 9999

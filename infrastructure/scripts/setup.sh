@@ -8,8 +8,8 @@ domain=$1 bucket=$2
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 export DEBIAN_FRONTEND=noninteractive
 
-# Spare memory on disk, for the moments when an update runs beside the site. The containers that see
-# students' answers may not use it (docker-compose.yml).
+# Spare memory on disk, for the moments when an update runs beside the site. The containers may not use
+# it, because two of them see students' answers (../systemd/docker-.scope.d/).
 if [[ ! -f /swapfile ]]; then
   fallocate --length 1G /swapfile
   chmod 600 /swapfile
@@ -55,6 +55,5 @@ fi
 
 # A new version every few minutes, if there is one, a backup every night, and security
 # fixes for the images every week.
-install --mode=644 "$here"/../systemd/granted-* /etc/systemd/system/
-systemctl daemon-reload
+"$here/install_services.sh"
 systemctl enable --now docker granted-deploy.timer granted-backup.timer granted-images.timer
