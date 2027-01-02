@@ -12,7 +12,7 @@ valid_to: 2026-12-31
 verification_status: verified
 verification:
   verified_by: claude
-  verified_on: 2026-12-26
+  verified_on: 2027-01-02
   judgements:
     - about: [second_home_for_course]
       decision: >-
@@ -25,8 +25,9 @@ verification:
         child's tenancy is an exception to ask Revenue about, not a no.
     - about: [landlord_other_relative_child, landlord_distant_relative]
       decision: >-
-        Revenue rules out any family relationship. The law's list has no cousins or more distant
-        relatives. A firm no would rest on the point where they differ, so Revenue decides.
+        The law's list has no cousins or more distant relatives, and since 1 January 2027 Revenue's
+        examples are the same relatives. It says "such as", so the list may not be complete. A more
+        distant relative is something to ask Revenue about, and not a firm no or yes.
     - about: [landlord_not_ahb, landlord_not_ahb_child]
       decision: >-
         The record used to say "another State body". The law names only four kinds of landlord, and
@@ -50,12 +51,12 @@ application:
       opens: not_stated
       closes: not_stated
   method: >-
-    PAYE taxpayers can claim during 2026 through myAccount, or later on their 2026 Income Tax
-    Return in 2027. Self-assessed people with PAYE income can use "Manage Your Tax 2026" in ROS.
+    PAYE taxpayers claim on their 2026 Income Tax Return, in myAccount. Choose "Review your tax for
+    the previous 4 years". Self-assessed people claim on Form 11, in ROS.
   method_source:
     source: SRC-REV-RTC-CLAIM
-    locator: "How to claim for 2026"
-    quote: "If you are a PAYE taxpayer, you are able to claim the credit in-year through myAccount, for rent paid in 2026."
+    locator: "How to claim for 2023, 2024, 2025 and 2026"
+    quote: "You can claim the credit for the years 2023, 2024, 2025 and 2026 by completing your Income Tax Return in myAccount."
   url: https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/land-and-property/rent-credit/how-to-claim.aspx
   required_documents: >-
     Give the RTB number for the tenancy where one applies, and keep all rental records in case
@@ -85,7 +86,7 @@ amounts:
       quote: "John will have to apportion his monthly rental payment between: … the amount attributed to the food and board provided to him"
     source: SRC-REV-RTC-AMOUNT
     locator: "How much can you claim?"
-    quote: "€1,000 for all other cases."
+    quote: "For 2024 to 2026, the maximum amount you can claim is: €2,000 for a jointly assessed couple or €1,000 for all other cases."
   - component: maximum credit, jointly assessed couple
     amount: 2000
     amount_type: up_to
@@ -104,7 +105,7 @@ amounts:
       quote: "John will have to apportion his monthly rental payment between: … the amount attributed to the food and board provided to him"
     source: SRC-REV-RTC-AMOUNT
     locator: "How much can you claim?"
-    quote: "€2,000 for a jointly assessed couple"
+    quote: "For 2024 to 2026, the maximum amount you can claim is: €2,000 for a jointly assessed couple or €1,000 for all other cases."
 
 rules:
   # ---------------------------------------------------------------- the student pays their own rent
@@ -156,7 +157,7 @@ rules:
             basis: official
             source: SRC-REV-RTC-ALL
             locator: Landlord
-            quote: "You cannot claim the Rent Tax Credit if your landlord is a Housing Association or Approved Housing Body."
+            quote: "You cannot claim the Rent Tax Credit if your landlord is a ‘specified landlord’. A ‘specified landlord’ includes a Housing Association or Approved Housing Body."
             note: >-
               The law also rules out councils (housing authorities), Ministers and the Commissioners of
               Public Works. It doesn't rule out other public bodies, so a university or college can be the
@@ -166,22 +167,26 @@ rules:
               locator: "Section 473B(1), definition of specified landlord"
               quote: "(c) a housing authority within the meaning of the Housing (Miscellaneous Provisions) Act 1992"
         - manual:
-            id: tenancy_with_landlord_consent
+            id: rent_paid_under_tenancy
             kind: check
-            plain_english: >-
-              The rent is paid under a tenancy, and the landlord agreed to it.
+            plain_english: The rent is paid under a tenancy.
             basis: official
             source: SRC-REV-RTC-ALL
             locator: Tenancy
-            quote: "The payment must have been made under a tenancy. A tenancy must have been entered into with the consent of the landlord."
+            quote: "The payment must have been made under a tenancy."
+            note: Digs and renting a room in someone's home count too, if the landlord agreed to it.
+            note_source:
+              source: SRC-ISB-RTC-2022
+              locator: "Section 473B(1), definition of tenancy"
+              quote: "(ii) the licence has been commenced with the consent of the landlord"
         - manual:
             id: rent_due_and_paid_in_year
             kind: check
-            plain_english: The rent was both due and paid in the tax year of the claim.
+            plain_english: The rent was due in the tax year of the claim, and it's been paid.
             basis: official
             source: SRC-REV-RTC-ALL
             locator: Formal claim
-            quote: "Your claim must relate to rental payments which were due, and were paid, during the relevant tax year."
+            quote: "Your claim must relate to rental payments which were due during the relevant tax year, and were paid."
         - manual:
             id: tenancy_registered
             kind: check
@@ -330,14 +335,14 @@ rules:
         - any:
             - condition:
                 id: landlord_unrelated_to_family
-                plain_english: Neither you nor your parent is related to the landlord in any way.
+                plain_english: Neither you nor your parent is a relative of the landlord.
                 field: landlord_relationship
                 operator: equals
                 value: none
                 basis: official
                 source: SRC-REV-RTC-CHILD
                 locator: Relationship with the landlord
-                quote: "The Rent Tax Credit is not available if you, or your child, and the landlord are related in any way."
+                quote: "The Rent Tax Credit is not available if you, or your child, are a relative of the landlord."
             - all:
                 - condition:
                     id: landlord_other_relative_child
@@ -348,10 +353,10 @@ rules:
                     basis: official
                     source: SRC-REV-RTC-CHILD
                     locator: Relationship with the landlord
-                    quote: "This means that you cannot claim the Rent Tax Credit if there is any family relationship between the parties."
+                    quote: "This means that you cannot claim the Rent Tax Credit if there is a family relationship between the parties, such as: parent and child grandparent and grandchild sibling or aunt or uncle and niece or nephew."
                     note: >-
-                      Revenue says any family relationship rules out the claim. The law's list is
-                      shorter, so a relative outside it is one for Revenue to decide.
+                      Revenue's examples are the relatives on the law's list. A relative who isn't on it is
+                      one for Revenue to decide.
                 - manual:
                     id: landlord_distant_relative
                     kind: exception
@@ -406,7 +411,7 @@ rules:
             basis: official
             source: SRC-REV-RTC-ALL
             locator: Landlord
-            quote: "You cannot claim the Rent Tax Credit if your landlord is a Housing Association or Approved Housing Body."
+            quote: "You cannot claim the Rent Tax Credit if your landlord is a ‘specified landlord’. A ‘specified landlord’ includes a Housing Association or Approved Housing Body."
             note: >-
               The law also rules out councils (housing authorities), Ministers and the Commissioners of
               Public Works. It doesn't rule out other public bodies, so a university or college can be the
@@ -416,22 +421,26 @@ rules:
               locator: "Section 473B(1), definition of specified landlord"
               quote: "(c) a housing authority within the meaning of the Housing (Miscellaneous Provisions) Act 1992"
         - manual:
-            id: tenancy_with_landlord_consent_child
+            id: rent_paid_under_tenancy_child
             kind: check
-            plain_english: >-
-              The rent is paid under a tenancy, and the landlord agreed to it.
+            plain_english: The rent is paid under a tenancy.
             basis: official
             source: SRC-REV-RTC-ALL
             locator: Tenancy
-            quote: "The payment must have been made under a tenancy. A tenancy must have been entered into with the consent of the landlord."
+            quote: "The payment must have been made under a tenancy."
+            note: Digs and renting a room in someone's home count too, if the landlord agreed to it.
+            note_source:
+              source: SRC-ISB-RTC-2022
+              locator: "Section 473B(1), definition of tenancy"
+              quote: "(ii) the licence has been commenced with the consent of the landlord"
         - manual:
             id: rent_due_and_paid_in_year_child
             kind: check
-            plain_english: The rent was both due and paid in the tax year of the claim.
+            plain_english: The rent was due in the tax year of the claim, and it's been paid.
             basis: official
             source: SRC-REV-RTC-ALL
             locator: Formal claim
-            quote: "Your claim must relate to rental payments which were due, and were paid, during the relevant tax year."
+            quote: "Your claim must relate to rental payments which were due during the relevant tax year, and were paid."
         - manual:
             id: tenancy_registered_child
             kind: check

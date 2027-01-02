@@ -165,9 +165,9 @@ A read-only audit looked at the site as a real student would. The owner answered
 
 | Component | Status |
 | --- | --- |
-| Research database | Implemented as Git registers and validated in CI: 356 sources, 133 version files (132 schemes), 134 schemes in the inventory. 130 version files are verified by Claude (ADR 0010). Of the other three, `SCH-ROI-TCD-REID` waits for an answer from Trinity (Q-011), `SCH-ROI-RTC` 2027 for Revenue's 2027 claim page, and `SCH-ROI-SAA` for a page only the owner can save (not worth it: the fund closed on 16 October and is for this year only). Nothing is published |
+| Research database | Implemented as Git registers and validated in CI: 356 sources, 134 version files (132 schemes), 134 schemes in the inventory. 132 version files are verified by Claude (ADR 0010). Of the other two, `SCH-ROI-TCD-REID` waits for an answer from Trinity (Q-011), and `SCH-ROI-SAA` for a page only the owner can save (not worth it: the fund closed on 16 October and is for this year only). Nothing is published |
 | Data model | Implemented and tested (Days 9–10): 12 tables, two migrations that can be undone, and a loader that fills them from `research/` |
-| Eligibility engine | Implemented and tested (Day 11): rule models, operators, money bands and `evaluate`, checked against all 136 recorded rule trees, each with its own example students (Day 36) |
+| Eligibility engine | Implemented and tested (Day 11): rule models, operators, money bands and `evaluate`, checked against all 138 recorded rule trees, each with its own example students (Day 36) |
 | API | Implemented and tested: health check (Day 8), `POST /api/v1/eligibility/evaluate` (Day 12), `GET /api/v1/schemes` and `/schemes/{id}` (Day 13), `POST /api/v1/eligibility/questions` (Day 16), and `GET /api/v1/admin/review` (Days 31–32). Read-only, with no answer in any log or query |
 | Frontend | Home page and error pages (Day 15), the questionnaire (Day 16), the results, with reasons, deadlines, amounts and sources (Days 17–18), and the schemes, with search, filters and a page each (Day 19). Reviewed for phones, keyboard and screen readers (Day 20). Implemented and tested, also end to end in a real browser (Day 21). The new design is on every page (30 Dec) |
 | Source checker | Implemented and tested, and run once by hand against the 94 pages it can read (29 Dec). The first run on GitHub opened [issue 61](https://github.com/rvv-10/GrantEd/issues/61), with the same three pages |
@@ -200,11 +200,10 @@ _None yet._
 
 - With 130 records verified, the reply with the results is about 240 KB for a Trinity student, or 29 KB compressed (30 Dec). With no answers at all it's 486 KB, or 69 KB. Asking what a student studies barely changed it, because a scheme that doesn't match is sent too, with the reason.
 - CI's end-to-end job takes about 7 minutes and stops at 15 (1 Jan). Much of that is opening every scheme's page, so it grows with each new record.
-- GitHub starts timed jobs about 8 hours late, so the uptime check can't promise to notice an outage quickly (1 Jan).
+- GitHub starts timed jobs about 7 to 8 hours late, so the uptime check can't promise to notice an outage quickly (1 Jan). The weekly security build is asked for on Saturday morning because of that, and ran in time on 2 Jan (12:39 UTC).
 - The website has been tested with one screen reader, Orca on Linux. NVDA, VoiceOver, TalkBack and a real phone are still to do before launch (Week 6).
 
-- Rent Tax Credit 2027 can't be verified yet: its application method is `not_researched`, because Revenue's claim page covers 2026 only. Re-check in January. The amounts are law, but Revenue's amount page hadn't been updated on 23 Dec.
-
+- The results use tax year 2026. Moving them to 2027 is one line (`TAX_YEAR` in `backend/app/profile/fields.py`), planned for the autumn.
 - One run in Safari's engine failed on 31 Dec, because ticking the consent box on the disability question didn't take. The next three runs passed. It wasn't reproduced: in Chromium on a slowed-down phone, 14 quick taps all worked. The likeliest cause is that the page was still sliding in. Worth trying on a real iPhone.
 
 ## Decisions needing an ADR
@@ -212,6 +211,15 @@ _None yet._
 _None right now. The owner's 25 Dec decision to hand verification to Claude is ADR 0010._
 
 ## Session log
+
+### 2027-01-02 (both tax years verified)
+- **Checked:** the 17 pages and laws behind the two tax schemes, more than 24 hours after the first read. None had changed, and every quote we rely on is still there
+- **Verified:** `SCH-ROI-RTC` 2026 and 2027, and `SCH-ROI-TFR` 2026 and 2027, after reading each record against its pages again. 132 of 134 are verified now. Nothing is published
+- **For students:** a scheme's page shows 2026 first and 2027 below it, each with its own way to claim. The Rent Tax Credit is up to €1,150 or €2,300 for 2027, and up to €1,000 or €2,000 for 2026. The results still use 2026 only
+- **Fixed:** a note on a parent's claim said "your Income Tax bill". It's the parent's
+- **Found by the browser tests, and fixed:** with two years on one page, two parts had the same name, so a screen reader couldn't tell them apart. Each name now says its year. Nothing looks different
+- **Seen working:** the weekly security build ran at 12:39 UTC today, before the server looks for it on Sunday
+- **Learned:** why a new tax year is a new record, and not an edit to the old one: a student can still claim for 2026
 
 ### 2027-01-02 (Day 26, and memory that could reach the disk)
 - **Owner did:** ran `check_server.sh` on the server. 20 of 22 checks passed: a backup copied to S3 and restored, no answer or visitor's address in any log, no answer in the database, HTTPS, the lock and the timers

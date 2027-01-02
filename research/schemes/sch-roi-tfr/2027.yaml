@@ -1,0 +1,615 @@
+# Tuition fee tax relief, tax year 2027. Drafted by Claude on 2027-01-01 (ADR 0005), from the 2026 record.
+# The same rules and disregards: section 6 of the Finance (No. 2) Act 2026 is for 2026 and every later year (Q-004).
+# Two rule trees, because whoever paid the fees claims: the student or a parent.
+
+scheme: SCH-ROI-TFR
+tax_year: 2027
+academic_year: not_applicable
+valid_from: 2027-01-01
+valid_to: 2027-12-31
+verification_status: verified
+verification:
+  verified_by: claude
+  verified_on: 2027-01-02
+  judgements:
+    - about: [publicly_funded_college, parent_claim_publicly_funded_college]
+      decision: >-
+        Revenue approves "all approved courses" at publicly funded colleges. For full-time
+        undergraduates it lists whole colleges, not single courses, so they get a firm yes on this
+        point. Part-time and postgraduate courses have lists of their own, so those students are told
+        to check. A college that isn't publicly funded is never a firm no.
+    - about: [fees_over_full_time_disregard, fees_over_part_time_disregard, parent_claim_fees_over_full_time_disregard, parent_claim_fees_over_part_time_disregard]
+      decision: >-
+        No page prints "you must pay more than the disregard". The law ignores the first €2,350 or
+        €1,175 of fees, and Revenue's Example 1 gives no relief when the fees equal the disregard. So
+        fees at or below it are a no.
+    - about: [student_pays_income_tax, parent_pays_income_tax]
+      decision: >-
+        Revenue doesn't say this for tuition fees. The law does: the relief reduces Income Tax and
+        stops at nil, so someone who pays none gets nothing. The 2001 text is used only for this, not
+        for limits or approved courses, which later Acts changed.
+    - about: [amounts]
+      decision: >-
+        Revenue's examples print €930 and €1,165 for 2026. The law takes off the same amounts for every
+        later year, so 2027 is the same. It doesn't print €1,400, the most for a further
+        course or year: that's 20% of €7,000, because the disregard comes off only once. All are shown
+        as "up to", because the relief can't be more than the Income Tax due.
+publication_status: unpublished
+questions: [Q-004]
+
+sources:
+  - SRC-REV-TFR-CLAIM
+  - SRC-REV-TFR-CALC
+  - SRC-REV-TFR-COURSES
+  - SRC-REV-TFR-RESTRICTIONS
+  - SRC-REV-TFR
+  - SRC-REV-TFR-INSTALMENTS
+  - SRC-OIR-FINANCE2-2026
+  - SRC-ISB-ACTS-2026
+  - SRC-ISB-TFR-2001
+
+application:
+  windows:
+    - applies_to: Everyone
+      opens: not_stated
+      closes: not_stated
+  closes_rule: >-
+    You can claim for up to the previous four tax years.
+  closes_rule_source:
+    source: SRC-REV-TFR-CLAIM
+    locator: How to complete an Income Tax Return if you pay tax under the PAYE system
+    quote: "Click on the ‘Review your tax for the previous 4 years’ link in 'PAYE Services'."
+  method: >-
+    PAYE taxpayers can claim during 2027 once the fees are paid, through PAYE Services in myAccount,
+    or later on their 2027 Income Tax Return. Self-assessed taxpayers claim on Form 11, or during the
+    year if they have a PAYE job or a pension too.
+  method_source:
+    source: SRC-REV-TFR-CLAIM
+    locator: How to claim relief on tuition fees, opening sentence
+    quote: "Tuition fees claims can be submitted during the tax year, or after the tax year has ended."
+  url: https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/education/tuition-fees-paid-for-third-level-education/how-to-claim-relief-on-tuition-fees.aspx
+  required_documents: >-
+    No documents are sent with the claim. Keep the receipts for six years, in case Revenue asks for
+    them.
+  required_documents_source:
+    source: SRC-REV-TFR-CLAIM
+    locator: Receipts needed in order to make a claim for tuition fees
+    quote: "You are required to keep all original receipts for six years when making a claim for tuition fees."
+
+amounts:
+  - component: one full-time course, for one academic year
+    amount: 930
+    amount_type: up_to
+    currency: EUR
+    benefit_type: tax_relief
+    paid_to: claimant
+    frequency: per_tax_year
+    effective_from: 2027-01-01
+    effective_to: 2027-12-31
+    calculation_note: >-
+      Relief is 20% of the qualifying fees (at most €7,000 a course) after taking away €2,350:
+      (€7,000 - €2,350) x 20% = €930. Revenue's example is for 2026.
+    calculation_note_source:
+      source: SRC-REV-TFR-CALC
+      locator: Example 2
+      quote: "Qualifying fee €7,000 Deduct full-time disregard amount €2,350 Amount relief applies to €4,650 Tax relief received (20%) €930"
+    source: SRC-OIR-FINANCE2-2026
+    locator: Section 6
+    quote: "for the year of assessment 2026 and each subsequent year of assessment there shall be disregarded the first €2,350 or the full amount of those fees, whichever is the lesser"
+  - component: one part-time course, for one academic year
+    amount: 1165
+    amount_type: up_to
+    currency: EUR
+    benefit_type: tax_relief
+    paid_to: claimant
+    frequency: per_tax_year
+    effective_from: 2027-01-01
+    effective_to: 2027-12-31
+    calculation_note: >-
+      After taking away €1,175: (€7,000 - €1,175) x 20% = €1,165. Revenue's example
+      is for 2026.
+    calculation_note_source:
+      source: SRC-REV-TFR-CALC
+      locator: Example 4
+      quote: "Qualifying fee €7,000 Deduct part-time disregard amount €1,175 Amount relief applies to €5,825 Tax relief received (20%) €1,165"
+    source: SRC-OIR-FINANCE2-2026
+    locator: Section 6
+    quote: "for the year of assessment 2026 and each subsequent year of assessment there shall be disregarded the first €1,175"
+  - component: each further course or academic year in the same claim
+    amount: 1400
+    amount_type: up_to
+    currency: EUR
+    benefit_type: tax_relief
+    paid_to: claimant
+    frequency: per_tax_year
+    effective_from: 2027-01-01
+    effective_to: 2027-12-31
+    calculation_note: >-
+      Worked out by Claude, not printed by Revenue. €7,000 x 20% = €1,400, because the disregard comes off only
+      once per claim. The €7,000 limit is for each academic year of a course, so fees for two academic
+      years can be in one tax year's claim.
+    calculation_note_source:
+      source: SRC-REV-TFR-INSTALMENTS
+      locator: Note
+      quote: "The maximum relief of €7,000 applies to fees paid for each academic year of a course."
+    source: SRC-REV-TFR-CALC
+    locator: What is a disregard amount?
+    quote: "If you have paid fees for more than one course or student, you only subtract the disregard amount once."
+
+rules:
+  - claimant: student
+    rule:
+      all:
+        - any:
+            - all:
+                - condition:
+                    id: college_in_ireland_or_uk
+                    plain_english: Your college is in Ireland or the UK.
+                    field: study_jurisdiction
+                    operator: in
+                    value: [ROI, NI, GB]
+                    basis: official
+                    source: SRC-REV-TFR-COURSES
+                    locator: Opening paragraphs
+                    quote: "All approved courses provided by publicly funded universities, colleges and institutes of higher education in Ireland are approved for the purposes of tax relief."
+                - condition:
+                    id: publicly_funded_college
+                    plain_english: It's publicly funded.
+                    field: institution_publicly_funded
+                    operator: equals
+                    value: true
+                    basis: interpretation
+                    source: SRC-REV-TFR-COURSES
+                    locator: Opening paragraphs
+                    quote: "All approved courses provided by publicly funded or duly accredited universities and institutions in other European Union (EU) Member States or in the United Kingdom (UK) are approved for the purposes of tax relief."
+                    note: >-
+                      Revenue says "all approved courses" at these colleges qualify. The
+                      list for full-time undergraduates names colleges, not courses.
+                - any:
+                    - all:
+                        - condition:
+                            id: public_college_undergraduate
+                            plain_english: You're an undergraduate.
+                            field: study_level
+                            operator: equals
+                            value: undergraduate
+                            basis: official
+                            source: SRC-REV-TFR-COURSES
+                            locator: Checking if a course qualifies for relief
+                            quote: "For public colleges, universities or institutes approved for student grant scheme for undergraduate courses, please view the following lists:"
+                        - condition:
+                            id: public_college_full_time
+                            plain_english: You study full-time.
+                            field: study_mode
+                            operator: equals
+                            value: full_time
+                            basis: official
+                            source: SRC-REV-TFR-COURSES
+                            locator: Checking if a course qualifies for relief
+                            quote: "For private colleges, part-time courses or postgraduate courses, please view the following lists:"
+                    - manual:
+                        id: course_needs_revenue_list
+                        kind: check
+                        plain_english: >-
+                          Part-time and postgraduate courses have their own lists, even at a public
+                          college. Check that yours is on Revenue's list.
+                        basis: official
+                        source: SRC-REV-TFR-COURSES
+                        locator: Checking if a course qualifies for relief
+                        quote: "For private colleges, part-time courses or postgraduate courses, please view the following lists:"
+            - condition:
+                id: course_on_revenue_list
+                plain_english: Your course is on Revenue's list of approved courses.
+                field: course_on_revenue_approved_list
+                operator: equals
+                value: true
+                basis: official
+                source: SRC-REV-TFR-COURSES
+                locator: Checking if a course qualifies for relief
+                quote: "For private colleges, part-time courses or postgraduate courses, please view the following lists:"
+            - manual:
+                id: other_approved_course
+                kind: exception
+                plain_english: >-
+                  Some other courses qualify, for example at an accredited college elsewhere in the
+                  EU, or a postgraduate course at a publicly funded university outside the EU.
+                basis: official
+                source: SRC-REV-TFR-RESTRICTIONS
+                locator: Postgraduate courses
+                quote: "Postgraduate courses in publicly funded or duly accredited universities and institutions of higher education in non-European Union (EU) Member States qualify for relief."
+        - any:
+            - all:
+                - condition:
+                    id: undergraduate
+                    plain_english: You're an undergraduate.
+                    field: study_level
+                    operator: equals
+                    value: undergraduate
+                    basis: official
+                    source: SRC-REV-TFR-RESTRICTIONS
+                    locator: Undergraduate courses
+                    quote: "To qualify for relief, an undergraduate course must:"
+                - condition:
+                    id: undergraduate_course_2_years
+                    plain_english: Your course lasts at least 2 academic years.
+                    field: course_length_years
+                    operator: greater_than_or_equal
+                    value: 2
+                    basis: official
+                    source: SRC-REV-TFR-RESTRICTIONS
+                    locator: Undergraduate courses
+                    quote: "last at least two academic years."
+            - all:
+                - condition:
+                    id: postgraduate
+                    plain_english: You're a postgraduate.
+                    field: study_level
+                    operator: equals
+                    value: postgraduate
+                    basis: official
+                    source: SRC-REV-TFR-RESTRICTIONS
+                    locator: Postgraduate courses
+                    quote: "To qualify for relief, a postgraduate course must:"
+                - condition:
+                    id: postgraduate_course_at_least_1_year
+                    plain_english: Your course lasts at least 1 academic year.
+                    field: course_length_years
+                    operator: greater_than_or_equal
+                    value: 1
+                    basis: official
+                    source: SRC-REV-TFR-RESTRICTIONS
+                    locator: Postgraduate courses
+                    quote: "last at least one academic year, but no longer than four academic years"
+                - condition:
+                    id: postgraduate_course_at_most_4_years
+                    plain_english: Your course lasts no more than 4 academic years.
+                    field: course_length_years
+                    operator: less_than_or_equal
+                    value: 4
+                    basis: official
+                    source: SRC-REV-TFR-RESTRICTIONS
+                    locator: Postgraduate courses
+                    quote: "last at least one academic year, but no longer than four academic years"
+                - any:
+                    - condition:
+                        id: already_has_a_degree
+                        plain_english: You already have a degree.
+                        field: highest_qualification
+                        operator: in
+                        value: [ordinary_degree, honours_degree, postgraduate]
+                        basis: official
+                        source: SRC-REV-TFR-RESTRICTIONS
+                        locator: Postgraduate courses
+                        quote: "To claim relief on a postgraduate course, you must already have an undergraduate degree or equivalent qualification."
+                    - manual:
+                        id: equivalent_qualification
+                        kind: exception
+                        plain_english: >-
+                          A qualification equivalent to a degree counts too. Ask Revenue if yours does.
+                        basis: official
+                        source: SRC-REV-TFR-RESTRICTIONS
+                        locator: Postgraduate courses
+                        quote: "To claim relief on a postgraduate course, you must already have an undergraduate degree or equivalent qualification."
+                - manual:
+                    id: thesis_or_exam
+                    kind: check
+                    plain_english: >-
+                      Your award is based on a thesis or an exam, and the course is no longer than 4
+                      academic years (4 and a half is too long).
+                    basis: official
+                    source: SRC-REV-TFR-RESTRICTIONS
+                    locator: Postgraduate courses
+                    quote: "lead to a postgraduate award based on either a thesis or an examination."
+        - any:
+            - all:
+                - condition:
+                    id: full_time
+                    plain_english: You study full-time.
+                    field: study_mode
+                    operator: equals
+                    value: full_time
+                    basis: official
+                    source: SRC-REV-TFR-CALC
+                    locator: What is a disregard amount?
+                    quote: "There are different disregard amounts for full-time or part-time courses."
+                - condition:
+                    id: fees_over_full_time_disregard
+                    plain_english: You paid more than €2,350 in qualifying fees in 2027.
+                    field: student_tuition_fees_eur
+                    operator: greater_than
+                    value: 2350
+                    basis: interpretation
+                    source: SRC-REV-TFR-CALC
+                    locator: What is a disregard amount?
+                    quote: "The disregard was reduced in Finance Act 2026 from €3,000 to €2,350 for full-time and €1,500 to €1,175 for part-time courses."
+                    note: >-
+                      Relief only starts above the disregard. Revenue's Example 1 shows fees equal
+                      to the disregard give nothing.
+            - all:
+                - condition:
+                    id: part_time
+                    plain_english: You study part-time.
+                    field: study_mode
+                    operator: equals
+                    value: part_time
+                    basis: official
+                    source: SRC-REV-TFR-CALC
+                    locator: What is a disregard amount?
+                    quote: "There are different disregard amounts for full-time or part-time courses."
+                - condition:
+                    id: fees_over_part_time_disregard
+                    plain_english: You paid more than €1,175 in qualifying fees in 2027.
+                    field: student_tuition_fees_eur
+                    operator: greater_than
+                    value: 1175
+                    basis: interpretation
+                    source: SRC-REV-TFR-CALC
+                    locator: What is a disregard amount?
+                    quote: "The disregard was reduced in Finance Act 2026 from €3,000 to €2,350 for full-time and €1,500 to €1,175 for part-time courses."
+                    note: >-
+                      Relief only starts above the disregard. Revenue's Example 1 shows fees equal
+                      to the disregard give nothing.
+                - manual:
+                    id: no_full_time_course_in_claim
+                    kind: check
+                    plain_english: >-
+                      If you also paid for a full-time course in 2027, €2,350 comes off the
+                      claim instead of €1,175.
+                    basis: official
+                    source: SRC-REV-TFR-CALC
+                    locator: What is a disregard amount?
+                    quote: "You might pay for full-time courses and part-time courses in the same year. In this case, you should use the full-time course disregard amount."
+        - condition:
+            id: student_pays_income_tax
+            plain_english: You pay Income Tax in Ireland.
+            field: student_has_income_tax_liability
+            operator: equals
+            value: true
+            basis: interpretation
+            source: SRC-REV-TFR-CALC
+            locator: Opening sentence
+            quote: "You will receive relief at the standard rate of tax, which is 20%."
+            note: >-
+              The relief can bring your Income Tax bill down to nothing, but no further.
+            note_source:
+              source: SRC-ISB-TFR-2001
+              locator: "Section 473A(2)"
+              quote: "the amount which reduces that income tax to nil"
+  - claimant: parent
+    rule:
+      all:
+        - any:
+            - all:
+                - condition:
+                    id: parent_claim_college_in_ireland_or_uk
+                    plain_english: Your college is in Ireland or the UK.
+                    field: study_jurisdiction
+                    operator: in
+                    value: [ROI, NI, GB]
+                    basis: official
+                    source: SRC-REV-TFR-COURSES
+                    locator: Opening paragraphs
+                    quote: "All approved courses provided by publicly funded universities, colleges and institutes of higher education in Ireland are approved for the purposes of tax relief."
+                - condition:
+                    id: parent_claim_publicly_funded_college
+                    plain_english: It's publicly funded.
+                    field: institution_publicly_funded
+                    operator: equals
+                    value: true
+                    basis: interpretation
+                    source: SRC-REV-TFR-COURSES
+                    locator: Opening paragraphs
+                    quote: "All approved courses provided by publicly funded or duly accredited universities and institutions in other European Union (EU) Member States or in the United Kingdom (UK) are approved for the purposes of tax relief."
+                    note: >-
+                      Revenue says "all approved courses" at these colleges qualify. The
+                      list for full-time undergraduates names colleges, not courses.
+                - any:
+                    - all:
+                        - condition:
+                            id: parent_claim_public_college_undergraduate
+                            plain_english: You're an undergraduate.
+                            field: study_level
+                            operator: equals
+                            value: undergraduate
+                            basis: official
+                            source: SRC-REV-TFR-COURSES
+                            locator: Checking if a course qualifies for relief
+                            quote: "For public colleges, universities or institutes approved for student grant scheme for undergraduate courses, please view the following lists:"
+                        - condition:
+                            id: parent_claim_public_college_full_time
+                            plain_english: You study full-time.
+                            field: study_mode
+                            operator: equals
+                            value: full_time
+                            basis: official
+                            source: SRC-REV-TFR-COURSES
+                            locator: Checking if a course qualifies for relief
+                            quote: "For private colleges, part-time courses or postgraduate courses, please view the following lists:"
+                    - manual:
+                        id: parent_claim_course_needs_revenue_list
+                        kind: check
+                        plain_english: >-
+                          Part-time and postgraduate courses have their own lists, even at a public
+                          college. Check that yours is on Revenue's list.
+                        basis: official
+                        source: SRC-REV-TFR-COURSES
+                        locator: Checking if a course qualifies for relief
+                        quote: "For private colleges, part-time courses or postgraduate courses, please view the following lists:"
+            - condition:
+                id: parent_claim_course_on_revenue_list
+                plain_english: Your course is on Revenue's list of approved courses.
+                field: course_on_revenue_approved_list
+                operator: equals
+                value: true
+                basis: official
+                source: SRC-REV-TFR-COURSES
+                locator: Checking if a course qualifies for relief
+                quote: "For private colleges, part-time courses or postgraduate courses, please view the following lists:"
+            - manual:
+                id: parent_claim_other_approved_course
+                kind: exception
+                plain_english: >-
+                  Some other courses qualify, for example at an accredited college elsewhere in the
+                  EU, or a postgraduate course at a publicly funded university outside the EU.
+                basis: official
+                source: SRC-REV-TFR-RESTRICTIONS
+                locator: Postgraduate courses
+                quote: "Postgraduate courses in publicly funded or duly accredited universities and institutions of higher education in non-European Union (EU) Member States qualify for relief."
+        - any:
+            - all:
+                - condition:
+                    id: parent_claim_undergraduate
+                    plain_english: You're an undergraduate.
+                    field: study_level
+                    operator: equals
+                    value: undergraduate
+                    basis: official
+                    source: SRC-REV-TFR-RESTRICTIONS
+                    locator: Undergraduate courses
+                    quote: "To qualify for relief, an undergraduate course must:"
+                - condition:
+                    id: parent_claim_undergraduate_course_2_years
+                    plain_english: Your course lasts at least 2 academic years.
+                    field: course_length_years
+                    operator: greater_than_or_equal
+                    value: 2
+                    basis: official
+                    source: SRC-REV-TFR-RESTRICTIONS
+                    locator: Undergraduate courses
+                    quote: "last at least two academic years."
+            - all:
+                - condition:
+                    id: parent_claim_postgraduate
+                    plain_english: You're a postgraduate.
+                    field: study_level
+                    operator: equals
+                    value: postgraduate
+                    basis: official
+                    source: SRC-REV-TFR-RESTRICTIONS
+                    locator: Postgraduate courses
+                    quote: "To qualify for relief, a postgraduate course must:"
+                - condition:
+                    id: parent_claim_postgraduate_course_at_least_1_year
+                    plain_english: Your course lasts at least 1 academic year.
+                    field: course_length_years
+                    operator: greater_than_or_equal
+                    value: 1
+                    basis: official
+                    source: SRC-REV-TFR-RESTRICTIONS
+                    locator: Postgraduate courses
+                    quote: "last at least one academic year, but no longer than four academic years"
+                - condition:
+                    id: parent_claim_postgraduate_course_at_most_4_years
+                    plain_english: Your course lasts no more than 4 academic years.
+                    field: course_length_years
+                    operator: less_than_or_equal
+                    value: 4
+                    basis: official
+                    source: SRC-REV-TFR-RESTRICTIONS
+                    locator: Postgraduate courses
+                    quote: "last at least one academic year, but no longer than four academic years"
+                - any:
+                    - condition:
+                        id: parent_claim_already_has_a_degree
+                        plain_english: You already have a degree.
+                        field: highest_qualification
+                        operator: in
+                        value: [ordinary_degree, honours_degree, postgraduate]
+                        basis: official
+                        source: SRC-REV-TFR-RESTRICTIONS
+                        locator: Postgraduate courses
+                        quote: "To claim relief on a postgraduate course, you must already have an undergraduate degree or equivalent qualification."
+                    - manual:
+                        id: parent_claim_equivalent_qualification
+                        kind: exception
+                        plain_english: >-
+                          A qualification equivalent to a degree counts too. Ask Revenue if yours does.
+                        basis: official
+                        source: SRC-REV-TFR-RESTRICTIONS
+                        locator: Postgraduate courses
+                        quote: "To claim relief on a postgraduate course, you must already have an undergraduate degree or equivalent qualification."
+                - manual:
+                    id: parent_claim_thesis_or_exam
+                    kind: check
+                    plain_english: >-
+                      Your award is based on a thesis or an exam, and the course is no longer than 4
+                      academic years (4 and a half is too long).
+                    basis: official
+                    source: SRC-REV-TFR-RESTRICTIONS
+                    locator: Postgraduate courses
+                    quote: "lead to a postgraduate award based on either a thesis or an examination."
+        - any:
+            - all:
+                - condition:
+                    id: parent_claim_full_time
+                    plain_english: You study full-time.
+                    field: study_mode
+                    operator: equals
+                    value: full_time
+                    basis: official
+                    source: SRC-REV-TFR-CALC
+                    locator: What is a disregard amount?
+                    quote: "There are different disregard amounts for full-time or part-time courses."
+                - condition:
+                    id: parent_claim_fees_over_full_time_disregard
+                    plain_english: Your parent paid more than €2,350 in qualifying fees in 2027.
+                    field: parent_tuition_fees_eur
+                    operator: greater_than
+                    value: 2350
+                    basis: interpretation
+                    source: SRC-REV-TFR-CALC
+                    locator: What is a disregard amount?
+                    quote: "The disregard was reduced in Finance Act 2026 from €3,000 to €2,350 for full-time and €1,500 to €1,175 for part-time courses."
+                    note: >-
+                      Relief only starts above the disregard. Revenue's Example 1 shows fees equal
+                      to the disregard give nothing.
+            - all:
+                - condition:
+                    id: parent_claim_part_time
+                    plain_english: You study part-time.
+                    field: study_mode
+                    operator: equals
+                    value: part_time
+                    basis: official
+                    source: SRC-REV-TFR-CALC
+                    locator: What is a disregard amount?
+                    quote: "There are different disregard amounts for full-time or part-time courses."
+                - condition:
+                    id: parent_claim_fees_over_part_time_disregard
+                    plain_english: Your parent paid more than €1,175 in qualifying fees in 2027.
+                    field: parent_tuition_fees_eur
+                    operator: greater_than
+                    value: 1175
+                    basis: interpretation
+                    source: SRC-REV-TFR-CALC
+                    locator: What is a disregard amount?
+                    quote: "The disregard was reduced in Finance Act 2026 from €3,000 to €2,350 for full-time and €1,500 to €1,175 for part-time courses."
+                    note: >-
+                      Relief only starts above the disregard. Revenue's Example 1 shows fees equal
+                      to the disregard give nothing.
+                - manual:
+                    id: parent_claim_no_full_time_course_in_claim
+                    kind: check
+                    plain_english: >-
+                      If your parent also paid for a full-time course in 2027, €2,350 comes off the
+                      claim instead of €1,175.
+                    basis: official
+                    source: SRC-REV-TFR-CALC
+                    locator: What is a disregard amount?
+                    quote: "You might pay for full-time courses and part-time courses in the same year. In this case, you should use the full-time course disregard amount."
+        - condition:
+            id: parent_pays_income_tax
+            plain_english: Your parent pays Income Tax in Ireland.
+            field: parent_has_income_tax_liability
+            operator: equals
+            value: true
+            basis: interpretation
+            source: SRC-REV-TFR-CALC
+            locator: Opening sentence
+            quote: "You will receive relief at the standard rate of tax, which is 20%."
+            note: >-
+              The relief can bring your parent's Income Tax bill down to nothing, but no further.
+            note_source:
+              source: SRC-ISB-TFR-2001
+              locator: "Section 473A(2)"
+              quote: "the amount which reduces that income tax to nil"

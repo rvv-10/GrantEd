@@ -1,6 +1,6 @@
 # Tuition fee tax relief, tax year 2026. Drafted by Claude on 2026-12-22 (ADR 0005).
-# The lower 2026 disregard is law: section 6 of the Finance (No. 2) Act 2026 (Q-004). On 25 Dec Revenue's pages still
-# said "when the Finance Act 2026 is enacted".
+# The lower 2026 disregard is law: section 6 of the Finance (No. 2) Act 2026 (Q-004). On 1 January 2027 Revenue's pages
+# said so too, and its examples began to print the 2026 totals.
 # On 26 Dec it began to cite the law behind the relief, SRC-ISB-TFR-2001. Second checks finished on 27 Dec.
 # Two rule trees, because whoever paid the fees claims: the student or a parent.
 
@@ -12,7 +12,7 @@ valid_to: 2026-12-31
 verification_status: verified
 verification:
   verified_by: claude
-  verified_on: 2026-12-27
+  verified_on: 2027-01-02
   judgements:
     - about: [publicly_funded_college, parent_claim_publicly_funded_college]
       decision: >-
@@ -32,9 +32,9 @@ verification:
         for limits or approved courses, which later Acts changed.
     - about: [amounts]
       decision: >-
-        Revenue doesn't print the 2026 totals. They're worked out as 20% of at most €7,000 a course
-        for each academic year, after one disregard for the whole claim. They're shown as "up to",
-        because the relief can't be more than the Income Tax due.
+        Revenue's examples print €930 and €1,165. It doesn't print €1,400, the most for a further
+        course or year: that's 20% of €7,000, because the disregard comes off only once. All are shown
+        as "up to", because the relief can't be more than the Income Tax due.
 publication_status: unpublished
 questions: [Q-004]
 
@@ -55,20 +55,18 @@ application:
       opens: not_stated
       closes: not_stated
   closes_rule: >-
-    You can claim during 2026 once the fees are paid, or after the year ends, for up to the previous
-    four tax years. The higher 2026 relief is claimed on the 2026 Income Tax Return, available in
-    early 2027.
+    You can claim for up to the previous four tax years.
   closes_rule_source:
     source: SRC-REV-TFR-CLAIM
     locator: How to complete an Income Tax Return if you pay tax under the PAYE system
-    quote: "To make a claim for the previous four tax years, please follow these steps:"
+    quote: "Click on the ‘Review your tax for the previous 4 years’ link in 'PAYE Services'."
   method: >-
-    PAYE taxpayers claim through PAYE Services in myAccount, or send Form IT31. Self-assessed
-    taxpayers claim on Form 11.
+    PAYE taxpayers claim on their 2026 Income Tax Return, through PAYE Services in myAccount.
+    Self-assessed taxpayers claim on Form 11.
   method_source:
     source: SRC-REV-TFR-CLAIM
-    locator: Making a claim during the tax year
-    quote: "You can claim relief using PAYE Services in myAccount."
+    locator: Making a claim after the tax year has ended
+    quote: "You can make a claim after the tax year has ended by completing an Income Tax Return."
   url: https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/education/tuition-fees-paid-for-third-level-education/how-to-claim-relief-on-tuition-fees.aspx
   required_documents: >-
     No documents are sent with the claim. Keep the receipts for six years, in case Revenue asks for
@@ -89,15 +87,15 @@ amounts:
     effective_from: 2026-01-01
     effective_to: 2026-12-31
     calculation_note: >-
-      Worked out by Claude, not printed by Revenue. Relief is 20% of the qualifying fees
-      (at most €7,000 a course) after taking away €2,350: (€7,000 - €2,350) x 20% = €930.
+      Relief is 20% of the qualifying fees (at most €7,000 a course) after taking away €2,350:
+      (€7,000 - €2,350) x 20% = €930.
     calculation_note_source:
       source: SRC-OIR-FINANCE2-2026
       locator: Section 6
       quote: "for the year of assessment 2026 and each subsequent year of assessment there shall be disregarded the first €2,350 or the full amount of those fees, whichever is the lesser"
     source: SRC-REV-TFR-CALC
-    locator: Changes to the disregard amount 2026
-    quote: "The disregard is reduced from €3,000 to €2,350 for full-time and €1,500 to €1,175 for part-time courses."
+    locator: Example 2
+    quote: "Qualifying fee €7,000 Deduct full-time disregard amount €2,350 Amount relief applies to €4,650 Tax relief received (20%) €930"
   - component: one part-time course, for one academic year
     amount: 1165
     amount_type: up_to
@@ -108,14 +106,14 @@ amounts:
     effective_from: 2026-01-01
     effective_to: 2026-12-31
     calculation_note: >-
-      Worked out by Claude, not printed by Revenue. (€7,000 - €1,175) x 20% = €1,165.
+      After taking away €1,175: (€7,000 - €1,175) x 20% = €1,165.
     calculation_note_source:
       source: SRC-OIR-FINANCE2-2026
       locator: Section 6
       quote: "for the year of assessment 2026 and each subsequent year of assessment there shall be disregarded the first €1,175"
     source: SRC-REV-TFR-CALC
-    locator: Changes to the disregard amount 2026
-    quote: "The disregard is reduced from €3,000 to €2,350 for full-time and €1,500 to €1,175 for part-time courses."
+    locator: Example 4
+    quote: "Qualifying fee €7,000 Deduct part-time disregard amount €1,175 Amount relief applies to €5,825 Tax relief received (20%) €1,165"
   - component: each further course or academic year in the same claim
     amount: 1400
     amount_type: up_to
@@ -321,8 +319,8 @@ rules:
                     value: 2350
                     basis: interpretation
                     source: SRC-REV-TFR-CALC
-                    locator: Changes to the disregard amount 2026
-                    quote: "The disregard is reduced from €3,000 to €2,350 for full-time and €1,500 to €1,175 for part-time courses."
+                    locator: What is a disregard amount?
+                    quote: "The disregard was reduced in Finance Act 2026 from €3,000 to €2,350 for full-time and €1,500 to €1,175 for part-time courses."
                     note: >-
                       Relief only starts above the disregard. Revenue's Example 1 shows fees equal
                       to the disregard give nothing.
@@ -345,8 +343,8 @@ rules:
                     value: 1175
                     basis: interpretation
                     source: SRC-REV-TFR-CALC
-                    locator: Changes to the disregard amount 2026
-                    quote: "The disregard is reduced from €3,000 to €2,350 for full-time and €1,500 to €1,175 for part-time courses."
+                    locator: What is a disregard amount?
+                    quote: "The disregard was reduced in Finance Act 2026 from €3,000 to €2,350 for full-time and €1,500 to €1,175 for part-time courses."
                     note: >-
                       Relief only starts above the disregard. Revenue's Example 1 shows fees equal
                       to the disregard give nothing.
@@ -559,8 +557,8 @@ rules:
                     value: 2350
                     basis: interpretation
                     source: SRC-REV-TFR-CALC
-                    locator: Changes to the disregard amount 2026
-                    quote: "The disregard is reduced from €3,000 to €2,350 for full-time and €1,500 to €1,175 for part-time courses."
+                    locator: What is a disregard amount?
+                    quote: "The disregard was reduced in Finance Act 2026 from €3,000 to €2,350 for full-time and €1,500 to €1,175 for part-time courses."
                     note: >-
                       Relief only starts above the disregard. Revenue's Example 1 shows fees equal
                       to the disregard give nothing.
@@ -583,8 +581,8 @@ rules:
                     value: 1175
                     basis: interpretation
                     source: SRC-REV-TFR-CALC
-                    locator: Changes to the disregard amount 2026
-                    quote: "The disregard is reduced from €3,000 to €2,350 for full-time and €1,500 to €1,175 for part-time courses."
+                    locator: What is a disregard amount?
+                    quote: "The disregard was reduced in Finance Act 2026 from €3,000 to €2,350 for full-time and €1,500 to €1,175 for part-time courses."
                     note: >-
                       Relief only starts above the disregard. Revenue's Example 1 shows fees equal
                       to the disregard give nothing.
@@ -609,7 +607,7 @@ rules:
             locator: Opening sentence
             quote: "You will receive relief at the standard rate of tax, which is 20%."
             note: >-
-              The relief can bring your Income Tax bill down to nothing, but no further.
+              The relief can bring your parent's Income Tax bill down to nothing, but no further.
             note_source:
               source: SRC-ISB-TFR-2001
               locator: "Section 473A(2)"

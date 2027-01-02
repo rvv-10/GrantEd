@@ -1,4 +1,4 @@
-import { Fragment, useId } from 'react'
+import { Fragment } from 'react'
 import { Link, useLoaderData, useLocation } from 'react-router'
 import { Contact } from '../../components/Contact'
 import { Icon, KindIcon } from '../../components/Icon'
@@ -130,13 +130,13 @@ function Year({ scheme, version }: YearProps) {
   )
   const resultFor = (claimant: Result['claimant']) =>
     mine.find((result) => result.claimant === claimant)
-  const who = useId()
-  const what = useId()
+  // With two years on the page, a screen reader lists each part twice, so its name says which.
+  const year = yearName(scheme, version)
   return (
     <>
-      <section aria-labelledby={who} className={`panel frost ${styles.who}`}>
-        <h2 id={who}>Who can get it</h2>
-        <p className="muted">{yearName(scheme, version)}. Open one to see the official words.</p>
+      <section aria-label={`Who can get it, ${year}`} className={`panel frost ${styles.who}`}>
+        <h2>Who can get it</h2>
+        <p className="muted">{year}. Open one to see the official words.</p>
         {rules.map(({ claimant, rule }) => (
           <Fragment key={claimant}>
             {rules.length > 1 && (
@@ -150,11 +150,11 @@ function Year({ scheme, version }: YearProps) {
         ))}
       </section>
       <div className={styles.side}>
-        <section aria-labelledby={what} className={`panel frost ${styles.what}`}>
-          <h2 id={what}>What it pays</h2>
+        <section aria-label={`What it pays, ${year}`} className={`panel frost ${styles.what}`}>
+          <h2>What it pays</h2>
           <Payments scheme={scheme} version={version} />
         </section>
-        <section aria-label="More about it" className={`panel pane ${styles.folds}`}>
+        <section aria-label={`More about it, ${year}`} className={`panel pane ${styles.folds}`}>
           <Details scheme={scheme} version={version} />
           <Sources scheme={scheme} version={version} />
         </section>

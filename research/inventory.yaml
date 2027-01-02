@@ -18,7 +18,7 @@ schemes:
     priority: 1
     primary_source: SRC-REV-RTC
     triage_status: recorded
-    notes: Vertical slice. Recorded 22 Dec in research/schemes/sch-roi-rtc/ (2026 and 2027 drafted; 2027 amounts come from the Budget 2027 announcement).
+    notes: Vertical slice. Recorded 22 Dec in research/schemes/sch-roi-rtc/ (2026 and 2027).
 
   - id: SCH-ROI-SUSI-MAINT
     name: "SUSI maintenance grant (undergraduate)"
@@ -64,9 +64,8 @@ schemes:
     primary_source: SRC-REV-TFR
     triage_status: recorded
     notes: >-
-      Recorded 22 Dec in research/schemes/sch-roi-tfr/ (tax year 2026 drafted), with one rule tree
-      for the student and one for a parent. The lower 2026 disregard depends on the Finance Act 2026
-      (Q-004). A 2027 record needs its own source.
+      Recorded 22 Dec in research/schemes/sch-roi-tfr/ (tax years 2026 and 2027), with one rule tree
+      for the student and one for a parent. The lower disregard is law for 2026 and later (Q-004).
 
   - id: SCH-ROI-SAF
     name: Student Assistance Fund
