@@ -385,6 +385,10 @@ test('another year is on the same page, under its own heading', async () => {
   ])
   screen.getByText('Apply online.')
   screen.getByText('Another way.')
+  // A screen reader can jump between the parts, so no two may have the same name.
+  const parts = screen.getAllByRole('region').map((part) => part.getAttribute('aria-label'))
+  expect(parts).toContain('What it pays, Academic year 2025-26')
+  expect(new Set(parts).size).toBe(parts.length)
 })
 
 test('every recorded quote can be shown, even one of a kind the page doesn’t know', async () => {

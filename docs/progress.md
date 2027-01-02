@@ -217,6 +217,7 @@ _None right now. The owner's 25 Dec decision to hand verification to Claude is A
 - **Verified:** `SCH-ROI-RTC` 2026 and 2027, and `SCH-ROI-TFR` 2026 and 2027, after reading each record against its pages again. 132 of 134 are verified now. Nothing is published
 - **For students:** a scheme's page shows 2026 first and 2027 below it, each with its own way to claim. The Rent Tax Credit is up to €1,150 or €2,300 for 2027, and up to €1,000 or €2,000 for 2026. The results still use 2026 only
 - **Fixed:** a note on a parent's claim said "your Income Tax bill". It's the parent's
+- **Found by the browser tests, and fixed:** with two years on one page, two parts had the same name, so a screen reader couldn't tell them apart. Each name now says its year. Nothing looks different
 - **Seen working:** the weekly security build ran at 12:39 UTC today, before the server looks for it on Sunday
 - **Learned:** why a new tax year is a new record, and not an edit to the old one: a student can still claim for 2026
 
